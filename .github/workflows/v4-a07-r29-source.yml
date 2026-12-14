@@ -1,0 +1,525 @@
+name: 'PhysForge A07 · r29-source'
+on:
+  push:
+    branches: ['cloud/v4-astra-cloud-completion-a07-20261214']
+    paths: ['.github/workflows/v4-a07-r29-source.yml', 'docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json', 'docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/REBUILD_R29']
+permissions: {contents: read}
+env:
+  PF_UI_PRODUCT: '22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7'
+  PF_QA: 'docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa'
+  PF_PREVIOUS: 'docs/final-parallel/astra-remaining-closure-20261214/delivery/a05'
+  PF_KIT: 'docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit'
+  PF_FLAVOR: 'classroom'
+  CI: 'true'
+jobs:
+  rebuild:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: pin
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json
+      - name: Only an exact independent lock may unlock the sole transport
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF_NAME" = 'cloud/v4-astra-cloud-completion-a07-20261214'
+          test "$(git -C pin rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C pin config --local core.sparseCheckoutCone false
+          test "$(git -C pin sparse-checkout list)" = '/docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json'
+          test "$(git -C pin hash-object docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json)" = "$(git -C pin rev-parse HEAD:docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json)"
+          test "$(df --output=avail -B1 . | tail -1)" -gt 5368709120
+          test "$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)" -gt 4194304
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '7e9b16758a278f86af892ce5f0dd3ccb12d6530d'
+          persist-credentials: false
+          path: recipe
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/scope.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/shards.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/server.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/units.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/content.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/type-mutations.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/b4-recheck.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/b4-recheck.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/PACKAGE_RECIPE.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/LC-RLC.md
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/INDEX.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/START.html.txt
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/LESSONS.md.txt
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/RECONSTRUCT.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/root.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/pages.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/finder.json
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/r22/INDEX.json
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7'
+          persist-credentials: false
+          path: code
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /pnpm-workspace.yaml
+            /tsconfig.base.json
+            /vitest.config.ts
+            /LICENSE
+            /THIRD_PARTY_NOTICES.md
+            /apps/
+            /packages/
+            /simulations/
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+            !/apps/**/*.test.ts
+            !/packages/**/*.test.ts
+            !/simulations/**/*.test.ts
+            /scripts/tsconfig.json
+            /scripts/run-verify-packs.mjs
+            /scripts/run-verify-scenes.mjs
+            /scripts/run-verify-vault.mjs
+            /scripts/verify-teaching-packs.ts
+            /scripts/verify-scenes.ts
+            /scripts/verify-vault.ts
+            /scripts/audit-v4-p03-b4-cap.mjs
+            /content/teaching-packs/circuit-dc-capacitor-mna.json
+            /content/teaching-packs/em-induction-double-rod.json
+            /content/teaching-packs/em-lc-rlc-oscillation.json
+            /content/teaching-packs/mech-block-conveyor.json
+            /content/teaching-packs/optics-ray-studio.json
+            /content/teaching-packs/wave-vibration-coupling.json
+            /content/presets/gaokao-b2-nonlinear-bulb.json
+            /content/presets/gaokao-e04-rod-capacitor.json
+            /content/presets/gaokao-m06-vertical-derail.json
+            /content/presets/gaokao-n01-photoelectric-stopping-voltage.json
+            /content/presets/gaokao-o01-newton-rings.json
+            /content/presets/gaokao-x02-half-deflection.json
+            /content/presets/lc-period-quadruple-c.scene.json
+            /content/presets/mech-block-conveyor.inclined.json
+            /content/presets/rlc-return-no-crossing.scene.json
+            /content/presets/rlc-sign-flip.scene.json
+            /apps/singlefile-exporter/src/nativeFamily.test.ts
+            /apps/web/src/components/classroomIndex.test.ts
+            /apps/web/src/components/compactFormulaLayout.test.ts
+            /apps/web/src/components/directInk.test.ts
+            /apps/web/src/lessons/lessonBeatSettings.test.ts
+            /apps/web/src/lessons/lessonDemos.test.ts
+            /apps/web/src/lessons/lessonEditing.test.ts
+            /apps/web/src/presentation/liveFormulaEngine.test.ts
+            /apps/web/src/presentation/presenterSync.test.ts
+            /apps/web/src/presentation/triMode.test.ts
+            /apps/web/src/security/aiVault.test.ts
+            /apps/web/src/stage/RulerToolboxOverlay.test.ts
+            /apps/web/src/stage/atomicCamera.test.ts
+            /apps/web/src/stage/autoFbdLabelAvoidance.test.ts
+            /apps/web/src/stage/b4AtwoodStoryCamera.test.ts
+            /apps/web/src/stage/b4ClassroomHan.test.ts
+            /apps/web/src/stage/b4CollisionCamera.test.ts
+            /apps/web/src/stage/b5HandleCaption.test.ts
+            /apps/web/src/stage/cameraMorphController.test.ts
+            /apps/web/src/stage/classroomPaper.test.ts
+            /apps/web/src/stage/clockPolicy.test.ts
+            /apps/web/src/stage/cradleCamera.test.ts
+            /apps/web/src/stage/directObservation.test.ts
+            /apps/web/src/stage/displayFrame.test.ts
+            /apps/web/src/stage/dividerResolution.test.ts
+            /apps/web/src/stage/dynamicTubeTrail.test.ts
+            /apps/web/src/stage/e10ComponentDamage.test.ts
+            /apps/web/src/stage/e10Exterior.test.ts
+            /apps/web/src/stage/e10Footprint.test.ts
+            /apps/web/src/stage/e10FrameDamage.test.ts
+            /apps/web/src/stage/e10PoseClock.test.ts
+            /apps/web/src/stage/e10SceneFocus.test.ts
+            /apps/web/src/stage/e10TubeScissor.test.ts
+            /apps/web/src/stage/inductionSpatialFrame.test.ts
+            /apps/web/src/stage/lessonClock.test.ts
+            /apps/web/src/stage/measuredDiagramLane.test.ts
+            /apps/web/src/stage/o01NewtonPresentation.test.ts
+            /apps/web/src/stage/pendulumPresentation.test.ts
+            /apps/web/src/stage/spatialMaterials.test.ts
+            /apps/web/src/stage/stage.test.ts
+            /apps/web/src/stage/thermalReferenceFit.test.ts
+            /apps/web/src/stage/turntableHandleLayout.test.ts
+            /apps/web/src/stage/w01SlopeLineage.test.ts
+            /apps/web/src/workers/aiAuditTask.test.ts
+            /apps/web/src/workers/sweepTask.test.ts
+            /packages/ai-copilot/src/byokClient.test.ts
+            /packages/ai-copilot/src/providerCheck.test.ts
+            /packages/ai-copilot/src/uniqueJson.test.ts
+            /packages/analysis-lab/src/analysis-lab.test.ts
+            /packages/analysis-lab/src/experimentReport.test.ts
+            /packages/export-studio/src/export.test.ts
+            /packages/export-studio/src/mediaRecorder.test.ts
+            /packages/export-studio/src/recovery-native-contract.test.ts
+            /packages/export-studio/src/tikzRotatedBlock.test.ts
+            /packages/pedagogy-schema/src/index.test.ts
+            /packages/physics-core/src/physics-core.test.ts
+            /packages/physics-core/src/v2-modules.test.ts
+            /packages/sim-sdk/src/controlHandles-nearest-anchor.test.ts
+            /packages/sim-sdk/src/controlReading.test.ts
+            /packages/sim-sdk/src/index.test.ts
+            /packages/sim-sdk/src/intervalMeasure.test.ts
+            /packages/sim-sdk/src/physicalTimeline.test.ts
+            /packages/sim-sdk/src/scalarWitness.test.ts
+            /packages/sim-sdk/src/storyRunner.test.ts
+            /packages/sim-sdk/src/visualKit.test.ts
+            /packages/workspace-vault/src/experimentDocument.test.ts
+            /packages/workspace-vault/src/intentEvidenceDocument.test.ts
+            /packages/workspace-vault/src/lessonDocument.test.ts
+            /packages/workspace-vault/src/lessonExchange.test.ts
+            /packages/workspace-vault/src/vault.test.ts
+            /scripts/b4-compression.test.ts
+            /simulations/builder-custom-ode-lab/controlGrid.test.ts
+            /simulations/builder-custom-ode-lab/direct-manipulation.test.ts
+            /simulations/builder-custom-ode-lab/engine.test.ts
+            /simulations/builder-custom-ode-lab/framing.test.ts
+            /simulations/builder-custom-ode-lab/q04-final-visual.test.ts
+            /simulations/circuit-dc-capacitor-mna/direct-scalar-anchors.test.ts
+            /simulations/circuit-dc-capacitor-mna/dividerIvAnchor.test.ts
+            /simulations/circuit-dc-capacitor-mna/engine.test.ts
+            /simulations/circuit-dc-capacitor-mna/parallel-luna-reference.test.ts
+            /simulations/circuit-dc-capacitor-mna/plugin.test.ts
+            /simulations/circuit-dc-capacitor-mna/v2-builder.test.ts
+            /simulations/circuit-dc-capacitor-mna/visualStyle.test.ts
+            /simulations/comp-rigid-rolling-slip/direct-manipulation.test.ts
+            /simulations/comp-rigid-rolling-slip/engine.test.ts
+            /simulations/comp-rigid-rolling-slip/geometry.test.ts
+            /simulations/em-3d-magnetic-fields/native-initial-grid.test.ts
+            /simulations/em-ac-generator-rms/direct-manipulation.test.ts
+            /simulations/em-ac-generator-rms/engine.test.ts
+            /simulations/em-ac-generator-rms/full-wave-classroom.test.ts
+            /simulations/em-ac-generator-rms/half-wave-classroom.test.ts
+            /simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts
+            /simulations/em-ac-generator-rms/resistive-load.test.ts
+            /simulations/em-capacitor-millikan/compact-local-owner-shelf.test.ts
+            /simulations/em-capacitor-millikan/manual-owner-clip.test.ts
+            /simulations/em-induction-double-rod/batteryWorksheet.test.ts
+            /simulations/em-induction-double-rod/direct-manipulation.test.ts
+            /simulations/em-induction-double-rod/labelLayout.test.ts
+            /simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts
+            /simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts
+            /simulations/em-lc-rlc-oscillation/detunedClassroom.test.ts
+            /simulations/em-lc-rlc-oscillation/direct-manipulation.test.ts
+            /simulations/em-lc-rlc-oscillation/engine.test.ts
+            /simulations/em-lc-rlc-oscillation/exact-natural-frequency-input.test.ts
+            /simulations/em-lc-rlc-oscillation/losslessDetunedClassroom.test.ts
+            /simulations/em-lc-rlc-oscillation/losslessResonanceClassroom.test.ts
+            /simulations/em-lc-rlc-oscillation/overdampedClassroom.test.ts
+            /simulations/em-lc-rlc-oscillation/seriesResonanceClassroom.test.ts
+            /simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts
+            /simulations/exp-electrical-error-lab/direct-manipulation.test.ts
+            /simulations/exp-electrical-error-lab/emf-axis-ink.test.ts
+            /simulations/exp-electrical-error-lab/engine.test.ts
+            /simulations/exp-electrical-error-lab/graduation-rational.test.ts
+            /simulations/exp-electrical-error-lab/instrument-presentation.test.ts
+            /simulations/exp-electrical-error-lab/native-worksheet.test.ts
+            /simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts
+            /simulations/exp-mechanics-error-lab/compactGraphTicks.test.ts
+            /simulations/exp-mechanics-error-lab/direct-manipulation.test.ts
+            /simulations/exp-mechanics-error-lab/engine.test.ts
+            /simulations/exp-mechanics-error-lab/heavyHangerLesson.test.ts
+            /simulations/exp-mechanics-error-lab/idealCompensatedLesson.test.ts
+            /simulations/exp-mechanics-error-lab/overCompensatedLesson.test.ts
+            /simulations/exp-mechanics-error-lab/parallel-luna-csv-reference.test.ts
+            /simulations/exp-mechanics-error-lab/parallel-luna-reference.test.ts
+            /simulations/exp-mechanics-error-lab/tinyTapeHandle.test.ts
+            /simulations/exp-mechanics-error-lab/underCompensatedLesson.test.ts
+            /simulations/mech-block-conveyor/direct-manipulation.test.ts
+            /simulations/mech-block-conveyor/engine.test.ts
+            /simulations/mech-conical-turntable/direct-manipulation.test.ts
+            /simulations/mech-conical-turntable/engine.test.ts
+            /simulations/mech-conical-turntable/scopeStyle.test.ts
+            /simulations/mech-constrained-velocity/direct-manipulation.test.ts
+            /simulations/mech-constrained-velocity/engine.test.ts
+            /simulations/mech-constrained-velocity/wedge-diagram-export.test.ts
+            /simulations/mech-constrained-velocity/wedge-print-label.test.ts
+            /simulations/mech-dynamic-equilibrium/activePulleyTriangleLayout.test.ts
+            /simulations/mech-dynamic-equilibrium/activePulleyWorksheet.test.ts
+            /simulations/mech-dynamic-equilibrium/direct-manipulation.test.ts
+            /simulations/mech-dynamic-equilibrium/engine.test.ts
+            /simulations/mech-dynamic-equilibrium/hemisphereClassroomRange.test.ts
+            /simulations/mech-dynamic-equilibrium/hingedRodWorksheet.test.ts
+            /simulations/mech-dynamic-equilibrium/similarTriangleClassroom.test.ts
+            /simulations/mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts
+            /simulations/mech-free-sandbox/b4CollisionTypography.test.ts
+            /simulations/mech-free-sandbox/b4CollisionWallLabels.test.ts
+            /simulations/mech-free-sandbox/b4InclineReadout.test.ts
+            /simulations/mech-free-sandbox/b4StandaloneSubjectFont.test.ts
+            /simulations/mech-free-sandbox/classroomView.test.ts
+            /simulations/mech-free-sandbox/cradleFlight.test.ts
+            /simulations/mech-free-sandbox/cradleLabelLayout.test.ts
+            /simulations/mech-free-sandbox/direct-manipulation.test.ts
+            /simulations/mech-free-sandbox/engine.test.ts
+            /simulations/mech-free-sandbox/loading.test.ts
+            /simulations/mech-free-sandbox/rigid-status.test.ts
+            /simulations/mech-free-sandbox/v2-builder.test.ts
+            /simulations/mech-kinematics-chase/directManipulation.test.ts
+            /simulations/mech-kinematics-chase/engine.test.ts
+            /simulations/mech-kinematics-chase/stockBothBrakingWorksheet.test.ts
+            /simulations/mech-kinematics-chase/stockBrakeWorksheet.test.ts
+            /simulations/mech-kinematics-chase/stockCatchupWorksheet.test.ts
+            /simulations/mech-shm-resonance/bobStudioFit.test.ts
+            /simulations/mech-shm-resonance/dampedPrint.test.ts
+            /simulations/mech-shm-resonance/directManipulation.test.ts
+            /simulations/mech-shm-resonance/engine.test.ts
+            /simulations/mech-shm-resonance/followCardLayout.test.ts
+            /simulations/mech-shm-resonance/forcedPeakPrint.test.ts
+            /simulations/mech-shm-resonance/forcedStandaloneCard.test.ts
+            /simulations/mech-shm-resonance/nearZeroReferenceCard.test.ts
+            /simulations/mech-shm-resonance/parallel-luna-reference.test.ts
+            /simulations/mech-shm-resonance/undampedPrint.test.ts
+            /simulations/mech-shm-resonance/zeroPrint.test.ts
+            /simulations/mech-spring-separation/classroomHandle.test.ts
+            /simulations/mech-spring-separation/direct-manipulation.test.ts
+            /simulations/mech-spring-separation/earlyPullStockLayout.test.ts
+            /simulations/mech-spring-separation/engine.test.ts
+            /simulations/mech-spring-separation/horizontalStockPrintFormula.test.ts
+            /simulations/mech-spring-separation/inclineStockPrint.test.ts
+            /simulations/mech-spring-separation/native-return.test.ts
+            /simulations/mech-spring-separation/springInitialReleaseStockLayout.test.ts
+            /simulations/mech-spring-separation/springRecontactStockLayout.test.ts
+            /simulations/mech-spring-separation/zeroTangentStockLayout.test.ts
+            /simulations/mech-vertical-circular/direct-manipulation.test.ts
+            /simulations/mech-vertical-circular/engine.test.ts
+            /simulations/mech-vertical-circular/flightContext.test.ts
+            /simulations/mech-vertical-circular/releaseInset.test.ts
+            /simulations/mech-vertical-circular/velocityGlyph.test.ts
+            /simulations/modern-nuclear-recoil-decay/portraitLayout.test.ts
+            /simulations/modern-photoelectric-compton/visible-owner-ink.test.ts
+            /simulations/modern-rutherford-bohr/bohr-owner-context.test.ts
+            /simulations/optics-ray-studio/controls.test.ts
+            /simulations/optics-ray-studio/directScalarGroups.test.ts
+            /simulations/optics-ray-studio/engine.test.ts
+            /simulations/optics-ray-studio/v2-builder.test.ts
+            /simulations/optics-ray-studio/visualStyle.test.ts
+            /simulations/optics-wave-interference/directManipulation.test.ts
+            /simulations/optics-wave-interference/engine.test.ts
+            /simulations/optics-wave-interference/flatContactCaptions.test.ts
+            /simulations/optics-wave-interference/flatContactFormula.test.ts
+            /simulations/optics-wave-interference/flatContactStoryRail.test.ts
+            /simulations/optics-wave-interference/flatContactWideFont.test.ts
+            /simulations/optics-wave-interference/gratingClassroomLayout.test.ts
+            /simulations/optics-wave-interference/newtonPresentationLabels.test.ts
+            /simulations/optics-wave-interference/parallel-luna-reference.test.ts
+            /simulations/optics-wave-interference/sceneGeometry.zeroContact.test.ts
+            /simulations/thermo-cycles-kinetic-md/classroomLabels.test.ts
+            /simulations/thermo-cycles-kinetic-md/directManipulation.test.ts
+            /simulations/thermo-cycles-kinetic-md/engine.test.ts
+            /simulations/thermo-cycles-kinetic-md/native-grid.test.ts
+            /simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts
+            /simulations/thermo-piston-gas-laws/directManipulation.test.ts
+            /simulations/thermo-piston-gas-laws/engine.test.ts
+            /simulations/thermo-piston-gas-laws/native-length.test.ts
+            /simulations/wave-2d-ripple-fdtd/apertureEquality.test.ts
+            /simulations/wave-2d-ripple-fdtd/diagram.test.ts
+            /simulations/wave-2d-ripple-fdtd/directManipulation.test.ts
+            /simulations/wave-2d-ripple-fdtd/engine.test.ts
+            /simulations/wave-2d-ripple-fdtd/parallel-luna-reference.test.ts
+            /simulations/wave-2d-ripple-fdtd/presentation.test.ts
+            /simulations/wave-2d-ripple-fdtd/singleSlitGridCaption.test.ts
+            /simulations/wave-2d-ripple-fdtd/singleSlitStockMeaning.test.ts
+            /simulations/wave-2d-ripple-fdtd/singleSlitWideInk.test.ts
+            /simulations/wave-vibration-coupling/controls.test.ts
+            /simulations/wave-vibration-coupling/diagram.slopePresentation.test.ts
+            /simulations/wave-vibration-coupling/diagram.slopePrint.test.ts
+            /simulations/wave-vibration-coupling/diagram.test.ts
+            /simulations/wave-vibration-coupling/direct-manipulation.test.ts
+            /simulations/wave-vibration-coupling/engine.test.ts
+            /tests/parallel-luna/fixtures/standard-mechanics.csv
+            /tests/parallel-luna/fixtures/phyphox-semicolon.csv
+            /tests/parallel-luna/fixtures/phyphox-tab.csv
+            /tests/parallel-luna/fixtures/tracker-multirow.csv
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        working-directory: code
+        run: |
+          cp -R ../recipe/docs .
+          mkdir -p evidence
+          test "$(git -C ../recipe rev-parse HEAD)" = "7e9b16758a278f86af892ce5f0dd3ccb12d6530d"
+          test "$(git rev-parse HEAD:pnpm-lock.yaml)" = 6dddf59a57557fb66e040ae4a11099a5794f7b9b
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-cloud-completion-a07-20261214
+          test "$(git rev-parse HEAD)" = "$PF_UI_PRODUCT"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import fs from 'node:fs';
+          const scope=JSON.parse(fs.readFileSync(process.env.PF_QA+'/scope.json'));
+          const paths=execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/);
+          assert.equal(paths.length,270);
+          assert.ok(paths.includes('!/simulations/stse-em-launch-regen-brake/')&&paths.includes('!/simulations/stse-em-devices-suite/*.test.ts'));
+          assert.deepEqual(paths.filter(x=>x.startsWith('/')&&x.endsWith('.test.ts')).map(x=>x.slice(1)).sort(),scope.tests);
+          assert.deepEqual(fs.readdirSync('content/presets').sort(),scope.scenes);
+          assert.deepEqual(fs.readdirSync('content/teaching-packs').sort(),scope.packs);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          printf '%s\n' "$GITHUB_SHA" "$PF_UI_PRODUCT" > evidence/source.txt
+          du -sb apps simulations packages content scripts .git
+          df -B1 .; free -b
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: '10.34.10'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Fresh install from lock; no external build or artifact
+        working-directory: code
+        run: |
+          set -euo pipefail
+          python3 "$PF_KIT/meter.py" install pnpm install --frozen-lockfile
+          node -v; pnpm -v; python3 -V
+          git diff --exit-code -- package.json pnpm-lock.yaml pnpm-workspace.yaml
+      - name: Build real Web at / and /PhysForge/
+        working-directory: code
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/products
+          VITE_BASE_PATH=/ python3 "$PF_KIT/meter.py" root pnpm --filter @physforge/web build > root.log 2>&1 || { tail -60 root.log; exit 1; }
+          mv apps/web/dist artifacts/products/root-dist
+          VITE_BASE_PATH=/PhysForge/ python3 "$PF_KIT/meter.py" pages pnpm -r --filter '!@physforge/singlefile-exporter' --if-present build > pages.log 2>&1 || { tail -60 pages.log; exit 1; }
+          mv apps/web/dist artifacts/products/pages-dist
+          for p in ai-copilot analysis-lab export-studio pedagogy-schema physics-core sim-sdk workspace-vault; do test -s "packages/$p/dist/index.js"; done
+          # Task-line guard is rebound only on an untracked copy, not the signed A06 record.
+          test "$(git hash-object "$PF_KIT/web.mjs")" = cdc81691ae3edb7f28017cd09e92c107dc97576e
+          test "$(grep -Fc cloud/v4-astra-final-closure-a06-20261214 "$PF_KIT/web.mjs")" -eq 1
+          sed "s#cloud/v4-astra-final-closure-a06-20261214#cloud/v4-astra-cloud-completion-a07-20261214#" "$PF_KIT/web.mjs" > pf-a07-web.mjs
+          node pf-a07-web.mjs web
+          mkdir -p classroom/pages
+          mv artifacts/products/root-dist classroom/
+          mv artifacts/products/pages-dist classroom/pages/PhysForge
+          cp artifacts/products/*.json artifacts/products/*.SHA256SUMS evidence/
+          # Both exact roots checked in the independent Web run, not rebuilt artifacts as inputs
+          test "$(jq -r .manifestSha256 evidence/root.json)" = '7b70ffefac0240861884c07d488ce0d6f61ca8901f430bf4a5c996d16c9b0816'
+          test "$(jq -r .manifestSha256 evidence/pages.json)" = '72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc'
+          test "$(jq -r .gzip evidence/root.json)" = 347534
+          test "$(jq -r .gzip evidence/pages.json)" = 347549
+      - name: Rebuild native lessons against 225 immutable per-file checks
+        working-directory: code
+        run: python3 "$PF_KIT/meter.py" native python3 "$PF_KIT/verified-lessons.py"
+      - name: Exact tree, source metadata and deterministic assembly
+        working-directory: code
+        run: python3 "$PF_KIT/meter.py" assembly python3 "$PF_KIT/assemble.py"
+      - name: Matched-scope compact distribution benchmark; restore bytes before cold test
+        working-directory: code
+        env: {PF_COST: '0'}
+        run: python3 "$PF_KIT/meter.py" pack python3 "$PF_KIT/pack.py"
+      - name: Cold classroom file offline and two live HTTP bases
+        working-directory: code
+        run: |
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          python3 "$PF_KIT/meter.py" cold node "$PF_KIT/walk.mjs"
+      - name: Fail closed on unequal independent roots, lessons, manifest or delivery envelope
+        working-directory: code
+        run: |
+          set -euo pipefail
+          test "$(jq -r .members evidence/rebuild.json)" = 1551
+          (cd classroom; sha256sum --quiet --strict -c SHA256SUMS)
+          for side in root pages; do
+            test "$(jq -r ".web.$side.manifestSha256" evidence/rebuild.json)" = "$(jq -r ".manifestSha256" evidence/"$side".json)"
+          done
+          python3 - <<'PY'
+          import json,os,pathlib
+          P=pathlib.Path
+          a=json.loads(P('evidence/rebuild.json').read_bytes())
+          v=json.loads(P('evidence/space.json').read_bytes())
+          target=json.loads(P('../pin/docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json').read_bytes())
+          assert a['source']==v['source']==os.environ['PF_UI_PRODUCT']
+          assert a['lock']=='f653e70518d9bb0ef005a746b57797024e80da68c172101625e02fcf505831d9' and a['fresh']['members']==225 and a['fresh']['bytes']==481392088
+          assert a['manifest']==v['manifest'] and v['unpacked']['files']==a['members']==1551
+          assert v['xz']['bytes']<23000000
+          pin=dict(product=a['source'],root=a['web']['root']['manifestSha256'],pages=a['web']['pages']['manifestSha256'],
+            xz=v['xz']['sha256'],xzBytes=v['xz']['bytes'],bytes=v['unpacked']['logical'],members=a['members'],
+            pnpm=a['lock'],manifest=a['manifest'],largest=16000000,index=a['index'])
+          if target=={'calibrate':a['source']}:
+              print('A07_OBSERVATION_ONLY: bind this first run before creating a transport')
+              publish=False
+          else:
+              assert pin==target, 'independent source reproduction differs, no upload'
+              print('A07_INDEPENDENT_MATCH')
+              publish=True
+          P('evidence/lock.json').write_text(json.dumps(pin,indent=2)+'\n')
+          print('A07_LOCK',json.dumps(pin))
+          with open(os.environ['GITHUB_ENV'],'a') as f: print('A07_PUBLISH_ARTIFACT='+('yes' if publish else 'no'),file=f)
+          PY
+          python3 "$PF_KIT/verify.py" --lock evidence/lock.json distribution/*.tar.xz classroom
+          # Exercise false-positive guards on disposable one-member fixtures.
+          export SHA_CONTROL=classroom/SHA256SUMS
+          python3 - <<'PY'
+          import os, sys, hashlib
+          from pathlib import Path
+          sys.path.insert(0,os.environ['PF_KIT'])
+          import verify
+          lock=verify.json.loads(Path('evidence/lock.json').read_text())
+          assert hashlib.sha256(Path(os.environ['SHA_CONTROL']).read_bytes()).hexdigest()==lock['manifest']
+          files=Path('classroom')
+          for kind,err in [('tampered','changed file'),('forged-list','manifest authority'),('missing','incomplete tree')]:
+              def fixture():
+                  for p,b in verify.entries(files,lock):
+                      if p=='START.html' and kind=='missing':continue
+                      if (kind,p) in {('tampered','START.html'),('forged-list','SHA256SUMS')}:b=b'X'+b[1:]
+                      yield p,b
+              try: verify.inspect(fixture(),lock)
+              except ValueError as e:
+                  if str(e)!=err: raise
+                  print('PF_NEGATIVE_REFUSED',kind,err)
+              else: raise ValueError('unexpected acceptance')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: env.A07_PUBLISH_ARTIFACT == 'yes'
+        with:
+          name: PhysForge-independent-22d4fe86e2fc
+          path: code/distribution/PhysForge-V4-independent-22d4fe86e2fc.tar.xz
+          compression-level: 0
+          retention-days: 90
+          if-no-files-found: error
+      - name: Record real toolchain and measured usage
+        working-directory: code
+        if: always()
+        run: |
+          if test -e evidence/resource.jsonl; then cat evidence/resource.jsonl; fi
+          du -sb classroom || echo "No completed classroom"
+          df -B1 .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a07-r29-source-evidence
+          path: code/evidence/
+          retention-days: 30
+          if-no-files-found: error
