@@ -1,0 +1,200 @@
+{
+  "scope": "R18 accepted standalone preview (not R22, no publication). No downloaded artifact, Space, prior worktree or local machine as build input. 225 authorized lessons, two Web roots and metadata. All 1,551 checks and original ZIP verified, not a new 258 signoff.",
+  "workflow": ".github/workflows/v4-a06-preview1.yml",
+  "job": 151402690647,
+  "artifact": {
+    "id": 16718227538,
+    "name": "a06-preview1-evidence",
+    "bytes": 90623,
+    "digest": "sha256:af232c7c81f192ecdde63dd1484a1a7a7872a2087a2293b087b5fc56a3871350",
+    "expires": "2027-01-13T04:51:11Z"
+  },
+  "rebuild": {
+    "source": "465538eb9fafb229af0cedaf04566d06e9a52065",
+    "workflow": "c94b7ca504ddb50cbf7a5bd435d3d8412a15d108",
+    "run": 49214821300,
+    "zlib": "1.3.1",
+    "node": "v22.23.5",
+    "pnpm": "10.34.10",
+    "lock": "f653e70518d9bb0ef005a746b57797024e80da68c172101625e02fcf505831d9",
+    "fresh": {
+      "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+      "sourceIndex": "465538eb9fafb229af0cedaf04566d06e9a52065",
+      "members": 225,
+      "bytes": 481391717,
+      "fullBuilds": 53,
+      "verifiedBindings": 172,
+      "workers": 2,
+      "seconds": 88.695
+    },
+    "web": {
+      "root": {
+        "source": "c94b7ca504ddb50cbf7a5bd435d3d8412a15d108",
+        "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+        "base": "/",
+        "entry": "/assets/index-Bh1uVL8r.js",
+        "gzip": 347135,
+        "count": 653,
+        "manifestSha256": "860a5daad151bef1548475bc53068988708c7b20e474bdde839252bde3cfe3cc",
+        "ruler": [
+          "assets/RulerToolboxOverlay-CIgHgzPe.js"
+        ],
+        "initialScripts": [
+          "/assets/index-Bh1uVL8r.js",
+          "/registerSW.js"
+        ],
+        "folder": "root-dist/"
+      },
+      "pages": {
+        "source": "c94b7ca504ddb50cbf7a5bd435d3d8412a15d108",
+        "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-C4-ceRxQ.js",
+        "gzip": 347160,
+        "count": 653,
+        "manifestSha256": "b6b8249fecca4bdfc597719207b0a76f44878ffcafe9c4bb969c0757409c0a92",
+        "ruler": [
+          "assets/RulerToolboxOverlay-BkLPArU_.js"
+        ],
+        "initialScripts": [
+          "/PhysForge/assets/index-C4-ceRxQ.js",
+          "/PhysForge/registerSW.js"
+        ],
+        "folder": "pages/PhysForge/"
+      }
+    },
+    "manifest": "35902a7ea9033397921b2cf1e2f589f0048b5242bff0dc27698cdf3ed60999a6",
+    "members": 1551,
+    "index": "2374b6403260c34e1cc50f5201cb9c3d9c73746b157f2ae008661fb3704dd83a",
+    "archiveOriginal": true,
+    "zipSha256": "104d965d5707ee977f21da99f1f9281ec297af5e3c34ea506f9019c7500364e2",
+    "zipBytes": 306817617,
+    "zipSeconds": 14.559
+  },
+  "resources": [
+    {
+      "phase": "install",
+      "status": 0,
+      "seconds": 3.683,
+      "samples": 11,
+      "groupRSSMax": 730013696,
+      "diskStart": 93063294976,
+      "diskEnd": 92481937408,
+      "diskDelta": 581357568,
+      "diskPeakDelta": 581357568,
+      "ramStart": 15705436160,
+      "ramFloor": 15084638208
+    },
+    {
+      "phase": "root",
+      "status": 0,
+      "seconds": 25.089,
+      "samples": 75,
+      "groupRSSMax": 3267862528,
+      "diskStart": 92481904640,
+      "diskEnd": 92438638592,
+      "diskDelta": 43266048,
+      "diskPeakDelta": 43266048,
+      "ramStart": 15171411968,
+      "ramFloor": 12479082496
+    },
+    {
+      "phase": "pages",
+      "status": 0,
+      "seconds": 25.428,
+      "samples": 76,
+      "groupRSSMax": 3410010112,
+      "diskStart": 92438638592,
+      "diskEnd": 92401295360,
+      "diskDelta": 37343232,
+      "diskPeakDelta": 37343232,
+      "ramStart": 15180890112,
+      "ramFloor": 12245233664
+    },
+    {
+      "phase": "native",
+      "status": 0,
+      "seconds": 88.917,
+      "samples": 264,
+      "groupRSSMax": 1160499200,
+      "diskStart": 92400910336,
+      "diskEnd": 91918823424,
+      "diskDelta": 482086912,
+      "diskPeakDelta": 482086912,
+      "ramStart": 15170547712,
+      "ramFloor": 14632030208
+    },
+    {
+      "phase": "assembly",
+      "status": 0,
+      "seconds": 15.672,
+      "samples": 47,
+      "groupRSSMax": 35602432,
+      "diskStart": 91918802944,
+      "diskEnd": 91611267072,
+      "diskDelta": 307535872,
+      "diskPeakDelta": 307535872,
+      "ramStart": 15231561728,
+      "ramFloor": 15206526976
+    },
+    {
+      "phase": "cold",
+      "status": 0,
+      "seconds": 14.674,
+      "samples": 44,
+      "groupRSSMax": 155156480,
+      "diskStart": 91611246592,
+      "diskEnd": 91610996736,
+      "diskDelta": 249856,
+      "diskPeakDelta": 1507328,
+      "ramStart": 15703289856,
+      "ramFloor": 15309766656
+    }
+  ],
+  "journey": {
+    "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+    "workflow": "c94b7ca504ddb50cbf7a5bd435d3d8412a15d108",
+    "run": "49214821300",
+    "browser": "158.0.8127.88",
+    "routes": [
+      {
+        "host": "root",
+        "entry": "/assets/index-Bh1uVL8r.js",
+        "before": {
+          "time": "t* = 0.00（约化）",
+          "pixel": "dcbb1919475cb74a5f476fb2f158449bfca3b69a82988679928b1c6eee3020de"
+        },
+        "after": {
+          "time": "t* = 0.73（约化）",
+          "pixel": "0bbde4cd84730729502c992f2371d3225c3748d4dfa49e08368f89247bf5745c"
+        }
+      },
+      {
+        "host": "pages",
+        "entry": "/PhysForge/assets/index-C4-ceRxQ.js",
+        "before": {
+          "time": "t* = 0.00（约化）",
+          "pixel": "dcbb1919475cb74a5f476fb2f158449bfca3b69a82988679928b1c6eee3020de"
+        },
+        "after": {
+          "time": "t* = 0.72（约化）",
+          "pixel": "4954944d0387285005de190147768a7d607a1b23b4c5d2509224ac457f2e6bf9"
+        }
+      },
+      {
+        "host": "file",
+        "links": 225,
+        "before": {
+          "time": "0",
+          "pixel": "17e3a4b8f7e9eb6d3f543b064b10a568be6af7dc181ba5c8532b564fd488a789"
+        },
+        "after": {
+          "time": "0.6666666666666655",
+          "pixel": "a9117b69ca1f503770a7e3e1d623fa18152763b2d664b1b5a00ee4e1b9451ef1"
+        },
+        "returned": true
+      }
+    ],
+    "errors": []
+  }
+}
