@@ -1,0 +1,508 @@
+{
+  "source": "100027d2196fb3e73cac6c891f6fa68475f21713",
+  "workflow": "303c56153b026f010331bb89a08e8b2090e547fb",
+  "run": 49215955759,
+  "job": 151406337905,
+  "artifact": [
+    [
+      16718457803,
+      "a06-r23-layout-lab-evidence",
+      "sha256:886dc06c8373fb28102a9bf533c6b95c3688fde1709f21ff3b8c20f8d82b70f4",
+      6974605,
+      "2027-01-13T05:00:39Z"
+    ]
+  ],
+  "status": "measurement only: production V0 vs injected V1 vs injected V1+V2, 1024×571, unchanged workflow main DOM budget; not a signoff or separate release",
+  "gate": {
+    "tests": 1440,
+    "files": 227,
+    "missing": [],
+    "type": "passed"
+  },
+  "rows": [
+    [
+      "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+      "CHECKED",
+      [
+        {
+          "net": 0.6533855164322461,
+          "cap": 0.7150798428497047,
+          "parts": {
+            "title": 10726.45556640625,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 103000,
+            "scope": 0,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 3520.625
+          },
+          "direct": [
+            true
+          ],
+          "clear": 48144.25
+        },
+        {
+          "net": 0.6640456111126314,
+          "cap": 0.7150798428497047,
+          "parts": {
+            "title": 10726.45556640625,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 103000,
+            "scope": 0,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 3520.625
+          },
+          "direct": [
+            true
+          ],
+          "clear": 48144.25
+        },
+        {
+          "net": 0.6640456111126314,
+          "cap": 0.7150798428497047,
+          "parts": {
+            "title": 10726.45556640625,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 103000,
+            "scope": 0,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 3520.625
+          },
+          "direct": [
+            true
+          ],
+          "clear": 49192
+        }
+      ]
+    ],
+    [
+      "thermo-cycles-kinetic-md/md-400-pollen",
+      "CHECKED",
+      [
+        {
+          "net": 0.5693102033251013,
+          "cap": 0.6310045297425599,
+          "parts": {
+            "title": 10726.45556640625,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 103000,
+            "scope": 48679.171875,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 4000.625
+          },
+          "direct": [
+            true
+          ],
+          "clear": 40719.125
+        },
+        {
+          "net": 0.5799702980054865,
+          "cap": 0.6310045297425599,
+          "parts": {
+            "title": 10726.45556640625,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 103000,
+            "scope": 48679.171875,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 4000.625
+          },
+          "direct": [
+            true
+          ],
+          "clear": 40719.125
+        },
+        {
+          "net": 0.5799702980054865,
+          "cap": 0.6310045297425599,
+          "parts": {
+            "title": 10726.45556640625,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 103000,
+            "scope": 48679.171875,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 4000.625
+          },
+          "direct": [
+            true
+          ],
+          "clear": 41598.5
+        }
+      ]
+    ],
+    [
+      "em-transformer-grid/multi-tap-dual-secondary",
+      "CHECKED",
+      [
+        {
+          "net": 0.6096873375246279,
+          "cap": 0.684209747615086,
+          "parts": {
+            "title": 11958.82373046875,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 97403.125,
+            "scope": 0,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 25935
+          },
+          "direct": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "clear": 40742.875
+        },
+        {
+          "net": 0.6332362186679071,
+          "cap": 0.6826810235526224,
+          "parts": {
+            "title": 10055.7998046875,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 100200,
+            "scope": 0,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 25935
+          },
+          "direct": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "clear": 40742.875
+        },
+        {
+          "net": 0.6257110435365587,
+          "cap": 0.6778922757417642,
+          "parts": {
+            "title": 10055.7998046875,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 103000,
+            "scope": 0,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 25935
+          },
+          "direct": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "clear": 41616
+        }
+      ]
+    ],
+    [
+      "em-induction-double-rod/single-rod-battery-drive",
+      "CHECKED",
+      [
+        {
+          "net": 0.5585581817894182,
+          "cap": 0.6421821856456964,
+          "parts": {
+            "title": 6637.08544921875,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 97403.125,
+            "scope": 48679.171875,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 7151.25
+          },
+          "direct": [
+            true,
+            true,
+            true
+          ],
+          "clear": 32829.5
+        },
+        {
+          "net": 0.5821070629326975,
+          "cap": 0.6392051125574864,
+          "parts": {
+            "title": 5580.9169921875,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 100200,
+            "scope": 48679.171875,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 7151.25
+          },
+          "direct": [
+            true,
+            true,
+            true
+          ],
+          "clear": 32829.5
+        },
+        {
+          "net": 0.5745818878013491,
+          "cap": 0.6344163647466282,
+          "parts": {
+            "title": 5580.9169921875,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 103000,
+            "scope": 48679.171875,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 7151.25
+          },
+          "direct": [
+            true,
+            true,
+            true
+          ],
+          "clear": 33528
+        }
+      ]
+    ],
+    [
+      "builder-optics-ray/tir-water-air",
+      "CHECKED",
+      [
+        {
+          "net": 0.6434524359928538,
+          "cap": 0.7316556440343372,
+          "parts": {
+            "title": 8231.549560546875,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 97403.125,
+            "scope": 0,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 1920.46875
+          },
+          "direct": [
+            true
+          ],
+          "clear": 32829.5
+        },
+        {
+          "net": 0.6670013171361332,
+          "cap": 0.729112515725104,
+          "parts": {
+            "title": 6921.65185546875,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 100200,
+            "scope": 0,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 1920.46875
+          },
+          "direct": [
+            true
+          ],
+          "clear": 32829.5
+        },
+        {
+          "net": 0.6594761420047847,
+          "cap": 0.7243237679142459,
+          "parts": {
+            "title": 6921.65185546875,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 103000,
+            "scope": 0,
+            "tools": 11965.25,
+            "axes": 0,
+            "legend": 0,
+            "direct": 1920.46875
+          },
+          "direct": [
+            true
+          ],
+          "clear": 33528
+        }
+      ]
+    ],
+    [
+      "builder-circuit-mna/divider-lamp-measurement",
+      "CHECKED",
+      [
+        {
+          "net": 0.5997042651769368,
+          "cap": 0.6856895461808987,
+          "parts": {
+            "title": 9528.38037109375,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 97403.125,
+            "scope": 0,
+            "tools": 37544.98046875,
+            "axes": 0,
+            "legend": 0,
+            "direct": 1920.46875
+          },
+          "direct": [
+            true
+          ],
+          "clear": 32829.5
+        },
+        {
+          "net": 0.6232531463202161,
+          "cap": 0.6834993596252334,
+          "parts": {
+            "title": 8012.1162109375,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 100200,
+            "scope": 0,
+            "tools": 37544.98046875,
+            "axes": 0,
+            "legend": 0,
+            "direct": 1920.46875
+          },
+          "direct": [
+            true
+          ],
+          "clear": 32829.5
+        },
+        {
+          "net": 0.6189949280743842,
+          "cap": 0.6787106118143753,
+          "parts": {
+            "title": 8012.1162109375,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 103000,
+            "scope": 0,
+            "tools": 37544.98046875,
+            "axes": 0,
+            "legend": 0,
+            "direct": 1920.46875
+          },
+          "direct": [
+            true
+          ],
+          "clear": 33528
+        }
+      ]
+    ],
+    [
+      "em-3d-magnetic-fields/finite-solenoid-3d",
+      "CHECKED",
+      [
+        {
+          "net": 0.4874560845503665,
+          "cap": 0.5678265032125229,
+          "parts": {
+            "title": 8539.4697265625,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 97403.125,
+            "scope": 48679.171875,
+            "tools": 11965.25,
+            "axes": 4897.812744140625,
+            "legend": 43827.117919921875,
+            "direct": 0
+          },
+          "direct": [],
+          "clear": 40486.875
+        },
+        {
+          "net": 0.5110049656936458,
+          "cap": 0.565367177572434,
+          "parts": {
+            "title": 7180.572265625,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 100200,
+            "scope": 48679.171875,
+            "tools": 11965.25,
+            "axes": 4897.812744140625,
+            "legend": 43827.117919921875,
+            "direct": 0
+          },
+          "direct": [],
+          "clear": 40486.875
+        },
+        {
+          "net": 0.5280528811773778,
+          "cap": 0.5768927742846166,
+          "parts": {
+            "title": 7180.572265625,
+            "railButtons": 18304,
+            "actions": 9928.875,
+            "transport": 9148.75,
+            "inspector": 103000,
+            "scope": 48679.171875,
+            "tools": 11965.25,
+            "axes": 4897.812744140625,
+            "legend": 34288.055419921875,
+            "direct": 0
+          },
+          "direct": [],
+          "clear": 41360
+        }
+      ]
+    ]
+  ],
+  "notes": "cap = conditional zero-gutter packing estimate using visible plates, not proof of impossibility for all layouts. B2 curve and E10 point-pick not separate in A05 method. Keep historical values; add strict audit of extras in final source. Baseline and experiments share R23 built files; selected V1 requires a new production run."
+}

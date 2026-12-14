@@ -2263,3 +2263,35 @@ input[type="range"].pf-slider::-moz-range-thumb {
     --pf-direct-local-editor-left:0px !important;
   }
 }
+
+/* A06: use the real top row's 44-unit transport as the height budget.
+   Keep all R19 widths, text, usable touch targets and open instruments.
+   Free only the surrounding gaps; clean stage and phone are unchanged. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-app-mode="studio"] {
+    --pf-shell-header: max(48px, calc(48 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="app-shell"][data-app-mode="studio"] [data-testid="topbar"] > div:first-child { padding-top:0; }
+  #root [data-testid="app-shell"][data-app-mode="studio"] [data-testid="topbar-transport"] { top:50%; margin-top:calc(-22 * var(--pf-ref-unit)); }
+  #root [data-testid="app-shell"][data-app-mode="studio"] [data-testid="topbar-actions"] { margin-top:0; }
+  #root [data-testid="app-shell"][data-app-mode="studio"] [data-testid="stage-canvas-box"] {
+    border-width:0; border-radius:0;
+  }
+}
+@media (min-width:1000px) and (max-width:1100px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-model-id="thermo-cycles-kinetic-md"][data-app-mode="studio"] > main > [data-testid="right-control-panel"] {
+    margin:4px 0; border-start-end-radius:0; border-end-end-radius:0;
+  }
+}
+
+/* The short v/a/B legend already wraps over two lines. Split the same
+   available width by content; do not strand “体遮挡” on a line by itself.
+   Same swatches, selectable views, all qualifications, font size and hits. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-legend-stack"] {
+    grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-focus-legend"] {
+    text-wrap:balance;
+  }
+}
