@@ -1,0 +1,256 @@
+{
+  "schema": "PhysForge.v4.A07.1",
+  "status": "CLOUD_COMPLETE",
+  "projectPercentage": "UNKNOWN",
+  "meaning": "Current authorized cloud engineering and verification complete. NOT original all-library L3, formal sign-off, adoption, approval to deploy, or guaranteed target performance.",
+  "mission": "5a999b189e0a9a8eff3200628a5e9e5600c82114",
+  "branch": "cloud/v4-astra-cloud-completion-a07-20261214",
+  "inherits": "7e9b16758a278f86af892ce5f0dd3ccb12d6530d",
+  "baseline": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+  "productName": "Independent classroom R29, candidate only",
+  "frozenProduct": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+  "adoption": {
+    "only": "R18",
+    "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+    "decision": "采纳为独立课堂预览，不上线",
+    "newCandidateAccepted": false,
+    "deploy": false,
+    "mergeMain": false,
+    "release": false,
+    "tag": false
+  },
+  "immutable": {
+    "faultReproduction": "80b60192ec973bec7d0ec3bd4b97275a8fea96f9",
+    "authorizedWebTests": "e47e52f0b781c2a47c97b93ed25fdf32440b6c83",
+    "threeEngineAndPlatform": "b5b0ff5a4da109340b6cafd70b11613cc2855fd9",
+    "pinAndDistribution": "8ad949ee673b89c1bf5ab8b9ff6125654bd46d11",
+    "browserAndPending": "f2711f78efd4ebfc34b22b7cafcdf1335480976b",
+    "readbackAndKit": "bda0bb1609ada28c65a7b70ae8c940c89acc2f98",
+    "recipe": "b4c55aa8f5d11173fa044607a555f4d6d686de75",
+    "visualAndOwner": "617a54bf20e5ae0cb4092a417a161815ddee1c83",
+    "evidenceAndHandoff": "f75c705fe10058591cc4945df1eb29a8647857a3"
+  },
+  "package": {
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49282859739/artifacts/16749577038",
+    "transport": {
+      "id": 16749577038,
+      "name": "PhysForge-independent-22d4fe86e2fc",
+      "bytes": 22407714,
+      "sha": "de39119000d096ec7b503badb0a404c58b3231982e6bd021fca8a20f8e5916c8",
+      "expires": "2027-03-14T12:09:31Z",
+      "run": 49282859739,
+      "workflow": "8ad949ee673b89c1bf5ab8b9ff6125654bd46d11",
+      "file": "PhysForge-V4-independent-22d4fe86e2fc.tar.xz"
+    },
+    "payload": {
+      "name": "PhysForge-V4-independent-22d4fe86e2fc.tar.xz",
+      "bytes": 22407512,
+      "sha256": "c2b67961cc8c443fd4bbcc612409932f9ab2883877457bf367988d36e2377b09",
+      "filter": "LZMA2 preset=6 dict_size=33554432 CRC64",
+      "version": "xz (XZ Utils) 5.8.3\nliblzma 5.8.3"
+    },
+    "manifestSha256": "d74f041f6ac9df0586de6988619db11d1580a05bdc4154c60c75e56a21734842",
+    "members": 1551,
+    "logicalBytes": 550097458,
+    "readBack": 49283995491,
+    "sourceOnlyRebuilds": [
+      {
+        "run": 49281648571,
+        "full": 53,
+        "exactBindings": 172,
+        "rejected": 0,
+        "independentRetries": 0,
+        "originalPinKept": true
+      },
+      {
+        "run": 49282859739,
+        "full": 54,
+        "exactBindings": 171,
+        "rejected": 1,
+        "independentRetries": 2,
+        "originalPinKept": true
+      },
+      {
+        "run": 49284793326,
+        "full": 53,
+        "exactBindings": 172,
+        "rejected": 0,
+        "independentRetries": 0,
+        "originalPinKept": true
+      }
+    ],
+    "envelopeMatches": 3,
+    "restoreAfterExpiry": "HANDOFF.md §3; requires authorized public tooling, no historical working directory or artifact."
+  },
+  "verification": {
+    "profile": {
+      "models": 42,
+      "entries": 225,
+      "full": 194,
+      "limited": 26,
+      "firstFrame": 5,
+      "approvedForIndependentScopeOnly": true
+    },
+    "gates": {
+      "cloud": 18,
+      "external": 1,
+      "allOriginalGatesPassed": false,
+      "ledger": "GATES.json",
+      "dispositionsRecorded": 19
+    },
+    "testFiles": 227,
+    "tests": 1447,
+    "entryGzip": [
+      [
+        "/",
+        347534
+      ],
+      [
+        "/PhysForge/",
+        347549
+      ]
+    ],
+    "storageFaultProfiles": {
+      "scenarios": 24,
+      "byBaseAndEngine": 4,
+      "errorSetEmpty": true,
+      "retainedSameDigest": 24,
+      "restoredZIP": true,
+      "syntheticMigrationPhases": 14,
+      "realUserData": false
+    },
+    "platform": "Web dual origin, two live windows, mixed camera PNG/WebM, offline PWA, ZIP, simulated BYOK and directory handle; no real service or actual archives",
+    "layoutAnchors": 8,
+    "flagshipPairsInspected": 4,
+    "syntheticRoundTrip": "R18 ↔ R29",
+    "native": {
+      "html": 225,
+      "bytes": 481392088,
+      "origin": "45516977ec4119618ca80d38d509d0b55b942c45",
+      "B4MaxBytes": 2402048,
+      "productContentChanged": false
+    }
+  },
+  "historical": {
+    "formal": "176/258",
+    "newSignatures": 0,
+    "flagships": "0/4",
+    "unsigned": 82,
+    "allowedUnsigned": 56,
+    "allowedBreakdown": {
+      "originalReviewer": 30,
+      "limitedOnly": 16,
+      "initialFrameOnly": 2,
+      "thermal": 7,
+      "E10": 1
+    },
+    "noIndex": {
+      "isolated": 24,
+      "countOnly": 2
+    },
+    "oldGates": {
+      "models": "42/43",
+      "originalInventoryExit": 1,
+      "packs": "5/6",
+      "scenes": "7/10",
+      "viewports": "296/344",
+      "oldB4": "FAILURE_RETAINED",
+      "historicalMixedType": "NOT_RERUN_ISOLATED_3_TS2322"
+    },
+    "fullOriginalL3": "NOT_CLEARED"
+  },
+  "unresolvedOutsideCurrentAuthority": {
+    "targetEnvironment": {
+      "status": "DEFERRED_TARGET_ENVIRONMENT",
+      "run": "NOT_RUN",
+      "items": [
+        "physical GPU + true display cadence",
+        "iPad/touch/pen and projection chain"
+      ],
+      "softwareEvidence": {
+        "source": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+        "backend": "SwiftShader",
+        "displayHz": {
+          "720p": 41.74,
+          "1080p": 36.66
+        },
+        "target": 60,
+        "met": false
+      }
+    },
+    "externalAuthorization": {
+      "status": "NOT_RUN",
+      "items": [
+        "actual credentials, account and remote provider",
+        "lawful historical production artifact with verified fingerprint and real archive rollback",
+        "production changes"
+      ]
+    },
+    "retainedAcceptance": {
+      "layout": "NEEDS_OWNER_DECISION only outside the two existing independent default authorizations; no broad exception, original net area requirements not met.",
+      "originalReview": "Original scientific and visual authority required; isolation unchanged.",
+      "steps": "REVIEW.md"
+    }
+  },
+  "storage": {
+    "authority": "GitHub only",
+    "repo": "riyuewuxing/PhysForge",
+    "visibility": "public",
+    "runner": "ubuntu-26.04",
+    "counts": {
+      "runs": 11,
+      "jobs": 12,
+      "artifacts": 11,
+      "transportBytes": 105234056,
+      "byRetention": {
+        "7": {
+          "n": 1,
+          "bytes": 41990244
+        },
+        "30": {
+          "n": 9,
+          "bytes": 40836098
+        },
+        "90": {
+          "n": 1,
+          "bytes": 22407714
+        }
+      },
+      "spaceLibraryBytes": 0
+    },
+    "otherRepos": 0,
+    "privateActions": 0,
+    "temporaryBuildInputsRequiredForReconstruction": false,
+    "permanentBuildBinariesCommitted": 0,
+    "paidResourcesAdded": false
+  },
+  "evidence": {
+    "gates": "GATES.json",
+    "unsigned": "PENDING.json",
+    "visual": "FOUR.json",
+    "platform": "BROWSER.json",
+    "reproducibility": "RESTORE.json",
+    "receipts": "RUN_INDEX.json",
+    "external": "REVIEW.md",
+    "recovery": "HANDOFF.md",
+    "report": "FINAL_REPORT.md"
+  },
+  "clocks": {
+    "unit": "A07 single continuous assignment #1, UTC; no artificial turn boundary",
+    "T0_agentExactStart": null,
+    "firstEvidenceCommit": "2026-12-14T11:56:01Z",
+    "T1_product": "2026-12-14T11:57:57Z",
+    "lastRunUpdate": "2026-12-14T12:26:18Z",
+    "T2_evidenceCommit": "2026-12-14T12:28:14Z",
+    "statusObservedBeforeFinalCommit": "2026-12-14T12:31:00.771Z",
+    "actualExit": "The Git timestamp of this status commit marks delivery, not the exact agent exit or an estimate of active compute time.",
+    "assignmentRequest": "2026-12-14T11:49:45Z"
+  },
+  "exit": {
+    "reason": "No remaining currently authorized cloud action in the reconciled 19 gates, 82 unsigned inventory or four visual references. Hard external conditions, owner decisions and historic holds remain explicit.",
+    "cloudActionsRemaining": [],
+    "releaseAuthorized": false,
+    "automaticSuccessor": false,
+    "workDirectoryNeededForRecovery": false
+  }
+}
