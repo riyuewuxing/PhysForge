@@ -12,7 +12,7 @@ type Projection = {
 const STRIDE = 30; // 10 triangles: one complete five-sided field-line link
 
 /**
- * Finite-solenoid static tubes only. Ordinary WebGL scissoring still owns the
+ * Finite-solenoid static tubes and explicitly paired moving strips only. Ordinary WebGL scissoring still owns the
  * exact pixel boundary. Disjoint intervals are omitted only when their padded
  * projections miss the scissor, preserving every surviving triangle in order.
  * No substitute facets, targets, material changes or double-sided splits.
@@ -20,7 +20,7 @@ const STRIDE = 30; // 10 triangles: one complete five-sided field-line link
  * For w>0 the perspective projection of each point inside a triangle is a
  * convex combination of the projected vertices (weights proportional to w).
  * A clipped or ill-conditioned tube takes the original full-range path.
- * Only applies to ordinary static tubes and cones without vertex displacement.
+ * Only applies to ordinary tubes, strips and cones without vertex displacement.
  */
 export class E10TubeScissor {
   private readonly memo = new WeakMap<THREE.Mesh, Projection>();
@@ -92,7 +92,7 @@ export class E10TubeScissor {
 
   render(group: THREE.Group, camera: THREE.Camera, clip: Rect,
     width: number, height: number, dpr: number, draw: () => void,
-    coverage?:{overlaps:(l:number,r:number,b:number,t:number)=>boolean},highpFront=false) {
+    coverage?:{overlaps:(l:number,r:number,b:number,t:number)=>boolean},highpFront=false,trails?:THREE.Group) {
     if (!(width > 0 && height > 0 && dpr > 0 && clip.width > 0 && clip.height > 0) ||
         ![width,height,dpr,clip.x,clip.y,clip.width,clip.height].every(Number.isFinite)) {
       draw(); return;
@@ -104,18 +104,30 @@ export class E10TubeScissor {
     try {
       // The E10 static group exclusively owns these immutable geometries. No
       // changes to sibling views, picking, model state or transparent sorting.
-      for (const mesh of group.children) {
+      // Use precisely the same conservative clipping for a long, rolling
+      // 301-ring tail, but only inside its *live* prefix / masked draw range.
+      // A separate stream preserves the full index and sorting sphere.
+      const moving=trails?.visible&&coverage&&highpFront?trails:null;
+      if(moving)moving.updateWorldMatrix(true,true);
+      for (const mesh of moving?[...group.children,...moving.children]:group.children) {
         if (!(mesh instanceof THREE.Mesh) || !mesh.visible || mesh.children.length) continue;
         const cone = mesh.geometry instanceof THREE.ConeGeometry;
-        if (!cone && !(mesh.geometry instanceof THREE.TubeGeometry)) continue;
+        const tail=moving!==null&&mesh.parent===moving;
+        if (!tail&&!cone && !(mesh.geometry instanceof THREE.TubeGeometry)) continue;
         const g = mesh.geometry, material = mesh.material;
-        if (g.drawRange.start !== 0 || g.drawRange.count !== Infinity || (!cone && g.groups.length) ||
+        if ((!tail&&(g.drawRange.start !== 0 || g.drawRange.count !== Infinity)) || (!cone && g.groups.length) ||
             mesh.morphTargetInfluences || Array.isArray(mesh.material) ||
             !(mesh.material instanceof THREE.MeshBasicMaterial || mesh.material instanceof THREE.MeshStandardMaterial) ||
             ('displacementMap' in mesh.material && mesh.material.displacementMap)) continue;
         const position = g.getAttribute('position'), index = g.index;
         if (!(position instanceof THREE.BufferAttribute) || !index ||
             index.count % 3 || (!cone && index.count <= STRIDE)) continue;
+        const lo=tail?g.drawRange.start:0,hi=tail?lo+g.drawRange.count:index.count;
+        if(tail&&(
+            (mesh.name!=='magnetic-particle-trail'&&mesh.name!=='magnetic-particle-trail-halo')||
+            !(material instanceof THREE.MeshBasicMaterial)||material.side!==THREE.FrontSide||material.wireframe||
+            !Number.isSafeInteger(lo)||lo%3||lo<0||!Number.isSafeInteger(hi)||hi%3||hi>index.count||hi-lo<720||
+            index.itemSize!==1||index.normalized||mesh instanceof THREE.InstancedMesh||mesh instanceof THREE.SkinnedMesh))continue;
         this.local.multiplyMatrices(this.vp, mesh.matrixWorld);
         let e = this.memo.get(mesh);
         if (!e || e.position !== position || e.index !== index ||
@@ -133,6 +145,7 @@ export class E10TubeScissor {
         const target=stream?.index;
         const compact=target&&target.count===index.count&&
           target.array.constructor===index.array.constructor&&index.itemSize===1&&!index.normalized;
+        if(tail&&!compact)continue;
         let count=0;
         let uncertainty=Infinity;
         if(compact&&highpFront&&material.side===THREE.FrontSide&&mesh.matrixWorld.determinant()>0){
@@ -152,6 +165,7 @@ export class E10TubeScissor {
         const dx=2*pad/width,dy=2*pad/height;
         const px=2*precisePad/width,py=2*precisePad/height;
         for (let k = 0; k < v.length; k += 4) {
+          if(tail&&(k/4*STRIDE>=hi||k/4*STRIDE+STRIDE<=lo))continue;
           if (v[k]! > r || v[k+1]! < l || v[k+2]! > t || v[k+3]! < b) continue;
           if(coverage&&!coverage.overlaps(v[k]!-2*pad/width,v[k+1]!+2*pad/width,
             v[k+2]!-2*pad/height,v[k+3]!+2*pad/height))continue;
@@ -160,8 +174,8 @@ export class E10TubeScissor {
             // Refine only surviving blocks. AABB of a triangle with positive
             // clip w encloses every covered sample. Only reject a back face
             // when the original GPU side test provably rejects it too.
-            const last=Math.min(first+STRIDE,index.count);
-            for(let j=first;j<last;j+=3){
+            const last=Math.min(first+STRIDE,hi);
+            for(let j=Math.max(lo,first);j<last;j+=3){
               const a=index.getX(j),d=index.getX(j+1),c=index.getX(j+2);
               const ax=xy[2*a]!,bx=xy[2*d]!,cx=xy[2*c]!;
               const ay=xy[2*a+1]!,by=xy[2*d+1]!,cy=xy[2*c+1]!;
@@ -200,11 +214,11 @@ export class E10TubeScissor {
         }
         if(compact&&stream&&target){
           if(count===0){this.hidden.push(mesh);mesh.visible=false;}
-          else if(count<index.count&&lastKept-firstKept===count){
+          else if(!tail&&count<index.count&&lastKept-firstKept===count){
             this.changed.push(g);
             g.setDrawRange(firstKept,count);
           }
-          else if(count<index.count){
+          else if(count<hi-lo){
             // Contiguous draws cost no stream upload. Repeated sparse
             // intervals keep their GPU data; a changed prefix is fully
             // refreshed, even after a previously shorter stream.

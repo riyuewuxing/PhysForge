@@ -1098,8 +1098,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         if(isMag3d&&magneticTrail){
           const trail=(state as Magnetic3dState).trail;
           if(trail!==lastMagneticTrail){
-            lastMagneticTrail=trail;magneticTrail.update(trail,magnetic3dDisplayPoint);
-            magneticTrailHalo?.update(trail,magnetic3dDisplayPoint);
+            lastMagneticTrail=trail;magneticTrail.update(trail,magnetic3dDisplayPoint,magneticTrailHalo??undefined);
           }
         }
       } else {
@@ -1669,7 +1668,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           const region=damage;
           const draw=()=>renderer.render(scene, renderCamera);
           const compose=()=>e10Tubes?e10Tubes.render(staticGroup, renderCamera, region, rw, rh,
-            renderer.getPixelRatio(),draw,masked&&footprint?footprint:undefined,e10Front):draw();
+            renderer.getPixelRatio(),draw,masked&&footprint?footprint:undefined,e10Front,trailGroup):draw();
           if(masked&&footprint)footprint.paintGrid(grid,()=>footprint.draw(renderer,compose));else compose();
         } finally { renderer.setScissorTest(false); }
       }else if(!e10Damage?.canKeepStaticPixels){
@@ -1680,7 +1679,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           e10RenderSize.x===rw&&e10RenderSize.y===rh){
           renderCamera.updateMatrixWorld(true);
           e10Tubes.render(staticGroup,renderCamera,{x:0,y:0,width:rw,height:rh},rw,rh,
-            renderer.getPixelRatio(),()=>renderer.render(scene,renderCamera),screenCoverage,true);
+            renderer.getPixelRatio(),()=>renderer.render(scene,renderCamera),screenCoverage,true,trailGroup);
         }else renderer.render(scene,renderCamera);
         e10Damage?.confirmFullPaint();
       }

@@ -2,6 +2,8 @@ import {describe,it,expect} from 'vitest';
 import * as THREE from 'three';
 import {E10TubeScissor} from './e10TubeScissor.js';
 
+import {DynamicTubeTrail} from './dynamicTubeTrail.js';
+
 function fixture() {
   const camera = new THREE.PerspectiveCamera(50, 4/3, .1, 40);
   camera.position.set(0,0,6);
@@ -210,4 +212,58 @@ describe('E10 conservative projected winding and upload reuse',()=>{
     },keep);
     expect(tube.drawRange.count).toBe(Infinity);
   });
+});
+
+describe('E10 rolling concentric trails',()=>{
+ const pts=Array.from({length:360},(_,i)=>({x:1.8*Math.cos(i*.029),y:1.1*Math.sin(i*.029),z:i*.001}));
+ const view={x:0,y:0,width:800,height:600},all={overlaps:()=>true};
+ it('matches two independent exact projections at growth, wrap, reversal, reset and bad inputs',()=>{
+  const x=new DynamicTubeTrail(301,.012),y=new DynamicTubeTrail(301,.029);
+  const a=new DynamicTubeTrail(301,.012),b=new DynamicTubeTrail(301,.029);
+  for(const points of [pts.slice(0,119),pts.slice(0,301),pts,[...pts].reverse(),pts.slice(0,9),[],[pts[0]!,{x:NaN,y:0,z:0}]]){
+   let projections=0;
+   x.update(points,p=>{projections++;return p;},y);a.update(points,p=>p);b.update(points,p=>p);
+   expect(projections).toBe(Math.min(points.length,301));
+   for(const [duo,single] of [[x,a],[y,b]] as const){
+    expect(duo.geometry.drawRange).toEqual(single.geometry.drawRange);
+    for(const key of ['position','normal']){
+     const u=duo.geometry.getAttribute(key).array,v=single.geometry.getAttribute(key).array;
+     expect(u.every((val,i)=>Object.is(val,v[i]))).toBe(true);
+    }
+   }
+  }
+  expect(()=>x.update(pts,p=>p,new DynamicTubeTrail(300,.029))).toThrow();
+ });
+ it('does not resurrect a masked prefix or stale vertices beyond the live range; retains every front triangle',()=>{
+  const {camera,scissor}=fixture(),group=new THREE.Group(),tail=new THREE.Group();
+  const tube=new DynamicTubeTrail(301,.029),g=tube.geometry;
+  const mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({transparent:true}));
+  mesh.name='magnetic-particle-trail-halo';tail.add(mesh);
+  for(const points of [pts,pts.slice(0,151),pts.slice(45),pts.slice(38,118)]){
+   tube.update(points,p=>p);const begin=36*5,end=g.drawRange.count-36*4;
+   g.setDrawRange(begin,end-begin);
+   const shown=new Set<string>(),original:number[]=[],attr=g.getAttribute('position');
+   const pt=(j:number)=>new THREE.Vector3().fromBufferAttribute(attr,g.index!.getX(j)).project(camera);
+   expect(()=>scissor.render(group,camera,view,800,600,1.25,()=>{
+    const sub=mesh.geometry;
+    expect(sub).not.toBe(g);expect(sub.drawRange.count).toBeLessThan(end-begin);
+    expect(sub.boundingSphere).toBe(g.boundingSphere);
+    for(let i=0;i<sub.drawRange.count;i+=3){
+     const triangle=Array.from(sub.index!.array.slice(i,i+3));
+     shown.add(triangle.join(':'));original.push(...triangle);
+    }
+    throw Error('restore');
+   },all,true,tail)).toThrow('restore');
+   expect(mesh.geometry).toBe(g);expect(g.drawRange).toEqual({start:begin,count:end-begin});
+   const ordered=[];let fronts=0;
+   for(let j=begin;j<end;j+=3){
+    const tri=Array.from(g.index!.array.slice(j,j+3));
+    const a=pt(j),b=pt(j+1).sub(a),c=pt(j+2).sub(a);
+    if(b.x*c.y-b.y*c.x>=0){fronts++;expect(shown.has(tri.join(':'))).toBe(true);}
+    if(shown.has(tri.join(':')))ordered.push(...tri);
+   }
+   expect(fronts).toBeGreaterThan(100);expect(ordered).toEqual(original);
+   scissor.render(group,camera,view,800,600,1,()=>expect(mesh.geometry).toBe(g),all,false,tail);
+  }
+ });
 });

@@ -27,12 +27,27 @@ export class DynamicTubeTrail {
     }
     this.geometry.setIndex(indices);this.geometry.setDrawRange(0,0);
   }
-  update(points:readonly Point3[],project:(point:Point3)=>Point3):void{
+  private write(index:number,c:number,centers:Float64Array,v:THREE.Vector3):void{
+    this.normals.setXYZ(index,v.x,v.y,v.z);
+    this.positions.setXYZ(index,centers[c]!+this.radius*v.x,centers[c+1]!+this.radius*v.y,centers[c+2]!+this.radius*v.z);
+  }
+  // Optional concentric shell: use one physical projection and one exact
+  // parallel-transport frame, never expand a rounded Float32 core position.
+  // Existing single-tube callers (including S01) are independent.
+  update(points:readonly Point3[],project:(point:Point3)=>Point3,shell?:DynamicTubeTrail):void{
+    if(shell&&(shell===this||shell.capacity!==this.capacity||shell.radial!==this.radial))throw new RangeError('Incompatible shell');
+    const flush=(length:number)=>{
+      this.geometry.setDrawRange(0,length);
+      shell?.geometry.setDrawRange(0,length);
+      if(!length)return;
+      this.positions.needsUpdate=true;this.normals.needsUpdate=true;
+      if(shell){shell.positions.needsUpdate=true;shell.normals.needsUpdate=true;}
+    };
     const count=Math.min(this.capacity,points.length),start=points.length-count;
-    if(count<2){this.geometry.setDrawRange(0,0);return;}
+    if(count<2){flush(0);return;}
     for(let i=0;i<count;i++){
       const p=project(points[start+i]!);
-      if(![p.x,p.y,p.z].every(Number.isFinite)){this.geometry.setDrawRange(0,0);return;}
+      if(![p.x,p.y,p.z].every(Number.isFinite)){flush(0);return;}
       this.centers[i*3]=p.x;this.centers[i*3+1]=p.y;this.centers[i*3+2]=p.z;
     }
     this.normal.set(0,0,0);
@@ -51,12 +66,10 @@ export class DynamicTubeTrail {
       for(let j=0;j<this.radial;j++){
         const angle=j*2*Math.PI/this.radial,index=i*this.radial+j;
         this.radialVector.copy(this.normal).multiplyScalar(Math.cos(angle)).addScaledVector(this.binormal,Math.sin(angle));
-        this.normals.setXYZ(index,this.radialVector.x,this.radialVector.y,this.radialVector.z);
-        this.positions.setXYZ(index,this.centers[c]!+this.radius*this.radialVector.x,
-          this.centers[c+1]!+this.radius*this.radialVector.y,this.centers[c+2]!+this.radius*this.radialVector.z);
+        this.write(index,c,this.centers,this.radialVector);
+        shell?.write(index,c,this.centers,this.radialVector);
       }
     }
-    this.positions.needsUpdate=true;this.normals.needsUpdate=true;
-    this.geometry.setDrawRange(0,(count-1)*this.radial*6);
+    flush((count-1)*this.radial*6);
   }
 }
