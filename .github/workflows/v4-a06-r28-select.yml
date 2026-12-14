@@ -1,0 +1,68 @@
+name: 'PhysForge A06 · R28 · verify partial recovery and old-artifact-independent QA mounts'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-closure-a06-20261214']
+    paths: ['.github/workflows/v4-a06-r28-select.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  read:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/verify.py
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/TARGET_R28.json
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/restore_selected.py
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/mount.mjs
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/recovery_test.py
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/RECEIPT_R28.json
+      - name: Exact public source, no application or user material
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = 'cloud/v4-astra-final-closure-a06-20261214'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test ! -e simulations && test ! -e packages && test ! -e apps && test ! -e content
+          test "$(git sparse-checkout list | wc -l)" -eq 6
+          for k in verify.py TARGET_R28.json restore_selected.py mount.mjs recovery_test.py RECEIPT_R28.json; do
+            git sparse-checkout list|grep -Fxq "/docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/$k"
+            test "$(git hash-object "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/$k")" = "$(git rev-parse "$GITHUB_SHA:docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/$k")"
+          done
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Verify output fixture, not an input to any product build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          k=docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit
+          [[ $(df --output=avail -B1 . | tail -1) -gt 1073741824 ]]
+          id=$(jq -er '.jobs.distribution.id' "$k/RECEIPT_R28.json")
+          test "$id" = 16723267747
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > transport.zip
+          echo "$(jq -er '.jobs.distribution.sha' "$k/RECEIPT_R28.json")  transport.zip" | sha256sum --strict -c -
+          test "$(unzip -Z1 transport.zip)" = "$(jq -er '.jobs.distribution.file' "$k/RECEIPT_R28.json")"
+          unzip -p transport.zip > classroom.tar.xz
+      - name: Require both exact site roots, standalone lesson and four negatives; no new archive
+        env:
+          PF_UI_PRODUCT: '80cece2224deafba2aeb2c10df3757ddfe8b5f67'
+          PF_ART_SOURCE: '80cece2224deafba2aeb2c10df3757ddfe8b5f67'
+        run: |
+          set -euo pipefail
+          k=docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit
+          python3 -B "$k/recovery_test.py" classroom.tar.xz
+          for host in root pages; do
+            PF_HOST=$host node "$k/mount.mjs"
+            jq -ec '{product,manifestSha256,entry,count,gzip}' evidence/mount.json
+          done
