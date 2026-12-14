@@ -29,9 +29,12 @@
    Neither user zoom nor the full-screen lesson uses the shelf. */
 @media (max-width:680px) and (orientation:portrait) {
   #root [data-model-id=em-transformer-grid][data-app-mode=studio] > main {overflow-y:auto}
-  #root [data-model-id=em-transformer-grid][data-app-mode=studio] > main > section {min-height:572px}
+  #root [data-model-id=em-transformer-grid][data-app-mode=studio] > main:has(> [data-testid=right-control-panel]) {
+    --pf-narrow-dock:clamp(132px,100dvh - 704px,192px);
+  }
+  #root [data-model-id=em-transformer-grid][data-app-mode=studio] > main > section {min-height:604px}
   #root [data-model-id=em-transformer-grid][data-app-mode=studio] > main > [data-testid=right-control-panel] {
-    top:max(calc(100% - var(--pf-narrow-dock) - 4px),576px); bottom:auto
+    top:max(calc(100% - var(--pf-narrow-dock) - 4px),608px); bottom:auto
   }
 }
 @media (max-width:999px) and (orientation:portrait) {
@@ -48,4 +51,11 @@
   #root [data-scalar-group^=e08-]:nth-child(n+5) {--row:2}
   #root [data-scalar-group^=e08-]:nth-child(n+7) {--row:3}
   #root [data-scalar-group^=e08-] > button {min-height:40px !important;min-width:100px}
+}
+/* Very short status lines must not wrap on top of the playback bar.
+   Preserve the full text, including the worked clock, for touch panning. */
+@media (max-width:600px) {
+  #root [data-testid=topbar]>div:first-child>div:nth-child(2) {
+    white-space:nowrap;overflow-x:auto;scrollbar-width:none;
+  }
 }

@@ -2530,12 +2530,30 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const right=portraitDock||below?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
       const bottom=portraitDock?v.height-24:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
       const top=shelf?184:portraitDock?18:cur.presentationMode?90:28;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,transformerStockStory,shelf,!!below,portraitDock,portraitDock?[right,top,bottom].map(Math.round):null]);
+      // The studio keeps a 320 CSS-pixel backing surface. On a 320px
+      // phone it is the child's visible aperture, not the backing extent,
+      // that must contain the coil and the rightmost subscript. This changes
+      // the fitted camera only (not resolution, readout type or circuit).
+      const inner=shelf&&v.width<=500&&(below||!cur.rightSidebarOpen)
+        ? Math.min(v.width,canvas.parentElement?.clientWidth??v.width) : 0;
+      const compact=inner>=264&&bottom-top>275;
+      const key=JSON.stringify([cur.resetNonce,pp.mode,v.width,v.height,inner,compact,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,transformerStockStory,shelf,!!below,portraitDock,portraitDock?[right,top,bottom].map(Math.round):null]);
       const fresh=transformerSafeRef.current?.key!==key;
       if(fresh)transformerSafeRef.current={key,safe:{left:portraitDock?26:30,right,top,bottom}};
       const safe=transformerSafeRef.current!.safe;
-      if(fresh||!model.transformerBoundsFit(v,safe,pp)){
-        const next=model.fitTransformerViewport(v,safe,pp);
+      if(fresh||(!compact&&!model.transformerBoundsFit(v,safe,pp))){
+        let next=model.fitTransformerViewport(v,safe,pp);
+        if(next&&compact){
+          // Winding: left edge at -5.69 m, longest secondary caption
+          // centred at +1.93 m with 101px half ink. Grid: left ledger caption
+          // -3.72 m and bar to 5.35 m. A measured leading gap is retained.
+          const grid=pp.mode==='long-distance-grid',cx=inner/2-(grid?3:10);
+          const maxPX=grid?Math.min((cx-33)/3.72,(inner-cx-4)/5.35):
+            Math.min((cx-4)/5.69,(inner-cx-105)/1.93);
+          const ppm=Math.min((bottom-top-36)/13.9,maxPX,(inner-12)/12);
+          next={...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:cx-.45*v.width,
+            offsetY:(top+bottom)/2-.5*v.height+4.25*ppm};
+        }
         if(next){
           if(transformerStockStory){const owner=transformerStockCameraRef.current;transformerStockCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
           cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
