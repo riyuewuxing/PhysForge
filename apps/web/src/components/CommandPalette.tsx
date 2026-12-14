@@ -110,8 +110,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   const ranked = useMemo(() => searchGlobalEntries(searchEntries, query, 24), [searchEntries, query]);
 
-  const handleSaveCurrent = async () => {
-    const id = `user:${currentModelId}:${Date.now()}`;
+  const runLessonAction = async (action: () => Promise<void>) => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setLessonBusy(true); setErrorMsg(null); setStatusMsg(null);
+    try { await action(); }
+    catch (error) { setErrorMsg(error instanceof Error ? error.message : String(error)); }
+    finally { busyRef.current = false; setLessonBusy(false); }
+  };
+
+  const handleSaveCurrent = () => runLessonAction(async () => {
+    const id = `user:${currentModelId}:${Date.now()}:${crypto.getRandomValues(new Uint32Array(2)).join("-")}`;
     await sharedVaultStore.put({
       id,
       kind: 'scene',
@@ -125,18 +134,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         notes: '从 Ctrl+K 面板快速保存的物理实验参数'
       }
     });
-    await refreshVault();
-    setStatusMsg('已收藏当前参数场景至 Vault');
-  };
-
-  const runLessonAction = async (action: () => Promise<void>) => {
-    if (busyRef.current) return;
-    busyRef.current = true;
-    setLessonBusy(true); setErrorMsg(null); setStatusMsg(null);
-    try { await action(); }
-    catch (error) { setErrorMsg(error instanceof Error ? error.message : String(error)); }
-    finally { busyRef.current = false; setLessonBusy(false); }
-  };
+    await refreshRecords();
+    setStatusMsg(sharedVaultStore.persistence === 'memory' ? '已收藏到本页临时资料' : '已收藏当前参数场景至 Vault');
+  });
 
   const captureScene = (): SceneDSL => ({
     schemaVersion: '2.0', modelId: currentModelId, title: currentModelTitle,
@@ -246,15 +246,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       const buf = new Uint8Array(await file.arrayBuffer());
       const {records:imported,unavailable} = await sharedVaultStore.restoreZip(buf,true);
       await refreshVault();
-      setStatusMsg(`已从 ZIP 恢复 ${imported.length} 条 Vault 记录`+(unavailable?`；另有 ${unavailable} 条其他版本内置资源，仅保留在原 ZIP。`:``));
+      setStatusMsg(`已从 ZIP 恢复 ${imported.length} 条${sharedVaultStore.persistence === 'memory' ? '本页临时' : ' Vault '}记录`+(unavailable?`；另有 ${unavailable} 条其他版本内置资源，仅保留在原 ZIP。`:``));
     });
   };
 
   const handleSyncDirectory = () => runLessonAction(async () => {
+    if (sharedVaultStore.persistence !== 'indexeddb') {
+      setErrorMsg('未连接本地资料库，不能覆盖目录备份。临时资料请先导出本页 ZIP。');
+      return;
+    }
     const picker = (window as unknown as { showDirectoryPicker?: () => Promise<DirectoryHandleLike> })
       .showDirectoryPicker;
     if (!picker) {
-      setStatusMsg('当前浏览器上下文不支持 File System Access API，已使用 IndexedDB 与 ZIP 导出。');
+      setStatusMsg('当前浏览器不支持目录同步。可另行导出 ZIP。');
       return;
     }
     const dir = await picker();
@@ -326,12 +330,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             type="button"
             data-testid="btn-vault-export-zip"
             disabled={lessonBusy || editorDirty}
-            title="教师完整备份（含课件私密提词、实验原始数据及 AI 验证条件，不应直接公开分享）"
+            title={sharedVaultStore.persistence === 'memory'
+              ? '仅导出本页临时资料，可能含私密内容。不会读取未连接的本地资料库。'
+              : '教师完整备份（含课件私密提词、实验原始数据及 AI 验证条件，不应直接公开分享）'}
             onClick={handleExportZip}
             className="pf-sec-btn px-2.5 py-1"
           >
             <Archive className="w-3.5 h-3.5" />
-            <span>教师完整 ZIP 备份</span>
+            <span>{sharedVaultStore.persistence === 'memory' ? '导出本页 ZIP' : '教师完整 ZIP 备份'}</span>
           </button>
           <label className="pf-sec-btn px-2.5 py-1">
             <Upload className="w-3.5 h-3.5"/><span>导入课件 JSON</span>
@@ -353,6 +359,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             <FolderSync className="w-3.5 h-3.5" />
             <span>目录同步</span>
           </button>
+          {sharedVaultStore.persistence === 'memory' && <span role="status" data-testid="vault-memory-only"
+            className="text-xs leading-relaxed break-words max-w-full" style={{ color: 'var(--pf-ref-coral)' }}>
+            仅本页内存，未连接本地资料库。关闭或刷新前请导出本页 ZIP。
+          </span>}
           {sharedVaultStore.unavailableBuiltinCount>0 && <span role="status" data-testid="vault-inactive-builtins" className="text-xs leading-relaxed break-words">
             {sharedVaultStore.unavailableBuiltinCount} 条其他版本的内置资源仍在原库。本版不打开这些资源，导出与同步仅含本版可用记录。
           </span>}

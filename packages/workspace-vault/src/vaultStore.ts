@@ -175,6 +175,28 @@ export async function migrateVaultSceneToLesson(record: VaultRecord, identity: {
  */
 export class WorkspaceVaultStore {
   private memoryCache = new Map<string, VaultRecord>();
+  // A page must never silently change its source of truth. A transient loss
+  // of access to IndexedDB used to "save" to a cache which the next successful
+  // read discarded, even between a Save and the immediately following Backup.
+  private session: VaultPersistence | null = null;
+  get persistence(): VaultPersistence | null { return this.session; }
+
+  private async database(): Promise<IDBDatabase | null> {
+    if (this.session === 'memory') return null;
+    // The IndexedDB getter itself can throw in a restricted browser context.
+    let db: IDBDatabase | null;
+    try { db = await openVaultDb(); } catch { db = null; }
+    return this.bindSession(db);
+  }
+
+  private bindSession(db: IDBDatabase | null): IDBDatabase | null {
+    // First settled open wins, including overlapping opens on page start.
+    this.session ??= db ? 'indexeddb' : 'memory';
+    if (this.session === 'memory') { db?.close(); return null; }
+    if (!db) throw new Error('暂时无法访问已连接的本地资料库。请恢复浏览器存储权限后重试，不要关闭页面。');
+    return db;
+  }
+
   private rejectedRecords = 0;
   private unavailable = 0;
   get unavailableBuiltinCount():number { return this.unavailable; }
@@ -206,7 +228,7 @@ export class WorkspaceVaultStore {
   }
 
   async listAll(): Promise<VaultRecord[]> {
-    const db = await openVaultDb().catch(() => null);
+    const db = await this.database();
     if (!db) {
       return [...this.memoryCache.values()].map(r => structuredClone(r)).sort((a, b) =>
         b.updatedAt.localeCompare(a.updatedAt)
@@ -264,7 +286,7 @@ export class WorkspaceVaultStore {
         throw new Error('Vault ID conflict: ' + record.id);
       }
     };
-    const db = await openVaultDb().catch(() => null);
+    const db = await this.database();
     if (!db) {
       for (const record of records) {
         const previous = this.memoryCache.get(record.id);
@@ -368,7 +390,7 @@ export class WorkspaceVaultStore {
   }
 
   private async readRawRecord(key:string):Promise<{raw:unknown;persistence:VaultPersistence}>{
-    const db=await openVaultDb().catch(()=>null);
+    const db=await this.database();
     if(!db)return {raw:this.memoryCache.get(key),persistence:'memory'};
     try{
       const raw=await new Promise<unknown>((resolve,reject)=>{
@@ -420,7 +442,7 @@ export class WorkspaceVaultStore {
 
   async remove(id: string): Promise<void> {
     if(this.inactive(id))throw new Error('其他版本内置资产保留在原库，不可删除。');
-    const db = await openVaultDb().catch(() => null);
+    const db = await this.database();
     if (!db) { this.memoryCache.delete(id); return; }
     try {
       await new Promise<void>((resolve, reject) => {
@@ -495,7 +517,9 @@ export class WorkspaceVaultStore {
       )
     };
 
-    let total = 0;
+    // The importer counts the manifest too. Never produce a backup which
+    // crosses its expansion limit only when it is needed for recovery.
+    let total = files['manifest.json']!.byteLength;
     for (const [index, rec] of selected.entries()) {
       if (rec.kind === 'experiment') await readExperimentEvidence(rec.payload.experiment,this.options.validateIntentEvidence);
       if(rec.kind==='intent-evidence')await this.validateStoredIntent(rec.payload.intentEvidence);
