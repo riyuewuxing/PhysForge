@@ -1,0 +1,15 @@
+{
+  "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+  "jobs": {
+    "distribution": {
+      "id": 16749577038,
+      "name": "PhysForge-independent-22d4fe86e2fc",
+      "bytes": 22407714,
+      "sha": "de39119000d096ec7b503badb0a404c58b3231982e6bd021fca8a20f8e5916c8",
+      "expires": "2027-03-14T12:09:31Z",
+      "run": 49282859739,
+      "workflow": "8ad949ee673b89c1bf5ab8b9ff6125654bd46d11",
+      "file": "PhysForge-V4-independent-22d4fe86e2fc.tar.xz"
+    }
+  }
+}
