@@ -1,0 +1,47 @@
+name: 'PhysForge A06 · R28 readback · transport, full delivery payload'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-closure-a06-20261214']
+    paths: ['.github/workflows/v4-a06-r28-readback.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  read:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/verify.py
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/TARGET_R28.json
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/readback-r28.py
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/RECEIPT_R28.json
+      - name: Exact public source, no application or user material
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = 'cloud/v4-astra-final-closure-a06-20261214'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test ! -e simulations && test ! -e packages && test ! -e apps && test ! -e content
+          test "$(git sparse-checkout list | wc -l)" -eq 4
+          for k in verify.py TARGET_R28.json readback-r28.py RECEIPT_R28.json; do
+            git sparse-checkout list|grep -Fxq "/docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/$k"
+            test "$(git hash-object "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/$k")" = "$(git rev-parse "$GITHUB_SHA:docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/$k")"
+          done
+      - name: Fetch exact distribution receipt; discard duplicate transported bytes immediately
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/readback-r28.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          path: evidence/verified.json
+          name: a06-r28-readback
+          retention-days: 30
+          if-no-files-found: error
