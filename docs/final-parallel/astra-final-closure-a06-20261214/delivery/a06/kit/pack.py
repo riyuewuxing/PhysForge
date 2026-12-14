@@ -118,7 +118,7 @@ def census(files,full):
             'distinctBlocks':len(blockBytes),'algorithm':'SHA256 of non-overlapping, delimiter-aligned byte ranges; include file tails'}
         # ZIP data descriptors, 16 bytes per member, are specific to
         # non-seekable output. Subtract them for equal-seekable comparison.
-        check(z.n==sum(92+2*len(p.encode())+16 for p in files)+22+total['deflate'],'ZIP size accounting')
+        check(z.n==sum((30+46)+2*len(p.encode())+16 for p in files)+22+total['deflate'],'ZIP size accounting')
         report['zip']={'streaming':z.n,'streamingDigest':z.hash.hexdigest(),'equivalentSeekable':z.n-16*len(files)}
     return byHash,report
 
