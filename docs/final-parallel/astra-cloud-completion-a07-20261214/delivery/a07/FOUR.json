@@ -1,0 +1,617 @@
+{
+  "schema": "A07.Four.v1",
+  "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+  "build": "8ad949ee673b89c1bf5ab8b9ff6125654bd46d11",
+  "evidence": "bda0bb1609ada28c65a7b70ae8c940c89acc2f98",
+  "run": 49283995491,
+  "job": 151633764713,
+  "artifacts": [
+    {
+      "id": 16748729918,
+      "name": "a07-r29-recovered-four",
+      "bytes": 12460760,
+      "sha": "2714b2f3150e24961d1b12cf58ad5f523909119cf2fceee2e94673823bf20da0",
+      "expires": "2027-01-13T12:17:41Z"
+    }
+  ],
+  "referenceDir": "docs/ui-benchmark/",
+  "basis": "Independent /PhysForge/ served from checked QA projection of downloaded archive; four runner-generated pairs reviewed visually via image renditions (reference left / candidate right). PNG hash and RGB checks refer to full-size originals. Default-anchor geometry is not identical to the comparison state after stepping, parameter changes or fullscreen.",
+  "formal": "0/4",
+  "rows": [
+    {
+      "id": "em-induction-double-rod/single-rod-battery-drive",
+      "ok": true,
+      "reference": {
+        "file": "01_workbench_em.png",
+        "sha256": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f"
+      },
+      "images": [
+        {
+          "file": "01_workbench_em-actual.png",
+          "bytes": 280936,
+          "sha256": "dfa2b7ae64bba4942f1249ffaff71226b5e136a995e516fa1f095deb1da0257d"
+        },
+        {
+          "file": "01_workbench_em-paired.png",
+          "sha256": "ad7d55286ac6c5135f3c4a940584eb110bf303290e70a5dc16096129b1ac811e"
+        },
+        {
+          "file": "01_workbench_em-wide.png",
+          "bytes": 547685,
+          "sha256": "6d8b4784c0057af8230ad45877a4dcfe8154a05ad22310fc0c0431938cee5308"
+        }
+      ],
+      "interface": null,
+      "divider": null,
+      "bearings": null,
+      "bottomInset": null,
+      "symbolic": null,
+      "line": 96,
+      "code": "E04",
+      "historicalOrdinary": true,
+      "formalFlagship": false,
+      "status": "NEEDS_ORIGINAL_VISUAL_AUTHORITY",
+      "cloudActionRemaining": false,
+      "unlock": "Independent approval of the exact reference/observed pair with its measurable differences. No implication from ordinary review.",
+      "scientificCheck": "演示页读数 6.0 V、1.5 T、2.0 Ω、1.19 m/s，单位杆长：(6−1.5×1.19)/2≈2.11 A，安培力约3.16 N。电流沿杆向下，磁场向里，安培力向右，和速度同向；3.202 J 动能 + 18.271 J 热 = 21.473 J 电源功（显示精度）。",
+      "visualReview": "金属双轨、发光冷蓝杆与暖黄色闭路可辨；右侧磨砂控件较密，增加电源、电流箭头、能量和底部工具。示波用实测一降一升，不照搬概念图正弦线或反向力。此图为逐步定位的帧，不是整段视频。",
+      "sameAsR28Root": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "builder-optics-ray/tir-water-air",
+      "ok": true,
+      "reference": {
+        "file": "02_optics_clean.png",
+        "sha256": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc"
+      },
+      "images": [
+        {
+          "file": "02_optics_clean-actual.png",
+          "bytes": 322184,
+          "sha256": "b9588f903c6da6ffebdf24d312d5d2ce480d5da80e0fdd52005edad832ed2d82"
+        },
+        {
+          "file": "02_optics_clean-paired.png",
+          "sha256": "6af68b1460518b3bfc61c814bdf7b75ee5792b051145d09665ddd23eed0f6ff2"
+        },
+        {
+          "file": "02_optics_clean-wide.png",
+          "bytes": 654618,
+          "sha256": "2b23cb9d5fd612680b802536012c1ba42a960b4e3c00705e8a6f6244b89e7b7b"
+        }
+      ],
+      "interface": {
+        "value": "91.4%",
+        "head": 365.53125,
+        "tail": 63.515625,
+        "gap": 15.3125
+      },
+      "divider": null,
+      "bearings": null,
+      "bottomInset": null,
+      "symbolic": [
+        {
+          "w": 174,
+          "sw": 174,
+          "label": "n1sin⁡θ1=n2sin⁡θ2n_1\\sin\\theta_1=n_2\\sin\\theta_2n1​sinθ1​=n2​sinθ2​",
+          "sz": "18px"
+        },
+        {
+          "w": 174,
+          "sw": 174,
+          "label": "C=arcsin⁡n2n1=41.8∘ C=\\arcsin\\frac{n_2}{n_1}=41.8^\\circC=arcsinn1​n2​​=41.8∘",
+          "sz": "18px"
+        }
+      ],
+      "line": 30,
+      "code": "B3",
+      "historicalOrdinary": true,
+      "formalFlagship": false,
+      "status": "NEEDS_ORIGINAL_VISUAL_AUTHORITY",
+      "cloudActionRemaining": false,
+      "unlock": "Independent approval of the exact reference/observed pair with its measurable differences. No implication from ordinary review.",
+      "scientificCheck": "由法线量角，1.50 sin35° = 1.00 sin59.4°（显示精度），临界约41.8°。反射/透射能流 8.6% / 91.4%；非偏振，不照抄示意能量条。符号公式均在174px内容宽内，界面参数与标注分开。",
+      "visualReview": "蓝色透明介质、冷暖光线和法线角可辨。实际光线较短、角标位置和高光与样图不同；非时序展示未强制示波，底部可按需展开。",
+      "sameAsR28Root": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "builder-circuit-mna/divider-lamp-measurement",
+      "ok": true,
+      "reference": {
+        "file": "03_circuit_mna.png",
+        "sha256": "f8c6b4b72d8cae7b48a91b3574258b5b00697965c5f090d7dc20fdf71535bbdf"
+      },
+      "images": [
+        {
+          "file": "03_circuit_mna-actual.png",
+          "bytes": 332164,
+          "sha256": "e871a6e7b6db472239fe9f060d01d0a416e2918a97dc22e744f222a47bca237d"
+        },
+        {
+          "file": "03_circuit_mna-paired.png",
+          "sha256": "ca420e6372eed24f1fff7b15b572ac7c8201e757c982ab42c9de5735c642102a"
+        },
+        {
+          "file": "03_circuit_mna-wide.png",
+          "bytes": 658242,
+          "sha256": "dec82fda723090519920a44033bc9be4bda8a5fdf43333ca5bf77e7ab817ca8d"
+        }
+      ],
+      "interface": null,
+      "divider": [
+        [
+          "internalR",
+          1,
+          1.5
+        ],
+        [
+          "sliderR",
+          10,
+          10.6
+        ],
+        [
+          "sourceTerminalVoltage",
+          10.776382827262681,
+          10.776
+        ],
+        [
+          "lampVoltage",
+          3.108381878108811,
+          3.108
+        ],
+        [
+          "lampCurrent",
+          0.5225012084183879,
+          0.523
+        ],
+        [
+          "outputPower",
+          1.6241332875376717,
+          1.624
+        ]
+      ],
+      "bearings": null,
+      "bottomInset": 14.828125,
+      "symbolic": null,
+      "line": 6,
+      "code": "B2",
+      "historicalOrdinary": true,
+      "formalFlagship": false,
+      "status": "NEEDS_ORIGINAL_VISUAL_AUTHORITY",
+      "cloudActionRemaining": false,
+      "unlock": "Independent approval of the exact reference/observed pair with its measurable differences. No implication from ordinary review.",
+      "scientificCheck": "内阻1→1.5 Ω，下段10→10.6 Ω；端压10.776 V、灯端3.108 V、灯电流0.523 A、功率1.624 W。用未舍入值检验 I总=U灯/10.6+I灯 与 Us=12−1.5 I总，勿用0.29+0.52误判0.82。输出功率距滚动窗底14.83px。",
+      "visualReview": "红青电势层和暖灯丝、串接表与并接表均可辨。实际电源含内阻、电位差与额外仪表，玻璃面板更密，保留静态标识，右侧下部扩展项按滚动区进入。不能照抄样稿电路或灯示数。",
+      "sameAsR28Root": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "em-3d-magnetic-fields/finite-solenoid-3d",
+      "ok": true,
+      "reference": {
+        "file": "04_fullscreen_3d.png",
+        "sha256": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387"
+      },
+      "images": [
+        {
+          "file": "04_fullscreen_3d-actual.png",
+          "bytes": 347309,
+          "sha256": "8fecc51c644e8d00e98b4281a8d2de82a37165f359b213906606aae06c48f7ab"
+        },
+        {
+          "file": "04_fullscreen_3d-paired.png",
+          "sha256": "3c24d8024527a3eaf2b7cea0c11709ed15ff3974efab641c9a0867946ce834a2"
+        },
+        {
+          "file": "04_fullscreen_3d-wide.png",
+          "bytes": 721699,
+          "sha256": "b32b50f682a6eaa41b0a4dee300bfac1adb5944f1f0a0db4728d550bf62b1606"
+        }
+      ],
+      "interface": null,
+      "divider": null,
+      "bearings": {
+        "state": {
+          "t": 0,
+          "geometryType": "finite-solenoid",
+          "uniformBz": 2,
+          "qOverM": 1.5,
+          "currentI": 2,
+          "vPerp": 0.8,
+          "vParallel": 0.9,
+          "radiusR": 0.7,
+          "position": {
+            "x": 0.24499999999999997,
+            "y": 0.175,
+            "z": -0.45499999999999996
+          },
+          "velocity": {
+            "x": 0.8,
+            "y": 0,
+            "z": 0.9
+          },
+          "B": {
+            "x": -5.348462320164419e-7,
+            "y": -3.820330228688872e-7,
+            "z": 0.000010112763938816028
+          },
+          "a": {
+            "x": 0.5157445808729977,
+            "y": -12.85735913980143,
+            "z": -0.45843962744266464
+          },
+          "fieldDefined": true,
+          "domainHalted": false,
+          "trailCount": 1
+        },
+        "angle": "44.7°",
+        "shown": [
+          [
+            "v",
+            20.78125,
+            "rotate(-41.609)",
+            "visible"
+          ],
+          [
+            "a",
+            20.78125,
+            "rotate(93.066)",
+            "visible"
+          ],
+          [
+            "B",
+            20.78125,
+            "rotate(-4.907)",
+            "visible"
+          ]
+        ],
+        "axes": [
+          [
+            -0.579,
+            0.167,
+            -0.798
+          ],
+          [
+            0,
+            0.979,
+            0.204
+          ],
+          [
+            0.815,
+            0.118,
+            -0.567
+          ]
+        ]
+      },
+      "bottomInset": null,
+      "symbolic": null,
+      "line": 47,
+      "code": "E10",
+      "historicalOrdinary": false,
+      "formalFlagship": false,
+      "status": "NEEDS_ORIGINAL_VISUAL_AUTHORITY",
+      "cloudActionRemaining": false,
+      "unlock": "Independent approval of the exact reference/observed pair with its measurable differences. No implication from ordinary review.",
+      "scientificCheck": "全屏有限线圈的方向图例显示当前 v、a、B，夹角44.7°与快照一致。局部匀强关系使用垂直速度、|q| 和 B 的幅值；不是有限场全程严格匀速圆周。投影方向提示非比例；真实显示 60 Hz 未签。",
+      "visualReview": "铜色线圈前后遮挡、冷光场线和底面格网有明显层次。真实透视、线匝、动态光迹与手绘边缘不同；相对于概念图增加顶部方向图例、点选入口与局部近似说明，占用更多空间。",
+      "sameAsR28Root": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "key": "em-induction-double-rod/single-rod-battery-drive",
+      "width": 1024,
+      "height": 571,
+      "status": "CHECKED",
+      "preset": "single-rod-battery-drive",
+      "raw": [
+        52,
+        48,
+        972,
+        523
+      ],
+      "net": 0.5821070629326975,
+      "sha": "50e2d8b6b2bd262030135e0384dafb0934a6836e7f58bf59c344522455964446",
+      "clock": null,
+      "direct": null,
+      "slider": null
+    },
+    {
+      "key": "builder-optics-ray/tir-water-air",
+      "width": 1024,
+      "height": 571,
+      "status": "CHECKED",
+      "preset": "tir-water-air",
+      "raw": [
+        52,
+        48,
+        972,
+        523
+      ],
+      "net": 0.6670013171361332,
+      "sha": "15bb722ba613982affa6f1d204feff8c2102e3c17f9680335e3ec9e17eee859e",
+      "clock": null,
+      "direct": null,
+      "slider": null
+    },
+    {
+      "key": "builder-circuit-mna/divider-lamp-measurement",
+      "width": 1024,
+      "height": 571,
+      "status": "CHECKED",
+      "preset": "divider-lamp-measurement",
+      "raw": [
+        52,
+        48,
+        972,
+        523
+      ],
+      "net": 0.6232531463202161,
+      "sha": "bd61b71428cd53323e021ddc699b06a76b9b79ceaaae5d200d370b4c1665d005",
+      "clock": null,
+      "direct": null,
+      "slider": null
+    },
+    {
+      "key": "em-3d-magnetic-fields/finite-solenoid-3d",
+      "width": 1024,
+      "height": 571,
+      "status": "CHECKED",
+      "preset": "finite-solenoid-3d",
+      "raw": [
+        52,
+        48,
+        972,
+        523
+      ],
+      "net": 0.5282675773166315,
+      "sha": "40b2d704805fb90aefc335cf178e902756f8f0b37cf73f6353efbbb3fdbea0d9",
+      "clock": null,
+      "direct": null,
+      "slider": null
+    },
+    {
+      "key": "em-induction-double-rod/single-rod-battery-drive",
+      "width": 1729,
+      "height": 863,
+      "status": "CHECKED",
+      "preset": "single-rod-battery-drive",
+      "raw": [
+        87.796875,
+        72.53125,
+        1641,
+        790
+      ],
+      "net": 0.5915987558744267,
+      "sha": "15930d2dfc73c900dac79085eb60ffb2e46bd66a852280b419cf695ecefb8fa8",
+      "clock": null,
+      "direct": null,
+      "slider": null
+    },
+    {
+      "key": "builder-optics-ray/tir-water-air",
+      "width": 1729,
+      "height": 863,
+      "status": "CHECKED",
+      "preset": "tir-water-air",
+      "raw": [
+        87.796875,
+        72.53125,
+        1641,
+        790
+      ],
+      "net": 0.6798717131298245,
+      "sha": "8ef907904ead95c56746b02ad05c4903d6beaa57bbf524241b647181c57c89cd",
+      "clock": null,
+      "direct": null,
+      "slider": null
+    },
+    {
+      "key": "builder-circuit-mna/divider-lamp-measurement",
+      "width": 1729,
+      "height": 863,
+      "status": "CHECKED",
+      "preset": "divider-lamp-measurement",
+      "raw": [
+        87.796875,
+        72.53125,
+        1641,
+        790
+      ],
+      "net": 0.6454114061043397,
+      "sha": "3498f86b54dbb568ee80e48b1cf6a53c37ee38fc3e32c4561aea95ba4ca658af",
+      "clock": null,
+      "direct": null,
+      "slider": null
+    },
+    {
+      "key": "em-3d-magnetic-fields/finite-solenoid-3d",
+      "width": 1729,
+      "height": 863,
+      "status": "CHECKED",
+      "preset": "finite-solenoid-3d",
+      "raw": [
+        87.796875,
+        72.53125,
+        1641,
+        790
+      ],
+      "net": 0.5370464832157907,
+      "sha": "8142acfd75612e085d85e5dbc56efc45d16d4781cb3ab9657626698ac469977e",
+      "clock": null,
+      "direct": null,
+      "slider": null
+    }
+  ],
+  "anchorReference": {
+    "source": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+    "path": "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/R28_VALIDATION.json#/edges/anchors",
+    "sameGeometry": 8,
+    "sameImages": 8
+  },
+  "comparedWithR28": {
+    "source": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+    "path": "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/R28_VALIDATION.json#/edges/goldRoot",
+    "identicalPNG": 10,
+    "of": 12,
+    "comparisonRun": 49285065129,
+    "sources": {
+      "before": {
+        "id": 16720994984,
+        "bytes": 8301073,
+        "sha": "c99c0299c5bb78fcb2f789cf5bb97614856f41bbe918fa4ec8164b20cfaf0175",
+        "files": [
+          {
+            "file": "03_circuit_mna-actual.png",
+            "bytes": 332164,
+            "sha256": "5aa2792f0fc2118a748dfeeb291563b589ad9536c9366bd3d4a08f3d9cf1ccc2"
+          },
+          {
+            "file": "03_circuit_mna-paired.png",
+            "sha256": "4858d5d21eef49c2aa17e6a326941fa87e15cbbae3cd5250fedec385a6a2e11d"
+          },
+          {
+            "file": "03_circuit_mna-wide.png",
+            "bytes": 658242,
+            "sha256": "dec82fda723090519920a44033bc9be4bda8a5fdf43333ca5bf77e7ab817ca8d"
+          }
+        ]
+      },
+      "after": {
+        "id": 16748729918,
+        "name": "a07-r29-recovered-four",
+        "bytes": 12460760,
+        "sha": "2714b2f3150e24961d1b12cf58ad5f523909119cf2fceee2e94673823bf20da0",
+        "expires": "2027-01-13T12:17:41Z",
+        "files": [
+          {
+            "file": "03_circuit_mna-actual.png",
+            "bytes": 332164,
+            "sha256": "e871a6e7b6db472239fe9f060d01d0a416e2918a97dc22e744f222a47bca237d"
+          },
+          {
+            "file": "03_circuit_mna-paired.png",
+            "sha256": "ca420e6372eed24f1fff7b15b572ac7c8201e757c982ab42c9de5735c642102a"
+          },
+          {
+            "file": "03_circuit_mna-wide.png",
+            "bytes": 658242,
+            "sha256": "dec82fda723090519920a44033bc9be4bda8a5fdf43333ca5bf77e7ab817ca8d"
+          }
+        ]
+      }
+    },
+    "deltaRGB": [
+      {
+        "name": "03_circuit_mna-actual.png",
+        "size": [
+          1024,
+          571
+        ],
+        "pixelsChanged": 3,
+        "bounds": [
+          76,
+          557,
+          79,
+          558
+        ],
+        "maxDelta": 1,
+        "pixelSHA": [
+          "f9a7af6306232dfacc2cd6f9a1c024da7e6694f14d8adde301c5fe6f8441deb7",
+          "2379897f23c41572cd1e8af6d475558ab51e745423be5b1b4df6f7996a91c031"
+        ]
+      },
+      {
+        "name": "03_circuit_mna-paired.png",
+        "size": [
+          2048,
+          571
+        ],
+        "pixelsChanged": 3,
+        "bounds": [
+          1100,
+          557,
+          1103,
+          558
+        ],
+        "maxDelta": 1,
+        "pixelSHA": [
+          "9268ac98faec9df205cbbb8d25c52dc1e02d0d58f5c8b9a794e29b0eaa75ef3e",
+          "fb0f2c7e73a5e2627e7b86e1a171abb1f4df48c84b6ee077df25b07f60607b60"
+        ]
+      },
+      {
+        "name": "03_circuit_mna-wide.png",
+        "size": [
+          1729,
+          863
+        ],
+        "pixelsChanged": 0,
+        "bounds": null,
+        "maxDelta": 0,
+        "pixelSHA": [
+          "e96a4f4b31bf4fd6618ead1a29e34f02a400c0382fd36d8ee8b36c2d15762ab1",
+          "e96a4f4b31bf4fd6618ead1a29e34f02a400c0382fd36d8ee8b36c2d15762ab1"
+        ]
+      }
+    ],
+    "note": "Two PNG hash mismatches refer to one identical localized RGB delta, 3 pixels of at most 1/255 at x=76..78,y=557 by the lower-left tool edge; composite x shifted by 1024. Unchanged circuit, controls, values and wide comparison. This is not twelve image-hash matches and not a comparison of equality with the concept art."
+  },
+  "vaultToolbar": {
+    "proof": "BROWSER.json#/verified",
+    "pairs": [
+      [
+        "pages-chromium-initial.png",
+        true
+      ],
+      [
+        "pages-chromium-interruption.png",
+        true
+      ],
+      [
+        "pages-chromium-import.png",
+        true
+      ],
+      [
+        "pages-firefox-initial.png",
+        true
+      ],
+      [
+        "pages-firefox-interruption.png",
+        true
+      ],
+      [
+        "pages-firefox-import.png",
+        true
+      ],
+      [
+        "pages-webkit-initial.png",
+        true
+      ],
+      [
+        "pages-webkit-interruption.png",
+        true
+      ],
+      [
+        "pages-webkit-import.png",
+        true
+      ]
+    ],
+    "basis": "All nine unique toolbar captures inspected; nine peer-host PNG digests equal. Initial and temporary import banners are distinct from success text. Persistent denial report visible. 390 px wraps onto multiple lines, no control cut off horizontally. Synthetic profiles, no hardware sign-off."
+  }
+}
