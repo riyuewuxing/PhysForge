@@ -145,7 +145,12 @@ export class E10TubeScissor {
         if(compact&&this.scratch.length<index.count)this.scratch=new Uint32Array(index.count);
         const scratch=this.scratch;
         let firstKept=-1,lastKept=-1;
+        // On a known highp path, triangles strictly inside the frustum need
+        // only cover a device-pixel rounding guard on both sides + the
+        // transformed-vertex error. Keep the old 4px block and fallback.
+        const precisePad=uncertainty<.5?Math.min(pad,(2+uncertainty)/dpr):pad;
         const dx=2*pad/width,dy=2*pad/height;
+        const px=2*precisePad/width,py=2*precisePad/height;
         for (let k = 0; k < v.length; k += 4) {
           if (v[k]! > r || v[k+1]! < l || v[k+2]! > t || v[k+3]! < b) continue;
           if(coverage&&!coverage.overlaps(v[k]!-2*pad/width,v[k+1]!+2*pad/width,
@@ -160,9 +165,11 @@ export class E10TubeScissor {
               const a=index.getX(j),d=index.getX(j+1),c=index.getX(j+2);
               const ax=xy[2*a]!,bx=xy[2*d]!,cx=xy[2*c]!;
               const ay=xy[2*a+1]!,by=xy[2*d+1]!,cy=xy[2*c+1]!;
-              if(!coverage.overlaps(Math.min(ax,bx,cx)-dx,Math.max(ax,bx,cx)+dx,
-                Math.min(ay,by,cy)-dy,Math.max(ay,by,cy)+dy))continue;
-              if(uncertainty<.5&&Math.max(Math.abs(ax),Math.abs(ay),Math.abs(bx),Math.abs(by),Math.abs(cx),Math.abs(cy))<.99){
+              const interior=uncertainty<.5&&Math.max(Math.abs(ax),Math.abs(ay),Math.abs(bx),Math.abs(by),Math.abs(cx),Math.abs(cy))<.99;
+              const xpad=interior?px:dx,ypad=interior?py:dy;
+              if(!coverage.overlaps(Math.min(ax,bx,cx)-xpad,Math.max(ax,bx,cx)+xpad,
+                Math.min(ay,by,cy)-ypad,Math.max(ay,by,cy)+ypad))continue;
+              if(interior){
                 const ux=(bx-ax)*width*dpr/2,uy=(by-ay)*height*dpr/2;
                 const vx=(cx-ax)*width*dpr/2,vy=(cy-ay)*height*dpr/2;
                 // Each edge coordinate changes by at most 2δ including

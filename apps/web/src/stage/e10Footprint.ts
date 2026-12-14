@@ -8,8 +8,8 @@ type Strip={mesh:THREE.Mesh;pose:THREE.Matrix4;material:THREE.MeshBasicMaterial;
   revision:number;rgb:THREE.Color;opacity:number;index:THREE.BufferAttribute;iv:number;vertices:Float32Array};
 type Span={strip:Strip;start:number;end:number};
 type ScreenBox={x0:number;y0:number;x1:number;y1:number;link?:Span};
-const STRIDE=4;
-const MAX_RECTS=384;
+const STRIDE=2;
+const MAX_RECTS=768;
 
 export class E10Footprint {
   private old:ScreenBox[]|null=null;
@@ -27,7 +27,26 @@ export class E10Footprint {
     vertexShader:'void main(){ gl_Position=vec4(position,1.0); }',
     fragmentShader:'void main(){ gl_FragColor=vec4(0.0); }'
   });
-  private cells=new Uint8Array();
+  // A row is a packed word mask, not a coarser draw. The actual GL stencil
+  // still uses the original padded CSS rectangles and original MSAA samples.
+  private cells=new Uint32Array();
+  private words=0;
+  private any(l:number,r:number,b:number,t:number):boolean{
+    if(l>r||b>t)return false;
+    const x0=l>>>5,x1=r>>>5,first=-1<<(l&31),last=0xffffffff>>>(31-(r&31));
+    if(x0===x1){
+      const word=first&last;
+      for(let i=b*this.words+x0,end=t*this.words+x0;i<=end;i+=this.words)
+        if(this.cells[i]!&word)return true;
+      return false;
+    }
+    for(let y=b;y<=t;y++){
+      const row=y*this.words;
+      if((this.cells[row+x0]!&first)||(this.cells[row+x1]!&last))return true;
+      for(let i=row+x0+1;i<row+x1;i++)if(this.cells[i])return true;
+    }
+    return false;
+  }
   private guardX=0;
   private guardY=0;
   private nx=0;
@@ -40,7 +59,7 @@ export class E10Footprint {
   get region():Rect|null{return this.live?this.clip:null;}
   get fraction():number {
     if (!this.live) return 1;
-    return this.touched/this.cells.length;
+    return this.touched/(this.nx*this.ny);
   }
   constructor(){
     this.geometry.setAttribute('position',this.data);
@@ -58,8 +77,7 @@ export class E10Footprint {
     const r=Math.min(this.nx-1,Math.floor((1+right)*this.w/(2*STRIDE)));
     const b=Math.max(0,Math.floor((1-top)*this.h/(2*STRIDE)));
     const t=Math.min(this.ny-1,Math.floor((1-bottom)*this.h/(2*STRIDE)));
-    for(let y=b;y<=t;y++)for(let x=l;x<=r;x++)if(this.cells[y*this.nx+x])return true;
-    return false;
+    return this.any(l,r,b,t);
   }
 
   prepare(camera:THREE.Camera,objects:readonly THREE.Object3D[],width:number,height:number,dpr:number,damage:Rect|null):boolean{
@@ -135,7 +153,7 @@ export class E10Footprint {
              opacity:m.opacity,index:g.index,iv:g.index.version,vertices:pos.array.slice(0,3*count)}
           : undefined;
         for(let i=0;i<count;){
-          const end=tail?Math.min(i+7*6,count):count;
+          const end=tail?Math.min(i+4*6,count):count;
           for(let j=i;j<end;j++){
             this.p.set(pos.getX(j),pos.getY(j),pos.getZ(j),1).applyMatrix4(this.local);project();
           }
@@ -150,7 +168,8 @@ export class E10Footprint {
     const guard=Math.max(4,4/dpr);
     this.guardX=2*guard/width;this.guardY=2*guard/height;
     this.nx=Math.ceil(width/STRIDE);this.ny=Math.ceil(height/STRIDE);
-    if(this.cells.length!==this.nx*this.ny)this.cells=new Uint8Array(this.nx*this.ny);
+    this.words=Math.ceil(this.nx/32);
+    if(this.cells.length!==this.words*this.ny)this.cells=new Uint32Array(this.words*this.ny);
     this.cells.fill(0);this.touched=0;
     let n=0,minX=width,maxX=0,minY=height,maxY=0;
     // Avoid drawing the identical area for both the trail core and halo.
@@ -189,9 +208,16 @@ export class E10Footprint {
       minX=Math.min(minX,l);minY=Math.min(minY,t);maxX=Math.max(maxX,r);maxY=Math.max(maxY,b);
       const left=Math.floor(l/STRIDE),right=Math.ceil(r/STRIDE);
       for(let y=Math.floor(t/STRIDE);y<Math.ceil(b/STRIDE);y++){
-        for(let i=y*this.nx+left,end=y*this.nx+right;i<end;i++){
-          if(this.cells[i])continue;
-          this.cells[i]=1;this.touched++;
+        const start=left>>>5,stop=(right-1)>>>5;
+        for(let i=start;i<=stop;i++){
+          const mask=(i===start?-1<<(left&31):-1)&(i===stop?0xffffffff>>>(31-((right-1)&31)):-1);
+          const key=y*this.words+i,prior=this.cells[key]!;
+          this.cells[key]=prior|mask;
+          // Popcount only newly touched cells; no padding bits in the count.
+          let v=mask&~prior;
+          v-=v>>>1&0x55555555;
+          v=(v&0x33333333)+((v>>>2)&0x33333333);
+          this.touched+=(((v+(v>>>4))&0x0f0f0f0f)*0x01010101)>>>24;
         }
       }
       const u=2*l/width-1,v=2*r/width-1,s=1-2*t/height,q=1-2*b/height;
@@ -200,7 +226,8 @@ export class E10Footprint {
     }
     if(!n)return false;
     this.clip={x:minX,y:minY,width:maxX-minX,height:maxY-minY};
-    this.geometry.setDrawRange(0,n);this.data.needsUpdate=true;
+    this.geometry.setDrawRange(0,n);
+    this.data.clearUpdateRanges();this.data.addUpdateRange(0,n*3);this.data.needsUpdate=true;
     return this.live=true;
   }
 
@@ -264,9 +291,7 @@ export class E10Footprint {
       let range=runs.get(g);
       if(!range){range={start:g.drawRange.count,end:0,count:g.drawRange.count};runs.set(g,range);}
       const l=Math.floor(box.x0/STRIDE),r=Math.ceil(box.x1/STRIDE);
-      let keep=false;
-      for(let y=Math.floor(box.y0/STRIDE);!keep&&y<Math.ceil(box.y1/STRIDE);y++)
-        for(let x=l;x<r;x++)if(this.cells[y*this.nx+x]){keep=true;break;}
+      const keep=this.any(l,r-1,Math.floor(box.y0/STRIDE),Math.ceil(box.y1/STRIDE)-1);
       if(keep){range.start=Math.min(range.start,start*6);range.end=Math.max(range.end,(end-6)*6);}
     }
     try{

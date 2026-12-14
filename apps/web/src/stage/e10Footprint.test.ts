@@ -115,3 +115,59 @@ describe('E10 moving primitive coverage (no texture substitution)',()=>{
   mask.dispose();
  });
 });
+
+describe('E10 packed coverage',()=>{
+ it('covers bit 31, crossed words and clipped last words without padding cells',()=>{
+  const {c,mesh,sprite,mask}=fixture();sprite.visible=false;
+  mesh.scale.setScalar(.1);
+  for(const w of [799,800,801,817]){
+   const snap={x:0,y:0,width:w,height:600};
+   for(const ratio of [.75,1,1.25,2]){
+    mask.invalidate();
+    for(let j=0;j<=Math.ceil(w/64);j++){
+     const center=Math.min(w-1,64*j);
+     mesh.position.x=(2*center/w-1)*4;
+     const ready=mask.prepare(c,[mesh],w,600,ratio,snap);
+     if(!j){expect(ready).toBe(false);continue;}
+     expect(ready).toBe(true);
+     const a=2*center/w-1,b=2*(64*(j-1))/w-1;
+     for(const x of [a,b])expect(mask.overlaps(x,x,0,0)).toBe(true);
+     expect(mask.overlaps(-2,2,-1,1)).toBe(true);
+     expect(mask.overlaps(1.1,2,-1,1)).toBe(false);
+     expect(mask.overlaps(-2,-1.1,-1,1)).toBe(false);
+     expect(mask.fraction).toBeGreaterThan(0);
+     expect(mask.fraction).toBeLessThan(.003);
+    }
+   }
+  }
+  mask.dispose();
+ });
+ it('preserves two complete 301-ring curved trails and all shared ring edges under motion',()=>{
+  const {c,mask,mesh}=fixture();
+  const strips=[.012,.029].map((r,i)=>{
+    const tube=new DynamicTubeTrail(301,r,6);
+    const trail=new T.Mesh(tube.geometry,new T.MeshBasicMaterial());
+    trail.name='magnetic-particle-trail'+(i?'-halo':'');
+    return {tube,trail};
+  });
+  let misses=0;
+  for(const phase of [0,.03,.13,.23]){
+   const points=Array.from({length:301},(_,i)=>({x:-3+i*.02,y:Math.sin(.22*i+phase),z:0}));
+   for(const {tube} of strips)tube.update(points,p=>p);
+   const ready=mask.prepare(c,[mesh,...strips.map(p=>p.trail)],800,600,1,full);
+   expect(ready).toBe(phase>0);
+   if(!ready)continue;
+   for(const {tube} of strips){
+    const attr=tube.geometry.getAttribute('position');
+    const p=new T.Vector3();
+    for(let k=0;k<attr.count;k++){
+     p.fromBufferAttribute(attr,k).project(c);
+     if(!mask.overlaps(p.x,p.x,p.y,p.y))misses++;
+    }
+   }
+  }
+  expect(misses).toBe(0);
+  for(const {tube,trail} of strips){tube.geometry.dispose();trail.material.dispose();}
+  mask.dispose();
+ });
+});
