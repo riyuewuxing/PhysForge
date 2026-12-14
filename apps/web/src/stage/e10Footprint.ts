@@ -198,6 +198,12 @@ export class E10Footprint {
     }
     // These triangles still draw inside every other primitive's damage so a
     // changing occluder, arrow or glow cannot punch holes in the trail.
+    // Once the particle is outside, the only visible primitives can be a
+    // stationary part of the changing trail. Previously the empty delta
+    // discarded the stencil and submitted a large rectangular redraw.
+    // Repaint *all* those visible links using the same shaders instead.
+    // This is a real trail repaint, not evidence of new visible motion.
+    if(unchanged.size===old.length+boxes.length)unchanged.clear();
     for(const box of old.concat(boxes).sort((a,b)=>area(b)-area(a))){
       if(unchanged.has(box))continue;
       if(kept.some(z=>box.x0>=z.x0&&box.y0>=z.y0&&box.x1<=z.x1&&box.y1<=z.y1))continue;
@@ -235,10 +241,13 @@ export class E10Footprint {
   /** The finite-solenoid ground is 51 immutable, independently sorted line
    * strips. Never change a strip's primitive order, bounds, alpha, or pick
    * shape. Only skip the entire line when EACH segment's padded clip-space
-   * box misses this frame's stencil. Near-plane/unknown cases fail open. */
+   * box misses this frame's stencil. Only reject a near-plane crossing with a common separating plane. */
   paintGrid(grid:THREE.Group,draw:()=>void):void {
     if(!this.live||!grid.visible){draw();return;}
     const off:THREE.Line[]=[];
+    const bounds=this.region!;
+    const l=2*bounds.x/this.w-1-this.guardX,r=2*(bounds.x+bounds.width)/this.w-1+this.guardX,
+      b=1-2*(bounds.y+bounds.height)/this.h-this.guardY,t=1-2*bounds.y/this.h+this.guardY;
     grid.updateWorldMatrix(true,true);
     try{
       for(const o of grid.children){
@@ -249,14 +258,24 @@ export class E10Footprint {
         const p=o.geometry.getAttribute('position');
         if(!(p instanceof THREE.BufferAttribute)||p.itemSize!==3||p.count<2||p.normalized)continue;
         this.local.multiplyMatrices(this.vp,o.matrixWorld);
-        let x0=0,y0=0,hit=false;
+        let x0=0,y0=0,code0=0,front0=false,hit=false;
         for(let i=0;i<p.count;i++){
           const v=this.p.set(p.getX(i),p.getY(i),p.getZ(i),1).applyMatrix4(this.local);
-          if(!(v.w>.001&&Number.isFinite(v.x+v.y+v.z+v.w))){hit=true;break;}
-          const x=v.x/v.w,y=v.y/v.w;
-          if(i&&this.overlaps(Math.min(x0,x)-this.guardX,Math.max(x0,x)+this.guardX,
-            Math.min(y0,y)-this.guardY,Math.max(y0,y)+this.guardY)){hit=true;break;}
-          x0=x;y0=y;
+          if(!Number.isFinite(v.x+v.y+v.z+v.w)){hit=true;break;}
+          // Homogeneous half spaces remain linear even behind the eye.
+          // A pair excluded by the same plane cannot enter the padded
+          // stencil rectangle anywhere along the original line. Do not
+          // divide through w=0; keep any ambiguous crossing and the entire
+          // original ordered, translucent strip in that case.
+          const margin=.002*Math.max(1,Math.abs(v.w),Math.abs(v.x),Math.abs(v.y));
+          const code=(v.x<l*v.w-margin?1:0)|(v.x>r*v.w+margin?2:0)|
+            (v.y<b*v.w-margin?4:0)|(v.y>t*v.w+margin?8:0);
+          const front=v.w>.001,x=front?v.x/v.w:0,y=front?v.y/v.w:0;
+          if(i&&!(code0&code)){
+            if(!front||!front0||this.overlaps(Math.min(x0,x)-this.guardX,Math.max(x0,x)+this.guardX,
+              Math.min(y0,y)-this.guardY,Math.max(y0,y)+this.guardY)){hit=true;break;}
+          }
+          x0=x;y0=y;code0=code;front0=front;
         }
         if(!hit){off.push(o);o.visible=false;}
       }

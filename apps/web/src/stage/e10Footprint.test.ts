@@ -171,3 +171,47 @@ describe('E10 packed coverage',()=>{
   mask.dispose();
  });
 });
+
+describe('E10 near-eye grid and visible trail beyond the particle',()=>{
+ it('rejects common homogeneous exterior but keeps crossing, near-eye and nonfinite uncertainty',()=>{
+  const {mask,mesh}=fixture(),g=new T.Group(),c=new T.PerspectiveCamera(60,4/3,.1,40);
+  c.position.set(0,0,6);c.updateMatrixWorld();
+  const line=(x:number)=>new T.Line(new T.BufferGeometry().setFromPoints([
+   new T.Vector3(x,0,0),new T.Vector3(x,0,6),new T.Vector3(x,0,7)
+  ]),new T.LineBasicMaterial());
+  const diagonal=new T.Line(new T.BufferGeometry().setFromPoints([
+   new T.Vector3(3,0,0),new T.Vector3(-3,0,7)
+  ]),new T.LineBasicMaterial());
+  g.add(line(2),line(-2),line(0),diagonal,line(NaN));
+  for(const ratio of [.75,1,1.25,2]){
+   mask.invalidate();mask.prepare(c,[mesh],800,600,ratio,full);
+   expect(mask.prepare(c,[mesh],800,600,ratio,full)).toBe(true);
+   mask.paintGrid(g,()=>expect(g.children.map(o=>o.visible)).toEqual([false,false,true,true,true]));
+   expect(g.children.every(o=>o.visible)).toBe(true);
+  }
+  mask.dispose();
+ });
+ it('continues painting every visible link when only the remote end advances',()=>{
+  const {mask,c,mesh}=fixture(),tube=new DynamicTubeTrail(301,.029);
+  const points=Array.from({length:245},(_,i)=>({x:-2+i*.04,y:Math.sin(i*.02),z:0}));
+  const trail=new T.Mesh(tube.geometry,new T.MeshBasicMaterial());
+  trail.name='magnetic-particle-trail-halo';
+  mesh.position.x=8;
+  const go=(n:number)=>{
+   tube.update(points.slice(0,n),p=>p);
+   return mask.prepare(c,[mesh,trail],800,600,1,full);
+  };
+  expect(go(240)).toBe(false);
+  for(const n of [241,242,245,245]){
+   expect(go(n)).toBe(true);expect(mask.fraction).toBeLessThan(.15);
+   mask.paintTrails(()=>{
+    const range=tube.geometry.drawRange;
+    expect(range.start).toBe(0);expect(range.count).toBeGreaterThanOrEqual(149*36);
+    expect(range.count).toBeLessThan((n-1)*36);
+    for(const point of points.slice(0,150))expect(mask.overlaps(point.x/4,point.x/4,point.y/3,point.y/3)).toBe(true);
+   });
+   expect(tube.geometry.drawRange.count).toBe((n-1)*36);
+  }
+  mask.dispose();tube.geometry.dispose();trail.material.dispose();
+ });
+});

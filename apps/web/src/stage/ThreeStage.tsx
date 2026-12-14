@@ -1667,8 +1667,17 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         try {
           const region=damage;
           const draw=()=>renderer.render(scene, renderCamera);
+          // Even without a valid stencil, the existing device scissor is
+          // authoritative. Cull only outside its padded half spaces, never
+          // replace a failed mask with a cached previous footprint.
+          const dpr=renderer.getPixelRatio(),guard=Math.max(4,4/dpr);
+          const coverage=masked&&footprint?footprint:e10Front?{
+            overlaps:(l:number,r:number,b:number,t:number)=>r>=2*(region.x-guard)/rw-1&&
+              l<=2*(region.x+region.width+guard)/rw-1&&t>=1-2*(region.y+region.height+guard)/rh&&
+              b<=1-2*(region.y-guard)/rh
+          }:undefined;
           const compose=()=>e10Tubes?e10Tubes.render(staticGroup, renderCamera, region, rw, rh,
-            renderer.getPixelRatio(),draw,masked&&footprint?footprint:undefined,e10Front,trailGroup):draw();
+            dpr,draw,coverage,e10Front,trailGroup):draw();
           if(masked&&footprint)footprint.paintGrid(grid,()=>footprint.draw(renderer,compose));else compose();
         } finally { renderer.setScissorTest(false); }
       }else if(!e10Damage?.canKeepStaticPixels){
