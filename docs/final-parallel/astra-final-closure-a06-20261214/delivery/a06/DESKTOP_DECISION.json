@@ -1,0 +1,27 @@
+{
+  "stamp": "2026-12-14T13:28:11+08:00",
+  "decision": "仅批准独立课堂桌面面积例外",
+  "scope": "独立课堂版桌面默认工作台；保留大组件与展开仪表，实测面积列为布局例外。仅指 R24/R25 的同一布局指纹。不对其他布局或端推广。",
+  "css": {
+    "path": "apps/web/src/index.css",
+    "gitBlob": "26790f989ced6018e1541347b59ad3a13c541674",
+    "reference": [
+      "81ed253af9e55572ca6837fdebafc3b4885d3efe",
+      "b284d5cc6e869d997c31a0cf825c57c401cdf7d0"
+    ],
+    "verifiedAlso": "8d5e854789c52169ac99803bd30bf20b24990de6"
+  },
+  "proof": {
+    "unchangedLayoutSinceR24": [
+      "apps/web/src/stage/ThreeStage.tsx",
+      "apps/web/src/stage/dynamicTubeTrail.ts",
+      "apps/web/src/stage/e10Footprint.test.ts",
+      "apps/web/src/stage/e10Footprint.ts",
+      "apps/web/src/stage/e10TubeScissor.test.ts",
+      "apps/web/src/stage/e10TubeScissor.ts"
+    ],
+    "reason": "Only the E10 drawing/culling paths and their unit tests changed; no panel CSS, DOM controls or area estimator changed. Recheck actual anchor bounds on both candidate bases. Exception is bound to that layout, not to the entire software revision.",
+    "evidence": "R24_SURFACE.json"
+  },
+  "unchanged": "原全库面积目标未达；不代签，不采纳新版，不上线。未覆盖平板、其他布局、离线单课、性能或科学、视觉验收。"
+}
