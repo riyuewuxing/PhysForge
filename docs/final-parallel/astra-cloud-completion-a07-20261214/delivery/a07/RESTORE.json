@@ -1,0 +1,1767 @@
+{
+  "schema": "A07.Restore.v1",
+  "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+  "target": {
+    "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+    "root": "7b70ffefac0240861884c07d488ce0d6f61ca8901f430bf4a5c996d16c9b0816",
+    "pages": "72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc",
+    "xz": "c2b67961cc8c443fd4bbcc612409932f9ab2883877457bf367988d36e2377b09",
+    "xzBytes": 22407512,
+    "bytes": 550097458,
+    "members": 1551,
+    "pnpm": "f653e70518d9bb0ef005a746b57797024e80da68c172101625e02fcf505831d9",
+    "manifest": "d74f041f6ac9df0586de6988619db11d1580a05bdc4154c60c75e56a21734842",
+    "largest": 16000000,
+    "index": "a68a7e07f03661a72106c9252571f16c1e087e88683462f7deda4303620dda8c"
+  },
+  "recipe": "b4c55aa8f5d11173fa044607a555f4d6d686de75",
+  "priorKit": "7e9b16758a278f86af892ce5f0dd3ccb12d6530d",
+  "notes": "Each build starts from authorized precise Git sources and lock without artifact inputs. #1 observation only. #2 strict match, the sole uploaded distribution. #3 generated-directory exclusion, same original lock, no duplicate package. Fresh.fullBuilds = accepted directly compiled items, not attempt count. Readback on another runner after #2. Component/profile evidence remains bounded. No deployment.",
+  "runs": [
+    {
+      "job": 151625729281,
+      "run": 49281648571,
+      "rebuild": {
+        "source": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "workflow": "6df6e04738b59ea2c52eee5f32fc83e341d7a97c",
+        "run": 49281648571,
+        "zlib": "1.3.1",
+        "node": "v22.23.5",
+        "pnpm": "10.34.10",
+        "lock": "f653e70518d9bb0ef005a746b57797024e80da68c172101625e02fcf505831d9",
+        "fresh": {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "sourceIndex": "45516977ec4119618ca80d38d509d0b55b942c45",
+          "members": 225,
+          "bytes": 481392088,
+          "fullBuilds": 53,
+          "verifiedBindings": 172,
+          "rejectedOutputs": 0,
+          "extraCompilations": 0,
+          "workers": 2,
+          "seconds": 151.819
+        },
+        "web": {
+          "root": {
+            "source": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+            "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+            "base": "/",
+            "entry": "/assets/index-xB5phNAL.js",
+            "gzip": 347534,
+            "count": 653,
+            "manifestSha256": "7b70ffefac0240861884c07d488ce0d6f61ca8901f430bf4a5c996d16c9b0816",
+            "ruler": [
+              "assets/RulerToolboxOverlay-D5nNQDGx.js"
+            ],
+            "initialScripts": [
+              "/assets/index-xB5phNAL.js",
+              "/registerSW.js"
+            ],
+            "folder": "root-dist/"
+          },
+          "pages": {
+            "source": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+            "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+            "base": "/PhysForge/",
+            "entry": "/PhysForge/assets/index-DiateJax.js",
+            "gzip": 347549,
+            "count": 653,
+            "manifestSha256": "72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc",
+            "ruler": [
+              "assets/RulerToolboxOverlay-qMKFGjY5.js"
+            ],
+            "initialScripts": [
+              "/PhysForge/assets/index-DiateJax.js",
+              "/PhysForge/registerSW.js"
+            ],
+            "folder": "pages/PhysForge/"
+          }
+        },
+        "manifest": "d74f041f6ac9df0586de6988619db11d1580a05bdc4154c60c75e56a21734842",
+        "members": 1551,
+        "index": "a68a7e07f03661a72106c9252571f16c1e087e88683462f7deda4303620dda8c",
+        "archiveOriginal": false
+      },
+      "bound": false,
+      "pack": {
+        "source": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "workflow": "6df6e04738b59ea2c52eee5f32fc83e341d7a97c",
+        "manifest": "d74f041f6ac9df0586de6988619db11d1580a05bdc4154c60c75e56a21734842",
+        "rebuild": 49281648571,
+        "before": {
+          "files": 1551,
+          "logical": 550097458,
+          "allocated": 553607168,
+          "inodeFiles": 1551
+        },
+        "disk": {
+          "apps": {
+            "allocated": 2686976,
+            "files": 185,
+            "logical": 2120339,
+            "inodeFiles": 185
+          },
+          "packages": {
+            "allocated": 2732032,
+            "files": 332,
+            "logical": 1666828,
+            "inodeFiles": 332
+          },
+          "content": {
+            "allocated": 90112,
+            "files": 16,
+            "logical": 39317,
+            "inodeFiles": 16
+          },
+          "simulations": {
+            "allocated": 24805376,
+            "files": 532,
+            "logical": 23457717,
+            "inodeFiles": 532
+          },
+          "scripts": {
+            "files": 9,
+            "logical": 25379,
+            "allocated": 49152,
+            "inodeFiles": 9
+          },
+          ".git": {
+            "files": 39,
+            "logical": 21890791,
+            "allocated": 22036480,
+            "inodeFiles": 39
+          },
+          "node_modules": {
+            "allocated": 558735360,
+            "files": 36524,
+            "logical": 493623617,
+            "inodeFiles": 30664
+          },
+          "evidence": {
+            "files": 8,
+            "logical": 214993,
+            "allocated": 237568,
+            "inodeFiles": 8
+          }
+        },
+        "dedup": {
+          "identicalBytes": 23310363,
+          "copies": 477,
+          "acrossHosts": 23228299
+        },
+        "after": {
+          "files": 1551,
+          "logical": 550097458,
+          "allocated": 529334272,
+          "inodeFiles": 1074
+        },
+        "packSeconds": 88.431,
+        "xz": {
+          "name": "PhysForge-V4-independent-22d4fe86e2fc.tar.xz",
+          "bytes": 22407512,
+          "sha256": "c2b67961cc8c443fd4bbcc612409932f9ab2883877457bf367988d36e2377b09",
+          "filter": "LZMA2 preset=6 dict_size=33554432 CRC64",
+          "version": "xz (XZ Utils) 5.8.3\nliblzma 5.8.3"
+        }
+      },
+      "components": {
+        "total": {
+          "raw": 550097458,
+          "files": 1551
+        },
+        "byRole": {
+          "guide": {
+            "raw": 639466,
+            "files": 20
+          },
+          "lessons": {
+            "raw": 481392088,
+            "files": 225
+          },
+          "subpath": {
+            "raw": 34033352,
+            "files": 653
+          },
+          "root": {
+            "raw": 34032552,
+            "files": 653
+          }
+        },
+        "inline": {
+          "script": 157696132,
+          "style": 323577207,
+          "other": 118749
+        },
+        "uniqueFiles": 1074,
+        "seconds": 5.261
+      },
+      "byType": {
+        "guide:.json": {
+          "raw": 171156,
+          "files": 11
+        },
+        "guide:.md": {
+          "raw": 41390,
+          "files": 3
+        },
+        "guide:(no extension)": {
+          "raw": 203071,
+          "files": 2
+        },
+        "guide:.html": {
+          "raw": 64988,
+          "files": 1
+        },
+        "guide:.txt": {
+          "raw": 753,
+          "files": 1
+        },
+        "lessons:.html": {
+          "raw": 481392088,
+          "files": 225
+        },
+        "subpath:.html": {
+          "raw": 19888,
+          "files": 3
+        },
+        "subpath:.js": {
+          "raw": 19364023,
+          "files": 347
+        },
+        "subpath:.woff2": {
+          "raw": 13491320,
+          "files": 258
+        },
+        "subpath:.woff": {
+          "raw": 303116,
+          "files": 20
+        },
+        "subpath:.ttf": {
+          "raw": 513664,
+          "files": 20
+        },
+        "subpath:.css": {
+          "raw": 340533,
+          "files": 3
+        },
+        "subpath:.svg": {
+          "raw": 435,
+          "files": 1
+        },
+        "subpath:.webmanifest": {
+          "raw": 373,
+          "files": 1
+        },
+        "guide:.sha256sums": {
+          "raw": 158108,
+          "files": 2
+        },
+        "root:.html": {
+          "raw": 19848,
+          "files": 3
+        },
+        "root:.js": {
+          "raw": 19363923,
+          "files": 347
+        },
+        "root:.woff2": {
+          "raw": 13491320,
+          "files": 258
+        },
+        "root:.woff": {
+          "raw": 303116,
+          "files": 20
+        },
+        "root:.ttf": {
+          "raw": 513664,
+          "files": 20
+        },
+        "root:.css": {
+          "raw": 339893,
+          "files": 3
+        },
+        "root:.svg": {
+          "raw": 435,
+          "files": 1
+        },
+        "root:.webmanifest": {
+          "raw": 353,
+          "files": 1
+        }
+      },
+      "unpack": {
+        "unpacked": {
+          "files": 1551,
+          "logical": 550097458,
+          "allocated": 553607168,
+          "inodeFiles": 1551
+        },
+        "restoreSeconds": 2.84,
+        "manifest": "d74f041f6ac9df0586de6988619db11d1580a05bdc4154c60c75e56a21734842",
+        "xz": {
+          "name": "PhysForge-V4-independent-22d4fe86e2fc.tar.xz",
+          "bytes": 22407512,
+          "sha256": "c2b67961cc8c443fd4bbcc612409932f9ab2883877457bf367988d36e2377b09",
+          "filter": "LZMA2 preset=6 dict_size=33554432 CRC64",
+          "version": "xz (XZ Utils) 5.8.3\nliblzma 5.8.3"
+        }
+      },
+      "usage": [
+        {
+          "phase": "install",
+          "status": 0,
+          "seconds": 6.169,
+          "samples": 18,
+          "groupRSSMax": 695304192,
+          "diskStart": 93061345280,
+          "diskEnd": 92479877120,
+          "diskDelta": 581468160,
+          "diskPeakDelta": 581468160,
+          "ramStart": 15684669440,
+          "ramFloor": 15131500544
+        },
+        {
+          "phase": "root",
+          "status": 0,
+          "seconds": 43.738,
+          "samples": 129,
+          "groupRSSMax": 3267174400,
+          "diskStart": 92479844352,
+          "diskEnd": 92436561920,
+          "diskDelta": 43282432,
+          "diskPeakDelta": 43282432,
+          "ramStart": 15425810432,
+          "ramFloor": 12392230912
+        },
+        {
+          "phase": "pages",
+          "status": 0,
+          "seconds": 44.788,
+          "samples": 132,
+          "groupRSSMax": 3338158080,
+          "diskStart": 92436561920,
+          "diskEnd": 92399198208,
+          "diskDelta": 37363712,
+          "diskPeakDelta": 37363712,
+          "ramStart": 15449767936,
+          "ramFloor": 12354904064
+        },
+        {
+          "phase": "native",
+          "status": 0,
+          "seconds": 152.154,
+          "samples": 441,
+          "groupRSSMax": 1118162944,
+          "diskStart": 92398800896,
+          "diskEnd": 91916611584,
+          "diskDelta": 482189312,
+          "diskPeakDelta": 482189312,
+          "ramStart": 15409602560,
+          "ramFloor": 14685061120
+        },
+        {
+          "phase": "assembly",
+          "status": 0,
+          "seconds": 1.685,
+          "samples": 5,
+          "groupRSSMax": 125169664,
+          "diskStart": 91916582912,
+          "diskEnd": 91915886592,
+          "diskDelta": 696320,
+          "diskPeakDelta": 696320,
+          "ramStart": 15352991744,
+          "ramFloor": 15350550528
+        },
+        {
+          "phase": "pack",
+          "status": 0,
+          "seconds": 98.822,
+          "samples": 294,
+          "groupRSSMax": 419164160,
+          "diskStart": 91915862016,
+          "diskEnd": 91893399552,
+          "diskDelta": 22462464,
+          "diskPeakDelta": 551792640,
+          "ramStart": 15371182080,
+          "ramFloor": 15323090944
+        },
+        {
+          "phase": "cold",
+          "status": 0,
+          "seconds": 18.522,
+          "samples": 55,
+          "groupRSSMax": 157794304,
+          "diskStart": 91893374976,
+          "diskEnd": 91893137408,
+          "diskDelta": 237568,
+          "diskPeakDelta": 1515520,
+          "ramStart": 15646924800,
+          "ramFloor": 15214845952
+        }
+      ],
+      "cold": {
+        "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "workflow": "6df6e04738b59ea2c52eee5f32fc83e341d7a97c",
+        "run": "49281648571",
+        "browser": "158.0.8127.88",
+        "routes": [
+          {
+            "host": "root",
+            "entry": "/assets/index-xB5phNAL.js",
+            "before": {
+              "time": "t* = 0.00（约化）",
+              "pixel": "9948f2b651827dc052656336fdc7ee9983871a4f7d6f428600e591dd2f47013b"
+            },
+            "after": {
+              "time": "t* = 1.18（约化）",
+              "pixel": "8dc6ff3d993987efd6ed856b8ce85175c52d6652ee5d900b37770e6f9627e0b8"
+            }
+          },
+          {
+            "host": "pages",
+            "entry": "/PhysForge/assets/index-DiateJax.js",
+            "before": {
+              "time": "t* = 0.00（约化）",
+              "pixel": "d226910378d16d5734b4a561edae6f804fbb71c9a2e1fc1f6f973ff7bbd494a8"
+            },
+            "after": {
+              "time": "t* = 1.01（约化）",
+              "pixel": "e2f648884cecc2875696d0c0ec326ce0bde3c3d0fbc3500c9949213e92a695c3"
+            }
+          },
+          {
+            "host": "file",
+            "links": 225,
+            "before": {
+              "time": "0",
+              "pixel": "8f8b8b0ba131c38f5c5679ca395e912774cb8f3af7a8f5529899164f911298d9"
+            },
+            "after": {
+              "time": "0.9291666666666646",
+              "pixel": "ca2334499b1ca2afaa9fffde69f0aa2adf30215246b7c45b2e6825c3cd4040c8"
+            },
+            "returned": true
+          }
+        ],
+        "errors": []
+      },
+      "check": [
+        {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "members": 1551,
+          "logical": 550097458,
+          "courses": 225,
+          "accepted": false
+        },
+        {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "members": 1551,
+          "logical": 550097458,
+          "courses": 225,
+          "accepted": false
+        }
+      ],
+      "negative": [
+        "PF_NEGATIVE_REFUSED tampered changed file",
+        "PF_NEGATIVE_REFUSED forged-list manifest authority",
+        "PF_NEGATIVE_REFUSED missing incomplete tree"
+      ],
+      "peakGroupRSS": 3338158080,
+      "distributionSeconds": 365.878
+    },
+    {
+      "job": 151629903579,
+      "run": 49282859739,
+      "rebuild": {
+        "source": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "workflow": "8ad949ee673b89c1bf5ab8b9ff6125654bd46d11",
+        "run": 49282859739,
+        "zlib": "1.3.1",
+        "node": "v22.23.5",
+        "pnpm": "10.34.10",
+        "lock": "f653e70518d9bb0ef005a746b57797024e80da68c172101625e02fcf505831d9",
+        "fresh": {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "sourceIndex": "45516977ec4119618ca80d38d509d0b55b942c45",
+          "members": 225,
+          "bytes": 481392088,
+          "fullBuilds": 54,
+          "verifiedBindings": 171,
+          "rejectedOutputs": 1,
+          "extraCompilations": 2,
+          "workers": 2,
+          "seconds": 156.092
+        },
+        "web": {
+          "root": {
+            "source": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+            "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+            "base": "/",
+            "entry": "/assets/index-xB5phNAL.js",
+            "gzip": 347534,
+            "count": 653,
+            "manifestSha256": "7b70ffefac0240861884c07d488ce0d6f61ca8901f430bf4a5c996d16c9b0816",
+            "ruler": [
+              "assets/RulerToolboxOverlay-D5nNQDGx.js"
+            ],
+            "initialScripts": [
+              "/assets/index-xB5phNAL.js",
+              "/registerSW.js"
+            ],
+            "folder": "root-dist/"
+          },
+          "pages": {
+            "source": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+            "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+            "base": "/PhysForge/",
+            "entry": "/PhysForge/assets/index-DiateJax.js",
+            "gzip": 347549,
+            "count": 653,
+            "manifestSha256": "72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc",
+            "ruler": [
+              "assets/RulerToolboxOverlay-qMKFGjY5.js"
+            ],
+            "initialScripts": [
+              "/PhysForge/assets/index-DiateJax.js",
+              "/PhysForge/registerSW.js"
+            ],
+            "folder": "pages/PhysForge/"
+          }
+        },
+        "manifest": "d74f041f6ac9df0586de6988619db11d1580a05bdc4154c60c75e56a21734842",
+        "members": 1551,
+        "index": "a68a7e07f03661a72106c9252571f16c1e087e88683462f7deda4303620dda8c",
+        "archiveOriginal": false
+      },
+      "bound": true,
+      "pack": {
+        "source": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "workflow": "8ad949ee673b89c1bf5ab8b9ff6125654bd46d11",
+        "manifest": "d74f041f6ac9df0586de6988619db11d1580a05bdc4154c60c75e56a21734842",
+        "rebuild": 49282859739,
+        "before": {
+          "files": 1551,
+          "logical": 550097458,
+          "allocated": 553607168,
+          "inodeFiles": 1551
+        },
+        "disk": {
+          "apps": {
+            "allocated": 2686976,
+            "files": 185,
+            "logical": 2120339,
+            "inodeFiles": 185
+          },
+          "packages": {
+            "allocated": 2732032,
+            "files": 332,
+            "logical": 1666828,
+            "inodeFiles": 332
+          },
+          "content": {
+            "allocated": 90112,
+            "files": 16,
+            "logical": 39317,
+            "inodeFiles": 16
+          },
+          "simulations": {
+            "allocated": 24805376,
+            "files": 532,
+            "logical": 23457717,
+            "inodeFiles": 532
+          },
+          "scripts": {
+            "files": 9,
+            "logical": 25379,
+            "allocated": 49152,
+            "inodeFiles": 9
+          },
+          ".git": {
+            "files": 39,
+            "logical": 21890791,
+            "allocated": 22036480,
+            "inodeFiles": 39
+          },
+          "node_modules": {
+            "allocated": 558735360,
+            "files": 36524,
+            "logical": 493623617,
+            "inodeFiles": 30664
+          },
+          "evidence": {
+            "files": 9,
+            "logical": 215455,
+            "allocated": 241664,
+            "inodeFiles": 9
+          }
+        },
+        "dedup": {
+          "identicalBytes": 23310363,
+          "copies": 477,
+          "acrossHosts": 23228299
+        },
+        "after": {
+          "files": 1551,
+          "logical": 550097458,
+          "allocated": 529334272,
+          "inodeFiles": 1074
+        },
+        "packSeconds": 68.694,
+        "xz": {
+          "name": "PhysForge-V4-independent-22d4fe86e2fc.tar.xz",
+          "bytes": 22407512,
+          "sha256": "c2b67961cc8c443fd4bbcc612409932f9ab2883877457bf367988d36e2377b09",
+          "filter": "LZMA2 preset=6 dict_size=33554432 CRC64",
+          "version": "xz (XZ Utils) 5.8.3\nliblzma 5.8.3"
+        }
+      },
+      "components": {
+        "total": {
+          "raw": 550097458,
+          "files": 1551
+        },
+        "byRole": {
+          "guide": {
+            "raw": 639466,
+            "files": 20
+          },
+          "lessons": {
+            "raw": 481392088,
+            "files": 225
+          },
+          "subpath": {
+            "raw": 34033352,
+            "files": 653
+          },
+          "root": {
+            "raw": 34032552,
+            "files": 653
+          }
+        },
+        "inline": {
+          "script": 157696132,
+          "style": 323577207,
+          "other": 118749
+        },
+        "uniqueFiles": 1074,
+        "seconds": 4.829
+      },
+      "byType": {
+        "guide:.json": {
+          "raw": 171156,
+          "files": 11
+        },
+        "guide:.md": {
+          "raw": 41390,
+          "files": 3
+        },
+        "guide:(no extension)": {
+          "raw": 203071,
+          "files": 2
+        },
+        "guide:.html": {
+          "raw": 64988,
+          "files": 1
+        },
+        "guide:.txt": {
+          "raw": 753,
+          "files": 1
+        },
+        "lessons:.html": {
+          "raw": 481392088,
+          "files": 225
+        },
+        "subpath:.html": {
+          "raw": 19888,
+          "files": 3
+        },
+        "subpath:.js": {
+          "raw": 19364023,
+          "files": 347
+        },
+        "subpath:.woff2": {
+          "raw": 13491320,
+          "files": 258
+        },
+        "subpath:.woff": {
+          "raw": 303116,
+          "files": 20
+        },
+        "subpath:.ttf": {
+          "raw": 513664,
+          "files": 20
+        },
+        "subpath:.css": {
+          "raw": 340533,
+          "files": 3
+        },
+        "subpath:.svg": {
+          "raw": 435,
+          "files": 1
+        },
+        "subpath:.webmanifest": {
+          "raw": 373,
+          "files": 1
+        },
+        "guide:.sha256sums": {
+          "raw": 158108,
+          "files": 2
+        },
+        "root:.html": {
+          "raw": 19848,
+          "files": 3
+        },
+        "root:.js": {
+          "raw": 19363923,
+          "files": 347
+        },
+        "root:.woff2": {
+          "raw": 13491320,
+          "files": 258
+        },
+        "root:.woff": {
+          "raw": 303116,
+          "files": 20
+        },
+        "root:.ttf": {
+          "raw": 513664,
+          "files": 20
+        },
+        "root:.css": {
+          "raw": 339893,
+          "files": 3
+        },
+        "root:.svg": {
+          "raw": 435,
+          "files": 1
+        },
+        "root:.webmanifest": {
+          "raw": 353,
+          "files": 1
+        }
+      },
+      "unpack": {
+        "unpacked": {
+          "files": 1551,
+          "logical": 550097458,
+          "allocated": 553607168,
+          "inodeFiles": 1551
+        },
+        "restoreSeconds": 2.59,
+        "manifest": "d74f041f6ac9df0586de6988619db11d1580a05bdc4154c60c75e56a21734842",
+        "xz": {
+          "name": "PhysForge-V4-independent-22d4fe86e2fc.tar.xz",
+          "bytes": 22407512,
+          "sha256": "c2b67961cc8c443fd4bbcc612409932f9ab2883877457bf367988d36e2377b09",
+          "filter": "LZMA2 preset=6 dict_size=33554432 CRC64",
+          "version": "xz (XZ Utils) 5.8.3\nliblzma 5.8.3"
+        }
+      },
+      "usage": [
+        {
+          "phase": "install",
+          "status": 0,
+          "seconds": 5.507,
+          "samples": 16,
+          "groupRSSMax": 654729216,
+          "diskStart": 93061332992,
+          "diskEnd": 92479852544,
+          "diskDelta": 581480448,
+          "diskPeakDelta": 581480448,
+          "ramStart": 15591079936,
+          "ramFloor": 15130214400
+        },
+        {
+          "phase": "root",
+          "status": 0,
+          "seconds": 38.303,
+          "samples": 113,
+          "groupRSSMax": 3332263936,
+          "diskStart": 92479819776,
+          "diskEnd": 92436553728,
+          "diskDelta": 43266048,
+          "diskPeakDelta": 43266048,
+          "ramStart": 15403409408,
+          "ramFloor": 12348383232
+        },
+        {
+          "phase": "pages",
+          "status": 0,
+          "seconds": 38.66,
+          "samples": 114,
+          "groupRSSMax": 3346710528,
+          "diskStart": 92436553728,
+          "diskEnd": 92399255552,
+          "diskDelta": 37298176,
+          "diskPeakDelta": 37298176,
+          "ramStart": 15307931648,
+          "ramFloor": 12348825600
+        },
+        {
+          "phase": "native",
+          "status": 0,
+          "seconds": 156.382,
+          "samples": 454,
+          "groupRSSMax": 1097220096,
+          "diskStart": 92398862336,
+          "diskEnd": 91916771328,
+          "diskDelta": 482091008,
+          "diskPeakDelta": 482091008,
+          "ramStart": 15310299136,
+          "ramFloor": 14548566016
+        },
+        {
+          "phase": "assembly",
+          "status": 0,
+          "seconds": 1.348,
+          "samples": 4,
+          "groupRSSMax": 126578688,
+          "diskStart": 91916742656,
+          "diskEnd": 91916042240,
+          "diskDelta": 700416,
+          "diskPeakDelta": 700416,
+          "ramStart": 15553609728,
+          "ramFloor": 15529418752
+        },
+        {
+          "phase": "pack",
+          "status": 0,
+          "seconds": 78.16,
+          "samples": 233,
+          "groupRSSMax": 419201024,
+          "diskStart": 91916021760,
+          "diskEnd": 91893374976,
+          "diskDelta": 22646784,
+          "diskPeakDelta": 551976960,
+          "ramStart": 15577829376,
+          "ramFloor": 15332179968
+        },
+        {
+          "phase": "cold",
+          "status": 0,
+          "seconds": 16.832,
+          "samples": 50,
+          "groupRSSMax": 157122560,
+          "diskStart": 91893350400,
+          "diskEnd": 91893112832,
+          "diskDelta": 237568,
+          "diskPeakDelta": 1519616,
+          "ramStart": 15655141376,
+          "ramFloor": 15193108480
+        }
+      ],
+      "cold": {
+        "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "workflow": "8ad949ee673b89c1bf5ab8b9ff6125654bd46d11",
+        "run": "49282859739",
+        "browser": "158.0.8127.88",
+        "routes": [
+          {
+            "host": "root",
+            "entry": "/assets/index-xB5phNAL.js",
+            "before": {
+              "time": "t* = 0.00（约化）",
+              "pixel": "d226910378d16d5734b4a561edae6f804fbb71c9a2e1fc1f6f973ff7bbd494a8"
+            },
+            "after": {
+              "time": "t* = 1.12（约化）",
+              "pixel": "33512e4eae32517ed0e54f0746b716a71229867a59cb04d73cdf64f88301912a"
+            }
+          },
+          {
+            "host": "pages",
+            "entry": "/PhysForge/assets/index-DiateJax.js",
+            "before": {
+              "time": "t* = 0.00（约化）",
+              "pixel": "d226910378d16d5734b4a561edae6f804fbb71c9a2e1fc1f6f973ff7bbd494a8"
+            },
+            "after": {
+              "time": "t* = 0.96（约化）",
+              "pixel": "d1bc6d37a4913c35ebef8b5f915e9d309092b363c06fb21b22819877c26a998c"
+            }
+          },
+          {
+            "host": "file",
+            "links": 225,
+            "before": {
+              "time": "0",
+              "pixel": "8f8b8b0ba131c38f5c5679ca395e912774cb8f3af7a8f5529899164f911298d9"
+            },
+            "after": {
+              "time": "0.8124999999999983",
+              "pixel": "4b828c572bc5b1e279a5dfe2e5d2ccc9dba8914c8680249cb095ec513de8e63b"
+            },
+            "returned": true
+          }
+        ],
+        "errors": []
+      },
+      "check": [
+        {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "members": 1551,
+          "logical": 550097458,
+          "courses": 225,
+          "accepted": false
+        },
+        {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "members": 1551,
+          "logical": 550097458,
+          "courses": 225,
+          "accepted": false
+        }
+      ],
+      "negative": [
+        "PF_NEGATIVE_REFUSED tampered changed file",
+        "PF_NEGATIVE_REFUSED forged-list manifest authority",
+        "PF_NEGATIVE_REFUSED missing incomplete tree"
+      ],
+      "peakGroupRSS": 3346710528,
+      "distributionSeconds": 335.192
+    },
+    {
+      "job": 151636539568,
+      "run": 49284793326,
+      "rebuild": {
+        "source": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "workflow": "b4c55aa8f5d11173fa044607a555f4d6d686de75",
+        "run": 49284793326,
+        "zlib": "1.3.1",
+        "node": "v22.23.5",
+        "pnpm": "10.34.10",
+        "lock": "f653e70518d9bb0ef005a746b57797024e80da68c172101625e02fcf505831d9",
+        "fresh": {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "sourceIndex": "45516977ec4119618ca80d38d509d0b55b942c45",
+          "members": 225,
+          "bytes": 481392088,
+          "fullBuilds": 53,
+          "verifiedBindings": 172,
+          "rejectedOutputs": 0,
+          "extraCompilations": 0,
+          "workers": 2,
+          "seconds": 144.749
+        },
+        "web": {
+          "root": {
+            "source": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+            "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+            "base": "/",
+            "entry": "/assets/index-xB5phNAL.js",
+            "gzip": 347534,
+            "count": 653,
+            "manifestSha256": "7b70ffefac0240861884c07d488ce0d6f61ca8901f430bf4a5c996d16c9b0816",
+            "ruler": [
+              "assets/RulerToolboxOverlay-D5nNQDGx.js"
+            ],
+            "initialScripts": [
+              "/assets/index-xB5phNAL.js",
+              "/registerSW.js"
+            ],
+            "folder": "root-dist/"
+          },
+          "pages": {
+            "source": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+            "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+            "base": "/PhysForge/",
+            "entry": "/PhysForge/assets/index-DiateJax.js",
+            "gzip": 347549,
+            "count": 653,
+            "manifestSha256": "72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc",
+            "ruler": [
+              "assets/RulerToolboxOverlay-qMKFGjY5.js"
+            ],
+            "initialScripts": [
+              "/PhysForge/assets/index-DiateJax.js",
+              "/PhysForge/registerSW.js"
+            ],
+            "folder": "pages/PhysForge/"
+          }
+        },
+        "manifest": "d74f041f6ac9df0586de6988619db11d1580a05bdc4154c60c75e56a21734842",
+        "members": 1551,
+        "index": "a68a7e07f03661a72106c9252571f16c1e087e88683462f7deda4303620dda8c",
+        "archiveOriginal": false
+      },
+      "bound": true,
+      "pack": {
+        "source": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "workflow": "b4c55aa8f5d11173fa044607a555f4d6d686de75",
+        "manifest": "d74f041f6ac9df0586de6988619db11d1580a05bdc4154c60c75e56a21734842",
+        "rebuild": 49284793326,
+        "before": {
+          "files": 1551,
+          "logical": 550097458,
+          "allocated": 553607168,
+          "inodeFiles": 1551
+        },
+        "disk": {
+          "apps": {
+            "allocated": 2691072,
+            "files": 186,
+            "logical": 2120352,
+            "inodeFiles": 186
+          },
+          "packages": {
+            "allocated": 2732032,
+            "files": 332,
+            "logical": 1666828,
+            "inodeFiles": 332
+          },
+          "content": {
+            "allocated": 90112,
+            "files": 16,
+            "logical": 39317,
+            "inodeFiles": 16
+          },
+          "simulations": {
+            "allocated": 24805376,
+            "files": 532,
+            "logical": 23457717,
+            "inodeFiles": 532
+          },
+          "scripts": {
+            "files": 9,
+            "logical": 25379,
+            "allocated": 49152,
+            "inodeFiles": 9
+          },
+          ".git": {
+            "files": 43,
+            "logical": 21892206,
+            "allocated": 22048768,
+            "inodeFiles": 43
+          },
+          "node_modules": {
+            "allocated": 558739456,
+            "files": 36524,
+            "logical": 493623617,
+            "inodeFiles": 30664
+          },
+          "evidence": {
+            "files": 8,
+            "logical": 214990,
+            "allocated": 237568,
+            "inodeFiles": 8
+          }
+        },
+        "dedup": {
+          "identicalBytes": 23310363,
+          "copies": 477,
+          "acrossHosts": 23228299
+        },
+        "after": {
+          "files": 1551,
+          "logical": 550097458,
+          "allocated": 529334272,
+          "inodeFiles": 1074
+        },
+        "packSeconds": 67.982,
+        "xz": {
+          "name": "PhysForge-V4-independent-22d4fe86e2fc.tar.xz",
+          "bytes": 22407512,
+          "sha256": "c2b67961cc8c443fd4bbcc612409932f9ab2883877457bf367988d36e2377b09",
+          "filter": "LZMA2 preset=6 dict_size=33554432 CRC64",
+          "version": "xz (XZ Utils) 5.8.3\nliblzma 5.8.3"
+        }
+      },
+      "components": {
+        "total": {
+          "raw": 550097458,
+          "files": 1551
+        },
+        "byRole": {
+          "guide": {
+            "raw": 639466,
+            "files": 20
+          },
+          "lessons": {
+            "raw": 481392088,
+            "files": 225
+          },
+          "subpath": {
+            "raw": 34033352,
+            "files": 653
+          },
+          "root": {
+            "raw": 34032552,
+            "files": 653
+          }
+        },
+        "inline": {
+          "script": 157696132,
+          "style": 323577207,
+          "other": 118749
+        },
+        "uniqueFiles": 1074,
+        "seconds": 4.992
+      },
+      "byType": {
+        "guide:.json": {
+          "raw": 171156,
+          "files": 11
+        },
+        "guide:.md": {
+          "raw": 41390,
+          "files": 3
+        },
+        "guide:(no extension)": {
+          "raw": 203071,
+          "files": 2
+        },
+        "guide:.html": {
+          "raw": 64988,
+          "files": 1
+        },
+        "guide:.txt": {
+          "raw": 753,
+          "files": 1
+        },
+        "lessons:.html": {
+          "raw": 481392088,
+          "files": 225
+        },
+        "subpath:.html": {
+          "raw": 19888,
+          "files": 3
+        },
+        "subpath:.js": {
+          "raw": 19364023,
+          "files": 347
+        },
+        "subpath:.woff2": {
+          "raw": 13491320,
+          "files": 258
+        },
+        "subpath:.woff": {
+          "raw": 303116,
+          "files": 20
+        },
+        "subpath:.ttf": {
+          "raw": 513664,
+          "files": 20
+        },
+        "subpath:.css": {
+          "raw": 340533,
+          "files": 3
+        },
+        "subpath:.svg": {
+          "raw": 435,
+          "files": 1
+        },
+        "subpath:.webmanifest": {
+          "raw": 373,
+          "files": 1
+        },
+        "guide:.sha256sums": {
+          "raw": 158108,
+          "files": 2
+        },
+        "root:.html": {
+          "raw": 19848,
+          "files": 3
+        },
+        "root:.js": {
+          "raw": 19363923,
+          "files": 347
+        },
+        "root:.woff2": {
+          "raw": 13491320,
+          "files": 258
+        },
+        "root:.woff": {
+          "raw": 303116,
+          "files": 20
+        },
+        "root:.ttf": {
+          "raw": 513664,
+          "files": 20
+        },
+        "root:.css": {
+          "raw": 339893,
+          "files": 3
+        },
+        "root:.svg": {
+          "raw": 435,
+          "files": 1
+        },
+        "root:.webmanifest": {
+          "raw": 353,
+          "files": 1
+        }
+      },
+      "unpack": {
+        "unpacked": {
+          "files": 1551,
+          "logical": 550097458,
+          "allocated": 553607168,
+          "inodeFiles": 1551
+        },
+        "restoreSeconds": 2.542,
+        "manifest": "d74f041f6ac9df0586de6988619db11d1580a05bdc4154c60c75e56a21734842",
+        "xz": {
+          "name": "PhysForge-V4-independent-22d4fe86e2fc.tar.xz",
+          "bytes": 22407512,
+          "sha256": "c2b67961cc8c443fd4bbcc612409932f9ab2883877457bf367988d36e2377b09",
+          "filter": "LZMA2 preset=6 dict_size=33554432 CRC64",
+          "version": "xz (XZ Utils) 5.8.3\nliblzma 5.8.3"
+        }
+      },
+      "usage": [
+        {
+          "phase": "install",
+          "status": 0,
+          "seconds": 5.787,
+          "samples": 17,
+          "groupRSSMax": 671674368,
+          "diskStart": 93061353472,
+          "diskEnd": 92479893504,
+          "diskDelta": 581459968,
+          "diskPeakDelta": 581459968,
+          "ramStart": 15780511744,
+          "ramFloor": 15125299200
+        },
+        {
+          "phase": "root",
+          "status": 0,
+          "seconds": 38.905,
+          "samples": 115,
+          "groupRSSMax": 3249131520,
+          "diskStart": 92479864832,
+          "diskEnd": 92436643840,
+          "diskDelta": 43220992,
+          "diskPeakDelta": 43220992,
+          "ramStart": 15389581312,
+          "ramFloor": 12417191936
+        },
+        {
+          "phase": "pages",
+          "status": 0,
+          "seconds": 38.593,
+          "samples": 114,
+          "groupRSSMax": 3220127744,
+          "diskStart": 92436643840,
+          "diskEnd": 92399280128,
+          "diskDelta": 37363712,
+          "diskPeakDelta": 37363712,
+          "ramStart": 15330164736,
+          "ramFloor": 12356583424
+        },
+        {
+          "phase": "native",
+          "status": 0,
+          "seconds": 145.011,
+          "samples": 421,
+          "groupRSSMax": 1072537600,
+          "diskStart": 92398866432,
+          "diskEnd": 91916787712,
+          "diskDelta": 482078720,
+          "diskPeakDelta": 482078720,
+          "ramStart": 15420469248,
+          "ramFloor": 14690365440
+        },
+        {
+          "phase": "assembly",
+          "status": 0,
+          "seconds": 1.351,
+          "samples": 4,
+          "groupRSSMax": 127459328,
+          "diskStart": 91916754944,
+          "diskEnd": 91916042240,
+          "diskDelta": 712704,
+          "diskPeakDelta": 712704,
+          "ramStart": 15408353280,
+          "ramFloor": 15406821376
+        },
+        {
+          "phase": "pack",
+          "status": 0,
+          "seconds": 77.847,
+          "samples": 232,
+          "groupRSSMax": 419213312,
+          "diskStart": 91916021760,
+          "diskEnd": 91893420032,
+          "diskDelta": 22601728,
+          "diskPeakDelta": 551931904,
+          "ramStart": 15423787008,
+          "ramFloor": 15327277056
+        },
+        {
+          "phase": "cold",
+          "status": 0,
+          "seconds": 21.164,
+          "samples": 63,
+          "groupRSSMax": 144412672,
+          "diskStart": 91893395456,
+          "diskEnd": 91893149696,
+          "diskDelta": 245760,
+          "diskPeakDelta": 1515520,
+          "ramStart": 15649431552,
+          "ramFloor": 15262285824
+        }
+      ],
+      "cold": {
+        "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "workflow": "b4c55aa8f5d11173fa044607a555f4d6d686de75",
+        "run": "49284793326",
+        "browser": "158.0.8127.88",
+        "routes": [
+          {
+            "host": "root",
+            "entry": "/assets/index-xB5phNAL.js",
+            "before": {
+              "time": "t* = 0.00（约化）",
+              "pixel": "9948f2b651827dc052656336fdc7ee9983871a4f7d6f428600e591dd2f47013b"
+            },
+            "after": {
+              "time": "t* = 1.15（约化）",
+              "pixel": "3634cad180da1a049ecee0c9ff060f63bcdc7e59f0dc4fd938d3020f648f0db7"
+            }
+          },
+          {
+            "host": "pages",
+            "entry": "/PhysForge/assets/index-DiateJax.js",
+            "before": {
+              "time": "t* = 0.00（约化）",
+              "pixel": "d226910378d16d5734b4a561edae6f804fbb71c9a2e1fc1f6f973ff7bbd494a8"
+            },
+            "after": {
+              "time": "t* = 0.96（约化）",
+              "pixel": "d1bc6d37a4913c35ebef8b5f915e9d309092b363c06fb21b22819877c26a998c"
+            }
+          },
+          {
+            "host": "file",
+            "links": 225,
+            "before": {
+              "time": "0",
+              "pixel": "8f8b8b0ba131c38f5c5679ca395e912774cb8f3af7a8f5529899164f911298d9"
+            },
+            "after": {
+              "time": "0.8291666666666649",
+              "pixel": "6e3e41747432b50dd658faeccb512205fbd6e44c0f3aa09c23670d96aa660483"
+            },
+            "returned": true
+          }
+        ],
+        "errors": []
+      },
+      "check": [
+        {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "members": 1551,
+          "logical": 550097458,
+          "courses": 225,
+          "accepted": false
+        },
+        {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "members": 1551,
+          "logical": 550097458,
+          "courses": 225,
+          "accepted": false
+        }
+      ],
+      "negative": [
+        "PF_NEGATIVE_REFUSED tampered changed file",
+        "PF_NEGATIVE_REFUSED forged-list manifest authority",
+        "PF_NEGATIVE_REFUSED missing incomplete tree"
+      ],
+      "peakGroupRSS": 3249131520,
+      "distributionSeconds": 328.658
+    }
+  ],
+  "download": {
+    "run": 49283995491,
+    "job": 151633764713,
+    "event": "bda0bb1609ada28c65a7b70ae8c940c89acc2f98",
+    "asset": {
+      "id": 16749577038,
+      "name": "PhysForge-independent-22d4fe86e2fc",
+      "bytes": 22407714,
+      "sha": "de39119000d096ec7b503badb0a404c58b3231982e6bd021fca8a20f8e5916c8",
+      "expires": "2027-03-14T12:09:31Z",
+      "run": 49282859739,
+      "workflow": "8ad949ee673b89c1bf5ab8b9ff6125654bd46d11",
+      "file": "PhysForge-V4-independent-22d4fe86e2fc.tar.xz"
+    },
+    "outerShaChecked": true,
+    "transportOneFile": true,
+    "fixture": "This job downloaded the public archive after independent builds. It did not build the product.",
+    "select": {
+      "tests": [
+        {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "checked": 1551,
+          "selected": 4,
+          "bytes": 2118229,
+          "course": "thermo-cycles-kinetic-md/md-400-pollen",
+          "site": null,
+          "profile": "FULL_ADVANCE",
+          "seconds": 4.17,
+          "use": "only after success; independent classroom candidate, no release",
+          "sha256": "1ef49bea9e4f3074684ab0cae92b2d0028fe39b63acc6fc25498418a829ef15c",
+          "allocated": 2129920
+        },
+        {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "checked": 1551,
+          "selected": 656,
+          "bytes": 34039277,
+          "course": null,
+          "site": "root",
+          "profile": null,
+          "seconds": 4.241,
+          "use": "only after success; independent classroom candidate, no release",
+          "sha256": "7b70ffefac0240861884c07d488ce0d6f61ca8901f430bf4a5c996d16c9b0816",
+          "allocated": 35385344
+        },
+        {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "checked": 1551,
+          "selected": 656,
+          "bytes": 34040077,
+          "course": null,
+          "site": "pages",
+          "profile": null,
+          "seconds": 4.266,
+          "use": "only after success; independent classroom candidate, no release",
+          "sha256": "72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc",
+          "allocated": 35389440
+        },
+        {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "checked": 1551,
+          "selected": 1313,
+          "bytes": 68231651,
+          "course": null,
+          "site": "qa",
+          "profile": null,
+          "seconds": 4.426,
+          "use": "only after success; independent classroom candidate, no release",
+          "sha256": {
+            "root": "7b70ffefac0240861884c07d488ce0d6f61ca8901f430bf4a5c996d16c9b0816",
+            "pages": "72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc"
+          },
+          "allocated": 70930432
+        }
+      ],
+      "refused": [
+        [
+          "occupied",
+          "choose a new output folder under an existing directory"
+        ],
+        [
+          "link",
+          "choose a new output folder under an existing directory"
+        ],
+        [
+          "unlisted",
+          "unlisted course"
+        ],
+        [
+          "tamper",
+          "envelope SHA-256"
+        ]
+      ],
+      "tool": "14c21088236f6bc19d40820dec59fd8928f63a9de56bee119dc0ea87d2c77c65",
+      "rssMaxKiB": 126156
+    },
+    "products": [
+      {
+        "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "manifestSha256": "7b70ffefac0240861884c07d488ce0d6f61ca8901f430bf4a5c996d16c9b0816",
+        "entry": "/assets/index-xB5phNAL.js",
+        "count": 653,
+        "gzip": 347534
+      },
+      {
+        "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "manifestSha256": "72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc",
+        "entry": "/PhysForge/assets/index-DiateJax.js",
+        "count": 653,
+        "gzip": 347549
+      }
+    ],
+    "directory": {
+      "host": "pages",
+      "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+      "engine": "chromium",
+      "event": "bda0bb1609ada28c65a7b70ae8c940c89acc2f98",
+      "run": "49283995491",
+      "baseline": false,
+      "entry": "/PhysForge/assets/index-DiateJax.js",
+      "tree": "72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc",
+      "profiles": [
+        {
+          "label": "temporary",
+          "width": 390,
+          "height": 844,
+          "down": true,
+          "exports": [],
+          "captures": [],
+          "refused": {
+            "calls": 0,
+            "opens": 0,
+            "writes": 0,
+            "closes": 0,
+            "untouched": true,
+            "total": 0,
+            "user": 0
+          }
+        },
+        {
+          "label": "persistent",
+          "width": 1280,
+          "height": 720,
+          "down": false,
+          "exports": [],
+          "captures": [],
+          "interrupted": {
+            "calls": 1,
+            "opens": 0,
+            "writes": 0,
+            "closes": 0,
+            "untouched": true,
+            "total": 0,
+            "user": 0
+          },
+          "recovered": {
+            "calls": 2,
+            "opens": 1,
+            "writes": 1,
+            "closes": 1,
+            "untouched": false,
+            "total": 11,
+            "user": 1
+          },
+          "rejectedManifest": "Invalid Vault manifest/count.",
+          "retained": {
+            "calls": 3,
+            "opens": 2,
+            "writes": 2,
+            "closes": 2,
+            "untouched": false,
+            "total": 11,
+            "user": 1
+          }
+        }
+      ],
+      "errors": [],
+      "browser": "158.0.8127.88",
+      "status": "CHECKED_MOCK_HANDLE_REAL_BROWSER"
+    }
+  },
+  "drift": {
+    "rejectedRun": 49282859739,
+    "rejected": {
+      "file": "em-ac-generator-rms/full-wave-rectifier-rms.html",
+      "bytes": 2117902,
+      "sha256": "1a46805fd38dbe2bc932d96917fd46a01c95c7f811d28f8cccfd26c4765e5bce"
+    },
+    "finalizedNeighborRun": 49284508918,
+    "intermediateRun": 49284887812,
+    "controls": [
+      {
+        "id": 151635544550,
+        "type": "packaged",
+        "rows": [
+          {
+            "label": "clean",
+            "file": "em-ac-generator-rms/full-wave-rectifier-rms.html",
+            "matchesExactPin": true,
+            "bytes": 2115113,
+            "sha256": "18a546748377cd40dcfb6de21dc0c6b59c68bfdb0a6eae6e4819d25ca2707757",
+            "parts": {
+              "style": [
+                1477804,
+                "81eee2b75a5699413306bdd33947e75748afeac504a0fc00548a722ebf4f58fa"
+              ],
+              "script": [
+                636944,
+                "584659470945954b295ad37c002e52daa948b353f4da99ede06ed37131f60a50"
+              ]
+            }
+          },
+          {
+            "label": "neighbor",
+            "file": "builder-mechanics-lab/newtons-cradle-chain.html",
+            "matchesExactPin": true,
+            "bytes": 2402043,
+            "sha256": "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
+            "parts": {
+              "style": [
+                192,
+                "d27d2ac11c8bb6ff9b84a3bcc64477557d95fa85c688a9a6e56b635245052870"
+              ],
+              "script": [
+                2395522,
+                "2619877381952b5cf9bc676b10e4cca143fc7dce08358149d7827c7a31cc8d0d"
+              ]
+            }
+          },
+          {
+            "label": "visible-neighbor",
+            "file": "em-ac-generator-rms/full-wave-rectifier-rms.html",
+            "matchesExactPin": false,
+            "bytes": 2117632,
+            "sha256": "3da810dc84b5985db46e6d8c45c28e36fbcdcabd0ee7549e83a65f9d97ad8612",
+            "parts": {
+              "style": [
+                1480323,
+                "50a18c89ce2be72775d01457057b1cb00a55ffa39b4c4c0b46cd067bc1977fd3"
+              ],
+              "script": [
+                636944,
+                "584659470945954b295ad37c002e52daa948b353f4da99ede06ed37131f60a50"
+              ]
+            }
+          },
+          {
+            "label": "ignore-generated-only",
+            "file": "em-ac-generator-rms/full-wave-rectifier-rms.html",
+            "matchesExactPin": true,
+            "bytes": 2115113,
+            "sha256": "18a546748377cd40dcfb6de21dc0c6b59c68bfdb0a6eae6e4819d25ca2707757",
+            "parts": {
+              "style": [
+                1477804,
+                "81eee2b75a5699413306bdd33947e75748afeac504a0fc00548a722ebf4f58fa"
+              ],
+              "script": [
+                636944,
+                "584659470945954b295ad37c002e52daa948b353f4da99ede06ed37131f60a50"
+              ]
+            }
+          },
+          {
+            "label": "control-again",
+            "file": "em-ac-generator-rms/full-wave-rectifier-rms.html",
+            "matchesExactPin": false,
+            "bytes": 2117632,
+            "sha256": "3da810dc84b5985db46e6d8c45c28e36fbcdcabd0ee7549e83a65f9d97ad8612",
+            "parts": {
+              "style": [
+                1480323,
+                "50a18c89ce2be72775d01457057b1cb00a55ffa39b4c4c0b46cd067bc1977fd3"
+              ],
+              "script": [
+                636944,
+                "584659470945954b295ad37c002e52daa948b353f4da99ede06ed37131f60a50"
+              ]
+            }
+          }
+        ],
+        "status": {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "stable": true,
+          "changed": true,
+          "exactHistoricalDrift": false
+        }
+      },
+      {
+        "id": 151636857512,
+        "type": "unwrapped",
+        "rows": [
+          {
+            "label": "clean",
+            "file": "em-ac-generator-rms/full-wave-rectifier-rms.html",
+            "matchesExactPin": true,
+            "bytes": 2115113,
+            "sha256": "18a546748377cd40dcfb6de21dc0c6b59c68bfdb0a6eae6e4819d25ca2707757",
+            "parts": {
+              "style": [
+                1477804,
+                "81eee2b75a5699413306bdd33947e75748afeac504a0fc00548a722ebf4f58fa"
+              ],
+              "script": [
+                636944,
+                "584659470945954b295ad37c002e52daa948b353f4da99ede06ed37131f60a50"
+              ]
+            }
+          },
+          {
+            "label": "neighbor",
+            "file": "builder-mechanics-lab/newtons-cradle-chain.html",
+            "matchesExactPin": true,
+            "bytes": 2402043,
+            "sha256": "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
+            "parts": {
+              "style": [
+                192,
+                "d27d2ac11c8bb6ff9b84a3bcc64477557d95fa85c688a9a6e56b635245052870"
+              ],
+              "script": [
+                2395522,
+                "2619877381952b5cf9bc676b10e4cca143fc7dce08358149d7827c7a31cc8d0d"
+              ]
+            }
+          },
+          {
+            "label": "visible-neighbor",
+            "file": "em-ac-generator-rms/full-wave-rectifier-rms.html",
+            "matchesExactPin": false,
+            "bytes": 2117902,
+            "sha256": "1a46805fd38dbe2bc932d96917fd46a01c95c7f811d28f8cccfd26c4765e5bce",
+            "parts": {
+              "style": [
+                1480593,
+                "e65f7ac270b40a15a170afa68d977711e748bf94269eed75b721ad43e18b411f"
+              ],
+              "script": [
+                636944,
+                "584659470945954b295ad37c002e52daa948b353f4da99ede06ed37131f60a50"
+              ]
+            }
+          },
+          {
+            "label": "ignore-generated-only",
+            "file": "em-ac-generator-rms/full-wave-rectifier-rms.html",
+            "matchesExactPin": true,
+            "bytes": 2115113,
+            "sha256": "18a546748377cd40dcfb6de21dc0c6b59c68bfdb0a6eae6e4819d25ca2707757",
+            "parts": {
+              "style": [
+                1477804,
+                "81eee2b75a5699413306bdd33947e75748afeac504a0fc00548a722ebf4f58fa"
+              ],
+              "script": [
+                636944,
+                "584659470945954b295ad37c002e52daa948b353f4da99ede06ed37131f60a50"
+              ]
+            }
+          },
+          {
+            "label": "control-again",
+            "file": "em-ac-generator-rms/full-wave-rectifier-rms.html",
+            "matchesExactPin": false,
+            "bytes": 2117902,
+            "sha256": "1a46805fd38dbe2bc932d96917fd46a01c95c7f811d28f8cccfd26c4765e5bce",
+            "parts": {
+              "style": [
+                1480593,
+                "e65f7ac270b40a15a170afa68d977711e748bf94269eed75b721ad43e18b411f"
+              ],
+              "script": [
+                636944,
+                "584659470945954b295ad37c002e52daa948b353f4da99ede06ed37131f60a50"
+              ]
+            }
+          }
+        ],
+        "status": {
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "stable": true,
+          "changed": true,
+          "exactHistoricalDrift": true
+        },
+        "raw": {
+          "bytes": 3459172,
+          "sha256": "ac321b2c5b4a051c547342e1cc7eee36c6d16a553fbacb2ed680a42a7742d194"
+        }
+      }
+    ],
+    "explanation": "Second run rejected the first differing member, never used it as template, and required two independent isolated recompilations to match the original pin. The first diagnostic used a packaged rather than an intermediate neighbour; the second demonstrated exact historical drift twice including the SHA. Ignoring the generated temp folder only restored the expected bytes under the same controlled interference. Not a claim about every possible transient build variation."
+  }
+}

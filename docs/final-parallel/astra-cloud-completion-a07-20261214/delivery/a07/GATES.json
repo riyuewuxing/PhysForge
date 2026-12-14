@@ -1,0 +1,490 @@
+{
+  "schema": "A07.ProfileGateMatrix.v1",
+  "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+  "inheritedSource": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+  "inheritedEvidence": "7e9b16758a278f86af892ce5f0dd3ccb12d6530d",
+  "predecessor": "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/GATE_MATRIX.json",
+  "historicalCountsNotModified": true,
+  "cloudGateTypes": 18,
+  "external": 1,
+  "officialRelease": false,
+  "read": "Each item refers to the R29 product at root. Inherited evidence paths are relative to A06 GATE_MATRIX.json; new ones to this file. Independent cloud disposition does not rewrite original verdict. Technical scope does not authorize signing.",
+  "gates": {
+    "A": {
+      "name": "全预设原始责任及适用 Web/HTML 入口",
+      "scope": "cloud",
+      "original": "ORIGINAL_33_NOT_EXECUTED",
+      "cloudResult": "VERIFIED_AUTHORIZED_PROFILE",
+      "remaining": "ISOLATED",
+      "reason": "225 许可项逐条核对原行、身份、权限、课件及证据位置；3 次源重建与下载校验。互动证据只取许可范围，未宣称新跑 675。",
+      "condition": "33 个原缺口不在现权限内；保留禁验 / 仅计数。仅接受原权威独立判定，禁止代验。",
+      "evidence": [
+        "PENDING.json",
+        "RESTORE.json"
+      ],
+      "runs": [
+        49281648571,
+        49282859739,
+        49284793326,
+        49283995491
+      ],
+      "priorEvidence": "SCOPE.json",
+      "priorRuns": [
+        49216994412,
+        49223361286,
+        49225008552,
+        49226004829,
+        49274696010
+      ],
+      "cloudActionRemaining": false
+    },
+    "B": {
+      "name": "四尺度及课堂视口/投影样式",
+      "scope": "cloud",
+      "original": "296_OF_344_ORIGINAL",
+      "cloudResult": "EQUIVALENT_EVIDENCE_PLUS_R29_ANCHORS",
+      "remaining": "NEEDS_OWNER_DECISION",
+      "reason": "沿用桌面/竖屏测量和跨尺寸触控；R29 8 个默认锚点图像哈希及净值复核。历史 296/344 不据此增加。",
+      "condition": "仅原权威可另行判定历史 43×8；同布局桌面与独立 768×1024 以外，按 REVIEW 第二节。",
+      "evidence": [
+        "PENDING.json",
+        "FOUR.json",
+        "REVIEW.md"
+      ],
+      "runs": [
+        49283995491
+      ],
+      "priorEvidence": "R24_SURFACE.json; R27_COMPACT.json; R28_VALIDATION.json",
+      "priorRuns": [
+        49216994412,
+        49223361286,
+        49224562117,
+        49224562076
+      ],
+      "cloudActionRemaining": false
+    },
+    "C": {
+      "name": "物理事件与实时读数一致",
+      "scope": "cloud",
+      "original": "PROFILE_ONLY",
+      "cloudResult": "EQUIVALENT_SCIENCE_PLUS_DIRECT_READBACK",
+      "remaining": "NEEDS_ORIGINAL_REVIEWER",
+      "reason": "求解器、步进、读数绑定未变。核 9 个空间课 × 双路径样本、热学修正和当版四图的公式/读数。",
+      "condition": "原科学复核方按状态证据签认。样本不替代任意初值。",
+      "evidence": [
+        "FOUR.json",
+        "PENDING.json"
+      ],
+      "runs": [
+        49283995491
+      ],
+      "priorEvidence": "SPATIAL.json; R28_VALIDATION.json",
+      "priorRuns": [
+        49220052978,
+        49221794255,
+        49224562117
+      ],
+      "cloudActionRemaining": false
+    },
+    "D": {
+      "name": "连续动画/混合相机/图表及复位",
+      "scope": "cloud",
+      "original": "NO_RATE_CLEARANCE",
+      "cloudResult": "MOTION_VERIFIED_WITHIN_SCOPE",
+      "remaining": "DEFERRED_TARGET_ENVIRONMENT",
+      "reason": "动态组推进、静态非时序、复位及混合相机延用等价证据。三次冷建双站和真 file: 见时钟及像素变化；R29 双窗和录屏实测。",
+      "condition": "软件条件未达；实体 60 Hz 走 REVIEW 第三节，显示频率不与引擎节拍混计。",
+      "evidence": [
+        "RESTORE.json",
+        "BROWSER.json"
+      ],
+      "runs": [
+        49281265814,
+        49281648571,
+        49282859739,
+        49284793326
+      ],
+      "priorEvidence": "R24_SURFACE.json; CLOCKS.json; R28_VALIDATION.json",
+      "priorRuns": [
+        49216994412,
+        49219475202,
+        49220633533,
+        49224562070
+      ],
+      "cloudActionRemaining": false
+    },
+    "E": {
+      "name": "主体比例、组合布局、图例与四金图",
+      "scope": "cloud",
+      "original": "AREA_BELOW_ORIGINAL_AND_GOLD_OPEN",
+      "cloudResult": "MEASURED_WITH_TWO_BOUNDED_EXCEPTIONS",
+      "remaining": "NEEDS_OWNER_DECISION",
+      "reason": "A06 两项用户决定只在同构型内。其它范围保留未达，不缩小控件，不隐藏波形。逐对查看四图和 9 种数据工具栏。",
+      "condition": "未获例外范围需要组件与净面积冲突裁定；旗舰正式审批单列。",
+      "evidence": [
+        "FOUR.json",
+        "REVIEW.md",
+        "BROWSER.json"
+      ],
+      "runs": [
+        49283995491,
+        49281265864,
+        49285065129
+      ],
+      "priorEvidence": "DESKTOP_DECISION.json; TABLET_DECISION.json; R28_VALIDATION.json",
+      "priorRuns": [
+        49215955759,
+        49221241624,
+        49224310186,
+        49224562117
+      ],
+      "cloudActionRemaining": false
+    },
+    "F": {
+      "name": "真实双端本地交互和公共功能",
+      "scope": "cloud",
+      "original": "PROFILE_ONLY",
+      "cloudResult": "FIXED_AND_VERIFIED",
+      "remaining": "PROFILE_ONLY",
+      "reason": "改进存储会话选择、错误显示和备份。双路三内核 24 组存储故障恢复、目录模拟与 14 阶段合成迁移。2D 导出器、物理与单课未变，保留原 2640 证据，非另加 180。",
+      "condition": "受限交互不扩展；真实档案、服务和旧版回退独立待验。",
+      "evidence": [
+        "BROWSER.json",
+        "RESTORE.json"
+      ],
+      "runs": [
+        49280540894,
+        49281265864,
+        49281265814,
+        49283995491
+      ],
+      "priorEvidence": "EXPORTS.json; R28_VALIDATION.json; R28_RESTORE.json",
+      "priorRuns": [
+        49218366014,
+        49224310184,
+        49225008552,
+        49226004829,
+        49274696010
+      ],
+      "cloudActionRemaining": false
+    },
+    "G": {
+      "name": "独立物理原则、禁止降门禁",
+      "scope": "cloud",
+      "original": "NO_NEW_SCIENCE_SIGNATURE",
+      "cloudResult": "EQUIVALENT_AND_SCOPE_VERIFIED",
+      "remaining": "NEEDS_ORIGINAL_REVIEWER",
+      "reason": "核对 225 项及九份祖先证据文件 Git 对象。物理事件、限制演示与静态规则没有改变。",
+      "condition": "科学签署、受限项保留原权威；不得将代码或图像通过率记为正式签收。",
+      "evidence": [
+        "PENDING.json",
+        "REVIEW.md"
+      ],
+      "runs": [
+        49280951271,
+        49283995491
+      ],
+      "priorEvidence": "SCOPE.json; SPATIAL.json",
+      "priorRuns": [
+        49216994412,
+        49221794255
+      ],
+      "cloudActionRemaining": false
+    },
+    "T02-R": {
+      "name": "R19 及真实工作台多视口",
+      "scope": "cloud",
+      "original": "AREA_BELOW_ORIGINAL",
+      "cloudResult": "EQUIVALENT_PLUS_FRESH_COLD_OPEN",
+      "remaining": "NEEDS_OWNER_DECISION",
+      "reason": "逐项对应七节热学原生字节与 35 个实测案例；第 227 行冷开。1024×571 静态 66.40%、动态 58.00%，仍非原面积通过。",
+      "condition": "保持两项已有例外；其它默认布局冲突见 REVIEW 第二节。",
+      "evidence": [
+        "PENDING.json",
+        "RESTORE.json",
+        "REVIEW.md"
+      ],
+      "runs": [
+        49281648571,
+        49282859739,
+        49284793326,
+        49283995491
+      ],
+      "priorEvidence": "R24_SURFACE.json; R27_COMPACT.json; R28_VALIDATION.json",
+      "priorRuns": [
+        49216994412,
+        49223361286,
+        49224562117
+      ],
+      "cloudActionRemaining": false
+    },
+    "T03": {
+      "name": "公共 UI、镜头、动力阶段和 P0",
+      "scope": "cloud",
+      "original": "PROFILE_ONLY",
+      "cloudResult": "SCOPED_FIXES_VERIFIED",
+      "remaining": "DEFERRED_TARGET_ENVIRONMENT",
+      "reason": "保留短屏、切换及触控修复，实查 R29 面板、双窗和图层。没有用软件设备模拟替代实机。",
+      "condition": "只剩目标设备显示和输入链依赖；授权外不延伸。",
+      "evidence": [
+        "FOUR.json",
+        "BROWSER.json",
+        "REVIEW.md"
+      ],
+      "runs": [
+        49283995491,
+        49281265864,
+        49281265814
+      ],
+      "priorEvidence": "R27_COMPACT.json; R28_VALIDATION.json",
+      "priorRuns": [
+        49223063245,
+        49224310218,
+        49224310186,
+        49224562076
+      ],
+      "cloudActionRemaining": false
+    },
+    "T04–T07": {
+      "name": "模型族、原台账每个剩余项目",
+      "scope": "cloud",
+      "original": "176_OF_258",
+      "cloudResult": "VERIFIED_BY_PROFILE",
+      "remaining": "NEEDS_ORIGINAL_REVIEWER_AND_SCOPE_LIMITS",
+      "reason": "原 82 分为 30 完整待审、16 限定、2 仅首帧、7 热学和 1 有限场、24 禁验及 2 仅计数。未签与 220 项交集 54，并集 248 中 222 有许可。",
+      "condition": "按 PENDING 每键状态和原权限分别审理；没有批量签名权。",
+      "evidence": [
+        "PENDING.json",
+        "REVIEW.md"
+      ],
+      "runs": [
+        49283995491,
+        49280951271
+      ],
+      "priorEvidence": "SCOPE.json",
+      "priorRuns": [
+        49216994412,
+        49223361286
+      ],
+      "cloudActionRemaining": false
+    },
+    "T08": {
+      "name": "固定 SHA 及发布准备",
+      "scope": "cloud",
+      "original": "NO_RELEASE_AUTHORITY_OR_PRODUCTION_ROLLBACK",
+      "cloudResult": "REPRODUCIBLE_CANDIDATE",
+      "remaining": "RELEASE_NOT_AUTHORIZED",
+      "reason": "候选 R29 已在公开环境重建、归档核对和选择性恢复。R18 为唯一已采纳独立课堂预览，不上线。",
+      "condition": "须具备合法旧生产物、真实回退条件、原门签署及另行发布决定。",
+      "evidence": [
+        "HANDOFF.md",
+        "RESTORE.json",
+        "REVIEW.md"
+      ],
+      "runs": [
+        49281648571,
+        49282859739,
+        49284793326,
+        49283995491
+      ],
+      "priorEvidence": "R18_RESTORE.json; R28_RESTORE.json; HANDOFF.md; R28_SELECT.json",
+      "priorRuns": [
+        49214821300,
+        49220137354,
+        49225008552,
+        49226004829,
+        49274696010,
+        49275722849
+      ],
+      "cloudActionRemaining": false
+    },
+    "L3.unit": {
+      "name": "类型、单测、发现性",
+      "scope": "cloud",
+      "original": "ORIGINAL_MIXED_TS2322_NOT_RERUN",
+      "cloudResult": "SCOPED_PASS",
+      "remaining": "HISTORICAL_GATE_ISOLATED",
+      "reason": "授权发现性 227/227，1,447/1,447 含 Vault 模块 28 条。授权投影类型通过；原独立类型正负控只引用未变依赖；历史混合 TS2322 三处未跑。",
+      "condition": "不得触及原混合调用点。仅原权威可给出旧门审查结论。",
+      "evidence": [
+        "BROWSER.json"
+      ],
+      "runs": [
+        49280951271
+      ],
+      "priorEvidence": "R28_VALIDATION.json",
+      "priorRuns": [
+        49224127419
+      ],
+      "cloudActionRemaining": false
+    },
+    "L3.pack": {
+      "name": "verify:packs / scenes / vault",
+      "scope": "cloud",
+      "original": "42_OF_43_EXIT_1_ORIGINAL_5_OF_6_AND_7_OF_10",
+      "cloudResult": "SCOPED_PASS_CANONICAL_EXIT_1",
+      "remaining": "HISTORICAL_GATE_ISOLATED",
+      "reason": "独立 6 包、10 场景、42 可检索、10 合并恢复；原 42/43 库存退出 1。原 5/6、7/10 不变。",
+      "condition": "原范围隔离；额外 1 包 3 场景不算旧分母通过。",
+      "evidence": [
+        "BROWSER.json"
+      ],
+      "runs": [
+        49280951271
+      ],
+      "priorEvidence": "R28_VALIDATION.json",
+      "priorRuns": [
+        49224127419
+      ],
+      "cloudActionRemaining": false
+    },
+    "L3.web": {
+      "name": "实际双部署基址构建及包体",
+      "scope": "cloud",
+      "original": "SCOPED_NOT_DEPLOYED",
+      "cloudResult": "SCOPED_PASS",
+      "remaining": "NO_PRODUCTION_CHANGE",
+      "reason": "双路各 653 个站点文件；gzip 347534/347549 B。四次站点构建均与各自树锁匹配，实际站点与 PWA 路径验证。",
+      "condition": "隔离站点交付，不等于生产部署。",
+      "evidence": [
+        "BROWSER.json",
+        "RESTORE.json"
+      ],
+      "runs": [
+        49280951271,
+        49281265814,
+        49281648571,
+        49282859739,
+        49284793326,
+        49283995491
+      ],
+      "priorEvidence": "R28_VALIDATION.json; R28_COST.json; R28_RESTORE.json; R28_SELECT.json",
+      "priorRuns": [
+        49224127419,
+        49224310184,
+        49225008552,
+        49226004829,
+        49274696010,
+        49275722849
+      ],
+      "cloudActionRemaining": false
+    },
+    "L3.file": {
+      "name": "真断网 HTML 冷开与重载",
+      "scope": "cloud",
+      "original": "HISTORIC_PIN_FAILURE_RETAINED",
+      "cloudResult": "FIXED_RECIPE_SAME_NATIVE_CONTENT",
+      "remaining": "OLD_PIN_NOT_REPLACED",
+      "reason": "单课 225 份、481392088 B，与原合法清单逐项一致。独立 B4 六件 <2500000 B 未改 pin。临时生成物不再参与恢复样式扫描。",
+      "condition": "独立指纹只适用于批准范围；不可注销历史旧比较。",
+      "evidence": [
+        "RESTORE.json",
+        "BROWSER.json"
+      ],
+      "runs": [
+        49280951271,
+        49281648571,
+        49282859739,
+        49284793326,
+        49283995491,
+        49284508918,
+        49284887812
+      ],
+      "priorEvidence": "R28_COST.json; R28_RESTORE.json; SCOPE.json; R28_SELECT.json",
+      "priorRuns": [
+        49224127419,
+        49225008552,
+        49226004829,
+        49274696010,
+        49275722849
+      ],
+      "cloudActionRemaining": false
+    },
+    "L3.platform": {
+      "name": "精确最终 PWA/Vault/双窗/BYOK 隔离",
+      "scope": "cloud",
+      "original": "PRODUCTION_MIGRATION_NOT_RUN",
+      "cloudResult": "FIXED_AND_VERIFIED_SYNTHETIC",
+      "remaining": "DEFERRED_EXTERNAL_AUTHORIZATION",
+      "reason": "真实浏览器、合成档案，双窗、模拟 BYOK 撤销、离线 PWA、同源迁移和新配置恢复通过。目录仅模拟句柄，未读取真实目录。",
+      "condition": "旧生产物、真实档案和服务必须另有合法环境及权限，见 REVIEW。",
+      "evidence": [
+        "BROWSER.json",
+        "RESTORE.json"
+      ],
+      "runs": [
+        49280540894,
+        49281265864,
+        49281265814,
+        49283995491
+      ],
+      "priorEvidence": "R28_VALIDATION.json; R28_RESTORE.json",
+      "priorRuns": [
+        49224310184,
+        49225008552
+      ],
+      "cloudActionRemaining": false
+    },
+    "L3.gold": {
+      "name": "四旗舰逐像素审批",
+      "scope": "cloud",
+      "original": "0_OF_4_NOT_SIGNED",
+      "cloudResult": "MEASURED_AND_REVIEWED",
+      "remaining": "NEEDS_ORIGINAL_VISUAL_AUTHORITY",
+      "reason": "逐图对照；R28 对 R29 的 12 件 PNG 中 10 同 SHA，B2 原图与并排各仅 3 像素 RGB 差 1。不是对概念图像素相等。",
+      "condition": "四旗舰 0/4。仅原验收方可就候选明确决定。",
+      "evidence": [
+        "FOUR.json",
+        "REVIEW.md"
+      ],
+      "runs": [
+        49283995491,
+        49285065129
+      ],
+      "priorEvidence": "FINAL_REPORT.md; R28_VALIDATION.json",
+      "priorRuns": [
+        49216920009,
+        49223361354,
+        49224562117
+      ],
+      "cloudActionRemaining": false
+    },
+    "L3.performance": {
+      "name": "软件与实际显示性能",
+      "scope": "cloud",
+      "original": "SOFTWARE_60_NOT_MET",
+      "cloudResult": "EQUIVALENT_REFERENCE_NOT_PASS",
+      "remaining": "DEFERRED_TARGET_ENVIRONMENT",
+      "reason": "沿用 R28 E10 SwiftShader 720p 41.74、1080p 36.66 Hz 未达 60，不改画质或追加重复试跑。",
+      "condition": "同画质、目标 GPU 与实际面板实测。既不宣称软件极限，也不承诺硬件达标。",
+      "evidence": [
+        "REVIEW.md"
+      ],
+      "runs": [],
+      "priorEvidence": "CLOCKS.json; R28_VALIDATION.json",
+      "priorRuns": [
+        49219475202,
+        49220633533,
+        49224562070
+      ],
+      "cloudActionRemaining": false
+    },
+    "L3.hardware_release": {
+      "name": "真实 iPad/GPU/投影/在线 BYOK 与发布",
+      "scope": "external",
+      "original": "EXTERNAL_ONLY",
+      "cloudResult": "NOT_RUN",
+      "remaining": "DEFERRED_EXTERNAL_AUTHORIZATION",
+      "reason": "无实体设备、真实账号、授权旧生产物或上线许可。没有拿替身补签。",
+      "condition": "见 REVIEW 第三节及 HANDOFF，须获必要权限后才能进行对应的目标环境验收。",
+      "evidence": [
+        "REVIEW.md",
+        "HANDOFF.md"
+      ],
+      "runs": [],
+      "priorEvidence": "HANDOFF.md",
+      "priorRuns": [],
+      "cloudActionRemaining": false
+    }
+  }
+}

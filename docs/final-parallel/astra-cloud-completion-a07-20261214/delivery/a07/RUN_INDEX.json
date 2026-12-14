@@ -1,0 +1,814 @@
+{
+  "schema": "A07.EvidenceIndex.v1",
+  "repository": "riyuewuxing/PhysForge",
+  "branch": "cloud/v4-astra-cloud-completion-a07-20261214",
+  "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+  "runEndpoint": "https://github.com/riyuewuxing/PhysForge/actions/runs/{run}",
+  "artifactSuffix": "/artifacts/{artifact-id}",
+  "scope": "A07 jobs only. Public GitHub-hosted standard runners. Branch filter + sparse inputs + visibility check before each event. Success means the specified assertion, not full product acceptance; adverse controls are expected observations. Deliberate non-upload on calibration and on recipe checks. Real coverage in GATES.json. All times UTC.",
+  "counts": {
+    "runs": 11,
+    "jobs": 12,
+    "artifacts": 11,
+    "transportBytes": 105234056,
+    "byRetention": {
+      "7": {
+        "n": 1,
+        "bytes": 41990244
+      },
+      "30": {
+        "n": 9,
+        "bytes": 40836098
+      },
+      "90": {
+        "n": 1,
+        "bytes": 22407714
+      }
+    },
+    "spaceLibraryBytes": 0
+  },
+  "actual": [
+    {
+      "role": "Exact R28 adverse baseline: success means reproduced missing records, not product pass.",
+      "run": 49280540894,
+      "path": ".github/workflows/v4-a07-r28-diagnostic.yml",
+      "public": true,
+      "event": "push",
+      "sha": "80b60192ec973bec7d0ec3bd4b97275a8fea96f9",
+      "attempt": 1,
+      "created": "2026-12-14T11:56:08Z",
+      "started": "2026-12-14T11:56:08Z",
+      "updated": "2026-12-14T11:56:55Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151621898836,
+          "name": "browser",
+          "started": "2026-12-14T11:56:11Z",
+          "finished": "2026-12-14T11:56:54Z",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-26.04"
+          ],
+          "otherSteps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16746968729,
+          "name": "a07-r28-diagnostic",
+          "bytes": 94781,
+          "sha": "6819710927eae4d6a4f959229cc1cca05a0ce92f06239a0d463eb3c44b1a69b4",
+          "expires": "2027-01-13T11:56:50Z"
+        }
+      ]
+    },
+    {
+      "role": "Authorized discovery, types, canonical education exit=1 preserved, B4, Web source trees.",
+      "run": 49280951271,
+      "path": ".github/workflows/v4-a07-r29-web.yml",
+      "public": true,
+      "event": "push",
+      "sha": "e47e52f0b781c2a47c97b93ed25fdf32440b6c83",
+      "attempt": 1,
+      "created": "2026-12-14T11:58:36Z",
+      "started": "2026-12-14T11:58:36Z",
+      "updated": "2026-12-14T12:01:18Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151623339563,
+          "name": "rebuild",
+          "started": "2026-12-14T11:58:39Z",
+          "finished": "2026-12-14T12:01:17Z",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-26.04"
+          ],
+          "otherSteps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16746969200,
+          "name": "a07-r29-web-bound",
+          "bytes": 41990244,
+          "sha": "6f7ca576c89616dc5b4dc95b6dc01d59407639a0658ef84cf305efdc03fd839d",
+          "expires": "2026-12-21T12:00:00Z"
+        },
+        {
+          "id": 16746639681,
+          "name": "a07-r29-web-evidence",
+          "bytes": 9198099,
+          "sha": "3063f9b1512491315708890193822389e51c9ec78dfc2ba67e9f14599bdd62e7",
+          "expires": "2027-01-13T12:01:14Z"
+        }
+      ]
+    },
+    {
+      "role": "Vault faults, UI and ZIP: both bases and three browser engines.",
+      "run": 49281265864,
+      "path": ".github/workflows/v4-a07-r29-vault.yml",
+      "public": true,
+      "event": "push",
+      "sha": "b5b0ff5a4da109340b6cafd70b11613cc2855fd9",
+      "attempt": 1,
+      "created": "2026-12-14T12:00:27Z",
+      "started": "2026-12-14T12:00:27Z",
+      "updated": "2026-12-14T12:02:35Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151624415955,
+          "name": "browser",
+          "started": "2026-12-14T12:00:30Z",
+          "finished": "2026-12-14T12:02:35Z",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-26.04"
+          ],
+          "otherSteps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16748730291,
+          "name": "a07-r29-vault",
+          "bytes": 718329,
+          "sha": "27f255831273335206309fbe5c75af4a3cdeb1989d2638477d800dce97f8b951",
+          "expires": "2027-01-13T12:02:32Z"
+        }
+      ]
+    },
+    {
+      "role": "Platform and synthetic reversible migration on both Web origins.",
+      "run": 49281265814,
+      "path": ".github/workflows/v4-a07-r29-platform.yml",
+      "public": true,
+      "event": "push",
+      "sha": "b5b0ff5a4da109340b6cafd70b11613cc2855fd9",
+      "attempt": 1,
+      "created": "2026-12-14T12:00:27Z",
+      "started": "2026-12-14T12:00:27Z",
+      "updated": "2026-12-14T12:03:01Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151624415894,
+          "name": "browser (suite-pages)",
+          "started": "2026-12-14T12:00:30Z",
+          "finished": "2026-12-14T12:02:46Z",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-26.04"
+          ],
+          "otherSteps": []
+        },
+        {
+          "id": 151624416308,
+          "name": "browser (suite-root)",
+          "started": "2026-12-14T12:00:30Z",
+          "finished": "2026-12-14T12:03:01Z",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-26.04"
+          ],
+          "otherSteps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16749500837,
+          "name": "a07-r29-platform-suite-pages",
+          "bytes": 9055759,
+          "sha": "d96941ef6f944345819d8f29401f3408b7ac4bd5fcb0907baef21b587e59b3f5",
+          "expires": "2027-01-13T12:02:43Z"
+        },
+        {
+          "id": 16749285984,
+          "name": "a07-r29-platform-suite-root",
+          "bytes": 9025648,
+          "sha": "36b17eb75c13407043e2d0599db8b45aef1ecaea1f4fee5a7b3c3205e536b9bb",
+          "expires": "2027-01-13T12:02:55Z"
+        }
+      ]
+    },
+    {
+      "role": "Clean source build I: calibrate, intentionally withhold primary upload.",
+      "run": 49281648571,
+      "path": ".github/workflows/v4-a07-r29-source.yml",
+      "public": true,
+      "event": "push",
+      "sha": "6df6e04738b59ea2c52eee5f32fc83e341d7a97c",
+      "attempt": 1,
+      "created": "2026-12-14T12:02:37Z",
+      "started": "2026-12-14T12:02:37Z",
+      "updated": "2026-12-14T12:09:10Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151625729281,
+          "name": "rebuild",
+          "started": "2026-12-14T12:02:40Z",
+          "finished": "2026-12-14T12:09:10Z",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-26.04"
+          ],
+          "otherSteps": [
+            [
+              "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "skipped"
+            ]
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16748149887,
+          "name": "a07-r29-source-evidence",
+          "bytes": 94130,
+          "sha": "199ba2c93768b1eed7f09792a963e94c2ecf94dca9aa13fb6f0d3dc2a6fba94d",
+          "expires": "2027-01-13T12:09:03Z"
+        }
+      ]
+    },
+    {
+      "role": "Clean source build II: require identical lock, emit once.",
+      "run": 49282859739,
+      "path": ".github/workflows/v4-a07-r29-source.yml",
+      "public": true,
+      "event": "push",
+      "sha": "8ad949ee673b89c1bf5ab8b9ff6125654bd46d11",
+      "attempt": 1,
+      "created": "2026-12-14T12:09:30Z",
+      "started": "2026-12-14T12:09:30Z",
+      "updated": "2026-12-14T12:15:28Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151629903579,
+          "name": "rebuild",
+          "started": "2026-12-14T12:09:33Z",
+          "finished": "2026-12-14T12:15:27Z",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-26.04"
+          ],
+          "otherSteps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16750051420,
+          "name": "a07-r29-source-evidence",
+          "bytes": 94460,
+          "sha": "69780d72651252a57a3303d08892049a985c54a4105dcddc95cd720e1c5e4f43",
+          "expires": "2027-01-13T12:15:23Z"
+        },
+        {
+          "id": 16749577038,
+          "name": "PhysForge-independent-22d4fe86e2fc",
+          "bytes": 22407714,
+          "sha": "de39119000d096ec7b503badb0a404c58b3231982e6bd021fca8a20f8e5916c8",
+          "expires": "2027-03-14T12:09:31Z"
+        }
+      ]
+    },
+    {
+      "role": "Read back delivered GitHub ZIP; four selective restorations, negatives, four visual references, 8 anchors; simulated directory with real browser.",
+      "run": 49283995491,
+      "path": ".github/workflows/v4-a07-r29-recover.yml",
+      "public": true,
+      "event": "push",
+      "sha": "bda0bb1609ada28c65a7b70ae8c940c89acc2f98",
+      "attempt": 1,
+      "created": "2026-12-14T12:15:46Z",
+      "started": "2026-12-14T12:15:46Z",
+      "updated": "2026-12-14T12:17:46Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151633764713,
+          "name": "browser",
+          "started": "2026-12-14T12:15:49Z",
+          "finished": "2026-12-14T12:17:46Z",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-26.04"
+          ],
+          "otherSteps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16748729918,
+          "name": "a07-r29-recovered-four",
+          "bytes": 12460760,
+          "sha": "2714b2f3150e24961d1b12cf58ad5f523909119cf2fceee2e94673823bf20da0",
+          "expires": "2027-01-13T12:17:41Z"
+        }
+      ]
+    },
+    {
+      "role": "Reversible first diagnostic with the finalized approved neighbour. Not the exact historical delta.",
+      "run": 49284508918,
+      "path": ".github/workflows/v4-a07-compiler.yml",
+      "public": true,
+      "event": "push",
+      "sha": "a3f3f1310037c28c93ed7246f85769db365ad8cd",
+      "attempt": 1,
+      "created": "2026-12-14T12:18:38Z",
+      "started": "2026-12-14T12:18:38Z",
+      "updated": "2026-12-14T12:19:20Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151635544550,
+          "name": "probe",
+          "started": "2026-12-14T12:18:40Z",
+          "finished": "2026-12-14T12:19:20Z",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-26.04"
+          ],
+          "otherSteps": []
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "role": "Hardened recipe: exclude temporary directory and require locked full equivalence. No duplicated package.",
+      "run": 49284793326,
+      "path": ".github/workflows/v4-a07-r29-source.yml",
+      "public": true,
+      "event": "push",
+      "sha": "b4c55aa8f5d11173fa044607a555f4d6d686de75",
+      "attempt": 1,
+      "created": "2026-12-14T12:20:14Z",
+      "started": "2026-12-14T12:20:14Z",
+      "updated": "2026-12-14T12:26:18Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151636539568,
+          "name": "rebuild",
+          "started": "2026-12-14T12:20:17Z",
+          "finished": "2026-12-14T12:26:17Z",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-26.04"
+          ],
+          "otherSteps": [
+            [
+              "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "skipped"
+            ]
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16751211825,
+          "name": "a07-r29-source-evidence",
+          "bytes": 94132,
+          "sha": "32cdbf4468a222c9b107f004ba8cc4fe59466db258524fbef751eb0d97e65eca",
+          "expires": "2027-01-13T12:26:11Z"
+        }
+      ]
+    },
+    {
+      "role": "Reversible control with the pre-wrap output; repeated exact historical delta. No dynamic publication.",
+      "run": 49284887812,
+      "path": ".github/workflows/v4-a07-compiler.yml",
+      "public": true,
+      "event": "push",
+      "sha": "4d59717a1c586dc77914e2f79425aefc096b9bed",
+      "attempt": 1,
+      "created": "2026-12-14T12:20:44Z",
+      "started": "2026-12-14T12:20:44Z",
+      "updated": "2026-12-14T12:21:27Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151636857512,
+          "name": "probe",
+          "started": "2026-12-14T12:20:47Z",
+          "finished": "2026-12-14T12:21:26Z",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-26.04"
+          ],
+          "otherSteps": []
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "role": "Decode B2 RGB differences against R28. Pillow absent on startup, installed on runner; comparison executed.",
+      "run": 49285065129,
+      "path": ".github/workflows/v4-a07-b2-image.yml",
+      "public": true,
+      "event": "push",
+      "sha": "9fa452bbf9a4002b04b54030387a1dc2501615c1",
+      "attempt": 1,
+      "created": "2026-12-14T12:21:44Z",
+      "started": "2026-12-14T12:21:44Z",
+      "updated": "2026-12-14T12:22:04Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151637470344,
+          "name": "compare",
+          "started": "2026-12-14T12:21:46Z",
+          "finished": "2026-12-14T12:22:03Z",
+          "conclusion": "success",
+          "labels": [
+            "ubuntu-26.04"
+          ],
+          "otherSteps": []
+        }
+      ],
+      "artifacts": []
+    }
+  ],
+  "branchCommitsThroughReview": [
+    {
+      "sha": "80b60192ec973bec7d0ec3bd4b97275a8fea96f9",
+      "description": "A07: check transient browser storage and recoverability on the exact R28 classroom bundle",
+      "time": "2026-12-14T11:56:01Z",
+      "visibility": "public",
+      "changes": [
+        [
+          ".github/workflows/v4-a07-r28-diagnostic.yml",
+          115,
+          0
+        ],
+        [
+          "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/mount.mjs",
+          33,
+          0
+        ],
+        [
+          "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/vault-journey.mjs",
+          157,
+          0
+        ]
+      ]
+    },
+    {
+      "sha": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+      "description": "R29: keep one Vault source per session, block false saves and label temporary backups",
+      "time": "2026-12-14T11:57:57Z",
+      "visibility": "public",
+      "changes": [
+        [
+          "apps/web/src/components/CommandPalette.tsx",
+          28,
+          18
+        ],
+        [
+          "packages/workspace-vault/src/vault.test.ts",
+          58,
+          1
+        ],
+        [
+          "packages/workspace-vault/src/vaultStore.ts",
+          29,
+          5
+        ]
+      ]
+    },
+    {
+      "sha": "e47e52f0b781c2a47c97b93ed25fdf32440b6c83",
+      "description": "A07: gate the isolated R29 Vault change on both Web bases and every authorized suite",
+      "time": "2026-12-14T11:58:29Z",
+      "visibility": "public",
+      "changes": [
+        [
+          ".github/workflows/v4-a07-r29-web.yml",
+          459,
+          0
+        ]
+      ]
+    },
+    {
+      "sha": "b5b0ff5a4da109340b6cafd70b11613cc2855fd9",
+      "description": "A07: exercise R29 temporary storage, reversible R18 migrations and both classroom origins",
+      "time": "2026-12-14T12:00:18Z",
+      "visibility": "public",
+      "changes": [
+        [
+          ".github/workflows/v4-a07-r29-platform.yml",
+          161,
+          0
+        ],
+        [
+          ".github/workflows/v4-a07-r29-vault.yml",
+          110,
+          0
+        ]
+      ]
+    },
+    {
+      "sha": "6df6e04738b59ea2c52eee5f32fc83e341d7a97c",
+      "description": "A07: reproduce R29 from immutable Git source and verified lessons; withhold distribution pending independent lock",
+      "time": "2026-12-14T12:02:29Z",
+      "visibility": "public",
+      "changes": [
+        [
+          ".github/workflows/v4-a07-r29-source.yml",
+          525,
+          0
+        ],
+        [
+          "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json",
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "sha": "8ad949ee673b89c1bf5ab8b9ff6125654bd46d11",
+      "description": "A07: bind the classroom manifest and require independent byte-identical R29 reproduction",
+      "time": "2026-12-14T12:09:23Z",
+      "visibility": "public",
+      "changes": [
+        [
+          "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json",
+          13,
+          1
+        ]
+      ]
+    },
+    {
+      "sha": "f2711f78efd4ebfc34b22b7cafcdf1335480976b",
+      "description": "A07: persist three-engine Vault fault evidence, platform rollback and unsigned review coordinates",
+      "time": "2026-12-14T12:11:31Z",
+      "visibility": "public",
+      "changes": [
+        [
+          "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/BROWSER.json",
+          2476,
+          0
+        ],
+        [
+          "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/PENDING.json",
+          1434,
+          0
+        ]
+      ]
+    },
+    {
+      "sha": "bda0bb1609ada28c65a7b70ae8c940c89acc2f98",
+      "description": "A07: verify GitHub transport, selective R29 recovery, four references and directory refusal",
+      "time": "2026-12-14T12:15:39Z",
+      "visibility": "public",
+      "changes": [
+        [
+          ".github/workflows/v4-a07-r29-recover.yml",
+          161,
+          0
+        ],
+        [
+          "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/RECEIPT_R29.json",
+          15,
+          0
+        ],
+        [
+          "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/recovery_test.py",
+          85,
+          0
+        ],
+        [
+          "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/restore_selected.py",
+          98,
+          0
+        ],
+        [
+          "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/vault-backup.mjs",
+          126,
+          0
+        ],
+        [
+          "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/verify.py",
+          92,
+          0
+        ]
+      ]
+    },
+    {
+      "sha": "a3f3f1310037c28c93ed7246f85769db365ad8cd",
+      "description": "A07: isolate recurring classroom compiler drift with an allowed neighbouring output and a reversible control",
+      "time": "2026-12-14T12:18:30Z",
+      "visibility": "public",
+      "changes": [
+        [
+          ".github/workflows/v4-a07-compiler.yml",
+          464,
+          0
+        ]
+      ]
+    },
+    {
+      "sha": "b4c55aa8f5d11173fa044607a555f4d6d686de75",
+      "description": "A07: keep adjacent generated HTML out of the style scan and enforce the locked recovery path",
+      "time": "2026-12-14T12:20:04Z",
+      "visibility": "public",
+      "changes": [
+        [
+          ".github/workflows/v4-a07-r29-source.yml",
+          19,
+          10
+        ]
+      ]
+    },
+    {
+      "sha": "4d59717a1c586dc77914e2f79425aefc096b9bed",
+      "description": "A07: distinguish the intermediate renderer output from the packaged neighbour in the drift control",
+      "time": "2026-12-14T12:20:37Z",
+      "visibility": "public",
+      "changes": [
+        [
+          ".github/workflows/v4-a07-compiler.yml",
+          22,
+          7
+        ]
+      ]
+    },
+    {
+      "sha": "9fa452bbf9a4002b04b54030387a1dc2501615c1",
+      "description": "A07: resolve B2 source-versus-restored screenshot drift by decoding the pinned pairs",
+      "time": "2026-12-14T12:21:37Z",
+      "visibility": "public",
+      "changes": [
+        [
+          ".github/workflows/v4-a07-b2-image.yml",
+          86,
+          0
+        ]
+      ]
+    },
+    {
+      "sha": "617a54bf20e5ae0cb4092a417a161815ddee1c83",
+      "description": "A07: document four scientific checks, B2 decoded differences and the exact external review boundaries",
+      "time": "2026-12-14T12:24:14Z",
+      "visibility": "public",
+      "changes": [
+        [
+          "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/FOUR.json",
+          617,
+          0
+        ],
+        [
+          "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/REVIEW.md",
+          31,
+          0
+        ]
+      ]
+    }
+  ],
+  "inheritedVerifiedLinks": {
+    "AGENTS.md": "cfd2c004040b43912083fa8cba7821ec5b0942c4",
+    "docs/final-parallel/astra-cloud-completion-a07-20261214/DOT_FIXED_ASTRA_CLOUD_COMPLETION_A07_MISSION.md": "fb7498a64ae578d87d505b2aa0977231826e22b0",
+    "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/HANDOFF.md": "20c3e5daf5974f917b3fe64f96d84cea7809f576",
+    "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/R28_VALIDATION.json": "cb51de4a18b9785e669723a85bb4629b08493b8e",
+    "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/SCOPE.json": "59214881a569ca4f841f9ccfa0d41e4023d50c46",
+    "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/DESKTOP_DECISION.json": "b61b2ff2c7839239b3e95d5219a9265ba333253e",
+    "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/TABLET_DECISION.json": "d7a5bf34c3daa3fbeda91ec095b2f252840f3cef",
+    "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/CLOCKS.json": "0aac81d72d1ffd7c99f9a732a0aa7dd2f4a2e049",
+    "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/LAYOUT_LAB.json": "515efdb76959abbd6f4239e40af19f8dc33c1fd9",
+    "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/GATE_MATRIX.json": "c42921aa9ed5589d1e3446ec0ba4f8c5e47f1243",
+    "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/R27_COMPACT.json": "65c39781b447fef4bc667827a0fa81d9d77ed9ff",
+    "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/R24_SURFACE.json": "9a61b1883f52eb72d34408c3371f140f87d87a8f",
+    "docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/SPATIAL.json": "00d45a56be4f1585f6958058fbb329481ce09830",
+    "docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/REUSE.md": "74136e84431c525935463e69551380481747a8dc",
+    "docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/THERMAL.json": "3683b7d17248cd32690963d3a79c9862949c0629",
+    "docs/final-parallel/astra-final-closure-20261213/delivery/a04/AUTHORITY_TRACE.json": "b69c6fc4611a640ce694d298e741f2e5b4ae4e30"
+  },
+  "preFinalReadback": {
+    "at": "617a54bf20e5ae0cb4092a417a161815ddee1c83",
+    "columns": [
+      "path",
+      "gitBlob",
+      "javascriptStringUnits"
+    ],
+    "items": [
+      [
+        ".github/workflows/v4-a07-r28-diagnostic.yml",
+        "39e6a23a569c48cff5827a292a3d0d240c6b77b4",
+        6280
+      ],
+      [
+        "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/mount.mjs",
+        "652f22a7a1012d14742b734c1d7cb5db2fb10722",
+        1795
+      ],
+      [
+        "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/vault-journey.mjs",
+        "6fbc7e5d7bf91dd2d4e0330f080702dbe10e46aa",
+        8234
+      ],
+      [
+        "apps/web/src/components/CommandPalette.tsx",
+        "d8f0fa7dd7c08b92b5102b85a07e64785f8a5104",
+        20756
+      ],
+      [
+        "packages/workspace-vault/src/vault.test.ts",
+        "510d3c90fa918ff7a5ae7cd53e53758c1215f1b0",
+        7714
+      ],
+      [
+        "packages/workspace-vault/src/vaultStore.ts",
+        "caf12b6ee3cf0121934206e5aff077c5a074c6b1",
+        31839
+      ],
+      [
+        ".github/workflows/v4-a07-r29-web.yml",
+        "eac37c4054708a735fad951e340b6237f59bacf5",
+        28850
+      ],
+      [
+        ".github/workflows/v4-a07-r29-platform.yml",
+        "bfd9503ad509d4820df9e4c99b8ff05ab7cb154f",
+        9795
+      ],
+      [
+        ".github/workflows/v4-a07-r29-vault.yml",
+        "2aee8d00e0b5eb1aff46e77ebbed535b76bfce38",
+        5487
+      ],
+      [
+        ".github/workflows/v4-a07-r29-source.yml",
+        "812ce2b84e98415f780b7f90a2b59c2391d4ffcb",
+        34028
+      ],
+      [
+        "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json",
+        "1738db196810a2bcba080cfaa2dace8e915c48fe",
+        619
+      ],
+      [
+        "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/BROWSER.json",
+        "e9d72bb1d8c858de6b925c3ddd7fa9e82b1ca215",
+        73397
+      ],
+      [
+        "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/PENDING.json",
+        "b62a6ccaf73a38f85f7014b417c8d675cba0ff5c",
+        29348
+      ],
+      [
+        ".github/workflows/v4-a07-r29-recover.yml",
+        "a29ec76b10864b41c910d88cea60611bced30b17",
+        11409
+      ],
+      [
+        "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/RECEIPT_R29.json",
+        "0b7842281cf0798526c092123be5b0bb64dc9492",
+        478
+      ],
+      [
+        "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/recovery_test.py",
+        "d5bf2c24b11e502cab25d12e4e7f0b6168bc5e32",
+        3805
+      ],
+      [
+        "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/restore_selected.py",
+        "68fe45713ea88f6721399282d716dc3cccd5a1ab",
+        4604
+      ],
+      [
+        "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/vault-backup.mjs",
+        "57c354bada4b9e9b73d2a36015a64a1c8cdcef39",
+        6896
+      ],
+      [
+        "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/verify.py",
+        "c5876b213cfa81a8a80b8e7cf79bc9603e7afb45",
+        4802
+      ],
+      [
+        ".github/workflows/v4-a07-compiler.yml",
+        "58d828b8abaec16f5e6b9ad05fc610b0fddb92af",
+        30318
+      ],
+      [
+        ".github/workflows/v4-a07-b2-image.yml",
+        "5a00eedd9f4ab180dde65d1f0b3aa8dfc0a79c95",
+        5457
+      ],
+      [
+        "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/FOUR.json",
+        "607601a70e3336959bdf70269dc17a6dfe1ab964",
+        18047
+      ],
+      [
+        "docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/REVIEW.md",
+        "40c1438135a9bafcf76b041eac8dc949be0ad26c",
+        4173
+      ]
+    ]
+  }
+}
