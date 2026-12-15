@@ -1,7 +1,7 @@
 import { classroomMarkScale, createWorldMapper, type DiagramPrimitive, type DiagramIR, type Viewport } from '@physforge/sim-sdk';
 import type { CircuitParams, CircuitState } from './engine.js';
 import { dividerPotentialColor } from './dividerView.js';
-import {drawLampGlass} from './visualStyle.js';
+import {drawLampGlass,drawLampFilament} from './visualStyle.js';
 
 type Point={x:number;y:number};
 type Kind='wire'|'resistor'|'battery'|'capacitor'|'lamp'|'diode';
@@ -178,12 +178,16 @@ export function renderTopology(ctx:CanvasRenderingContext2D,s:CircuitState,q:Cir
       if(e.kind==='lamp'){
         for(const r of a.rings)drawLampGlass(ctx,screen(r.center),m.len(r.r),invalid?0:s.outputPower,paper);
       }
-      for(const st of a.strokes){
+      const edgeStrokes=e.kind==='lamp'?a.strokes.slice(0,2):a.strokes;
+      for(const st of edgeStrokes){
         let paint:string|CanvasGradient=color(st.net);
         if(st.net<0&&ca!==cb){const aa=screen(e.a),bb=screen(e.b),g=ctx.createLinearGradient(aa.x,aa.y,bb.x,bb.y);g.addColorStop(0,ca);g.addColorStop(1,cb);paint=g;}
         if(s.idealShort&&layers.has('short-circuit'))paint=paper?'#b91c1c':'#fb7185';
         ctx.shadowColor=st.net<0?ca:color(st.net);ctx.shadowBlur=paper?0:8;
         trace(st.points,paint,width,st.closed);ctx.shadowBlur=0;
+      }
+      if(e.kind==='lamp'){
+        for(const r of a.rings)drawLampFilament(ctx,screen(r.center),m.len(r.r),invalid?0:s.outputPower,paper);
       }
       if(e.kind!=='lamp')for(const r of a.rings){const z=screen(r.center);ctx.beginPath();ctx.arc(z.x,z.y,m.len(r.r),0,Math.PI*2);ctx.strokeStyle=ink;ctx.lineWidth=width;ctx.stroke();}
       if(e.label&&e.labelAt)label(e.labelAt,e.label);

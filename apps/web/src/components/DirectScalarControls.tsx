@@ -22,6 +22,7 @@ declare const __PF_NATIVE_FAMILY__: string;
 const inkOwners = typeof __PF_NATIVE_FAMILY__ === 'string'
   ? {has: (_id:string) => __PF_NATIVE_FAMILY__.length > 0}
   : new Set([
+  "astro-orbital-mechanics",
   "builder-circuit-mna",
   "builder-custom-ode-lab",
   "builder-mechanics-lab",
@@ -107,11 +108,14 @@ export function positionDirectScalarControls(root: HTMLDivElement | null, surfac
     }
     // Only the local control moves with the painted frame; React does not re-render at frame rate.
     const right=Math.min(viewport.width,surface.right??viewport.width);
-    const bw=114,pad=24;
+    const pad=24;
+    let bw=114;
     let bh=30;
     if(taken&&!compactLane){
       child.hidden=false;
-      bh=Math.max(bh,child.querySelector('button')?.offsetHeight??0);
+      const btn=child.querySelector('button');
+      bw=Math.max(bw,Math.min(168,Math.ceil(btn?.offsetWidth??0)));
+      bh=Math.max(bh,btn?.offsetHeight??0);
     }
     if(right<bw+10){child.hidden=true;continue;}
     const obstacles=surface.handles.map(h=>{
@@ -161,9 +165,9 @@ export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCo
   const declarations = source.getParamFields?.(params) ?? source.paramSchema;
   const fields = declarations.filter(field => field.kind !== 'select' || field.customTextMaxLength === undefined);
   return <div ref={rootRef} aria-label="模型局部参数" style={{position:'absolute',inset:0,zIndex:11,pointerEvents:'none'}}>
-    {groups.map(group => <div key={group.id} data-scalar-group={group.id} hidden style={{position:'absolute',width:114,pointerEvents:'none',zIndex:expanded===group.id&&group.id.startsWith('e08-')?2:undefined}}>
+    {groups.map(group => <div key={group.id} data-scalar-group={group.id} hidden style={{position:'absolute',width:'max-content',pointerEvents:'none',zIndex:expanded===group.id&&group.id.startsWith('e08-')?2:undefined}}>
       <button type="button" data-testid={'direct-scalar-'+group.id} aria-expanded={expanded===group.id} aria-controls={prefix+group.id}
-        style={{minHeight:30,maxWidth:114,pointerEvents:'auto',border:'1px solid var(--pf-border)',borderRadius:8,padding:'2px 7px',
+        style={{minHeight:30,maxWidth:168,whiteSpace:'nowrap',pointerEvents:'auto',border:'1px solid var(--pf-border)',borderRadius:8,padding:'2px 7px',
           background:'var(--pf-surface-elevated)',color:'var(--pf-text)',fontSize:12}}
         onClick={e=>{
           const surface=surfaceRef.current;

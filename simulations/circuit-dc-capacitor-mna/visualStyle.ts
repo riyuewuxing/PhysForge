@@ -14,37 +14,41 @@ export function drawLampGlass(ctx:CanvasRenderingContext2D,q:Point,rr:number,pow
   if(![q.x,q.y,rr].every(Number.isFinite)||rr<=0)return light;
   ctx.save();
   if(!paper&&light>0){
-    const halo=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,rr*2.65);
-    halo.addColorStop(0,'rgba(255,185,70,'+(.64*light)+')');
-    halo.addColorStop(.28,'rgba(255,201,114,'+(.46*light)+')');
-    halo.addColorStop(.58,'rgba(255,160,52,'+(.18*light)+')');
-    halo.addColorStop(1,'rgba(255,185,70,0)');
-    ctx.fillStyle=halo;ctx.beginPath();ctx.arc(q.x,q.y,rr*2.65,0,Math.PI*2);ctx.fill();
+    const halo=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,rr*3.05);
+    halo.addColorStop(0,'rgba(255,196,86,'+(.72*light)+')');
+    halo.addColorStop(.26,'rgba(255,180,72,'+(.48*light)+')');
+    halo.addColorStop(.55,'rgba(245,140,42,'+(.20*light)+')');
+    halo.addColorStop(1,'rgba(255,165,52,0)');
+    ctx.fillStyle=halo;ctx.beginPath();ctx.arc(q.x,q.y,rr*3.05,0,Math.PI*2);ctx.fill();
   }
-  const glass=ctx.createRadialGradient(q.x-rr*.30,q.y-rr*.36,0,q.x,q.y,rr);
-  glass.addColorStop(0,paper?'#ffffff':light>0?'rgba(255,235,190,'+(.24+.56*light)+')':'#657584');
-  glass.addColorStop(.42,paper?'#f8fafc':light>0?'rgba(201,135,51,'+(.15+.42*light)+')':'#36434f');
-  glass.addColorStop(.80,paper?'#edf2f7':light>0?'#49392c':'#202b35');
-  glass.addColorStop(1,paper?'#e2e8f0':light>0?'#292520':'#18212a');
-  ctx.fillStyle=glass;ctx.strokeStyle=light>0?(paper?'#92400e':'#ffcc80'):(paper?'#475569':'#8197ab');
-  ctx.lineWidth=Math.max(1.5,rr*.07);ctx.shadowColor='#ffb85e';ctx.shadowBlur=paper?0:14*light;
+  const glass=ctx.createRadialGradient(q.x-rr*.28,q.y-rr*.34,0,q.x,q.y,rr);
+  glass.addColorStop(0,paper?'#ffffff':light>0?'rgba(255,244,214,'+(.28+.58*light)+')':'#657584');
+  glass.addColorStop(.42,paper?'#f8fafc':light>0?'rgba(224,152,58,'+(.18+.44*light)+')':'#36434f');
+  glass.addColorStop(.82,paper?'#edf2f7':light>0?'rgba(92,62,36,.88)':'#202b35');
+  glass.addColorStop(1,paper?'#e2e8f0':light>0?'rgba(45,35,28,.94)':'#18212a');
+  ctx.fillStyle=glass;ctx.strokeStyle=light>0?(paper?'#92400e':'#ffd28c'):(paper?'#475569':'#8197ab');
+  ctx.lineWidth=Math.max(1.5,rr*.075);ctx.shadowColor='#ffb85e';ctx.shadowBlur=paper?0:16*light;
   ctx.beginPath();ctx.arc(q.x,q.y,rr,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-  // A curved reflection on the envelope, not a new conductor.
-  ctx.strokeStyle=paper?'rgba(100,116,139,.35)':'rgba(225,243,255,.62)';
-  ctx.lineWidth=Math.max(.7,rr*.045);ctx.lineCap='round';
-  ctx.beginPath();ctx.arc(q.x,q.y,rr*.82,3.75,4.95);ctx.stroke();
+  // Curved glass specular highlight + subtle rim bounce.
+  ctx.strokeStyle=paper?'rgba(100,116,139,.35)':'rgba(232,246,255,.72)';
+  ctx.lineWidth=Math.max(.8,rr*.05);ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(q.x,q.y,rr*.81,3.65,4.90);ctx.stroke();
+  if(!paper){
+    ctx.strokeStyle='rgba(255,220,170,'+(.16+.24*light)+')';
+    ctx.lineWidth=Math.max(.6,rr*.035);
+    ctx.beginPath();ctx.arc(q.x,q.y,rr*.82,.38,1.25);ctx.stroke();
+  }
   if(!paper&&light>0){
-    const core=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,rr*.88);
-    core.addColorStop(0,'rgba(255,230,166,'+(.46*light)+')');
-    core.addColorStop(.42,'rgba(255,190,83,'+(.25*light)+')');
+    const core=ctx.createRadialGradient(q.x,q.y-rr*.08,0,q.x,q.y,rr*.92);
+    core.addColorStop(0,'rgba(255,245,204,'+(.56*light)+')');
+    core.addColorStop(.44,'rgba(255,196,92,'+(.30*light)+')');
     core.addColorStop(1,'rgba(255,170,70,0)');
-    ctx.fillStyle=core;ctx.beginPath();ctx.arc(q.x,q.y,rr*.88,0,Math.PI*2);ctx.fill();
-    // Gentle short radiance ticks indicate emission without claiming a
-    // geometric light propagation model. They are absent at zero power.
-    ctx.strokeStyle='#ffd99d';ctx.globalAlpha=.18+.58*light;ctx.lineWidth=Math.max(.8,rr*.048);
-    for(const angle of [-2.28,-1.57,-.86,.86,1.57,2.28]){
+    ctx.fillStyle=core;ctx.beginPath();ctx.arc(q.x,q.y,rr*.92,0,Math.PI*2);ctx.fill();
+    // Soft outer radiance rays when powered.
+    ctx.strokeStyle='#ffe1a8';ctx.globalAlpha=.20+.58*light;ctx.lineWidth=Math.max(.85,rr*.048);
+    for(const angle of [-2.42,-1.96,-1.57,-1.18,-.72,.78,1.57,2.36]){
       const u=Math.cos(angle),v=Math.sin(angle);
-      ctx.beginPath();ctx.moveTo(q.x+u*rr*1.12,q.y+v*rr*1.12);ctx.lineTo(q.x+u*rr*(1.27+.18*light),q.y+v*rr*(1.27+.18*light));ctx.stroke();
+      ctx.beginPath();ctx.moveTo(q.x+u*rr*1.14,q.y+v*rr*1.14);ctx.lineTo(q.x+u*rr*(1.30+.22*light),q.y+v*rr*(1.30+.22*light));ctx.stroke();
     }
   }
   ctx.restore();return light;
@@ -92,5 +96,59 @@ export function drawLampCross(ctx:CanvasRenderingContext2D,q:Point,rr:number,pow
   ctx.shadowColor='#ffc76f';ctx.shadowBlur=paper?0:10*light;
   ctx.beginPath();for(const [a,b] of strokes){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);}ctx.stroke();
   if(!paper&&light>0){ctx.shadowBlur=0;ctx.globalAlpha=.15+.5*light;ctx.lineWidth=Math.max(.65,rr*.035);ctx.strokeStyle='#fff9e5';ctx.stroke();}
+  ctx.restore();
+}
+
+/** Coiled incandescent tungsten filament inside the existing two-terminal glass envelope. */
+export function drawLampFilament(ctx:CanvasRenderingContext2D,q:Point,rr:number,powerW:number,paper:boolean):void{
+  if(![q.x,q.y,rr].every(Number.isFinite)||rr<=0)return;
+  const light=lampDisplayLight(powerW);
+  const traceFilament=(coil:boolean)=>{
+    ctx.beginPath();
+    // Left and right support leads meet the coil inside the glass envelope.
+    ctx.moveTo(q.x-rr*.88,q.y);
+    ctx.lineTo(q.x-rr*.38,q.y+rr*.22);
+    ctx.lineTo(q.x-rr*.34,q.y-rr*.14);
+    if(coil){
+      const steps=18;
+      for(let i=0;i<=steps;i++){
+        const u=i/steps,x=q.x+rr*(-.34+.68*u);
+        const arch=-rr*.14-Math.sin(u*Math.PI)*rr*.26;
+        const ripple=Math.sin(u*Math.PI*6)*rr*.095;
+        ctx.lineTo(x,q.y+arch+ripple);
+      }
+    }else{
+      ctx.quadraticCurveTo(q.x,q.y-rr*.46,q.x+rr*.34,q.y-rr*.14);
+    }
+    ctx.lineTo(q.x+rr*.38,q.y+rr*.22);
+    ctx.lineTo(q.x+rr*.88,q.y);
+  };
+  ctx.save();
+  ctx.lineCap='round';ctx.lineJoin='round';
+  // Subtle glass bead collar near the base of the filament posts.
+  ctx.strokeStyle=paper?'rgba(100,116,139,.45)':'rgba(186,214,235,'+(light>0?.42:.28)+')';
+  ctx.lineWidth=Math.max(.8,rr*.05);
+  ctx.beginPath();
+  ctx.moveTo(q.x-rr*.26,q.y+rr*.36);
+  ctx.lineTo(q.x+rr*.26,q.y+rr*.36);
+  ctx.stroke();
+
+  if(!paper&&light>0){
+    // Outer warm filament bloom.
+    ctx.strokeStyle='rgba(255,180,68,'+(.42+.45*light)+')';
+    ctx.lineWidth=Math.max(2.6,rr*.19);
+    ctx.shadowColor='#ffb347';ctx.shadowBlur=18*light;
+    traceFilament(true);ctx.stroke();
+  }
+  ctx.shadowBlur=0;
+  ctx.lineWidth=Math.max(1.2,rr*.075);
+  ctx.strokeStyle=paper?(light>0?'#b45309':'#475569'):(light>0?'#ffdf96':'#94a3b8');
+  traceFilament(true);ctx.stroke();
+  if(!paper&&light>0){
+    ctx.globalAlpha=.35+.65*light;
+    ctx.lineWidth=Math.max(.7,rr*.042);
+    ctx.strokeStyle='#fffbeb';
+    traceFilament(true);ctx.stroke();
+  }
   ctx.restore();
 }

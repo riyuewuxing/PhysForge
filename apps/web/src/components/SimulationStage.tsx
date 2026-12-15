@@ -3162,7 +3162,21 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           if((measuredAtomicCaption?!['impact-param-b','probe-energy'].includes(h.id):measuredOrbitCaption?h.id!=='impact-parameter':h.id!=='initial-pos')||(h.showWhenIdle===false&&h.id!==hoveredHandleIdRef.current))continue;
           const point=worldToScreen(h.position.x,h.position.y,vp);
           const compactOrbit=measuredOrbitCaption&&vp.width<600;
-          const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),hostLabelObstacles,compactOrbit?8:1,compactOrbit?300:600);
+          let captionObstacles = hostLabelObstacles;
+          let rings = compactOrbit ? 8 : 1;
+          if (measuredAtomicCaption && h.id === 'impact-param-b') {
+            const cCenter = worldToScreen(-0.64, 0, vp);
+            const cLeft = worldToScreen(-2.01, 0, vp);
+            const rPx = Math.max(24, Math.abs(cCenter.x - cLeft.x));
+            // Reserve the scattering circle & incoming alpha beam so b=... never lands across the arrow/circle.
+            captionObstacles = [
+              ...hostLabelObstacles,
+              { x: cCenter.x, y: cCenter.y, width: rPx * 2 + 12, height: rPx * 2 + 12 },
+              { x: point.x + 36, y: point.y, width: 72, height: 28 },
+            ];
+            rings = 2;
+          }
+          const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),captionObstacles,rings,compactOrbit?300:600);
           if(layout){measuredCaptionLayouts.set(h.id,layout);hostLabelObstacles.push(layout.obstacle);}
         }
       }
@@ -3757,12 +3771,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const turntableLengthLabel=p.meta.id==='mech-conical-turntable'&&h.id==='length';
             const lengthCaption=turntableLengthLabel?turntableLengthCaption(sPos.x,sPos.y,vp.width,vp.height,textWidth,Number(pm.pendulumLength)*getPixelsPerMeter(vp),hm):null;
             const odeInitialLabel=p.meta.id==='builder-custom-ode-lab'&&h.id==='initial-pos';
+            const verticalStartLabel=p.meta.id==='mech-vertical-circular'&&h.id==='start-angle';
             const labelX = levelTube ? Math.max(6,sPos.x-textWidth-10*hm)
               : stillBlock ? Math.max(6,sPos.x-textWidth-22*hm)
               : odeInitialLabel?Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+10+textWidth<=vp.width-6?sPos.x+10:sPos.x-10-textWidth)):dampedAngleInk
               ? Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+angleClearance+textWidth<vp.width-6?sPos.x+angleClearance:sPos.x-angleClearance-textWidth))
               : lengthCaption?lengthCaption.x:axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,compactFusionHandle?sPos.x-textWidth-10:sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
+              verticalStartLabel ? sPos.x + 14*hm :
               labelOutsideLeft ? Math.max(6, sPos.x - (halfLifeControl||deviceFieldHandle?10*hm:10) - textWidth) : sPos.x + 10*hm;
             const labelY = levelTube ? Math.min(vp.height-6,sPos.y+36*hm)
               : compactFusionHandle&&fusionModel&&fusionPoints
@@ -3771,6 +3787,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               ? sPos.y - inductionForceReadout.bottomRise - Math.max(0, textMetrics.actualBoundingBoxDescent ?? inductionForceReadout.fontSize / 4)
               : axisHandleLabel
                 ? Math.max(14, Math.min(vp.height-6, sPos.y+22 <= vp.height-6 ? sPos.y+22 : sPos.y-14))
+                : verticalStartLabel ? Math.max(16*hm, sPos.y - 11*hm)
                 : sPos.y + ((atwoodMassText ?? inclineMassText)?.massBaseline ?? (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12*hm : 4*hm));
             if(dampedAngleInk)ctx.fillStyle=currentTheme==='projector'?'#075985':'#bae6fd';
             if (inclineMassText && currentTheme === 'projector') ctx.fillStyle='#9d174d';

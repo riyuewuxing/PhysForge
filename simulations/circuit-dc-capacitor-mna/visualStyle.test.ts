@@ -1,7 +1,7 @@
 import {describe,expect,it,vi} from 'vitest';
 import {createWorldMapper,resolvePluginParams} from '@physforge/sim-sdk';
 import {circuitDcCapacitorMnaPlugin,resolveCircuitSliceCamera,resolveCircuitWorkbenchCamera} from './plugin.js';
-import {lampDisplayLight,lampCrossStrokes,drawLampCross} from './visualStyle.js';
+import {lampDisplayLight,lampCrossStrokes,drawLampCross,drawLampFilament} from './visualStyle.js';
 import type {CircuitParams} from './engine.js';
 import {dividerDefaultCamera} from './dividerView.js';
 import {topologyCamera} from './topologyView.js';
@@ -87,5 +87,15 @@ describe('H73 B2 recognisable lamp mark',()=>{
     expect(dark.moveTo.mock.calls).toEqual(lit.moveTo.mock.calls);expect(dark.lineTo.mock.calls).toEqual(lit.lineTo.mock.calls);
     expect(dark.stroke).toHaveBeenCalledTimes(1);expect(dark.shadowBlur).toBe(0);expect(dark.strokeStyle).toBe('#cbd5e1');
     expect(lit.stroke).toHaveBeenCalledTimes(2);expect(paper.stroke).toHaveBeenCalledTimes(1);expect(paper.shadowBlur).toBe(0);
+  });
+  it('draws coiled filament glow only when powered and renders clean unpowered filament at zero power',()=>{
+    const make=()=>({save:vi.fn(),restore:vi.fn(),beginPath:vi.fn(),moveTo:vi.fn(),lineTo:vi.fn(),quadraticCurveTo:vi.fn(),stroke:vi.fn(),shadowBlur:0,shadowColor:'',strokeStyle:'',lineWidth:0,lineCap:'',lineJoin:'',globalAlpha:1});
+    const dark=make(),lit=make(),paper=make();const q={x:100,y:200};
+    drawLampFilament(dark as unknown as CanvasRenderingContext2D,q,30,0,false);
+    drawLampFilament(lit as unknown as CanvasRenderingContext2D,q,30,2,false);
+    drawLampFilament(paper as unknown as CanvasRenderingContext2D,q,30,2,true);
+    expect(dark.shadowBlur).toBe(0);expect(dark.stroke).toHaveBeenCalledTimes(2);
+    expect(lit.stroke).toHaveBeenCalledTimes(4);expect(lit.lineTo.mock.calls.length).toBeGreaterThan(20);
+    expect(paper.shadowBlur).toBe(0);expect(paper.stroke).toHaveBeenCalledTimes(2);
   });
 });

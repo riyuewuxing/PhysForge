@@ -510,12 +510,24 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     scene.add(staticGroup, trailGroup);
     const magneticTrail=isMag3d?new DynamicTubeTrail(301,.012,6):null;
     const magneticTrailHalo=isMag3d?new DynamicTubeTrail(301,.029,6):null;
+    const applyTrailNearCameraFade = (mat: THREE.MeshBasicMaterial, minDistance = 0.85) => {
+      mat.customProgramCacheKey = () => `pf-trail-near-fade-${minDistance}`;
+      mat.onBeforeCompile = (shader) => {
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', '#include <common>\nvarying vec3 vPfTrailWorldPos;')
+          .replace('#include <project_vertex>', '#include <project_vertex>\nvPfTrailWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', '#include <common>\nvarying vec3 vPfTrailWorldPos;')
+          .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\nif (distance(cameraPosition, vPfTrailWorldPos) < ${minDistance.toFixed(2)}) discard;`);
+      };
+      return mat;
+    };
     if(magneticTrailHalo){
-      const mesh=new THREE.Mesh(magneticTrailHalo.geometry,new THREE.MeshBasicMaterial({color:0xff9b38,toneMapped:false,transparent:true,opacity:.20,depthWrite:false,blending:THREE.AdditiveBlending}));
+      const mesh=new THREE.Mesh(magneticTrailHalo.geometry,applyTrailNearCameraFade(new THREE.MeshBasicMaterial({color:0xff9b38,toneMapped:false,transparent:true,opacity:.20,depthWrite:false,blending:THREE.AdditiveBlending})));
       mesh.name='magnetic-particle-trail-halo';mesh.frustumCulled=false;trailGroup.add(mesh);
     }
     if(magneticTrail){
-      const mesh=new THREE.Mesh(magneticTrail.geometry,new THREE.MeshBasicMaterial({ color: 0xffcb75, toneMapped: false }));
+      const mesh=new THREE.Mesh(magneticTrail.geometry,applyTrailNearCameraFade(new THREE.MeshBasicMaterial({ color: 0xffcb75, toneMapped: false })));
       mesh.name='magnetic-particle-trail';mesh.frustumCulled=false;trailGroup.add(mesh);
     }
     const fusionTrail=isTokamak3d?new DynamicTubeTrail(FUSION_TRAIL_CAP,.009,6):null;

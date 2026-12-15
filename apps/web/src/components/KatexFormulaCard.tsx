@@ -45,7 +45,7 @@ const StageReadoutLine = React.memo(({ id, latex, compactReflow = false }: { id:
   return <div ref={row} data-readout-id={id} className="pf-katex-row overflow-x-auto text-xs text-emerald-300"
     dangerouslySetInnerHTML={{ __html: html[0] ?? '' }} />;
 });
-export const StageFormulaReadouts: React.FC<{ items: readonly FormulaDisplayItem[]; compactReflowIds?: readonly string[] }> = ({ items, compactReflowIds }) => {
+export const StageFormulaReadouts: React.FC<{ items: readonly FormulaDisplayItem[]; compactReflowIds?: readonly string[]; valuesMaxHeightClass?: string }> = ({ items, compactReflowIds, valuesMaxHeightClass = 'max-h-[24vh]' }) => {
   const [expanded, setExpanded] = React.useState(true);
   const results = items.filter(item => Boolean(item.substitutedLatex));
   if (!results.length) return null;
@@ -54,7 +54,7 @@ export const StageFormulaReadouts: React.FC<{ items: readonly FormulaDisplayItem
       data-testid="btn-stage-readouts" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>
       <span>实时数值</span><span aria-hidden="true">{expanded ? '−' : '+'}</span>
     </button>
-    {expanded && <div className="max-h-[24vh] space-y-1 overflow-y-auto text-center" data-testid="stage-formula-values">
+    {expanded && <div className={`${valuesMaxHeightClass} space-y-1 overflow-y-auto text-center`} data-testid="stage-formula-values">
       {results.map(item => <StageReadoutLine key={item.id} id={item.id} latex={item.substitutedLatex!} compactReflow={Boolean(compactReflowIds?.includes(item.id))} />)}
     </div>}
   </section>;

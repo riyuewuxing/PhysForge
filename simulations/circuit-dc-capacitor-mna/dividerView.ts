@@ -1,6 +1,6 @@
 import { classroomMarkScale, createWorldMapper, type DiagramPrimitive, type DiagramIR, type Viewport } from '@physforge/sim-sdk';
 import { DIVIDER_RESISTANCE, dividerLowerResistance, sampleDividerLampIvCurve, type CircuitParams, type CircuitState } from './engine.js';
-import {drawLampGlass,drawLampCross,drawCircuitMeterFace,drawWiperContact} from './visualStyle.js';
+import {drawLampGlass,drawLampFilament,drawCircuitMeterFace,drawWiperContact} from './visualStyle.js';
 
 type Point = { x: number; y: number };
 const pt=(x:number,y:number):Point=>({x,y});
@@ -174,7 +174,7 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   // zigzag. The connected leads already terminate on the original ring.
   const q=s(g.lamp),rr=len(L_R);
   drawLampGlass(ctx,q,rr,state.outputPower,paper);
-  drawLampCross(ctx,q,rr,state.outputPower,paper);
+  drawLampFilament(ctx,q,rr,state.outputPower,paper);
   // Junctions mark only actual connections, not nearby labels.
   drawWiperContact(ctx,s(g.wiper),Math.max(3,len(.050)),tap,paper);
   for(const p of [g.sliderBottom])node(p,low);
