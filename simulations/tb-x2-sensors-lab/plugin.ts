@@ -7,6 +7,11 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawInstrumentPanel,
+  labFont,
+  labFontScale,
+} from '../textbookVisualKit.js';
+import {
   sensorsLabEngine,
   type SensorsLabParams,
   type SensorsLabState,
@@ -174,109 +179,345 @@ export const sensorsLabPlugin: SimulationPluginV2<SensorsLabParams, SensorsLabSt
 
   renderCanvas(ctx, state, params, viewport, activeLayers) {
     const isPaper = viewport.theme === 'projector';
+    const fs = labFontScale(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.74)';
-    const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
     const meta = stimulusMeta(params.mode);
+    const stimRatio = clamp(state.effectiveStimulus / 100, 0, 1);
 
-    // 1. 左侧：三段式传感器信息流（外界物理量 → 敏感元件/分压电路 → 执行器）
+    // 1. 左侧：精密仪器级「非电学量 → 传感转换电路 → 实物执行器」三段控制链路台
     if (activeLayers.has('signal-chain')) {
-      const boxTL = worldToScreen(-2.6, 1.52, viewport);
-      const boxBR = worldToScreen(-0.1, -1.1, viewport);
+      const boxTL = worldToScreen(-2.64, 1.56, viewport);
+      const boxBR = worldToScreen(-0.08, -1.16, viewport);
+      const panel = drawInstrumentPanel(
+        ctx,
+        boxTL.x,
+        boxTL.y,
+        boxBR.x - boxTL.x,
+        boxBR.y - boxTL.y,
+        `自动控制链路：${meta.name} → ${meta.actuator}`,
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.8;
+      const cardL = boxTL.x + 12;
+      const cardW = boxBR.x - boxTL.x - 24;
+      const innerH = Math.max(120, boxBR.y - panel.innerT - 12);
+      const cardH = Math.max(46, (innerH - 28) / 3);
+      const gap = 14;
+
+      const stageYs = [
+        panel.innerT + 2,
+        panel.innerT + 2 + cardH + gap,
+        panel.innerT + 2 + (cardH + gap) * 2,
+      ] as const;
+
+      // 段间信号流箭头
+      for (const [yTop, yBot, isHot] of [
+        [stageYs[0] + cardH, stageYs[1], false],
+        [stageYs[1] + cardH, stageYs[2], Boolean(state.actuatorOn)],
+      ] as const) {
+        const mx = cardL + cardW * 0.5;
+        ctx.strokeStyle = isHot ? accentGreen : accentBlue;
+        ctx.fillStyle = isHot ? accentGreen : accentBlue;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(mx, yTop + 1);
+        ctx.lineTo(mx, yBot - 4);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(mx, yBot - 1);
+        ctx.lineTo(mx - 5, yBot - 8);
+        ctx.lineTo(mx + 5, yBot - 8);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // --- 阶段 ①：外界非电学量实物激励 ---
+      const y1 = stageYs[0];
+      ctx.fillStyle = isPaper ? '#ffffff' : 'rgba(30,41,59,0.78)';
+      ctx.strokeStyle = accentAmber;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.roundRect(boxTL.x, boxTL.y, boxBR.x - boxTL.x, boxBR.y - boxTL.y, 12);
+      ctx.roundRect(cardL, y1, cardW, cardH, 8);
       ctx.fill();
       ctx.stroke();
 
-      const steps = [
-        {
-          y: 0.95,
-          title: `① 非电学量输入：${meta.name}`,
-          val: `${state.effectiveStimulus.toFixed(0)} ${meta.unit}`,
-          col: '#fbbf24',
-        },
-        {
-          y: 0.15,
-          title: params.mode === 'hall' ? '② 霍尔元件磁电转换' : `② 敏感电阻分压 (R_sen=${state.sensorKOhm.toFixed(1)} kΩ)`,
-          val: `输出 U_out = ${state.outputVoltageV.toFixed(2)} V (阈值 ${params.thresholdV.toFixed(2)} V)`,
-          col: '#38bdf8',
-        },
-        {
-          y: -0.65,
-          title: `③ 执行器状态：${meta.actuator}`,
-          val: state.actuatorOn ? '● 已触发导通（工作 ON）' : '○ 未达阈值（待机 OFF）',
-          col: state.actuatorOn ? '#22c55e' : '#94a3b8',
-        },
-      ];
-
-      for (const st of steps) {
-        const tl = worldToScreen(-2.42, st.y + 0.3, viewport);
-        const br = worldToScreen(-0.28, st.y - 0.28, viewport);
-        ctx.fillStyle = isPaper ? '#ffffff' : 'rgba(30,41,59,0.75)';
-        ctx.strokeStyle = st.col;
-        ctx.lineWidth = 2;
+      const iconX = cardL + 28;
+      const iconY1 = y1 + cardH * 0.5;
+      if (params.mode === 'photoresistor') {
+        // 光源太阳图标（亮度随 stimRatio 缩放）
+        const glowR = 12 + stimRatio * 14;
+        const g = ctx.createRadialGradient(iconX, iconY1, 2, iconX, iconY1, glowR);
+        g.addColorStop(0, `rgba(250,204,21,${0.25 + stimRatio * 0.7})`);
+        g.addColorStop(1, 'rgba(250,204,21,0)');
+        ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.roundRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y, 8);
+        ctx.arc(iconX, iconY1, glowR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = stimRatio > 0.3 ? '#facc15' : '#64748b';
+        ctx.beginPath();
+        ctx.arc(iconX, iconY1, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = accentAmber;
+        ctx.lineWidth = 1.5;
+        for (let k = 0; k < 8; k++) {
+          const a = (k * Math.PI) / 4;
+          ctx.beginPath();
+          ctx.moveTo(iconX + Math.cos(a) * 10, iconY1 + Math.sin(a) * 10);
+          ctx.lineTo(iconX + Math.cos(a) * (12 + stimRatio * 4), iconY1 + Math.sin(a) * (12 + stimRatio * 4));
+          ctx.stroke();
+        }
+      } else if (params.mode === 'thermistor') {
+        // 玻璃温度计（液柱高度随温度上升）
+        ctx.strokeStyle = isPaper ? '#475569' : '#cbd5e1';
+        ctx.fillStyle = isPaper ? '#f1f5f9' : '#0f172a';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(iconX - 4, iconY1 - 15, 8, 22, 4);
         ctx.fill();
         ctx.stroke();
-
-        ctx.fillStyle = ink;
-        ctx.font = '700 11px system-ui, sans-serif';
+        const colH = 4 + stimRatio * 15;
+        ctx.fillStyle = stimRatio > 0.6 ? '#ef4444' : '#f59e0b';
+        ctx.fillRect(iconX - 2, iconY1 + 7 - colH, 4, colH);
+        ctx.beginPath();
+        ctx.arc(iconX, iconY1 + 10, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // 条形红蓝 N/S 磁铁
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(iconX - 16, iconY1 - 7, 16, 14);
+        ctx.fillStyle = '#3b82f6';
+        ctx.fillRect(iconX, iconY1 - 7, 16, 14);
+        ctx.strokeStyle = isPaper ? '#1e293b' : '#e2e8f0';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(iconX - 16, iconY1 - 7, 32, 14);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = labFont(9.5, viewport, 700, true);
         ctx.textAlign = 'center';
-        ctx.fillText(st.title, (tl.x + br.x) / 2, tl.y + 15);
-        ctx.fillStyle = st.col;
-        ctx.font = '700 12px ui-monospace, monospace';
-        ctx.fillText(st.val, (tl.x + br.x) / 2, br.y - 12);
+        ctx.textBaseline = 'middle';
+        ctx.fillText('N', iconX - 8, iconY1);
+        ctx.fillText('S', iconX + 8, iconY1);
       }
+
+      const tx = cardL + 56;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = ink;
+      ctx.font = labFont(11, viewport, 700, false);
+      ctx.fillText(`① 输入非电学量：${meta.name}`, tx, y1 + 8);
+      ctx.fillStyle = accentAmber;
+      ctx.font = labFont(12.5, viewport, 700, true);
+      ctx.fillText(`${state.effectiveStimulus.toFixed(0)} ${meta.unit}`, tx, y1 + 8 + Math.round(17 * fs));
+
+      // --- 阶段 ②：敏感元件与分压/霍尔电学转换 ---
+      const y2 = stageYs[1];
+      ctx.fillStyle = isPaper ? '#ffffff' : 'rgba(30,41,59,0.78)';
+      ctx.strokeStyle = accentBlue;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(cardL, y2, cardW, cardH, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      const iconY2 = y2 + cardH * 0.5;
+      if (params.mode === 'hall') {
+        // 霍尔半导体薄片符号
+        ctx.fillStyle = isPaper ? '#bae6fd' : 'rgba(56,189,248,0.28)';
+        ctx.strokeStyle = accentBlue;
+        ctx.lineWidth = 1.8;
+        ctx.fillRect(iconX - 14, iconY2 - 10, 28, 20);
+        ctx.strokeRect(iconX - 14, iconY2 - 10, 28, 20);
+        ctx.fillStyle = accentBlue;
+        ctx.font = labFont(9.5, viewport, 700, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Hall', iconX, iconY2);
+      } else {
+        // 敏感电阻（光敏圆窗蛇形 / 热敏符号）
+        ctx.fillStyle = isPaper ? '#e0f2fe' : 'rgba(56,189,248,0.18)';
+        ctx.strokeStyle = accentBlue;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(iconX, iconY2, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = accentAmber;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(iconX - 8, iconY2 - 4);
+        ctx.lineTo(iconX + 8, iconY2 - 4);
+        ctx.lineTo(iconX - 8, iconY2);
+        ctx.lineTo(iconX + 8, iconY2);
+        ctx.lineTo(iconX - 8, iconY2 + 4);
+        ctx.lineTo(iconX + 8, iconY2 + 4);
+        ctx.stroke();
+      }
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = ink;
+      ctx.font = labFont(11, viewport, 700, false);
+      ctx.fillText(
+        params.mode === 'hall'
+          ? `② 霍尔转换 (U_H = ${state.hallVoltageMv.toFixed(1)} mV)`
+          : `② 分压转换 (R_sen = ${state.sensorKOhm.toFixed(1)} kΩ)`,
+        tx,
+        y2 + 8
+      );
+      ctx.fillStyle = accentBlue;
+      ctx.font = labFont(11.5, viewport, 700, true);
+      ctx.fillText(
+        `U_out = ${state.outputVoltageV.toFixed(2)} V / 阈值 ${params.thresholdV.toFixed(2)} V`,
+        tx,
+        y2 + 8 + Math.round(17 * fs)
+      );
+
+      // --- 阶段 ③：实物执行器（路灯 / 火警警铃 / 磁控锁） ---
+      const y3 = stageYs[2];
+      const onCol = state.actuatorOn ? accentGreen : muted;
+      ctx.fillStyle = state.actuatorOn
+        ? isPaper
+          ? 'rgba(220,252,231,0.75)'
+          : 'rgba(20,83,45,0.45)'
+        : isPaper
+          ? '#ffffff'
+          : 'rgba(30,41,59,0.78)';
+      ctx.strokeStyle = onCol;
+      ctx.lineWidth = state.actuatorOn ? 2.2 : 1.5;
+      ctx.beginPath();
+      ctx.roundRect(cardL, y3, cardW, cardH, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      const iconY3 = y3 + cardH * 0.5;
+      if (params.mode === 'photoresistor') {
+        // 路灯灯头
+        if (state.actuatorOn) {
+          const lg = ctx.createRadialGradient(iconX, iconY3, 2, iconX, iconY3, 18);
+          lg.addColorStop(0, 'rgba(253,224,71,0.95)');
+          lg.addColorStop(1, 'rgba(250,204,21,0)');
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.arc(iconX, iconY3, 18, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = state.actuatorOn ? '#fde047' : isPaper ? '#cbd5e1' : '#475569';
+        ctx.strokeStyle = state.actuatorOn ? '#f59e0b' : muted;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(iconX, iconY3, 9.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else if (params.mode === 'thermistor') {
+        // 警报灯
+        if (state.actuatorOn) {
+          const pulse = 13 + 5 * Math.abs(Math.sin(state.t * 6));
+          ctx.strokeStyle = 'rgba(239,68,68,0.65)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(iconX, iconY3, pulse, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = state.actuatorOn ? '#ef4444' : isPaper ? '#cbd5e1' : '#475569';
+        ctx.beginPath();
+        ctx.arc(iconX, iconY3, 9.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // 电磁电子门禁锁
+        ctx.strokeStyle = onCol;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(iconX, iconY3 - 5, 6.5, Math.PI, state.actuatorOn ? Math.PI * 1.75 : Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = state.actuatorOn ? accentGreen : isPaper ? '#94a3b8' : '#475569';
+        ctx.beginPath();
+        ctx.roundRect(iconX - 10, iconY3 - 3, 20, 14, 3);
+        ctx.fill();
+      }
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = ink;
+      ctx.font = labFont(11, viewport, 700, false);
+      ctx.fillText(`③ 执行器：${meta.actuator}`, tx, y3 + 8);
+      ctx.fillStyle = state.actuatorOn ? (params.mode === 'thermistor' ? accentRose : accentGreen) : muted;
+      ctx.font = labFont(11.5, viewport, 700, true);
+      ctx.fillText(
+        state.actuatorOn ? '● 已触发导通 (ON)' : '○ 低于阈值待机 (OFF)',
+        tx,
+        y3 + 8 + Math.round(17 * fs)
+      );
       ctx.restore();
     }
 
-    // 2. 右侧：U_out(刺激量) 响应曲线与阈值水平线
+    // 2. 右侧：传感器转换特性分析仪 U_out(刺激量) 与触发阈值区
     if (activeLayers.has('transfer-plot')) {
-      const pTL = worldToScreen(0.15, 1.52, viewport);
-      const pBR = worldToScreen(2.6, -1.1, viewport);
+      const pTL = worldToScreen(0.08, 1.56, viewport);
+      const pBR = worldToScreen(2.64, -1.16, viewport);
+      const panel = drawInstrumentPanel(
+        ctx,
+        pTL.x,
+        pTL.y,
+        pBR.x - pTL.x,
+        pBR.y - pTL.y,
+        `转移特性曲线 U_out(${meta.name})`,
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 12);
-      ctx.fill();
-      ctx.stroke();
+      const ox = panel.innerL + 8;
+      const oy = panel.innerB - 14;
+      const pw = Math.max(80, panel.innerR - ox - 6);
+      const ph = Math.max(70, oy - panel.innerT - 10);
 
-      const ox = pTL.x + 36;
-      const oy = pBR.y - 30;
-      const pw = pBR.x - pTL.x - 52;
-      const ph = pBR.y - pTL.y - 60;
+      // 仪器网格
+      ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.16)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 4; i++) {
+        const gx = ox + (pw * i) / 4;
+        const gy = oy - (ph * i) / 4;
+        ctx.beginPath();
+        ctx.moveTo(gx, oy - ph);
+        ctx.lineTo(gx, oy);
+        ctx.moveTo(ox, gy);
+        ctx.lineTo(ox + pw, gy);
+        ctx.stroke();
+      }
 
+      // 阈值导通触发区阴影 (U_out >= U_th)
+      const thY = oy - (clamp(params.thresholdV, 0, params.supplyV) / params.supplyV) * ph;
+      ctx.fillStyle = isPaper ? 'rgba(34,197,94,0.13)' : 'rgba(74,222,128,0.13)';
+      ctx.fillRect(ox, oy - ph, pw, thY - (oy - ph));
+
+      // 坐标轴
       ctx.strokeStyle = muted;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(ox, oy - ph);
       ctx.lineTo(ox, oy);
       ctx.lineTo(ox + pw, oy);
       ctx.stroke();
 
-      // 阈值触发阴影区 (U >= U_th)
-      const thY = oy - (clamp(params.thresholdV, 0, params.supplyV) / params.supplyV) * ph;
-      ctx.fillStyle = isPaper ? 'rgba(34,197,94,0.12)' : 'rgba(74,222,128,0.12)';
-      ctx.fillRect(ox, oy - ph, pw, thY - (oy - ph));
-      ctx.strokeStyle = '#fb7185';
-      ctx.setLineDash([5, 4]);
+      // 红色触发阈值虚线
+      ctx.strokeStyle = accentRose;
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(ox, thY);
       ctx.lineTo(ox + pw, thY);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // 输出电压曲线
-      ctx.strokeStyle = '#4ade80';
-      ctx.lineWidth = 2.6;
+      // 输出电压转移曲线
+      ctx.strokeStyle = accentGreen;
+      ctx.lineWidth = 2.8;
       ctx.beginPath();
       for (let i = 0; i <= 80; i++) {
         const xVal = (100 * i) / 80;
@@ -288,22 +529,66 @@ export const sensorsLabPlugin: SimulationPluginV2<SensorsLabParams, SensorsLabSt
       }
       ctx.stroke();
 
-      // 当前工作点
-      const cx = ox + (state.effectiveStimulus / 100) * pw;
+      // 当前工作点投影虚线与发光圆点
+      const cx = ox + stimRatio * pw;
       const cy = oy - (state.outputVoltageV / params.supplyV) * ph;
-      ctx.fillStyle = state.actuatorOn ? '#22c55e' : '#fbbf24';
+      ctx.strokeStyle = accentAmber;
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(cx, oy);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(ox, cy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = state.actuatorOn ? accentGreen : accentAmber;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(cx, cy, 6, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
 
-      ctx.fillStyle = ink;
-      ctx.font = '700 11px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(`转换特性曲线 U_out(${meta.name}) 与触发阈值线`, pTL.x + 12, pTL.y + 18);
-      ctx.fillStyle = '#fb7185';
-      ctx.font = '600 10px ui-monospace, monospace';
-      ctx.fillText(`阈值 U_th=${params.thresholdV.toFixed(2)}V`, ox + 6, thY - 6);
+      // 轴刻度与标签
+      ctx.fillStyle = accentRose;
+      ctx.font = labFont(10.5, viewport, 700, true);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`触发区 U_th=${params.thresholdV.toFixed(2)}V`, ox + pw - 4, thY - 4);
+
+      ctx.fillStyle = muted;
+      ctx.font = labFont(10, viewport, 600, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (const t of [0, 25, 50, 75, 100]) {
+        ctx.fillText(`${t}`, ox + (t / 100) * pw, oy + 4);
+      }
+      ctx.textAlign = 'right';
+      ctx.fillText(`${meta.name} (${meta.unit || '格'})`, ox + pw, oy + 17);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${params.supplyV}V`, ox - 5, oy - ph);
+      ctx.fillText('0V', ox - 5, oy);
       ctx.restore();
     }
+
+    // 3. 底部非电学量拖动滑槽（与 drag-stimulus 手柄 y=-1.42 对齐）
+    const trL = worldToScreen(-2.3, -1.42, viewport);
+    const trR = worldToScreen(-0.3, -1.42, viewport);
+    ctx.save();
+    ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.38)';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(trL.x, trL.y);
+    ctx.lineTo(trR.x, trR.y);
+    ctx.stroke();
+    ctx.fillStyle = muted;
+    ctx.font = labFont(10.5, viewport, 600, false);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`← 拖动调节${meta.name} →`, trR.x + 12, trR.y);
+    ctx.restore();
   },
 };
