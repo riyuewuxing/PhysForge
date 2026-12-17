@@ -1,0 +1,142 @@
+{
+  "id": "pack-gk-em-particle-magnetic-boundary",
+  "title": "带电粒子有界磁场动态圆（缩放圆/旋转圆/磁聚焦）",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第一章 安培力与洛伦兹力",
+    "section": "专题：有界磁场动态圆临界（放缩圆、旋转圆与磁聚焦）",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "掌握“缩放圆”（入射方向固定、速率变化）与有界条形磁场相切临界条件 R(1 + sinθ) = d 的几何推导",
+      "理解“旋转圆”（入射速率固定、方向变化）圆心共圆与动态圆包络最大弦长 2R 的几何本质",
+      "掌握圆形有界磁场中 R = R_B 时“磁聚焦/磁发散”构成等边菱形使平行出射（或平行汇聚）的不变性原理"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-gk-pmb-scaling-tangent",
+      "title": "条形有界磁场缩放圆相切临界突变 POE 探究",
+      "modelId": "gk-em-particle-magnetic-boundary",
+      "presetId": "scaling-critical-tangent",
+      "predictPrompt": "比荷 q/m = 1.0×10⁶ C/kg 的带电粒子以与水平 +x 轴成 θ = 30° 角射入宽度 d = 1.5 m、磁感应强度 B = 1.0 T 的条形匀强磁场（方向垂直纸面向里）。当入射速率恰好为 v = 1.0×10⁶ m/s（R = 1.0 m）与增大至 v = 1.8×10⁶ m/s（R = 1.8 m）时，粒子分别从左边界还是右边界射出？运动时间会如何变化？",
+      "observeSteps": [
+        "开启 POE 遮罩，让学生利用几何关系 R + R sinθ = d 验证 R = 1.0 m 恰好满足右边界相切临界",
+        "运行“缩放圆相切临界”预设，记录偏转圆心角 α = 240°、磁场内运动时间 t ≈ 4.19 μs 及出射边界",
+        "切换至“缩放圆穿出右边界（v = 1.8×10⁶ m/s）”预设，观察偏转角 α 骤降至 49.47°、时间 t 缩短为 0.86 μs 的突变特征"
+      ],
+      "dataTableHeaders": ["预设工况", "轨道半径 R (m)", "是否穿出右界", "偏转圆心角 α (°)", "磁场内时间 t (μs)", "出射速度角 (°)"],
+      "explainPrompt": "为什么同样处于同一匀强磁场（回旋周期 T = 2π μs 相同），速率增大不到两倍，粒子在磁场中的运动时间却骤降了近五倍？",
+      "conclusionSummary": "粒子在磁场中的运动时间 t = (α/360°)·T 只取决于偏转圆心角 α 而非弧长；一旦半径超过临界值 R_c = d/(1+sinθ) = 1.0 m，轨迹由优弧返回左边界（α = π + 2θ = 240°）突变为劣弧穿出右边界（α ≈ 49.47°），导致滞留时间急剧缩短。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-gk-pmb-mother",
+      "tier": "母题",
+      "stem": "比荷 q/m = 1.0×10⁶ C/kg 的粒子以速率 v = 1.0×10⁶ m/s、与水平 +x 轴成 θ = 30° 角射入宽度 d = 1.5 m 的匀强磁场（B = 1.0 T，向里，顺时针偏转）。判断粒子是否穿出右边界，并求其轨道半径 R、偏转圆心角 α 及磁场内运动时间 t。",
+      "options": [
+        "R = 1.0 m，刚好相切不穿出，α = 240°，t ≈ 4.189 μs",
+        "R = 1.0 m，穿出右边界，α = 120°，t ≈ 2.094 μs",
+        "R = 1.0 m，刚好相切不穿出，α = 120°，t ≈ 2.094 μs",
+        "R = 1.5 m，刚好相切不穿出，α = 240°，t ≈ 4.189 μs"
+      ],
+      "answer": "A",
+      "analysis": "轨道半径 R = v/[(q/m)B] = 1.0 m，回旋周期 T = 2π/[(q/m)B] = 2π ≈ 6.2832 μs。检验临界条件 R(1 + sin30°) = 1.0×1.5 = 1.5 m = d，恰与右边界相切而从左边界优弧返回；偏转圆心角 α = 180° + 2θ = 240°，故磁场内时间 t = (240/360)×2π ≈ 4.1888 μs，出射角为 150°。",
+      "modelId": "gk-em-particle-magnetic-boundary",
+      "presetId": "scaling-critical-tangent",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "orbitRadiusM": 1.0,
+          "periodUs": 6.283185,
+          "deflectionDeg": 240.0,
+          "flightTimeUs": 4.18879,
+          "crossedRight": 0,
+          "exitVelAngleDeg": 150.0
+        }
+      }
+    },
+    {
+      "id": "q-gk-pmb-basic",
+      "tier": "基础",
+      "stem": "保持上题磁场与入射偏角 θ = 30° 不变，将入射速率提高到 v = 1.8×10⁶ m/s 使其穿出右边界。求此时轨道半径 R、偏转圆心角 α、出射速度方向角及磁场内运动时间 t。",
+      "options": [
+        "R = 1.8 m, α ≈ 49.47°, 出射角 ≈ −19.47°, t ≈ 0.863 μs",
+        "R = 1.8 m, α ≈ 70.53°, 出射角 ≈ −40.53°, t ≈ 1.231 μs",
+        "R = 1.8 m, α = 60.00°, 出射角 = −30.00°, t ≈ 1.047 μs",
+        "R = 1.5 m, α ≈ 49.47°, 出射角 ≈ −19.47°, t ≈ 0.863 μs"
+      ],
+      "answer": "A",
+      "analysis": "R = 1.8 m > 1.0 m，粒子穿出右边界。圆心水平偏移 R sin30° = 0.9 m，距右边界 dx = d − R sinθ = 1.5 − 0.9 = 0.6 m；出射极角 cosφ_出 = 0.6/1.8 = 1/3 ⇒ φ_出 ≈ 70.5288°，偏转角 α = (90° + 30°) − 70.5288° ≈ 49.4712°，出射角 30° − α ≈ −19.4712°，运动时间 t = (49.4712/360)×2π ≈ 0.8634 μs。",
+      "modelId": "gk-em-particle-magnetic-boundary",
+      "presetId": "scaling-pierce-right",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "orbitRadiusM": 1.8,
+          "deflectionDeg": 49.471221,
+          "flightTimeUs": 0.863436,
+          "crossedRight": 1,
+          "exitVelAngleDeg": -19.471221
+        }
+      }
+    },
+    {
+      "id": "q-gk-pmb-advanced",
+      "tier": "进阶",
+      "stem": "圆形匀强磁场（B = 1.0 T，半径 R_B = 1.1 m），比荷 q/m = 1.0×10⁶ C/kg 的粒子从圆场最底端以速率 v = 1.1×10⁶ m/s、与竖直向上 +y 轴成 θ = 25° 角斜向右上方射入（顺时针偏转，满足磁聚焦条件 R = R_B）。求轨道半径 R、偏转圆心角 α、离开圆形磁场时的速度方向角以及运动时间 t。",
+      "options": [
+        "R = 1.1 m, α = 65.0°, 出射速度角 = 0°（水平向右）, t ≈ 1.134 μs",
+        "R = 1.1 m, α = 90.0°, 出射速度角 = −25°, t ≈ 1.571 μs",
+        "R = 1.1 m, α = 50.0°, 出射速度角 = +15°, t ≈ 0.873 μs",
+        "R = 2.2 m, α = 65.0°, 出射速度角 = 0°（水平向右）, t ≈ 1.134 μs"
+      ],
+      "answer": "A",
+      "analysis": "由 R = v/[(q/m)B] = 1.1 m = R_B，磁场圆心、入射点、轨道圆心与出射点构成四边相等的菱形。因轨道半径与入射圆半径垂直构成等边菱形几何不变性，无论入射偏角 θ 为何值，出射点处轨道半径必垂直于水平方向，即出射速度严格水平向右（0°）；粒子速度从与 +x 轴成 65° 顺时针偏转至 0°，故 α = 65°，t = (65/360)×2π ≈ 1.1345 μs。",
+      "modelId": "gk-em-particle-magnetic-boundary",
+      "presetId": "magnetic-focusing-exact",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "orbitRadiusM": 1.1,
+          "deflectionDeg": 65.0,
+          "flightTimeUs": 1.134464,
+          "hitSpanM": 2.2,
+          "crossedRight": 1,
+          "exitVelAngleDeg": 0.0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-gk-pmb-tangent-angle",
+      "title": "缩放圆条形边界相切时误将临界条件写成 R = d 或 R cosθ = d",
+      "misconception": "套用垂直入射结论直接认为粒子不穿出右边界的条件是 R ≤ d，忽略初速度倾斜角 θ 对圆心横坐标位置的影响。",
+      "scientificConcept": "当速度与水平方向成 θ 角射入竖直条带时，入射点处圆心横坐标已向右偏移 R sinθ，因此轨迹最右端到左边界距离为 R + R sinθ = R(1 + sinθ)，相切临界条件为 R(1 + sinθ) = d。",
+      "counterExampleModelId": "gk-em-particle-magnetic-boundary",
+      "counterExamplePresetId": "scaling-critical-tangent",
+      "diagnosticQuestion": "当 θ = 30°、d = 1.5 m 时，为何 R = 1.0 m < 1.5 m 就已经恰好相切右边界（crossedRight = 0）？"
+    },
+    {
+      "id": "mis-gk-pmb-rotating-chord",
+      "title": "旋转圆定速率发射误认为沿中垂线射入打得最远（忽视最大弦长 2R）",
+      "misconception": "在旋转圆模型中，学生凭直觉认为某特定倾斜角度能打到无限远或大于 2R 的边界位置。",
+      "scientificConcept": "速率恒定则圆半径 R 恒定，同一点发射的所有粒子轨迹均落在半径为 2R 的包络圆内，其在磁场边界上能截得的最大弦长或最大打击跨度绝对不超过轨道直径 2R。",
+      "counterExampleModelId": "gk-em-particle-magnetic-boundary",
+      "counterExamplePresetId": "rotating-circle-envelope",
+      "diagnosticQuestion": "观察旋转圆包络预设中的黄色包络大圆与 hitSpanM = 1.70 m（恰好等于 2R = 2×0.85 m），说明直径 2R 的几何极限意义。"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "pack-gk-optics-thin-lens-mirror-combo",
+  "title": "全反射透光圆面积、视深与高斯薄透镜成像专题",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修一",
+    "chapter": "第四章 光",
+    "section": "专题：水下点光源全反射透光圆、视深与薄透镜高斯公式",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "能结合全反射临界角 sinC = 1/n 与几何三角关系推导点光源在水面形成的透光圆半径 R = H / √(n² − 1) 及面积 S = π H² / (n² − 1)",
+      "理解近轴垂直俯视下的视深公式 h_视 = H/n，区分“视深变浅”与“临界光锥外全反射”两类折射现象",
+      "熟练应用高斯薄透镜成像公式 1/u + 1/v = 1/f 及符号法则判定倒立实像（v > 0）与正立放大虚像（v < 0）"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-gk-opt-tir-circle",
+      "title": "水下点光源透光圆面积随折射率 n 变化规律 POE 探究",
+      "modelId": "gk-optics-thin-lens-mirror-combo",
+      "presetId": "water-spot-tir",
+      "predictPrompt": "深度 H = 1.2 m 处有一点光源，分别置于水（n₁ = 1.33）与高折射率液体/玻璃（n₂ = 1.60）中。当介质折射率增大时，全反射临界角 C、水面透光圆半径 R 与面积 S 分别如何变化？俯视看到的点光源视深 h_视 变深还是变浅？",
+      "observeSteps": [
+        "开启 POE 遮罩，让学生先用 sinC = 1/n 和 R = H/√(n²−1) 定量计算两组介质的临界角与透光圆半径",
+        "运行“水下点光源水面透光圆面积（n = 1.33）”预设，记录 criticalAngleDeg、escapeRadiusM 与 apparentDepthM",
+        "切换至“高折射率介质对比（n = 1.60）”预设，对比透光圆面积从 5.88 m² 缩小到 2.90 m² 的光锥收缩效应"
+      ],
+      "dataTableHeaders": ["介质折射率 n", "临界角 C (°)", "透光圆半径 R (m)", "透光圆面积 S (m²)", "垂直视深 h_视 (m)"],
+      "explainPrompt": "折射率仅从 1.33 增大到 1.60（增大约 20%），为何水面透光圆面积 S 却直接缩水超过一半？",
+      "conclusionSummary": "透光圆面积 S = π H²/(n² − 1) 与 (n² − 1) 成反比；n 从 1.33 增至 1.60 时，n² − 1 由 0.7689 增至 1.5600 翻倍，故透光圆面积严格减半以上（5.884 m² → 2.900 m²），同时垂直视深 h_视 = H/n 从 0.902 m 进一步变浅至 0.750 m。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-gk-opt-mother",
+      "tier": "母题",
+      "stem": "深 H = 1.2 m 的平底水池底有一点光源，水的折射率 n = 1.33（上方为空气）。求光从水射向空气的全反射临界角 C、水面亮斑（透光圆）的半径 R 与面积 S，以及垂直水面俯视时光源的视深 h_视。",
+      "options": [
+        "C ≈ 48.75°, R ≈ 1.369 m, S ≈ 5.884 m², h_视 ≈ 0.902 m",
+        "C ≈ 48.75°, R ≈ 1.596 m, S ≈ 8.002 m², h_视 ≈ 0.902 m",
+        "C ≈ 41.25°, R ≈ 1.053 m, S ≈ 3.483 m², h_视 ≈ 1.596 m",
+        "C ≈ 48.75°, R ≈ 1.369 m, S ≈ 5.884 m², h_视 = 1.200 m"
+      ],
+      "answer": "A",
+      "analysis": "由 sinC = 1/1.33 得 C ≈ 48.7535°；由 tanC = 1/√(n² − 1) 得透光圆半径 R = H tanC = 1.2 / √(1.33² − 1) ≈ 1.3685 m；透光面积 S = π R² ≈ 5.8836 m²；近轴垂直俯视视深 h_视 = H/n = 1.2/1.33 ≈ 0.9023 m。",
+      "modelId": "gk-optics-thin-lens-mirror-combo",
+      "presetId": "water-spot-tir",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "criticalAngleDeg": 48.753467,
+          "escapeRadiusM": 1.368505,
+          "escapeAreaM2": 5.883591,
+          "apparentDepthM": 0.902256
+        }
+      }
+    },
+    {
+      "id": "q-gk-opt-basic",
+      "tier": "基础",
+      "stem": "焦距 f = 20 cm 的薄凸透镜置于空气中，将物体放在主光轴上距透镜 u = 30 cm 处（f < u < 2f）。利用高斯成像公式求像距 v 及横向放大率 m。",
+      "options": [
+        "v = +60.0 cm（倒立放大实像）, m = 2.0",
+        "v = −60.0 cm（正立放大虚像）, m = 2.0",
+        "v = +12.0 cm（倒立缩小实像）, m = 0.4",
+        "v = +40.0 cm（倒立放大实像）, m = 1.33"
+      ],
+      "answer": "A",
+      "analysis": "由高斯薄透镜公式 1/u + 1/v = 1/f，代入 1/30 + 1/v = 1/20 得 1/v = 1/60 ⇒ v = +60.0 cm > 0（实像），横向放大率 m = |v/u| = 60/30 = 2.0，成倒立放大 2 倍实像。",
+      "modelId": "gk-optics-thin-lens-mirror-combo",
+      "presetId": "lens-real-magnified",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "imageDistCm": 60.0,
+          "magnification": 2.0
+        }
+      }
+    },
+    {
+      "id": "q-gk-opt-advanced",
+      "tier": "进阶",
+      "stem": "在焦距 f = 20 cm 的薄凸透镜前，将物体继续向透镜靠近至焦点以内 u = 12 cm 处作放大镜使用。求此时像距 v（带正负号表征实虚）与横向放大率 m。",
+      "options": [
+        "v = −30.0 cm（同侧正立虚像）, m = 2.5",
+        "v = +30.0 cm（异侧倒立实像）, m = 2.5",
+        "v = −7.5 cm（同侧缩小虚像）, m = 0.625",
+        "v = −15.0 cm（同侧正立虚像）, m = 1.25"
+      ],
+      "answer": "A",
+      "analysis": "代入 1/12 + 1/v = 1/20 得 1/v = 1/20 − 1/12 = −1/30 ⇒ v = −30.0 cm（负号表示在物方同侧成正立虚像），放大率 m = |v/u| = 30/12 = 2.5 倍。",
+      "modelId": "gk-optics-thin-lens-mirror-combo",
+      "presetId": "lens-virtual-magnifier",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "imageDistCm": -30.0,
+          "magnification": 2.5
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-gk-opt-tir-cone",
+      "title": "将透光圆半径公式误写成 R = H / n 或 R = H sinC",
+      "misconception": "学生记住 sinC = 1/n 后，计算水面透光圆半径时忘记使用正切关系 R = H tanC，误用 R = H sinC = H/n 代替。",
+      "scientificConcept": "光锥半顶角为临界角 C，半径与水深之比是正切 tanC = sinC/cosC = 1/√(n² − 1)，因此 R = H/√(n² − 1) 始终大于 H/n（当 n < √2 时透光圆半径甚至大于水深 H）。",
+      "counterExampleModelId": "gk-optics-thin-lens-mirror-combo",
+      "counterExamplePresetId": "glass-high-index-spot",
+      "diagnosticQuestion": "比较 n = 1.60、H = 1.2 m 时的透光圆半径 escapeRadiusM (0.961 m) 与垂直视深 apparentDepthM (0.750 m)，为何两者并不相等？"
+    },
+    {
+      "id": "mis-gk-opt-virtual-sign",
+      "title": "套用凸透镜公式 1/u + 1/v = 1/f 遇到虚像时丢掉像距负号",
+      "misconception": "当 u < f 时直接算 |v| 却仍以为像成在透镜右侧光屏上，或误以为凸透镜任何位置都能在屏上承接实像。",
+      "scientificConcept": "高斯公式中 v > 0 表示光屏可承接的异侧倒立实像；当 u < f 时算得 v < 0，物理意义为折射光发散、反向延长线在物方同侧会聚成正立放大虚像，不能在光屏上成像。",
+      "counterExampleModelId": "gk-optics-thin-lens-mirror-combo",
+      "counterExamplePresetId": "lens-virtual-magnifier",
+      "diagnosticQuestion": "观察“凸透镜成正立放大虚像（u = 12 cm < f = 20 cm）”预设的绿色虚线反向延长线与 imageDistCm = −30.0 cm 读数。"
+    }
+  ]
+}
