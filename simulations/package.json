@@ -243,6 +243,34 @@
     "./tb-b1-galileo-incline": {
       "types": "./tb-b1-galileo-incline/plugin.ts",
       "default": "./tb-b1-galileo-incline/plugin.ts"
+    },
+    "./tb-b2-motion-composition": {
+      "types": "./tb-b2-motion-composition/plugin.ts",
+      "default": "./tb-b2-motion-composition/plugin.ts"
+    },
+    "./tb-b2-projectile-basic": {
+      "types": "./tb-b2-projectile-basic/plugin.ts",
+      "default": "./tb-b2-projectile-basic/plugin.ts"
+    },
+    "./tb-b2-circular-transmission": {
+      "types": "./tb-b2-circular-transmission/plugin.ts",
+      "default": "./tb-b2-circular-transmission/plugin.ts"
+    },
+    "./tb-b2-centripetal-banking": {
+      "types": "./tb-b2-centripetal-banking/plugin.ts",
+      "default": "./tb-b2-centripetal-banking/plugin.ts"
+    },
+    "./tb-b2-kepler-satellites": {
+      "types": "./tb-b2-kepler-satellites/plugin.ts",
+      "default": "./tb-b2-kepler-satellites/plugin.ts"
+    },
+    "./tb-b2-work-power-vehicle": {
+      "types": "./tb-b2-work-power-vehicle/plugin.ts",
+      "default": "./tb-b2-work-power-vehicle/plugin.ts"
+    },
+    "./tb-b2-energy-conservation": {
+      "types": "./tb-b2-energy-conservation/plugin.ts",
+      "default": "./tb-b2-energy-conservation/plugin.ts"
     }
   },
   "dependencies": {

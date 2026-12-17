@@ -6,6 +6,13 @@ import { hookeSpringPlugin } from './tb-b1-hooke-spring/plugin.js';
 import { frictionTransitionPlugin } from './tb-b1-friction-transition/plugin.js';
 import { forceCompositionPlugin } from './tb-b1-force-composition/plugin.js';
 import { galileoInclinePlugin } from './tb-b1-galileo-incline/plugin.js';
+import { motionCompositionPlugin } from './tb-b2-motion-composition/plugin.js';
+import { projectileBasicPlugin } from './tb-b2-projectile-basic/plugin.js';
+import { circularTransmissionPlugin } from './tb-b2-circular-transmission/plugin.js';
+import { centripetalBankingPlugin } from './tb-b2-centripetal-banking/plugin.js';
+import { keplerSatellitesPlugin } from './tb-b2-kepler-satellites/plugin.js';
+import { workPowerVehiclePlugin } from './tb-b2-work-power-vehicle/plugin.js';
+import { energyConservationPlugin } from './tb-b2-energy-conservation/plugin.js';
 
 type AnyPlugin = SimulationPlugin<ParamRecord, unknown>;
 
@@ -27,4 +34,11 @@ export const textbookPlugins: readonly AnyPlugin[] = [
   erasePluginType(frictionTransitionPlugin),
   erasePluginType(forceCompositionPlugin),
   erasePluginType(galileoInclinePlugin),
+  erasePluginType(motionCompositionPlugin),
+  erasePluginType(projectileBasicPlugin),
+  erasePluginType(circularTransmissionPlugin),
+  erasePluginType(centripetalBankingPlugin),
+  erasePluginType(keplerSatellitesPlugin),
+  erasePluginType(workPowerVehiclePlugin),
+  erasePluginType(energyConservationPlugin),
 ];

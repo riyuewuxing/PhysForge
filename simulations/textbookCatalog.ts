@@ -90,6 +90,76 @@ export const textbookCatalogEntries: readonly TextbookCatalogEntry[] = [
       version: '1.0.0',
     },
   },
+  {
+    meta: {
+      id: 'tb-b2-motion-composition',
+      title: '曲线运动条件与蜡块运动合成',
+      textbookRef: '人教版 必修第二册 第五章 第1–2节',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '基础新授',
+      version: '1.0.0',
+    },
+  },
+  {
+    meta: {
+      id: 'tb-b2-projectile-basic',
+      title: '平抛运动规律与双球对比实验',
+      textbookRef: '人教版 必修第二册 第五章 第3–4节',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '基础新授',
+      version: '1.0.0',
+    },
+  },
+  {
+    meta: {
+      id: 'tb-b2-circular-transmission',
+      title: '圆周运动描述与三大传动装置',
+      textbookRef: '人教版 必修第二册 第六章 第1节',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '基础新授',
+      version: '1.0.0',
+    },
+  },
+  {
+    meta: {
+      id: 'tb-b2-centripetal-banking',
+      title: '向心力演示器与生活中的圆周运动',
+      textbookRef: '人教版 必修第二册 第六章 第2–4节',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '基础新授',
+      version: '1.0.0',
+    },
+  },
+  {
+    meta: {
+      id: 'tb-b2-kepler-satellites',
+      title: '开普勒三定律与多卫星轨道对比',
+      textbookRef: '人教版 必修第二册 第七章 第1–4节',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '基础新授',
+      version: '1.0.0',
+    },
+  },
+  {
+    meta: {
+      id: 'tb-b2-work-power-vehicle',
+      title: '功、功率与机车两种启动方式',
+      textbookRef: '人教版 必修第二册 第八章 第1–2节',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '基础新授',
+      version: '1.0.0',
+    },
+  },
+  {
+    meta: {
+      id: 'tb-b2-energy-conservation',
+      title: '动能定理与验证机械能守恒定律',
+      textbookRef: '人教版 必修第二册 第八章 第3–5节',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '基础新授',
+      version: '1.0.0',
+    },
+  },
 ];
 
 export const TEXTBOOK_MODEL_LOADERS: Readonly<Record<string, () => Promise<AnyPlugin>>> = {
@@ -108,4 +178,18 @@ export const TEXTBOOK_MODEL_LOADERS: Readonly<Record<string, () => Promise<AnyPl
     erasePluginType((await import('./tb-b1-force-composition/plugin.js')).forceCompositionPlugin),
   'tb-b1-galileo-incline': async () =>
     erasePluginType((await import('./tb-b1-galileo-incline/plugin.js')).galileoInclinePlugin),
+  'tb-b2-motion-composition': async () =>
+    erasePluginType((await import('./tb-b2-motion-composition/plugin.js')).motionCompositionPlugin),
+  'tb-b2-projectile-basic': async () =>
+    erasePluginType((await import('./tb-b2-projectile-basic/plugin.js')).projectileBasicPlugin),
+  'tb-b2-circular-transmission': async () =>
+    erasePluginType((await import('./tb-b2-circular-transmission/plugin.js')).circularTransmissionPlugin),
+  'tb-b2-centripetal-banking': async () =>
+    erasePluginType((await import('./tb-b2-centripetal-banking/plugin.js')).centripetalBankingPlugin),
+  'tb-b2-kepler-satellites': async () =>
+    erasePluginType((await import('./tb-b2-kepler-satellites/plugin.js')).keplerSatellitesPlugin),
+  'tb-b2-work-power-vehicle': async () =>
+    erasePluginType((await import('./tb-b2-work-power-vehicle/plugin.js')).workPowerVehiclePlugin),
+  'tb-b2-energy-conservation': async () =>
+    erasePluginType((await import('./tb-b2-energy-conservation/plugin.js')).energyConservationPlugin),
 };
