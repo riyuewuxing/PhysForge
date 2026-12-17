@@ -7,6 +7,12 @@ import {
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
+import {
+  drawCrispVector,
+  drawInstrumentPanel,
+  labFont,
+  labFontScale,
+} from '../textbookVisualKit.js';
 import { lenzLawEngine, type LenzLawParams, type LenzLawState } from './engine.js';
 import { lenzLawPresets } from './presets.js';
 
@@ -205,149 +211,300 @@ export const lenzLawPlugin: SimulationPluginV2<LenzLawParams, LenzLawState> = {
 
   renderCanvas(ctx, state, params, viewport, activeLayers) {
     const isPaper = viewport.theme === 'projector';
+    const fScale = labFontScale(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.74)';
     const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
 
-    const coilCx = -0.55;
+    const coilCx = -0.68;
     const magBottomY = -0.15 + state.magnetDistM;
     const magTopY = magBottomY + 0.92;
     const magMidY = (magBottomY + magTopY) / 2;
 
-    // 1. 条形磁铁（红 N / 蓝 S）
+    // 1. 立体抛光 N/S 条形磁铁（高光倒角 + 周围对称磁感线弧 + 速度与来拒去留胶囊矢量）
     const mTL = worldToScreen(coilCx - 0.24, magTopY, viewport);
     const mMidL = worldToScreen(coilCx - 0.24, magMidY, viewport);
     const mBR = worldToScreen(coilCx + 0.24, magBottomY, viewport);
+    const mw = mBR.x - mTL.x;
     const topIsN = params.polarity === 'S-down';
 
     ctx.save();
-    ctx.fillStyle = topIsN ? '#ef4444' : '#38bdf8';
-    ctx.fillRect(mTL.x, mTL.y, mBR.x - mTL.x, mMidL.y - mTL.y);
-    ctx.fillStyle = topIsN ? '#38bdf8' : '#ef4444';
-    ctx.fillRect(mTL.x, mMidL.y, mBR.x - mTL.x, mBR.y - mMidL.y);
-    ctx.strokeStyle = ink;
+    // 磁铁外围对称偶极磁感线（轻柔半透曲线，随磁铁上下同步移动）
+    if (activeLayers.has('fields')) {
+      ctx.strokeStyle = isPaper ? 'rgba(2,132,199,0.28)' : 'rgba(56,189,248,0.28)';
+      ctx.lineWidth = 1.4;
+      for (const side of [-1, 1]) {
+        for (const bulge of [0.32, 0.58]) {
+          const bx = (mTL.x + mBR.x) * 0.5 + side * mw * (0.9 + bulge * 1.4);
+          ctx.beginPath();
+          ctx.moveTo((mTL.x + mBR.x) * 0.5 + side * mw * 0.22, mTL.y);
+          ctx.bezierCurveTo(bx, mTL.y - 10, bx, mBR.y + 10, (mTL.x + mBR.x) * 0.5 + side * mw * 0.22, mBR.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // 上半段金属烤漆梯度
+    const topGrad = ctx.createLinearGradient(mTL.x, 0, mBR.x, 0);
+    if (topIsN) {
+      topGrad.addColorStop(0, '#991b1b');
+      topGrad.addColorStop(0.32, '#f87171');
+      topGrad.addColorStop(0.7, '#dc2626');
+      topGrad.addColorStop(1, '#7f1d1d');
+    } else {
+      topGrad.addColorStop(0, '#075985');
+      topGrad.addColorStop(0.32, '#7dd3fc');
+      topGrad.addColorStop(0.7, '#0284c7');
+      topGrad.addColorStop(1, '#0c4a6e');
+    }
+    ctx.fillStyle = topGrad;
+    ctx.beginPath();
+    ctx.roundRect(mTL.x, mTL.y, mw, mMidL.y - mTL.y, [5, 5, 0, 0]);
+    ctx.fill();
+
+    // 下半段金属烤漆梯度
+    const botGrad = ctx.createLinearGradient(mTL.x, 0, mBR.x, 0);
+    if (!topIsN) {
+      botGrad.addColorStop(0, '#991b1b');
+      botGrad.addColorStop(0.32, '#f87171');
+      botGrad.addColorStop(0.7, '#dc2626');
+      botGrad.addColorStop(1, '#7f1d1d');
+    } else {
+      botGrad.addColorStop(0, '#075985');
+      botGrad.addColorStop(0.32, '#7dd3fc');
+      botGrad.addColorStop(0.7, '#0284c7');
+      botGrad.addColorStop(1, '#0c4a6e');
+    }
+    ctx.fillStyle = botGrad;
+    ctx.beginPath();
+    ctx.roundRect(mTL.x, mMidL.y, mw, mBR.y - mMidL.y, [0, 0, 5, 5]);
+    ctx.fill();
+
+    ctx.strokeStyle = isPaper ? '#1e293b' : 'rgba(226,232,240,0.65)';
     ctx.lineWidth = 1.6;
-    ctx.strokeRect(mTL.x, mTL.y, mBR.x - mTL.x, mBR.y - mTL.y);
+    ctx.beginPath();
+    ctx.roundRect(mTL.x, mTL.y, mw, mBR.y - mTL.y, 5);
+    ctx.stroke();
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 13px system-ui, sans-serif';
+    ctx.font = labFont(14, viewport, 700, false);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(topIsN ? 'N' : 'S', (mTL.x + mBR.x) / 2, (mTL.y + mMidL.y) / 2);
     ctx.fillText(topIsN ? 'S' : 'N', (mTL.x + mBR.x) / 2, (mMidL.y + mBR.y) / 2);
 
-    // 速度与阻力箭头
-    const mCenter = worldToScreen(coilCx + 0.45, magMidY, viewport);
+    // 磁铁运动速度 v 与线圈阻力 F_阻 胶囊矢量
+    const mSide = worldToScreen(coilCx + 0.45, magMidY, viewport);
     if (Math.abs(state.dzDt) > 0.05) {
-      const vDir = state.dzDt < 0 ? 1 : -1; // dzDt<0 向下靠近 -> 屏幕 y 增大
-      drawArrow(ctx, mCenter.x, mCenter.y - vDir * 18, mCenter.x, mCenter.y + vDir * 24, '#fbbf24', 2.6);
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = '600 11px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(state.dzDt < 0 ? 'v (靠近)' : 'v (远离)', mCenter.x + 8, mCenter.y);
+      const vDir = state.dzDt < 0 ? 1 : -1;
+      drawCrispVector(
+        ctx,
+        mSide.x,
+        mSide.y - vDir * 20,
+        mSide.x,
+        mSide.y + vDir * 28,
+        accentAmber,
+        state.dzDt < 0 ? 'v 靠近' : 'v 远离',
+        isPaper,
+        viewport,
+        vDir > 0 ? 22 : -22
+      );
     }
     if (Math.abs(state.opposingForceN) > 0.001) {
-      const fDir = state.opposingForceN > 0 ? -1 : 1; // +z 向上 -> 屏幕 y 减小
-      drawArrow(ctx, mCenter.x + 70, mCenter.y - fDir * 14, mCenter.x + 70, mCenter.y + fDir * 24, '#fb7185', 2.8);
-      ctx.fillStyle = '#fb7185';
-      ctx.fillText(state.dzDt < 0 ? '来拒(排斥)' : '去留(吸引)', mCenter.x + 78, mCenter.y);
+      const fDir = state.opposingForceN > 0 ? -1 : 1;
+      drawCrispVector(
+        ctx,
+        mSide.x + Math.round(78 * fScale),
+        mSide.y - fDir * 16,
+        mSide.x + Math.round(78 * fScale),
+        mSide.y + fDir * 28,
+        accentRose,
+        state.dzDt < 0 ? '来拒(斥)' : '去留(吸)',
+        isPaper,
+        viewport,
+        fDir > 0 ? 22 : -22
+      );
     }
     ctx.restore();
 
-    // 2. 下方螺线管线圈
-    const cTL = worldToScreen(coilCx - 0.52, -0.25, viewport);
-    const cBR = worldToScreen(coilCx + 0.52, -1.3, viewport);
+    // 2. 下方立体漆包铜线螺线管（绝缘筒芯 + 3D 铜匝绕组 + 导线连向右侧电流计）
+    const cTL = worldToScreen(coilCx - 0.54, -0.25, viewport);
+    const cBR = worldToScreen(coilCx + 0.54, -1.32, viewport);
+    const cw = cBR.x - cTL.x;
+    const ch = cBR.y - cTL.y;
+
     ctx.save();
-    ctx.fillStyle = panelFill;
-    ctx.strokeStyle = '#fbbf24';
-    ctx.lineWidth = 2.4;
+    // 绝缘骨架圆筒芯
+    const coreGrad = ctx.createLinearGradient(cTL.x, 0, cBR.x, 0);
+    coreGrad.addColorStop(0, isPaper ? '#cbd5e1' : '#1e293b');
+    coreGrad.addColorStop(0.5, isPaper ? '#f1f5f9' : '#334155');
+    coreGrad.addColorStop(1, isPaper ? '#94a3b8' : '#0f172a');
+    ctx.fillStyle = coreGrad;
+    ctx.strokeStyle = isPaper ? '#475569' : '#64748b';
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.roundRect(cTL.x, cTL.y, cBR.x - cTL.x, cBR.y - cTL.y, 10);
+    ctx.roundRect(cTL.x + 8, cTL.y - 4, cw - 16, ch + 8, 6);
     ctx.fill();
     ctx.stroke();
 
-    // 线圈匝纹
-    ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 2;
-    for (let i = 1; i <= 6; i++) {
-      const yy = cTL.y + ((cBR.y - cTL.y) * i) / 7;
+    // 上下法兰盘
+    ctx.fillStyle = isPaper ? '#475569' : '#334155';
+    ctx.fillRect(cTL.x - 4, cTL.y - 6, cw + 8, 8);
+    ctx.fillRect(cTL.x - 4, cBR.y - 2, cw + 8, 8);
+
+    // 3D 漆包铜线绕组匝纹（带金属反光高光）
+    const turnsVis = 8;
+    for (let i = 0; i < turnsVis; i++) {
+      const yy = cTL.y + 8 + ((ch - 16) * i) / (turnsVis - 1);
+      const wireG = ctx.createLinearGradient(cTL.x, yy, cBR.x, yy);
+      wireG.addColorStop(0, '#92400e');
+      wireG.addColorStop(0.32, '#fde68a');
+      wireG.addColorStop(0.65, '#d97706');
+      wireG.addColorStop(1, '#78350f');
+      ctx.strokeStyle = wireG;
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(cTL.x + 4, yy);
-      ctx.lineTo(cBR.x - 4, yy);
+      ctx.moveTo(cTL.x + 2, yy);
+      ctx.lineTo(cBR.x - 2, yy + 3);
       ctx.stroke();
     }
 
+    // 原磁场 B_原 与感应磁场 B_感 清晰双箭头
     if (activeLayers.has('fields')) {
       const bOrigDown = params.polarity === 'N-down';
       const bIndDown = state.lenzRelation === 0 ? null : state.lenzRelation === -1 ? !bOrigDown : bOrigDown;
-      const fx1 = worldToScreen(coilCx - 0.16, -0.78, viewport);
-      const fx2 = worldToScreen(coilCx + 0.16, -0.78, viewport);
-      drawArrow(ctx, fx1.x, fx1.y + (bOrigDown ? -24 : 24), fx1.x, fx1.y + (bOrigDown ? 24 : -24), '#38bdf8', 3);
+      const fx1 = worldToScreen(coilCx - 0.18, -0.78, viewport);
+      const fx2 = worldToScreen(coilCx + 0.18, -0.78, viewport);
+      drawCrispVector(ctx, fx1.x, fx1.y + (bOrigDown ? -26 : 26), fx1.x, fx1.y + (bOrigDown ? 26 : -26), accentBlue, undefined, isPaper, viewport, 0);
       if (bIndDown !== null) {
-        drawArrow(ctx, fx2.x, fx2.y + (bIndDown ? -24 : 24), fx2.x, fx2.y + (bIndDown ? 24 : -24), '#4ade80', 3);
+        drawCrispVector(ctx, fx2.x, fx2.y + (bIndDown ? -26 : 26), fx2.x, fx2.y + (bIndDown ? 26 : -26), accentGreen, undefined, isPaper, viewport, 0);
       }
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = '700 11px system-ui, sans-serif';
+      ctx.font = labFont(11.5, viewport, 700, true);
       ctx.textAlign = 'center';
-      ctx.fillText('B_原', fx1.x, cBR.y + 16);
-      ctx.fillStyle = '#4ade80';
-      ctx.fillText('B_感', fx2.x, cBR.y + 16);
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = accentBlue;
+      ctx.fillText('B_原', fx1.x, cBR.y + 10);
+      ctx.fillStyle = accentGreen;
+      ctx.fillText('B_感', fx2.x, cBR.y + 10);
+    }
+
+    // 3. 导线连接 + 右侧仪器级灵敏电流计面板（零位居中高精度刻度盘）
+    if (activeLayers.has('galvo')) {
+      const gTL = worldToScreen(0.45, 0.92, viewport);
+      const gBR = worldToScreen(2.42, -1.32, viewport);
+
+      // 红黑实验导线从螺线管引出至灵敏电流计底部接线柱
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(cBR.x + 4, cTL.y + 12);
+      ctx.lineTo(gTL.x + 2, cTL.y + 12);
+      ctx.stroke();
+      ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
+      ctx.beginPath();
+      ctx.moveTo(cBR.x + 4, cBR.y - 12);
+      ctx.lineTo(gTL.x + 2, cBR.y - 12);
+      ctx.stroke();
+
+      const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+        ctx,
+        gTL.x,
+        gTL.y,
+        gBR.x - gTL.x,
+        gBR.y - gTL.y,
+        '灵敏电流计 G（零位居中）',
+        isPaper,
+        viewport
+      );
+
+      const cx = (innerL + innerR) * 0.5 - 8;
+      const cy = innerB - Math.round(28 * fScale);
+      const r = Math.min((innerR - innerL) * 0.58, (innerB - innerT) * 0.72);
+      const startA = -Math.PI * 0.85;
+      const endA = -Math.PI * 0.15;
+
+      // 扇形表盘弧线与均匀刻度
+      ctx.strokeStyle = isPaper ? '#334155' : '#cbd5e1';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, startA, endA);
+      ctx.stroke();
+
+      ctx.font = labFont(10, viewport, 700, true);
+      ctx.fillStyle = muted;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let k = -4; k <= 4; k++) {
+        const a = -Math.PI * 0.5 + (k / 4) * (Math.PI * 0.35);
+        const major = k % 2 === 0;
+        ctx.strokeStyle = k === 0 ? accentAmber : muted;
+        ctx.lineWidth = major ? 2 : 1.1;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * (r - (major ? 10 : 6)), cy + Math.sin(a) * (r - (major ? 10 : 6)));
+        ctx.lineTo(cx + Math.cos(a) * (r + 2), cy + Math.sin(a) * (r + 2));
+        ctx.stroke();
+        if (k === -4 || k === 0 || k === 4) {
+          ctx.fillText(k === 0 ? '0' : k < 0 ? '−' : '+', cx + Math.cos(a) * (r - 18), cy + Math.sin(a) * (r - 18));
+        }
+      }
+
+      // 灵敏指针与中心轴帽
+      const def = clamp(state.inducedCurrentA * 0.45, -1.0, 1.0);
+      const ang = -Math.PI * 0.5 + def * (Math.PI * 0.35);
+      ctx.strokeStyle = accentGreen;
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(ang) * (r - 8), cy + Math.sin(ang) * (r - 8));
+      ctx.stroke();
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 下方数字示数 OLED
+      ctx.fillStyle = isPaper ? '#0f172a' : '#07101e';
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(cx - 64, cy + 12, 128, 22, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = accentGreen;
+      ctx.font = labFont(11.5, viewport, 700, true);
+      ctx.fillText(`I = ${state.inducedCurrentA >= 0 ? '+' : ''}${state.inducedCurrentA.toFixed(2)} A`, cx, cy + 23);
     }
     ctx.restore();
 
-    // 3. 右侧灵敏电流计
-    if (activeLayers.has('galvo')) {
-      const gC = worldToScreen(1.45, -0.35, viewport);
-      const r = 68;
+    // 4. 顶部高对比结论判定横幅
+    if (activeLayers.has('summary')) {
+      const sTL = worldToScreen(-2.35, 1.76, viewport);
+      const sBR = worldToScreen(2.42, 1.32, viewport);
+      const badgeCol = state.lenzRelation === -1 ? accentRose : state.lenzRelation === 1 ? accentBlue : borderCol;
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
+      ctx.fillStyle = isPaper ? 'rgba(248,250,252,0.95)' : 'rgba(15,23,42,0.88)';
+      ctx.strokeStyle = badgeCol;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(gC.x, gC.y, r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      const def = clamp(state.inducedCurrentA * 0.45, -1.0, 1.0);
-      const ang = -Math.PI / 2 + def * 1.05;
-      ctx.strokeStyle = '#4ade80';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(gC.x, gC.y + 12);
-      ctx.lineTo(gC.x + Math.cos(ang) * (r - 12), gC.y + 12 + Math.sin(ang) * (r - 12));
-      ctx.stroke();
-
-      ctx.fillStyle = ink;
-      ctx.font = '700 12px ui-monospace, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('灵敏电流计 G', gC.x, gC.y - r - 12);
-      ctx.fillStyle = '#4ade80';
-      ctx.fillText(`I = ${state.inducedCurrentA >= 0 ? '+' : ''}${state.inducedCurrentA.toFixed(2)} A`, gC.x, gC.y + r + 18);
-      ctx.restore();
-    }
-
-    // 4. 顶部结论卡片
-    if (activeLayers.has('summary')) {
-      const sTL = worldToScreen(-2.35, 1.72, viewport);
-      const sBR = worldToScreen(2.35, 1.32, viewport);
-      ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = state.lenzRelation === -1 ? '#fb7185' : state.lenzRelation === 1 ? '#38bdf8' : borderCol;
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.roundRect(sTL.x, sTL.y, sBR.x - sTL.x, sBR.y - sTL.y, 8);
+      ctx.roundRect(sTL.x, sTL.y, sBR.x - sTL.x, sBR.y - sTL.y, 9);
       ctx.fill();
       ctx.stroke();
 
       const verdict =
         state.lenzRelation === -1
-          ? '磁通量增大 → 增反（B_感 反向于 B_原）· 来拒（排斥靠近）'
+          ? '● 磁通量增大 → 增反（B_感 反向于 B_原）· 来拒（排斥靠近）'
           : state.lenzRelation === 1
-            ? '磁通量减小 → 减同（B_感 同向于 B_原）· 去留（吸引挽留）'
-            : '相对静止（dΦ/dt = 0）→ 无感应电流';
-      ctx.fillStyle = ink;
-      ctx.font = '700 12px system-ui, sans-serif';
+            ? '● 磁通量减小 → 减同（B_感 同向于 B_原）· 去留（吸引挽留）'
+            : '● 相对静止（dΦ/dt = 0）→ 磁通量不变，无感应电流';
+      ctx.fillStyle = state.lenzRelation === 0 ? ink : badgeCol;
+      ctx.font = labFont(12.5, viewport, 700, false);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(verdict, (sTL.x + sBR.x) / 2, (sTL.y + sBR.y) / 2);

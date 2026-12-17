@@ -9,6 +9,11 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  drawHelicalSpring,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   apparentWeightEngine,
   type ApparentWeightParams,
   type ApparentWeightState,
@@ -371,29 +376,47 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
       ctx.restore();
     }
 
-    // 3. 电梯轿厢框体
+    // 3. 工业拉丝电梯轿厢框体（带顶部悬挂滑轮与高对比状态横幅）
     {
       const pTL = worldToScreen(cabinLeft, cabinTop, viewport);
       const pBR = worldToScreen(cabinLeft + cabinW, cabinBottom, viewport);
+      const cabWpx = pBR.x - pTL.x;
+      const cabHpx = pBR.y - pTL.y;
       ctx.save();
-      ctx.fillStyle = panelFill;
+      const cabGrad = ctx.createLinearGradient(pTL.x, pTL.y, pBR.x, pBR.y);
+      if (isPaper) {
+        cabGrad.addColorStop(0, 'rgba(248,250,252,0.96)');
+        cabGrad.addColorStop(1, 'rgba(226,232,240,0.92)');
+      } else {
+        cabGrad.addColorStop(0, 'rgba(30,41,59,0.88)');
+        cabGrad.addColorStop(1, 'rgba(15,23,42,0.82)');
+      }
+      ctx.fillStyle = cabGrad;
       ctx.strokeStyle = accent;
-      ctx.lineWidth = 2.4;
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 10);
+      ctx.roundRect(pTL.x, pTL.y, cabWpx, cabHpx, 10);
       ctx.fill();
       ctx.stroke();
 
-      // 轿厢顶部状态条
+      // 轿厢顶部状态栏底条
+      ctx.fillStyle = isPaper ? 'rgba(226,232,240,0.88)' : 'rgba(15,23,42,0.92)';
+      ctx.beginPath();
+      ctx.roundRect(pTL.x + 1, pTL.y + 1, cabWpx - 2, 26, [9, 9, 0, 0]);
+      ctx.fill();
       ctx.fillStyle = accent;
-      ctx.font = `700 ${Math.max(11, Math.min(15, Math.round(ppm * 0.12)))}px system-ui, sans-serif`;
+      ctx.font = labFont(12, viewport, 700, false);
       ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      ctx.fillText(regime.text, (pTL.x + pBR.x) / 2, pTL.y + 8);
+      ctx.textBaseline = 'middle';
+      ctx.fillText(regime.text, (pTL.x + pBR.x) / 2, pTL.y + 14);
+
+      // 底部厚钢轿厢地板
+      ctx.fillStyle = isPaper ? '#64748b' : '#334155';
+      ctx.fillRect(pTL.x + 2, pBR.y - 8, cabWpx - 4, 7);
       ctx.restore();
     }
 
-    // 4. 台秤底座 + 弹簧压缩形变 + 物体（重物块/乘客）
+    // 4. 精密金属台秤底座 + 3D 高光螺旋弹簧 + 镀铬秤盘 + 立体金属重物块
     const scaleTopY = cabinBottom + 0.34;
     const compress = clamp((state.normalForceN / (params.massKg * params.gravityG)) * 0.08, 0, 0.14);
     const plateY = scaleTopY - compress;
@@ -405,80 +428,108 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
     const bodyCenterY = bodyBottom + bodyH / 2;
 
     {
-      // 底座
-      const sBaseTL = worldToScreen(bodyX - 0.45, cabinBottom + 0.14, viewport);
-      const sBaseBR = worldToScreen(bodyX + 0.45, cabinBottom + 0.02, viewport);
-      const sPlateTL = worldToScreen(bodyX - 0.42, plateY + 0.04, viewport);
-      const sPlateBR = worldToScreen(bodyX + 0.42, plateY - 0.02, viewport);
+      const sBaseTL = worldToScreen(bodyX - 0.46, cabinBottom + 0.15, viewport);
+      const sBaseBR = worldToScreen(bodyX + 0.46, cabinBottom + 0.02, viewport);
+      const sPlateTL = worldToScreen(bodyX - 0.44, plateY + 0.05, viewport);
+      const sPlateBR = worldToScreen(bodyX + 0.44, plateY - 0.02, viewport);
 
       ctx.save();
-      ctx.fillStyle = isPaper ? '#64748b' : '#475569';
-      ctx.fillRect(sBaseTL.x, sBaseTL.y, sBaseBR.x - sBaseTL.x, sBaseBR.y - sBaseTL.y);
+      // 铸铁台秤底座
+      const baseG = ctx.createLinearGradient(0, sBaseTL.y, 0, sBaseBR.y);
+      baseG.addColorStop(0, isPaper ? '#64748b' : '#475569');
+      baseG.addColorStop(1, '#0f172a');
+      ctx.fillStyle = baseG;
+      ctx.beginPath();
+      ctx.roundRect(sBaseTL.x, sBaseTL.y, sBaseBR.x - sBaseTL.x, sBaseBR.y - sBaseTL.y, 3);
+      ctx.fill();
 
-      // 支撑弹簧简图
-      ctx.strokeStyle = isPaper ? '#0284c7' : '#38bdf8';
-      ctx.lineWidth = 2;
+      // 3D 高光金属螺旋支撑弹簧
       const spTop = worldToScreen(bodyX, plateY - 0.02, viewport);
       const spBot = worldToScreen(bodyX, cabinBottom + 0.14, viewport);
-      ctx.beginPath();
-      const coils = 5;
-      ctx.moveTo(spBot.x, spBot.y);
-      for (let i = 1; i <= coils; i++) {
-        const yy = spBot.y + ((spTop.y - spBot.y) * i) / (coils + 1);
-        const xx = spBot.x + (i % 2 === 0 ? -9 : 9);
-        ctx.lineTo(xx, yy);
-      }
-      ctx.lineTo(spTop.x, spTop.y);
-      ctx.stroke();
+      drawHelicalSpring(ctx, spTop.x, spTop.y, spBot.y, 5, Math.max(9, ppm * 0.095), isPaper, accent);
 
-      // 秤盘
+      // 镀铬秤盘
       ctx.fillStyle = accent;
-      ctx.fillRect(sPlateTL.x, sPlateTL.y, sPlateBR.x - sPlateTL.x, sPlateBR.y - sPlateTL.y);
+      ctx.beginPath();
+      ctx.roundRect(sPlateTL.x, sPlateTL.y, sPlateBR.x - sPlateTL.x, sPlateBR.y - sPlateTL.y, 3);
+      ctx.fill();
 
-      // 物体主体
+      // 立体拉丝金属重物块（含嵌入式 OLED 质量读数）
       const bTL = worldToScreen(bodyX - bodyW / 2, bodyBottom + bodyH, viewport);
       const bBR = worldToScreen(bodyX + bodyW / 2, bodyBottom, viewport);
-      ctx.fillStyle = isPaper ? '#dbeafe' : 'rgba(56,189,248,0.22)';
-      ctx.strokeStyle = isPaper ? '#1d4ed8' : '#7dd3fc';
+      const bw = bBR.x - bTL.x;
+      const bh = bBR.y - bTL.y;
+      const bodyGrad = ctx.createLinearGradient(0, bTL.y, 0, bBR.y);
+      if (isPaper) {
+        bodyGrad.addColorStop(0, '#e0f2fe');
+        bodyGrad.addColorStop(0.5, '#38bdf8');
+        bodyGrad.addColorStop(1, '#075985');
+      } else {
+        bodyGrad.addColorStop(0, '#38bdf8');
+        bodyGrad.addColorStop(0.45, '#1e3a5f');
+        bodyGrad.addColorStop(1, '#0b1829');
+      }
+      ctx.fillStyle = bodyGrad;
+      ctx.strokeStyle = isPaper ? '#0369a1' : '#7dd3fc';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y, 8);
+      ctx.roundRect(bTL.x, bTL.y, bw, bh, 8);
       ctx.fill();
       ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.38)';
+      ctx.fillRect(bTL.x + 5, bTL.y + 3, bw - 10, 3);
 
-      ctx.fillStyle = ink;
-      ctx.font = `700 ${Math.max(11, Math.min(14, Math.round(ppm * 0.11)))}px system-ui, sans-serif`;
+      // 嵌入式质量读数屏
+      ctx.fillStyle = '#07101e';
+      ctx.beginPath();
+      ctx.roundRect(bTL.x + 6, bTL.y + bh * 0.36, bw - 12, Math.max(20, bh * 0.28), 4);
+      ctx.fill();
+      ctx.fillStyle = '#e0f2fe';
+      ctx.font = labFont(11.5, viewport, 700, true);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`m = ${params.massKg.toFixed(0)} kg`, (bTL.x + bBR.x) / 2, (bTL.y + bBR.y) / 2);
+      ctx.fillText(`m=${params.massKg.toFixed(0)}kg`, bTL.x + bw * 0.5, bTL.y + bh * 0.5);
       ctx.restore();
     }
 
-    // 5. 侧孔水瓶失重停喷实验（人教版教材经典随堂演示）
+    // 5. 玻璃反光侧孔水瓶失重停喷实验（人教版教材经典随堂演示）
     if (params.showBottle && activeLayers.has('bottle')) {
       const bx = cabinLeft + cabinW - 0.34;
       const by = cabinBottom + 0.35;
-      const bw = 0.24;
-      const bh = 0.56;
+      const bw = 0.26;
+      const bh = 0.58;
       const pTL = worldToScreen(bx - bw / 2, by + bh, viewport);
       const pBR = worldToScreen(bx + bw / 2, by, viewport);
       const pWaterTL = worldToScreen(bx - bw / 2 + 0.02, by + bh * 0.72, viewport);
 
       ctx.save();
-      // 瓶内水体
-      ctx.fillStyle = isPaper ? 'rgba(14,165,233,0.38)' : 'rgba(56,189,248,0.45)';
+      // 瓶口颈部与瓶盖
+      const capW = Math.max(10, (pBR.x - pTL.x) * 0.44);
+      ctx.fillStyle = isPaper ? '#0284c7' : '#38bdf8';
+      ctx.fillRect((pTL.x + pBR.x - capW) * 0.5, pTL.y - 7, capW, 7);
+
+      // 瓶内透明水体梯度
+      const wGrad = ctx.createLinearGradient(0, pWaterTL.y, 0, pBR.y);
+      wGrad.addColorStop(0, isPaper ? 'rgba(56,189,248,0.58)' : 'rgba(56,189,248,0.62)');
+      wGrad.addColorStop(1, isPaper ? 'rgba(2,132,199,0.72)' : 'rgba(3,105,161,0.72)');
+      ctx.fillStyle = wGrad;
       ctx.fillRect(pWaterTL.x, pWaterTL.y, pBR.x - pTL.x - 4, pBR.y - pWaterTL.y - 2);
-      // 瓶身轮廓
+
+      // 瓶身玻璃反光与轮廓
+      ctx.fillStyle = 'rgba(255,255,255,0.34)';
+      ctx.fillRect(pTL.x + 3, pTL.y + 4, 3, pBR.y - pTL.y - 8);
       ctx.strokeStyle = isPaper ? '#0369a1' : '#bae6fd';
-      ctx.lineWidth = 1.6;
-      ctx.strokeRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y);
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 4);
+      ctx.stroke();
 
       const holeW = { x: bx - bw / 2, y: by + 0.12 };
       const holeS = worldToScreen(holeW.x, holeW.y, viewport);
       if (state.gEff > 0.15) {
-        // 正常/超重/部分失重：水柱向左抛射，等效重力越大射得越远
         ctx.strokeStyle = isPaper ? '#0284c7' : '#38bdf8';
-        ctx.lineWidth = 2.4;
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(holeS.x, holeS.y);
         const reach = clamp(0.18 + state.waterJetSpeed * 0.14, 0.16, 0.44);
@@ -492,36 +543,26 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
         ctx.stroke();
       } else {
         ctx.fillStyle = '#fbbf24';
-        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.font = labFont(10.5, viewport, 700, false);
         ctx.textAlign = 'center';
-        ctx.fillText('停喷！', holeS.x - 16, holeS.y - 8);
+        ctx.fillText('停喷！', holeS.x - 18, holeS.y - 8);
       }
       ctx.restore();
     }
 
-    // 6. 物体受力矢量（重力 mg 固定不变 vs 支持力 N 随 a 线性变化）
+    // 6. 清晰带胶囊标签的物体受力矢量（重力 mg 固定不变 vs 支持力 N 随 a 线性变化）
     if (activeLayers.has('forces')) {
       const mg = params.massKg * params.gravityG;
-      const fScale = 0.00145; // m / N
+      const fScale = 0.00145;
       const cPt = worldToScreen(bodyX, bodyCenterY, viewport);
       const mgEnd = worldToScreen(bodyX, bodyCenterY - mg * fScale, viewport);
-      drawArrow(ctx, cPt.x - 6, cPt.y, mgEnd.x - 6, mgEnd.y, isPaper ? '#b45309' : '#fbbf24', 2.8);
-
-      ctx.save();
-      ctx.font = 'bold 11px system-ui, sans-serif';
-      ctx.fillStyle = isPaper ? '#b45309' : '#fbbf24';
-      ctx.textAlign = 'right';
-      ctx.fillText(`mg=${mg.toFixed(0)}N`, mgEnd.x - 12, (cPt.y + mgEnd.y) / 2);
+      drawCrispVector(ctx, cPt.x - 10, cPt.y, mgEnd.x - 10, mgEnd.y, isPaper ? '#b45309' : '#fbbf24', `mg=${mg.toFixed(0)}N`, isPaper, viewport, 18);
 
       if (state.normalForceN > 1e-3) {
         const nStart = worldToScreen(bodyX, bodyBottom, viewport);
         const nEnd = worldToScreen(bodyX, bodyBottom + state.normalForceN * fScale, viewport);
-        drawArrow(ctx, nStart.x + 6, nStart.y, nEnd.x + 6, nEnd.y, isPaper ? '#0369a1' : '#38bdf8', 2.8);
-        ctx.fillStyle = isPaper ? '#0369a1' : '#38bdf8';
-        ctx.textAlign = 'left';
-        ctx.fillText(`N=${state.normalForceN.toFixed(0)}N`, nEnd.x + 12, (nStart.y + nEnd.y) / 2);
+        drawCrispVector(ctx, nStart.x + 10, nStart.y, nEnd.x + 10, nEnd.y, isPaper ? '#0369a1' : '#38bdf8', `N=${state.normalForceN.toFixed(0)}N`, isPaper, viewport, -18);
       }
-      ctx.restore();
     }
 
     // 7. 右侧指针台秤表盘 + 运动矢量（v 与 a 并排对照，破除“速度方向=超失重”误区）
