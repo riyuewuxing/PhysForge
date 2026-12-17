@@ -1,6 +1,7 @@
 import { compactPicker } from '../store/lessonLabels.js';
-import React, { useMemo, useState, useSyncExternalStore } from 'react';
+import React, { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { X } from 'lucide-react';
+import { WidgetControls, useWidgetTransform } from './WidgetControls.js';
 import { classroomCompressionStep } from '../../../../simulations/mech-spring-separation/classroomCompression.js';
 import { mToMm } from '@physforge/physics-core';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
@@ -214,6 +215,8 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   // summary above the fold, sourced from the same telemetry snapshot.
   const isCapacitorPanel = plugin.meta.id === 'em-capacitor-millikan';
   const isWirePanel = plugin.meta.id === 'em-wireframe-rotation';
+  const panelRef = useRef<HTMLElement>(null);
+  const panelWidget = useWidgetTransform('right-control-panel', 'top right');
   const keyReadouts: readonly (readonly [string, string, string])[] = isCapacitorPanel
     ? params.oilDropEnabled === true
       ? [['dropHeightMm','油滴高度','mm'],['dropVyMmS','有向速度','mm/s'],['dropAcceleration','有向加速度','m/s²'],['fieldEy','有向场强 Eᵧ','V/m']]
@@ -260,11 +263,12 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
 
   return (
     <aside
+      ref={panelRef}
       id="workbench-parameter-panel"
       data-testid="right-control-panel"
       aria-label="实验参数栏"
       className="pf-floating-glass absolute right-3 top-[22px] z-20 flex max-h-[calc(100%-34px)] w-[272px] max-w-[calc(100%-24px)] flex-col overflow-hidden rounded-2xl border border-white/10 text-slate-100 shadow-2xl"
-      style={{ borderColor: 'var(--pf-border)' }}
+      style={{ borderColor: 'var(--pf-border)', ...panelWidget.style }}
     >
       <div className="flex shrink-0 items-center justify-between gap-2 border-b px-3" style={{borderColor:'var(--pf-border)',color:'var(--pf-text)'}}>
         <span className="text-xs font-semibold">实验参数</span>
@@ -493,6 +497,13 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
           </details>
         )}
       </div>
+      <WidgetControls
+        id="right-control-panel"
+        label="参数面板"
+        corner="sw"
+        movePosition="top-center"
+        targetRef={panelRef}
+      />
     </aside>
   );
 };

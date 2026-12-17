@@ -9,6 +9,7 @@ import { m07TensionEnergyScopeStyle } from '../../../../simulations/mech-conical
 import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import uPlot from 'uplot';
+import { WidgetControls, useWidgetTransform } from './WidgetControls.js';
 import { ChevronDown, Crosshair, MoveDiagonal2, RotateCcw, Ruler } from 'lucide-react';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import {measuredDiagramLane,measuredFiniteDiagramLane,measuredDeviceLane,measuredInductionPortraitLane,intersectingLaneObstacles,type LaneObstacle} from '../stage/measuredDiagramLane.js';
@@ -482,6 +483,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const paintedFlatCameraRef = useRef<{ modelId: string; frameId: string; params: ParamRecord; canvas: HTMLCanvasElement; view: StoryView2D } | null>(null);
   const paintedSpatialCameraRef = useRef<PaintedSpatialCamera | null>(null);
   const stageBoxRef = useRef<HTMLDivElement | null>(null);
+  const toolDockRef = useRef<HTMLDivElement | null>(null);
+  const scopeDockRef = useRef<HTMLDivElement | null>(null);
+  const toolDockWidget = useWidgetTransform('stage-tool-dock', 'bottom left');
+  const scopeDockWidget = useWidgetTransform('floating-scope-dock', 'bottom right');
   const directScalarRoot = useRef<HTMLDivElement | null>(null);
   const directScalarSurface = useRef<DirectScalarSurface | null>(null);
   const spatial = isSimulationPluginV3(plugin) ? plugin.spatial3D : undefined;
@@ -5241,7 +5246,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
         {!presentationMode && (
           <>
-            <div data-testid="stage-tool-dock" className="absolute bottom-3 left-3 z-10 flex flex-col items-start gap-1.5">
+            <div
+              ref={toolDockRef}
+              data-testid="stage-tool-dock"
+              style={toolDockWidget.modified ? toolDockWidget.style : undefined}
+              className="absolute bottom-3 left-3 z-10 flex flex-col items-start gap-1.5"
+            >
               {(plugin.meta.id === 'builder-circuit-mna' || plugin.meta.id === 'circuit-dc-capacitor-mna') && (
                 <div data-testid="b2-potential-scale" className="pf-floating-glass flex items-center gap-2.5 rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[10px] text-slate-300 shadow-xl">
                   <span>0V / {Number(params.emf ?? 12).toFixed(0)}V</span>
@@ -5308,6 +5318,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 {zoomPercent}%
               </span>
             </div>
+              <WidgetControls
+                id="stage-tool-dock"
+                label="测量工具栏"
+                corner="ne"
+                movePosition="top-left"
+                targetRef={toolDockRef}
+              />
             </div>
 
 
@@ -5340,10 +5357,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       </div>
 
       {!presentationMode && !oscilloscopeCollapsed && !transformerStage && !waveOpticsStage && !thermoStaticStage && !mechanicsTapeStaticStage && (
-        <div data-testid="floating-scope-dock" data-b4-atwood-replay={atwoodStudio && scrubTime !== null ? 'true' : undefined} data-scope-units={splitScopeUnits ? 'separate' : 'shared'} className={`pf-floating-glass pf-compact-scope absolute bottom-3 left-1/2 z-10 w-[min(410px,calc(100%-24px))] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/10 px-3 pt-2 shadow-2xl ${heroScope ? 'pf-hero-scope' : ''} ${thermalCycleStage ? 'min-[768px]:max-[1023px]:left-auto min-[768px]:max-[1023px]:right-3 min-[768px]:max-[1023px]:translate-x-0' : ''}`}>
-          <div className="mb-1 flex h-7 items-center justify-between gap-2 text-xs">
+        <div
+          ref={scopeDockRef}
+          data-testid="floating-scope-dock"
+          style={scopeDockWidget.modified ? scopeDockWidget.style : undefined}
+          data-b4-atwood-replay={atwoodStudio && scrubTime !== null ? 'true' : undefined}
+          data-scope-units={splitScopeUnits ? 'separate' : 'shared'}
+          className={`pf-floating-glass pf-compact-scope absolute bottom-3 left-1/2 z-10 w-[min(410px,calc(100%-24px))] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/10 px-3 pt-2 shadow-2xl ${heroScope ? 'pf-hero-scope' : ''} ${thermalCycleStage ? 'min-[768px]:max-[1023px]:left-auto min-[768px]:max-[1023px]:right-3 min-[768px]:max-[1023px]:translate-x-0' : ''}`}>
+          <div className="mb-1 flex min-h-7 items-center justify-between gap-1.5 py-0.5 text-xs">
             <span className="shrink-0 font-semibold" style={{color:equilibriumScope?'var(--pf-text-muted)':undefined}} title={x01Scope?'运行采样时间，不是纸带各测点的打点时刻':equilibriumScope?'准静态参数扫描时间，不是物体运动时间':orbitScope?'横轴为演示时间 tSim，非实际物理秒或归一化时间 τ':undefined}>{x01Scope||equilibriumScope||orbitScope?'示波器 · 演示':'示波器'}</span>
-            <div className="flex min-w-0 items-center gap-1.5">
+            <div className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden">
               <button
                 type="button"
                 data-testid="scope-channel-a" data-channel-key={channelA}
@@ -5354,7 +5377,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                   const index = channels.findIndex((channel) => channel.key === channelA);
                   setChannelA(channels[(index + 1) % Math.max(1, channels.length)]?.key ?? channelA);
                 }}
-                className="max-w-32 truncate rounded-full border border-sky-300/30 bg-sky-400/15 px-2.5 py-1 text-[10px] font-semibold text-sky-200 hover:bg-sky-400/25 cursor-pointer"
+                className="min-w-0 max-w-full flex-initial truncate rounded-full border border-sky-300/30 bg-sky-400/15 px-2 py-1 text-[10px] font-semibold text-sky-200 hover:bg-sky-400/25 cursor-pointer"
               >
                 {channelA === 'v1' ? 'v-t' : channelA === 'current' ? 'I-t' : `${specA?.label ?? 'A'}-t`}{semanticScope && specA?.unit ? ` · ${specA.unit}` : ''}
               </button>
@@ -5368,14 +5391,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                   const index = channels.findIndex((channel) => channel.key === channelB);
                   setChannelB(channels[(index + 1) % Math.max(1, channels.length)]?.key ?? channelB);
                 }}
-                className="max-w-32 truncate rounded-full border border-amber-300/30 bg-amber-400/15 px-2.5 py-1 text-[10px] font-semibold text-amber-200 hover:bg-amber-400/25 cursor-pointer"
+                className="min-w-0 max-w-full flex-initial truncate rounded-full border border-amber-300/30 bg-amber-400/15 px-2 py-1 text-[10px] font-semibold text-amber-200 hover:bg-amber-400/25 cursor-pointer"
               >
                 {channelB === 'v1' ? 'v-t' : channelB === 'current' ? 'I-t' : `${specB?.label ?? 'B'}-t`}{semanticScope && specB?.unit ? ` · ${specB.unit}` : ''}
               </button>
             </div>
             {scrubTime !== null && (
               <button type="button" data-testid={atwoodStudio ? 'btn-b4-atwood-return-latest' : undefined}
-                onClick={() => onScrubTime(null)} className="truncate text-[11px] text-amber-300">
+                onClick={() => onScrubTime(null)} className="min-w-0 max-w-[116px] shrink truncate text-[11px] text-amber-300">
                 回放 {scrubTime.toFixed(2)}s · 回到最新
               </button>
             )}
@@ -5400,6 +5423,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               </div>
             )}
           </div>
+          <WidgetControls
+            id="floating-scope-dock"
+            label="示波器"
+            corner="nw"
+            movePosition="top-center"
+            targetRef={scopeDockRef}
+          />
         </div>
       )}
       {!presentationMode && oscilloscopeCollapsed && !transformerStage && !waveOpticsStage && !thermoStaticStage && !mechanicsTapeStaticStage && (

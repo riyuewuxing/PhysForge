@@ -40,6 +40,7 @@ import { LeftCatalogSidebar } from './components/LeftCatalogSidebar.js';
 import { RightControlPanel } from './components/RightControlPanel.js';
 import type { MeasureToolKind } from './stage/RulerToolboxOverlay.js';
 import { KatexFormulaCard, StageFormulaReadouts } from './components/KatexFormulaCard.js';
+import { WidgetControls, useWidgetTransform } from './components/WidgetControls.js';
 import { buildPresenterWindowUrl, PresenterSyncBridge, commandMatchesStage, type StageSnapshotPayload } from './presentation/presenterSync.js';
 
 const LazyExcalidrawOverlay = React.lazy(() =>
@@ -135,6 +136,12 @@ const ClassroomApp: React.FC = () => {
   const [aiEvidenceRevision,setAiEvidenceRevision]=useState(0);
   const [toolsOpen, setToolsOpen] = useState(false);
   const toolsMenu = useRef<HTMLDivElement>(null);
+  const transportRef = useRef<HTMLDivElement>(null);
+  const formulaRef = useRef<HTMLDivElement>(null);
+  const stageControlsRef = useRef<HTMLDivElement>(null);
+  const transportWidget = useWidgetTransform('topbar-transport', 'top center');
+  const formulaWidget = useWidgetTransform('fullscreen-formula', 'top right');
+  const stageControlsWidget = useWidgetTransform('fullscreen-controls', 'bottom center');
   const lastRoute = useRef([store.selectedPluginId, store.activePresetId] as const);
   useEffect(()=>{
     // Follow committed built-in lessons only, never serialize parameter overrides,
@@ -552,28 +559,33 @@ const ClassroomApp: React.FC = () => {
         }}
       >
         <div className="min-w-0 max-w-[34%]">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <div className="truncate text-[14px] font-medium tracking-tight text-slate-100">
-              {plugin.meta.id==='em-induction-double-rod'&&store.params.rodMode==='double'?'电磁感应·双杆切割':(plugin.meta.id==='em-3d-magnetic-fields'&&store.params.geometryType==='finite-solenoid'?'3D 电磁场 · 有限螺线管':plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title.replace(/\s*\([A-Z]\d+\)$/, '')}
-            </div>
+          <div className="truncate text-[14px] font-medium tracking-tight text-slate-100">
+            {plugin.meta.id==='em-induction-double-rod'&&store.params.rodMode==='double'?'电磁感应·双杆切割':(plugin.meta.id==='em-3d-magnetic-fields'&&store.params.geometryType==='finite-solenoid'?'3D 电磁场 · 有限螺线管':plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title.replace(/\s*\([A-Z]\d+\)$/, '')}
+          </div>
+          <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums text-slate-400">
+            <span className="truncate">
+              <Instrument>{sample => thermoStatic?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativityStatic?'静态洛伦兹事件 · 调参比较':nuclearStatic?'静态理想化 · 调参比较':atomicStatic?'静态能级与谱线比较':quantumStatic?'静态量子实验 · 调参比较':thermalCycle?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomic?`演示时间 ${sample.t.toFixed(2)} s`:plugin.meta.id==='astro-orbital-mechanics'?`演示时间 ${sample.t.toFixed(2)} s · τ = ${(sample.observables.tNorm??0).toFixed(2)} · 物理 ${Number.isFinite(sample.observables.tPhysicalS)?(Math.abs(sample.observables.tPhysicalS!)>=1e4?`${sample.observables.tPhysicalS!.toExponential(2)} s`:`${sample.observables.tPhysicalS!.toFixed(1)} s`):'—'}`:thermalCycle||relativityModel||plugin.meta.id==='stse-gravity-assist-rendezvous'?`t* = ${sample.t.toFixed(2)}（约化）`:plugin.meta.id==='optics-wave-interference'?'静态归一化光强 · 调参比较':plugin.meta.id==='em-transformer-grid'?'稳态有效值 · 调参比较':clockLocked?'静态 · 调参比较':`t = ${sample.t.toFixed(2)} s`}</Instrument>
+            </span>
             <button
               type="button"
               data-testid="btn-model-guide"
               aria-label="模型简介"
               title="查看本模型的物理建模说明、教学目的与操作建议"
               onClick={() => setModelGuideOpen(true)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-sky-300 transition hover:border-sky-400/50 hover:bg-sky-400/15 hover:text-sky-200 cursor-pointer"
+              className="shrink-0"
             >
-              <Info className="h-3 w-3" />
+              <Info className="h-3 w-3" aria-hidden="true" />
               <span>简介</span>
             </button>
           </div>
-          <div className="font-mono text-[11px] tabular-nums text-slate-400">
-            <Instrument>{sample => thermoStatic?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativityStatic?'静态洛伦兹事件 · 调参比较':nuclearStatic?'静态理想化 · 调参比较':atomicStatic?'静态能级与谱线比较':quantumStatic?'静态量子实验 · 调参比较':thermalCycle?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomic?`演示时间 ${sample.t.toFixed(2)} s`:plugin.meta.id==='astro-orbital-mechanics'?`演示时间 ${sample.t.toFixed(2)} s · τ = ${(sample.observables.tNorm??0).toFixed(2)} · 物理 ${Number.isFinite(sample.observables.tPhysicalS)?(Math.abs(sample.observables.tPhysicalS!)>=1e4?`${sample.observables.tPhysicalS!.toExponential(2)} s`:`${sample.observables.tPhysicalS!.toFixed(1)} s`):'—'}`:thermalCycle||relativityModel||plugin.meta.id==='stse-gravity-assist-rendezvous'?`t* = ${sample.t.toFixed(2)}（约化）`:plugin.meta.id==='optics-wave-interference'?'静态归一化光强 · 调参比较':plugin.meta.id==='em-transformer-grid'?'稳态有效值 · 调参比较':clockLocked?'静态 · 调参比较':`t = ${sample.t.toFixed(2)} s`}</Instrument>
-          </div>
         </div>
 
-        <div data-testid="topbar-transport" className="pf-floating-glass absolute left-1/2 flex h-9 -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 p-1">
+        <div
+          ref={transportRef}
+          data-testid="topbar-transport"
+          style={transportWidget.style}
+          className="pf-floating-glass absolute left-1/2 flex h-9 -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 p-1"
+        >
           <button
             type="button"
             data-testid="btn-play-pause"
@@ -590,6 +602,13 @@ const ClassroomApp: React.FC = () => {
             onChange={(e) => store.setPlaybackSpeed(Number(e.target.value))} className="h-7 rounded-full bg-transparent px-1.5 font-mono text-[11px] text-slate-300 outline-none cursor-pointer">
             {SPEED_OPTIONS.map((speed) => <option key={speed} value={speed}>{speed.toFixed(speed === 0.25 ? 2 : 1)}x</option>)}
           </select>
+          <WidgetControls
+            id="topbar-transport"
+            label="控制栏"
+            corner="se"
+            movePosition="top-center"
+            targetRef={transportRef}
+          />
         </div>
 
         <div data-testid="topbar-actions" className="relative flex shrink-0 items-center gap-2">
@@ -1051,7 +1070,18 @@ const ClassroomApp: React.FC = () => {
           )}
           </div>
               {store.fullscreenPresentation && hasPresentationFormula && (
-                <div data-testid="fullscreen-formula" data-layout={dockPresentationFormula ? "docked" : "overlay"} style={portraitFlagshipDirectLayout ? { marginTop: 4 } : undefined} className={`pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 px-4 ${compactHohmannPortrait || portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitChaosLayout || portraitHalfLifeLayout || portraitCapacitorLayout ? "py-2" : "py-4"} text-slate-100 shadow-2xl backdrop-blur-xl ${dockPresentationFormula ? `m-2 ${densePresentationLayout ? "w-[min(320px,31vw)]" : "w-[min(320px,25vw)]"} max-w-[36%] max-h-[calc(100%-1rem)] shrink-0 self-start max-sm:mt-0 max-sm:w-auto max-sm:max-w-none ${(portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitHalfLifeLayout || portraitCapacitorLayout) ? 'max-sm:max-h-[18vh] portrait:max-h-[18vh]' : 'max-sm:max-h-[25vh] portrait:max-h-[25vh]'} max-sm:self-stretch portrait:mt-0 portrait:w-auto portrait:max-w-none portrait:self-stretch` : `absolute right-6 top-6 w-[min(320px,38vw)] ${plugin.meta.id === 'builder-circuit-mna' ? 'max-h-[84vh]' : 'max-h-[65vh]'}`}`}>
+                <div
+                  ref={formulaRef}
+                  data-testid="fullscreen-formula"
+                  data-layout={dockPresentationFormula ? "docked" : "overlay"}
+                  style={
+                    portraitFlagshipDirectLayout
+                      ? { marginTop: 4, ...formulaWidget.style }
+                      : formulaWidget.modified
+                        ? formulaWidget.style
+                        : undefined
+                  }
+                  className={`pf-presentation-formula relative z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 px-4 ${compactHohmannPortrait || portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitChaosLayout || portraitHalfLifeLayout || portraitCapacitorLayout ? "py-2" : "py-4"} text-slate-100 shadow-2xl backdrop-blur-xl ${dockPresentationFormula ? `m-2 ${densePresentationLayout ? "w-[min(320px,31vw)]" : "w-[min(320px,25vw)]"} max-w-[36%] max-h-[calc(100%-1rem)] shrink-0 self-start max-sm:mt-0 max-sm:w-auto max-sm:max-w-none ${(portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitHalfLifeLayout || portraitCapacitorLayout) ? 'max-sm:max-h-[18vh] portrait:max-h-[18vh]' : 'max-sm:max-h-[25vh] portrait:max-h-[25vh]'} max-sm:self-stretch portrait:mt-0 portrait:w-auto portrait:max-w-none portrait:self-stretch` : `absolute right-6 top-6 w-[min(320px,38vw)] ${plugin.meta.id === 'builder-circuit-mna' ? 'max-h-[84vh]' : 'max-h-[65vh]'}`}`}>
                   <Instrument>{sample => {
                     const highlightedReadOnly = highlightedFormulaId && !liveFormulas.some((spec) => spec.id === highlightedFormulaId)
     ? sample.formulaItems.filter((item) => item.id === highlightedFormulaId) : [];
@@ -1076,6 +1106,13 @@ const ClassroomApp: React.FC = () => {
                       </details>
                     </> : body;
                   }}</Instrument>
+                  <WidgetControls
+                    id="fullscreen-formula"
+                    label="公式卡片"
+                    corner="sw"
+                    movePosition="top-center"
+                    targetRef={formulaRef}
+                  />
                 </div>
               )}
           </div>
@@ -1088,7 +1125,12 @@ const ClassroomApp: React.FC = () => {
                   onNext={() => navigatePresentation('next')} onGoTo={(index) => { if (!useClassroomStore.getState().isLessonTransitioning) storyNavigationRef.current?.goTo(index); }}
                   onUnblackout={store.toggleBlackout} />
               </Suspense>
-              <div data-testid="fullscreen-controls" inert={store.isBlackout} className={`z-30 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl ${dockPresentationControls ? 'relative mx-auto my-1 max-w-full shrink-0 flex-wrap justify-center' : 'absolute bottom-6 left-1/2 -translate-x-1/2'} ${portraitDockedControls?'[&>button]:whitespace-nowrap [&>button]:shrink-0 max-sm:[&>button]:px-2 max-sm:gap-1 max-sm:p-1.5':''}` }>
+              <div
+                ref={stageControlsRef}
+                data-testid="fullscreen-controls"
+                style={stageControlsWidget.modified ? stageControlsWidget.style : undefined}
+                inert={store.isBlackout}
+                className={`z-30 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl ${dockPresentationControls ? 'relative mx-auto my-1 max-w-full shrink-0 flex-wrap justify-center' : 'absolute bottom-6 left-1/2 -translate-x-1/2'} ${portraitDockedControls?'[&>button]:whitespace-nowrap [&>button]:shrink-0 max-sm:[&>button]:px-2 max-sm:gap-1 max-sm:p-1.5':''}` }>
                 <button type="button" data-testid="btn-play-pause" disabled={store.isLessonTransitioning||clockLocked||projectileHalted} onClick={store.togglePlaying} aria-label={store.isPlaying ? '暂停' : '运行'} className="grid h-9 w-9 place-items-center rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-40 disabled:cursor-not-allowed">
                   {store.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
                 </button>
@@ -1129,6 +1171,13 @@ const ClassroomApp: React.FC = () => {
                   ) : secondaryActions;
                 })()}
                 <button type="button" data-testid="btn-exit-fullscreen-speech" aria-label="退出全屏" title={surface.mode==='window'?'当前为窗口演说 · 退出演说':'退出全屏'} onClick={store.toggleFullscreenPresentation} className="rounded-full border border-white/10 px-3 py-2 text-xs hover:bg-white/10">{e10CompactHero ? <Minimize2 aria-hidden="true" /> : surface.mode==='window'?'退出演说':'退出全屏'}</button>
+                <WidgetControls
+                  id="fullscreen-controls"
+                  label="演说控制栏"
+                  corner="ne"
+                  movePosition="top-center"
+                  targetRef={stageControlsRef}
+                />
               </div>
           </>}
         </section>

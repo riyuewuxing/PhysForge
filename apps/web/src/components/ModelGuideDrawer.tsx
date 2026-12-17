@@ -1,8 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { BookOpen, Compass, Eye, Info, Layers, Sliders, Sparkles, X } from 'lucide-react';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import { isSimulationPluginV3, type SimulationPluginV2 } from '@physforge/sim-sdk';
 import { getModelGuide } from './modelGuides.js';
+import { WidgetControls, useWidgetTransform } from './WidgetControls.js';
+import '../secondary-reference.css';
 
 interface ModelGuideDrawerProps {
   plugin: AnySimulationPlugin;
@@ -26,6 +28,8 @@ export const ModelGuideDrawer: React.FC<ModelGuideDrawerProps> = ({
   const hasFrames = Boolean(v2.referenceFrames?.length);
   const hasLiveFormula = isSimulationPluginV3(plugin) && Boolean(plugin.liveFormulas?.length);
   const activePreset = plugin.presets.find((preset) => preset.id === activePresetId) ?? null;
+  const modalRef = useRef<HTMLDivElement>(null);
+  const guideWidget = useWidgetTransform('model-guide-modal', 'center center');
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -42,19 +46,25 @@ export const ModelGuideDrawer: React.FC<ModelGuideDrawerProps> = ({
   return (
     <div
       data-testid="model-guide-backdrop"
-      className="pf-sec-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="pf-sec-backdrop fixed inset-0 z-[70] flex items-center justify-center p-4"
+      style={{ backgroundColor: 'var(--pf-ref-backdrop-scrim, rgba(8, 9, 12, 0.72))' }}
       role="presentation"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
       <div
+        ref={modalRef}
         data-testid="model-guide-modal"
         role="dialog"
         aria-modal="true"
         aria-labelledby="pf-model-guide-title"
-        className="pf-sec-modal-shell flex max-w-3xl flex-col overflow-hidden"
-        style={{ width: 'min(92vw, 760px)' }}
+        className="pf-sec-modal-shell relative flex max-w-3xl flex-col overflow-hidden"
+        style={{
+          width: 'min(92vw, 760px)',
+          backgroundColor: 'var(--pf-ref-surface, rgba(36, 40, 48, 0.96))',
+          ...guideWidget.style,
+        }}
       >
         {/* 头部：模型名称、教材与能力角标 */}
         <header className="pf-sec-divider flex items-start justify-between gap-4 border-b px-5 py-4">
@@ -288,6 +298,14 @@ export const ModelGuideDrawer: React.FC<ModelGuideDrawerProps> = ({
             知道了
           </button>
         </footer>
+        <WidgetControls
+          id="model-guide-modal"
+          label="模型简介"
+          corner="se"
+          movePosition="top-center"
+          centeredOrigin
+          targetRef={modalRef}
+        />
       </div>
     </div>
   );
