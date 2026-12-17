@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -143,15 +144,41 @@ export const keplerSatellitesPlugin: SimulationPluginV2<KeplerSatellitesParams, 
 
   engine: keplerSatellitesEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    if (params.mode === 'multi-satellite') {
+      return [
+        {
+          id: 'sat-orbit-input',
+          label: `自定义轨道 r=${params.customOrbitR.toFixed(1)}R_E`,
+          keys: ['customOrbitR'],
+          position: { x: 2.05, y: -1.28 },
+          requiredLayer: 'vectors',
+        },
+      ];
+    }
+    return [
+      {
+        id: 'kepler-orbit-params',
+        label: `半长轴 a=${params.semiMajorA.toFixed(1)}R_E / e=${params.eccentricity.toFixed(2)}`,
+        keys: ['semiMajorA', 'eccentricity'],
+        position: { x: 1.95, y: -0.95 },
+        requiredLayer: 'sectors',
+      },
+    ];
+  },
+
   getControlHandles(state, params): ControlHandle[] {
     if (params.mode === 'multi-satellite') {
       const rW = params.customOrbitR * MULTI_R_SCALE;
+      const satPos = { x: FOCUS_X + rW * Math.cos(state.angleCustom), y: CENTER_Y + rW * Math.sin(state.angleCustom) };
       return [
         {
           id: 'custom-orbit-r',
-          label: `自定义轨道 r = ${params.customOrbitR.toFixed(1)} R_E`,
-          position: { x: FOCUS_X + rW * Math.cos(state.angleCustom), y: CENTER_Y + rW * Math.sin(state.angleCustom) },
+          label: `拖动卫星矢径调轨道 r = ${params.customOrbitR.toFixed(1)} R_E`,
+          position: satPos,
           origin: { x: FOCUS_X, y: CENTER_Y },
+          hitSegment: { from: { x: FOCUS_X, y: CENTER_Y }, to: satPos },
+          showLabelWhenIdle: false,
           handleKind: 'radius',
           color: '#fbbf24',
           onDrag(worldPos) {
@@ -164,12 +191,15 @@ export const keplerSatellitesPlugin: SimulationPluginV2<KeplerSatellitesParams, 
     }
 
     const ra = params.semiMajorA * (1 + params.eccentricity) * KEPLER_SCALE;
+    const apoPos = { x: FOCUS_X - ra, y: CENTER_Y };
     return [
       {
         id: 'eccentricity-handle',
-        label: `偏心率 e = ${params.eccentricity.toFixed(2)}`,
-        position: { x: FOCUS_X - ra, y: CENTER_Y },
+        label: `拖远日点调偏心率 e = ${params.eccentricity.toFixed(2)}`,
+        position: apoPos,
         origin: { x: FOCUS_X, y: CENTER_Y },
+        hitSegment: { from: apoPos, to: { x: FOCUS_X, y: CENTER_Y } },
+        showLabelWhenIdle: false,
         handleKind: 'point',
         color: '#f472b6',
         onDrag(worldPos) {

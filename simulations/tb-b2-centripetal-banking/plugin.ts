@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -131,14 +132,51 @@ export const centripetalBankingPlugin: SimulationPluginV2<CentripetalBankingPara
 
   engine: centripetalBankingEngine,
 
-  getControlHandles(_state, params): ControlHandle[] {
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
     if (params.mode === 'demonstrator') {
       return [
         {
+          id: 'demo-mass-prop',
+          label: `测试球 m=${params.massKg.toFixed(1)}kg`,
+          keys: ['massKg'],
+          position: { x: -1.65, y: 1.25 },
+          requiredLayer: 'gauges',
+        },
+      ];
+    }
+    if (params.mode === 'train-bank') {
+      return [
+        {
+          id: 'train-bank-props',
+          label: `半径 R=${params.radiusM}m / θ=${params.bankDeg}°`,
+          keys: ['radiusM', 'bankDeg', 'massKg'],
+          position: { x: 1.85, y: -0.9 },
+          requiredLayer: 'forces',
+        },
+      ];
+    }
+    return [
+      {
+        id: 'bridge-props',
+        label: `桥半径 R=${params.radiusM}m / ${params.bridgeType === 'convex' ? '凸桥' : '凹面'}`,
+        keys: ['bridgeType', 'radiusM', 'massKg'],
+        position: { x: 1.85, y: -0.82 },
+        requiredLayer: 'forces',
+      },
+    ];
+  },
+
+  getControlHandles(_state, params): ControlHandle[] {
+    if (params.mode === 'demonstrator') {
+      const yTip = -0.9 + params.omegaRatio * 0.65;
+      return [
+        {
           id: 'omega-ratio-handle',
-          label: `角速度比 ω₂/ω₁ = ${params.omegaRatio.toFixed(1)}`,
-          position: { x: 0.9, y: -0.9 + params.omegaRatio * 0.65 },
+          label: `上下拖调角速度比 ω₂/ω₁ = ${params.omegaRatio.toFixed(1)}`,
+          position: { x: 0.9, y: yTip },
           origin: { x: 0.9, y: -0.9 },
+          hitSegment: { from: { x: 0.9, y: -0.9 }, to: { x: 0.9, y: Math.max(yTip, -0.3) } },
+          showLabelWhenIdle: false,
           handleKind: 'vector',
           color: '#fb7185',
           onDrag(worldPos) {
@@ -149,12 +187,15 @@ export const centripetalBankingPlugin: SimulationPluginV2<CentripetalBankingPara
       ];
     }
 
-    return [
+    const vTipX = -1.4 + params.speedMps * 0.075;
+    const handles: ControlHandle[] = [
       {
         id: 'speed-handle',
-        label: `速率 v = ${params.speedMps.toFixed(0)} m/s`,
-        position: { x: -1.4 + params.speedMps * 0.075, y: 1.25 },
+        label: `左右拖速度矢量调 v = ${params.speedMps.toFixed(0)} m/s`,
+        position: { x: vTipX, y: 1.25 },
         origin: { x: -1.4, y: 1.25 },
+        hitSegment: { from: { x: -1.4, y: 1.25 }, to: { x: Math.max(vTipX, -0.9), y: 1.25 } },
+        showLabelWhenIdle: false,
         handleKind: 'vector',
         color: '#38bdf8',
         onDrag(worldPos) {
@@ -163,6 +204,32 @@ export const centripetalBankingPlugin: SimulationPluginV2<CentripetalBankingPara
         },
       },
     ];
+
+    if (params.mode === 'train-bank') {
+      const bankRad = (params.bankDeg * Math.PI) / 180;
+      const cx = -0.52;
+      const cy = -0.25;
+      const halfW = 1.2;
+      const pL = { x: cx - halfW * Math.cos(bankRad), y: cy - halfW * Math.sin(bankRad) };
+      const pR = { x: cx + halfW * Math.cos(bankRad), y: cy + halfW * Math.sin(bankRad) };
+      handles.push({
+        id: 'bank-angle-handle',
+        label: `拖斜轨调外轨倾角 θ = ${params.bankDeg}°`,
+        position: pR,
+        origin: pL,
+        hitSegment: { from: pL, to: pR },
+        showWhenIdle: false,
+        handleKind: 'angle',
+        color: '#fbbf24',
+        onDrag(worldPos) {
+          const dx = Math.max(0.2, worldPos.x - pL.x);
+          const dy = Math.max(0.02, worldPos.y - pL.y);
+          const deg = clamp(Math.round((Math.atan2(dy, dx) * 180) / Math.PI), 2, 20);
+          return { bankDeg: deg };
+        },
+      });
+    }
+    return handles;
   },
 
   getForceVectors(state, params): ForceVectorItem[] {

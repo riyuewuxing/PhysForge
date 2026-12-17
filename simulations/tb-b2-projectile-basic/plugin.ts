@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -106,6 +107,18 @@ export const projectileBasicPlugin: SimulationPluginV2<ProjectileBasicParams, Pr
 
   engine: projectileBasicEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'projectile-env',
+        label: `重力 g=${params.gravityG.toFixed(1)} / Δt=${params.strobeDtS.toFixed(2)}s`,
+        keys: ['gravityG', 'strobeDtS', 'showReferenceBalls'],
+        position: { x: 1.85, y: 1.05 },
+        requiredLayer: 'strobe',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
     const scaleY = MAX_VIS_H / 40;
     const launchY = GROUND_Y + params.heightM * scaleY;
@@ -113,9 +126,12 @@ export const projectileBasicPlugin: SimulationPluginV2<ProjectileBasicParams, Pr
     return [
       {
         id: 'launch-v0',
-        label: `v₀ = ${params.v0.toFixed(0)} m/s`,
+        label: `左右拖初速度矢量 v₀ = ${params.v0.toFixed(0)} m/s`,
         position: { x: ORIGIN_X + vLen, y: launchY },
         origin: { x: ORIGIN_X, y: launchY },
+        hitSegment: { from: { x: ORIGIN_X, y: launchY }, to: { x: ORIGIN_X + Math.max(0.32, vLen), y: launchY } },
+        nearestAnchorGroup: 'launch-pad',
+        showLabelWhenIdle: false,
         handleKind: 'vector',
         color: '#fbbf24',
         onDrag(worldPos) {
@@ -125,9 +141,12 @@ export const projectileBasicPlugin: SimulationPluginV2<ProjectileBasicParams, Pr
       },
       {
         id: 'launch-height',
-        label: `h = ${params.heightM.toFixed(0)} m`,
+        label: `上下拖高台顶面调高度 h = ${params.heightM.toFixed(0)} m`,
         position: { x: ORIGIN_X - 0.25, y: launchY },
         origin: { x: ORIGIN_X - 0.25, y: GROUND_Y },
+        hitSegment: { from: { x: ORIGIN_X - 0.52, y: launchY }, to: { x: ORIGIN_X, y: launchY } },
+        nearestAnchorGroup: 'launch-pad',
+        showLabelWhenIdle: false,
         handleKind: 'point',
         color: '#38bdf8',
         onDrag(worldPos) {

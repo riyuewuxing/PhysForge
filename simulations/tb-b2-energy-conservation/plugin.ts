@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -111,15 +112,33 @@ export const energyConservationPlugin: SimulationPluginV2<EnergyConservationPara
 
   engine: energyConservationEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'energy-body-props',
+        label:
+          params.mode === 'roller-track'
+            ? `质量 m=${params.massKg.toFixed(1)}kg / μ=${params.frictionMu.toFixed(2)}`
+            : `重锤 m=${params.massKg.toFixed(1)}kg / 阻力 γ=${params.airDrag.toFixed(2)}`,
+        keys: params.mode === 'roller-track' ? ['massKg', 'frictionMu'] : ['massKg', 'airDrag'],
+        position: { x: 1.65, y: 1.25 },
+        requiredLayer: 'energy-bars',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
     const wy = TRACK_BOTTOM_Y + params.releaseHeightM * TRACK_SCALE_Y;
     const wx = params.mode === 'roller-track' ? TRACK_CX - Math.sqrt(params.releaseHeightM / 0.25) * TRACK_SCALE_X : -0.85;
     return [
       {
         id: 'release-height',
-        label: `释放高度 h₀ = ${params.releaseHeightM.toFixed(1)} m`,
+        label: `上下拖小球/等高线调释放高度 h₀ = ${params.releaseHeightM.toFixed(1)} m`,
         position: { x: wx, y: wy },
         origin: { x: wx, y: TRACK_BOTTOM_Y },
+        hitSegment: { from: { x: wx, y: TRACK_BOTTOM_Y }, to: { x: wx, y: wy } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'ref-height',
         handleKind: 'point',
         color: '#fbbf24',
         onDrag(worldPos) {

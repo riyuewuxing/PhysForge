@@ -2,6 +2,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -108,15 +109,29 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
 
   engine: bulletBlockEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'bullet-block-props',
+        label: `m=${params.bulletMassKg.toFixed(1)}kg / M=${params.blockMassKg.toFixed(1)}kg / f=${params.frictionN}N`,
+        keys: ['bulletMassKg', 'blockMassKg', 'frictionN'],
+        position: { x: 1.55, y: 1.18 },
+        requiredLayer: 'track',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
     const vHandleX = -2.1 + clamp(params.v0Mps / 20, 0.1, 1) * 1.4;
     const lenHandleX = -1.2 + clamp(params.blockLengthM * 0.45, 0.25, 2.3);
     return [
       {
         id: 'drag-v0',
-        label: `初速度 v₀=${params.v0Mps.toFixed(0)} m/s`,
+        label: `左右拖初速度矢量调 v₀ = ${params.v0Mps.toFixed(0)} m/s`,
         position: { x: vHandleX, y: 0.92 },
         origin: { x: -2.1, y: 0.92 },
+        hitSegment: { from: { x: -2.1, y: 0.92 }, to: { x: vHandleX, y: 0.92 } },
+        showLabelWhenIdle: false,
         handleKind: 'vector',
         color: '#fb7185',
         onDrag(worldPos) {
@@ -126,8 +141,11 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
       },
       {
         id: 'drag-length',
-        label: `木板长 L=${params.blockLengthM.toFixed(1)} m`,
+        label: `左右拖长木板右端调板长 L = ${params.blockLengthM.toFixed(1)} m`,
         position: { x: lenHandleX, y: -0.05 },
+        origin: { x: -1.2, y: -0.05 },
+        hitSegment: { from: { x: -1.2, y: -0.05 }, to: { x: lenHandleX, y: -0.05 } },
+        showLabelWhenIdle: false,
         handleKind: 'point',
         color: '#38bdf8',
         onDrag(worldPos) {

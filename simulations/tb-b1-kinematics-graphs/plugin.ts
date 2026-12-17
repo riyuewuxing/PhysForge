@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -157,13 +158,33 @@ export const kinematicsGraphsPlugin: SimulationPluginV2<KinematicsGraphsParams, 
 
   engine: kinematicsGraphsEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'kinematics-timer',
+        label: `打点 T=${params.tickIntervalS.toFixed(2)}s / ${params.brakeStop ? '刹车锁止' : '可折返'}`,
+        keys: ['tickIntervalS', 'brakeStop'],
+        position: { x: 1.55, y: 1.38 },
+        requiredLayer: 'track',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
+    const v0Pos = { x: V0_ORIGIN.x + params.v0 * V0_SCALE, y: V0_ORIGIN.y };
+    const aPos = { x: ACCEL_ORIGIN.x + params.accelA * ACCEL_SCALE, y: ACCEL_ORIGIN.y };
     return [
       {
         id: 'initial-v0',
-        label: `v₀ = ${params.v0.toFixed(1)} m/s`,
-        position: { x: V0_ORIGIN.x + params.v0 * V0_SCALE, y: V0_ORIGIN.y },
+        label: `左右拖初速度矢量 v₀ = ${params.v0.toFixed(1)} m/s`,
+        position: v0Pos,
         origin: V0_ORIGIN,
+        hitSegment: {
+          from: V0_ORIGIN,
+          to: { x: Math.abs(params.v0) < 1 ? V0_ORIGIN.x + 0.35 : v0Pos.x, y: V0_ORIGIN.y },
+        },
+        showLabelWhenIdle: false,
+        requiredLayer: 'track',
         handleKind: 'vector',
         color: '#fbbf24',
         onDrag(worldPos) {
@@ -173,9 +194,15 @@ export const kinematicsGraphsPlugin: SimulationPluginV2<KinematicsGraphsParams, 
       },
       {
         id: 'accel-a',
-        label: `a = ${params.accelA.toFixed(1)} m/s²`,
-        position: { x: ACCEL_ORIGIN.x + params.accelA * ACCEL_SCALE, y: ACCEL_ORIGIN.y },
+        label: `左右拖加速度矢量 a = ${params.accelA.toFixed(1)} m/s²`,
+        position: aPos,
         origin: ACCEL_ORIGIN,
+        hitSegment: {
+          from: ACCEL_ORIGIN,
+          to: { x: Math.abs(params.accelA) < 0.6 ? ACCEL_ORIGIN.x + 0.35 : aPos.x, y: ACCEL_ORIGIN.y },
+        },
+        showLabelWhenIdle: false,
+        requiredLayer: 'track',
         handleKind: 'vector',
         color: '#f472b6',
         onDrag(worldPos) {

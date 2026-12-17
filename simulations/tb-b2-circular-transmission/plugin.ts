@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
@@ -150,14 +151,31 @@ export const circularTransmissionPlugin: SimulationPluginV2<CircularTransmission
 
   engine: circularTransmissionEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'transmission-radii',
+        label: `r_A=${params.radiusA.toFixed(1)}m / r_B=${params.radiusB.toFixed(1)}m`,
+        keys: ['radiusA', 'radiusB', 'omegaA'],
+        position: { x: 1.95, y: 1.25 },
+        requiredLayer: 'compare-card',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
-    const { cA, cB, rVisB } = centersForMode(params);
+    const { cA, cB, rVisA, rVisB } = centersForMode(params);
+    const bTip = { x: cB.x + rVisB, y: cB.y };
+    const aTip = { x: cA.x - rVisA, y: cA.y };
+    const wTip = { x: cA.x, y: -1.18 + params.omegaA * 0.14 };
     return [
       {
         id: 'radius-b-handle',
-        label: `r_B = ${params.radiusB.toFixed(1)} m`,
-        position: { x: cB.x + rVisB, y: cB.y },
+        label: `拖动 B 轮轮缘调半径 r_B = ${params.radiusB.toFixed(1)} m`,
+        position: bTip,
         origin: cB,
+        hitSegment: { from: cB, to: bTip },
+        showLabelWhenIdle: false,
         handleKind: 'radius',
         color: '#fb7185',
         onDrag(worldPos) {
@@ -167,10 +185,27 @@ export const circularTransmissionPlugin: SimulationPluginV2<CircularTransmission
         },
       },
       {
+        id: 'radius-a-handle',
+        label: `拖动 A 轮轮缘调半径 r_A = ${params.radiusA.toFixed(1)} m`,
+        position: aTip,
+        origin: cA,
+        hitSegment: { from: cA, to: aTip },
+        showLabelWhenIdle: false,
+        handleKind: 'radius',
+        color: '#38bdf8',
+        onDrag(worldPos) {
+          const dist = Math.hypot(worldPos.x - cA.x, worldPos.y - cA.y);
+          const nextR = clamp(Math.round((dist / VIS_R_SCALE) * 10) / 10, 0.4, 1.8);
+          return { radiusA: nextR };
+        },
+      },
+      {
         id: 'omega-a-handle',
-        label: `ω_A = ${params.omegaA.toFixed(1)} rad/s`,
-        position: { x: cA.x, y: -1.18 + params.omegaA * 0.14 },
+        label: `上下拖调主动轮转速 ω_A = ${params.omegaA.toFixed(1)} rad/s`,
+        position: wTip,
         origin: { x: cA.x, y: -1.18 },
+        hitSegment: { from: { x: cA.x, y: -1.18 }, to: { x: cA.x, y: -1.18 + Math.max(0.3, params.omegaA * 0.14) } },
+        showLabelWhenIdle: false,
         handleKind: 'vector',
         color: '#fbbf24',
         onDrag(worldPos) {

@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -153,16 +154,42 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
 
   engine: motionCompositionEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    if (params.mode === 'river-boat') {
+      return [
+        {
+          id: 'boat-water-speeds',
+          label: `水速 ${params.vx.toFixed(1)} / 船速 ${params.vy.toFixed(1)} m/s`,
+          keys: ['vx', 'vy', 'riverWidthM'],
+          position: { x: -2.05, y: 1.18 },
+          requiredLayer: 'vectors',
+        },
+      ];
+    }
+    return [
+      {
+        id: 'wax-speeds',
+        label: `管速 v_x=${params.vx.toFixed(1)} / 升速 v_y=${params.vy.toFixed(1)}`,
+        keys: ['vx', 'vy'],
+        position: { x: 1.65, y: 1.18 },
+        requiredLayer: 'vectors',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
     if (params.mode === 'river-boat') {
       const rad = (params.boatHeadingDeg * Math.PI) / 180;
       const r = 0.85;
+      const tip = { x: RIVER_ORIGIN.x + r * Math.cos(rad), y: RIVER_ORIGIN.y + r * Math.sin(rad) };
       return [
         {
           id: 'boat-heading',
-          label: `船头朝向 θ = ${params.boatHeadingDeg.toFixed(0)}°`,
-          position: { x: RIVER_ORIGIN.x + r * Math.cos(rad), y: RIVER_ORIGIN.y + r * Math.sin(rad) },
+          label: `拖动船头矢量调夹角 θ = ${params.boatHeadingDeg.toFixed(0)}°`,
+          position: tip,
           origin: RIVER_ORIGIN,
+          hitSegment: { from: RIVER_ORIGIN, to: tip },
+          showLabelWhenIdle: false,
           handleKind: 'angle',
           color: '#fbbf24',
           onDrag(worldPos) {
@@ -175,16 +202,20 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
       ];
     }
 
+    const axOrigin = { x: WAX_ORIGIN.x + 0.4, y: 1.28 };
+    const axTip = { x: axOrigin.x + params.ax * 0.45, y: 1.28 };
     return [
       {
         id: 'wax-ax',
-        label: `水平加速度 a_x = ${params.ax.toFixed(1)} m/s²`,
-        position: { x: WAX_ORIGIN.x + 0.4 + params.ax * 0.45, y: 1.28 },
-        origin: { x: WAX_ORIGIN.x + 0.4, y: 1.28 },
+        label: `左右拖加速度矢量调 a_x = ${params.ax.toFixed(1)} m/s²`,
+        position: axTip,
+        origin: axOrigin,
+        hitSegment: { from: axOrigin, to: { x: axOrigin.x + Math.max(0.4, params.ax * 0.45), y: 1.28 } },
+        showLabelWhenIdle: false,
         handleKind: 'vector',
         color: '#fb7185',
         onDrag(worldPos) {
-          const nextAx = clamp(Math.round(((worldPos.x - (WAX_ORIGIN.x + 0.4)) / 0.45) * 5) / 5, 0, 3.0);
+          const nextAx = clamp(Math.round(((worldPos.x - axOrigin.x) / 0.45) * 5) / 5, 0, 3.0);
           return { ax: nextAx };
         },
       },

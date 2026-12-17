@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -141,14 +142,40 @@ export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, Gali
 
   engine: galileoInclineEngine,
 
-  getControlHandles(_state, params): ControlHandle[] {
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
     if (params.mode === 'action-reaction') {
       return [
         {
+          id: 'newton3-mass-ratio',
+          label: `质量比 m_B/m_A=${params.massRatio.toFixed(1)}`,
+          keys: ['massRatio'],
+          position: { x: -1.45, y: 1.25 },
+          requiredLayer: 'vectors',
+        },
+      ];
+    }
+    return [
+      {
+        id: 'galileo-friction',
+        label: `摩擦 μ=${params.frictionMu.toFixed(2)} / h₀=${params.releaseHeightM.toFixed(1)}m`,
+        keys: ['frictionMu', 'releaseHeightM'],
+        position: { x: 0.0, y: 1.35 },
+        requiredLayer: 'reference-line',
+      },
+    ];
+  },
+
+  getControlHandles(_state, params): ControlHandle[] {
+    if (params.mode === 'action-reaction') {
+      const rx = 0.9 + params.massRatio * 0.25;
+      return [
+        {
           id: 'mass-ratio-handle',
-          label: `质量比 m_B/m_A = ${params.massRatio.toFixed(1)}`,
-          position: { x: 0.9 + params.massRatio * 0.25, y: 0.35 },
+          label: `左右拖小车 B 调质量比 m_B/m_A = ${params.massRatio.toFixed(1)}`,
+          position: { x: rx, y: 0.35 },
           origin: { x: 0.9, y: 0.35 },
+          hitSegment: { from: { x: 0.9, y: 0.35 }, to: { x: Math.max(rx, 1.5), y: 0.35 } },
+          showLabelWhenIdle: false,
           handleKind: 'point',
           color: '#fb7185',
           onDrag(worldPos) {
@@ -161,12 +188,18 @@ export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, Gali
 
     const rightRad = (params.rightAngleDeg * Math.PI) / 180;
     const len = 5.4 * VIS_SCALE;
+    const rightEnd = { x: len * Math.cos(rightRad), y: -0.9 + len * Math.sin(rightRad) };
+    const leftH = params.releaseHeightM * VIS_SCALE;
+    const leftBallPos = { x: -leftH / Math.tan(LEFT_ANGLE_RAD), y: -0.9 + leftH };
+    const leftTop = { x: -(4.0 * VIS_SCALE) / Math.tan(LEFT_ANGLE_RAD), y: -0.9 + 4.0 * VIS_SCALE };
     return [
       {
         id: 'right-angle-handle',
-        label: `右斜面倾角 β = ${params.rightAngleDeg.toFixed(0)}°`,
-        position: { x: len * Math.cos(rightRad), y: -0.9 + len * Math.sin(rightRad) },
+        label: `拖动右侧斜面板调倾角 β = ${params.rightAngleDeg.toFixed(0)}°`,
+        position: rightEnd,
         origin: { x: 0, y: -0.9 },
+        hitSegment: { from: { x: 0, y: -0.9 }, to: rightEnd },
+        showLabelWhenIdle: false,
         handleKind: 'angle',
         color: '#38bdf8',
         onDrag(worldPos) {
@@ -174,6 +207,20 @@ export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, Gali
           const dy = Math.max(0, worldPos.y - -0.9);
           const nextDeg = clamp(Math.round((Math.atan2(dy, dx) * 180) / Math.PI), 0, 45);
           return { rightAngleDeg: nextDeg };
+        },
+      },
+      {
+        id: 'left-release-height',
+        label: `沿左斜面拖动调释放高度 h₀ = ${params.releaseHeightM.toFixed(1)} m`,
+        position: leftBallPos,
+        origin: { x: 0, y: -0.9 },
+        hitSegment: { from: { x: 0, y: -0.9 }, to: leftTop },
+        showLabelWhenIdle: false,
+        handleKind: 'point',
+        color: '#fbbf24',
+        onDrag(worldPos) {
+          const nextH = clamp(Math.round(((worldPos.y + 0.9) / VIS_SCALE) * 5) / 5, 1.0, 4.0);
+          return { releaseHeightM: nextH };
         },
       },
     ];

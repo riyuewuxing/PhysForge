@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -175,15 +176,33 @@ export const frictionTransitionPlugin: SimulationPluginV2<FrictionTransitionPara
 
   engine: frictionTransitionEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'friction-block-props',
+        label: `木块 m=${params.massKg.toFixed(1)}kg / μ_s=${params.muStatic.toFixed(2)}`,
+        keys: ['massKg', 'muStatic', 'muKinetic'],
+        position: { x: -1.78, y: 1.05 },
+        requiredLayer: 'apparatus',
+      },
+    ];
+  },
+
   getControlHandles(state, params): ControlHandle[] {
     const baseF = params.driveMode === 'manual' ? params.pullForceN : state.fPull;
     const handleX = BLOCK_VIS_X + 0.45 + clamp(baseF, 0, 40) * PULL_SCALE;
     return [
       {
         id: 'pull-ring',
-        label: `F_拉 = ${baseF.toFixed(1)} N`,
+        label: `左右拖测力计拉环调 F_拉 = ${baseF.toFixed(1)} N`,
         position: { x: handleX, y: TABLE_Y + 0.25 },
         origin: { x: BLOCK_VIS_X + 0.45, y: TABLE_Y + 0.25 },
+        hitSegment: {
+          from: { x: BLOCK_VIS_X + 0.42, y: TABLE_Y + 0.25 },
+          to: { x: Math.max(handleX + 0.55, BLOCK_VIS_X + 1.15), y: TABLE_Y + 0.25 },
+        },
+        showLabelWhenIdle: false,
+        requiredLayer: 'apparatus',
         handleKind: 'vector',
         color: '#38bdf8',
         onDrag(worldPos) {

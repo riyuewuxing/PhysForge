@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -170,15 +171,32 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
 
   engine: apparentWeightEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'elevator-rider',
+        label: `乘客 m=${params.massKg}kg / v₀=${params.v0}m/s`,
+        keys: ['massKg', 'v0', 'gravityG'],
+        position: { x: -1.72, y: 1.82 },
+        requiredLayer: 'shaft',
+      },
+    ];
+  },
+
   getControlHandles(state, params): ControlHandle[] {
     const effectiveA = params.mode === 'free-fall' ? -params.gravityG : params.accelA;
     const handleY = ACCEL_HANDLE_BASE_Y + clamp(effectiveA, -params.gravityG, 8) * ACCEL_SCALE_Y;
     return [
       {
         id: 'elevator-accel-a',
-        label: `a = ${state.a >= 0 ? '+' : ''}${state.a.toFixed(1)} m/s²`,
+        label: `上下拖加速度标尺调 a = ${state.a >= 0 ? '+' : ''}${state.a.toFixed(1)} m/s²`,
         position: { x: ACCEL_HANDLE_X, y: handleY },
         origin: { x: ACCEL_HANDLE_X, y: ACCEL_HANDLE_BASE_Y },
+        hitSegment: {
+          from: { x: ACCEL_HANDLE_X, y: Math.min(ACCEL_HANDLE_BASE_Y - 0.55, handleY) },
+          to: { x: ACCEL_HANDLE_X, y: Math.max(ACCEL_HANDLE_BASE_Y + 0.55, handleY) },
+        },
+        showLabelWhenIdle: false,
         handleKind: 'vector',
         color: state.a > 0.05 ? '#fb7185' : state.a < -0.05 ? '#38bdf8' : '#4ade80',
         onDrag(worldPos): Record<string, number | boolean | string> {
@@ -191,6 +209,21 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
             return { mode: 'constant-accel', accelA: nextA };
           }
           return { accelA: nextA };
+        },
+      },
+      {
+        id: 'elevator-cable-pull',
+        label: `上下拖曳引缆绳调 a = ${state.a >= 0 ? '+' : ''}${state.a.toFixed(1)} m/s²`,
+        position: { x: -0.55, y: 1.25 },
+        origin: { x: -0.55, y: 0.85 },
+        hitSegment: { from: { x: -0.55, y: 0.72 }, to: { x: -0.55, y: 1.95 } },
+        showWhenIdle: false,
+        requiredLayer: 'shaft',
+        handleKind: 'vector',
+        color: '#fbbf24',
+        onDrag(worldPos): Record<string, number | boolean | string> {
+          const nextA = clamp(Math.round(((worldPos.y - 1.25) / 0.14) * 5) / 5, -params.gravityG, 8.0);
+          return params.mode === 'free-fall' ? { mode: 'constant-accel', accelA: nextA } : { accelA: nextA };
         },
       },
     ];

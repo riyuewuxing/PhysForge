@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -135,6 +136,18 @@ export const hookeSpringPlugin: SimulationPluginV2<HookeSpringParams, HookeSprin
 
   engine: hookeSpringEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'spring-k-params',
+        label: params.config === 'single' ? `弹簧 k₁=${params.k1}N/m` : `k₁=${params.k1} / k₂=${params.k2}N/m`,
+        keys: params.config === 'single' ? ['config', 'k1', 'damping'] : ['config', 'k1', 'k2', 'damping'],
+        position: { x: -1.88, y: 1.32 },
+        requiredLayer: 'apparatus',
+      },
+    ];
+  },
+
   getControlHandles(state, params): ControlHandle[] {
     const kEff = computeEffectiveK(params);
     const visExt = clamp(state.x * EXT_VIS_SCALE, -0.3, 1.8);
@@ -142,9 +155,15 @@ export const hookeSpringPlugin: SimulationPluginV2<HookeSpringParams, HookeSprin
     return [
       {
         id: 'hook-load-handle',
-        label: `钩码 ${Math.round(params.hookCount)} 个 (Δx_eq=${((Math.round(params.hookCount) * 0.5 * 9.8) / kEff).toFixed(3)} m)`,
+        label: `上下拖钩码增减个数：${Math.round(params.hookCount)} 个 (Δx_eq=${((Math.round(params.hookCount) * 0.5 * 9.8) / kEff).toFixed(3)} m)`,
         position: { x: -1.05, y: endY - 0.16 },
         origin: { x: -1.05, y: TOP_ANCHOR_Y - NATURAL_LEN_WORLD },
+        hitSegment: {
+          from: { x: -1.05, y: TOP_ANCHOR_Y - NATURAL_LEN_WORLD },
+          to: { x: -1.05, y: endY - 0.42 },
+        },
+        showLabelWhenIdle: false,
+        requiredLayer: 'apparatus',
         handleKind: 'point',
         color: '#fbbf24',
         onDrag(worldPos) {

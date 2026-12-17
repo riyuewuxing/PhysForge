@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -143,13 +144,30 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
 
   engine: workPowerVehicleEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'vehicle-mass-accel',
+        label: `机车 m=${params.massKg}kg${params.mode === 'const-accel' ? ` / a₀=${params.initAccel}` : ''}`,
+        keys: params.mode === 'const-accel' ? ['massKg', 'initAccel'] : ['massKg'],
+        position: { x: -1.85, y: 1.18 },
+        requiredLayer: 'dashboard',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
+    const pTip = { x: 0.75 + (params.ratedPowerKw / 160) * 1.4, y: 1.1 };
+    const fOrigin = { x: CAR_X - 0.5, y: ROAD_Y + 0.16 };
+    const fTip = { x: fOrigin.x - (params.dragForceN / 5000) * 0.9, y: fOrigin.y };
     return [
       {
         id: 'rated-power-handle',
-        label: `P_额 = ${params.ratedPowerKw.toFixed(0)} kW`,
-        position: { x: 0.75 + (params.ratedPowerKw / 160) * 1.4, y: 1.1 },
+        label: `左右拖功率条调 P_额 = ${params.ratedPowerKw.toFixed(0)} kW`,
+        position: pTip,
         origin: { x: 0.75, y: 1.1 },
+        hitSegment: { from: { x: 0.75, y: 1.1 }, to: pTip },
+        showLabelWhenIdle: false,
         handleKind: 'vector',
         color: '#fbbf24',
         onDrag(worldPos) {
@@ -160,13 +178,15 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
       },
       {
         id: 'drag-force-handle',
-        label: `阻力 f = ${params.dragForceN.toFixed(0)} N`,
-        position: { x: CAR_X - 0.5 - (params.dragForceN / 5000) * 0.9, y: ROAD_Y + 0.16 },
-        origin: { x: CAR_X - 0.5, y: ROAD_Y + 0.16 },
+        label: `左右拖阻力矢量调 f = ${params.dragForceN.toFixed(0)} N`,
+        position: fTip,
+        origin: fOrigin,
+        hitSegment: { from: fOrigin, to: fTip },
+        showLabelWhenIdle: false,
         handleKind: 'vector',
         color: '#fb7185',
         onDrag(worldPos) {
-          const frac = clamp((CAR_X - 0.5 - worldPos.x) / 0.9, 1000 / 5000, 1);
+          const frac = clamp((fOrigin.x - worldPos.x) / 0.9, 1000 / 5000, 1);
           const nextF = clamp(Math.round((frac * 5000) / 250) * 250, 1000, 5000);
           return { dragForceN: nextF };
         },

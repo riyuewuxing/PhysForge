@@ -2,6 +2,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -148,15 +149,40 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
 
   engine: inclinePulleyEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    if (params.mode === 'two-blocks-push') {
+      return [
+        {
+          id: 'push-blocks-props',
+          label: `m_A=${params.massAKg}kg / m_B=${params.massBKg}kg / μ=${params.frictionMu.toFixed(2)}`,
+          keys: ['massAKg', 'massBKg', 'frictionMu'],
+          position: { x: 1.45, y: 1.25 },
+          requiredLayer: 'system',
+        },
+      ];
+    }
+    return [
+      {
+        id: 'incline-pulley-props',
+        label: `m_A=${params.massAKg}kg / θ=${params.inclineDeg}° / μ=${params.frictionMu.toFixed(2)}`,
+        keys: ['massAKg', 'inclineDeg', 'frictionMu'],
+        position: { x: -1.65, y: 1.28 },
+        requiredLayer: 'system',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
     if (params.mode === 'two-blocks-push') {
       const fx = -2.2 + clamp(params.externalForceN / 80, 0.1, 1) * 1.1;
       return [
         {
           id: 'drag-push-f',
-          label: `外推力 F=${params.externalForceN} N`,
+          label: `左右拖推力矢量调 F = ${params.externalForceN} N`,
           position: { x: fx, y: 0.2 },
           origin: { x: -2.2, y: 0.2 },
+          hitSegment: { from: { x: -2.2, y: 0.2 }, to: { x: Math.max(fx, -1.55), y: 0.2 } },
+          showLabelWhenIdle: false,
           handleKind: 'vector',
           color: '#fbbf24',
           onDrag(worldPos) {
@@ -170,9 +196,11 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
     return [
       {
         id: 'drag-mass-b',
-        label: `悬挂 m_B=${params.massBKg.toFixed(1)} kg`,
+        label: `上下拖悬挂物 B 调质量 m_B = ${params.massBKg.toFixed(1)} kg`,
         position: { x: 1.55, y },
         origin: { x: 1.55, y: -0.8 },
+        hitSegment: { from: { x: 1.55, y: -0.8 }, to: { x: 1.55, y: Math.max(y, 0.25) } },
+        showLabelWhenIdle: false,
         handleKind: 'point',
         color: '#fb7185',
         onDrag(worldPos) {

@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -108,33 +109,38 @@ export const freeFallPlugin: SimulationPluginV2<FreeFallParams, FreeFallState> =
 
   engine: freeFallEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'free-fall-env',
+        label:
+          params.mode === 'newton-tube'
+            ? `${params.vacuumMode ? '真空' : '充空气'} · g=${params.gravityG.toFixed(1)}`
+            : `重力 g=${params.gravityG.toFixed(1)} m/s²`,
+        keys: params.mode === 'newton-tube' ? ['vacuumMode', 'gravityG'] : ['gravityG'],
+        position: { x: 1.65, y: 1.62 },
+        requiredLayer: 'tube',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
     if (params.mode === 'vertical-throw') {
-      const hMaxScale = Math.max(35, (params.v0 * params.v0) / (2 * Math.max(1.6, params.gravityG)) * 1.1);
       const wy = TUBE_BOTTOM_Y + clamp(params.v0 / 25, 0, 1) * 1.8;
       return [
         {
           id: 'throw-v0',
-          label: `v₀ = ${params.v0.toFixed(0)} m/s`,
+          label: `上下拖初速度矢量 v₀ = ${params.v0.toFixed(0)} m/s`,
           position: { x: -0.35, y: wy },
           origin: { x: -0.35, y: TUBE_BOTTOM_Y },
+          hitSegment: { from: { x: -0.35, y: TUBE_BOTTOM_Y }, to: { x: -0.35, y: Math.max(TUBE_BOTTOM_Y + 0.45, wy) } },
+          showLabelWhenIdle: false,
+          requiredLayer: 'tube',
           handleKind: 'vector',
           color: '#fbbf24',
           onDrag(worldPos) {
             const frac = clamp((worldPos.y - TUBE_BOTTOM_Y) / 1.8, 0, 1);
             return { v0: Math.round(frac * 25) };
-          },
-        },
-        {
-          id: 'throw-g-ref',
-          label: `g = ${params.gravityG.toFixed(1)} m/s² (参考高度 ${hMaxScale.toFixed(1)}m)`,
-          position: { x: 1.35, y: TUBE_BOTTOM_Y + 0.5 },
-          handleKind: 'point',
-          showWhenIdle: false,
-          color: '#38bdf8',
-          onDrag(worldPos) {
-            const nextG = clamp(Math.round((1.6 + clamp((worldPos.y - TUBE_BOTTOM_Y) / 2.2, 0, 1) * 10.4) * 5) / 5, 1.6, 12.0);
-            return { gravityG: nextG };
           },
         },
       ];
@@ -144,8 +150,11 @@ export const freeFallPlugin: SimulationPluginV2<FreeFallParams, FreeFallState> =
     return [
       {
         id: 'drop-height',
-        label: `释放高度 H = ${params.dropHeightM.toFixed(0)} m`,
+        label: `上下拖释放平台调高度 H = ${params.dropHeightM.toFixed(0)} m`,
         position: { x: -0.95, y: wy },
+        hitSegment: { from: { x: -0.95, y: wy }, to: { x: 0.35, y: wy } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'tube',
         handleKind: 'point',
         color: '#38bdf8',
         onDrag(worldPos) {
