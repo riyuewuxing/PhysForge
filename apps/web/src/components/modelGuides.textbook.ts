@@ -1,5 +1,6 @@
 import type { ModelGuideEntry } from './modelGuides.js';
 import { BATCH2_MODEL_GUIDES } from './modelGuides.batch2.js';
+import { BATCH3_MODEL_GUIDES } from './modelGuides.batch3.js';
 import { GAOKAO_MODEL_GUIDES } from './modelGuides.gaokao.js';
 
 /**
@@ -97,4 +98,5 @@ export const TEXTBOOK_MODEL_GUIDES: Readonly<Record<string, ModelGuideEntry>> = 
   // [GEMINI-GAOKAO-GUIDES-SLOT] 第二阶段高考专题补缺 6 模型
   ...GAOKAO_MODEL_GUIDES,
   // [BATCH3-GUIDES-SLOT] 选必一 + 选必三 槽位
+  ...BATCH3_MODEL_GUIDES,
 };

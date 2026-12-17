@@ -14,6 +14,7 @@ import { keplerSatellitesPlugin } from './tb-b2-kepler-satellites/plugin.js';
 import { workPowerVehiclePlugin } from './tb-b2-work-power-vehicle/plugin.js';
 import { energyConservationPlugin } from './tb-b2-energy-conservation/plugin.js';
 import { batch2Plugins } from './textbookRegistry.batch2.js';
+import { batch3Plugins } from './textbookRegistry.batch3.js';
 import { gaokaoPlugins } from './textbookRegistry.gaokao.js';
 
 type AnyPlugin = SimulationPlugin<ParamRecord, unknown>;
@@ -48,4 +49,5 @@ export const textbookPlugins: readonly AnyPlugin[] = [
   // [GEMINI-GAOKAO-REGISTRY-SLOT] 第二阶段高考专题补缺 6 模型
   ...gaokaoPlugins,
   // [BATCH3-REGISTRY-SLOT] 选必一 + 选必三 槽位
+  ...batch3Plugins,
 ];

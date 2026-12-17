@@ -1,5 +1,6 @@
 import type { ParamRecord, SimulationMeta, SimulationPlugin } from '@physforge/sim-sdk';
 import { BATCH2_MODEL_LOADERS, batch2CatalogEntries } from './textbookCatalog.batch2.js';
+import { BATCH3_MODEL_LOADERS, batch3CatalogEntries } from './textbookCatalog.batch3.js';
 import { GAOKAO_MODEL_LOADERS, gaokaoCatalogEntries } from './textbookCatalog.gaokao.js';
 
 export interface TextbookCatalogEntry {
@@ -167,6 +168,7 @@ export const textbookCatalogEntries: readonly TextbookCatalogEntry[] = [
   // [GEMINI-GAOKAO-CATALOG-SLOT] 第二阶段高考专题补缺 6 模型
   ...gaokaoCatalogEntries,
   // [BATCH3-CATALOG-SLOT] 选必一 + 选必三 槽位
+  ...batch3CatalogEntries,
 ];
 
 export const TEXTBOOK_MODEL_LOADERS: Readonly<Record<string, () => Promise<AnyPlugin>>> = {
@@ -204,4 +206,5 @@ export const TEXTBOOK_MODEL_LOADERS: Readonly<Record<string, () => Promise<AnyPl
   // [GEMINI-GAOKAO-LOADER-SLOT] 第二阶段高考专题补缺动态 import 懒加载器
   ...GAOKAO_MODEL_LOADERS,
   // [BATCH3-LOADER-SLOT] 选必一 + 选必三 槽位
+  ...BATCH3_MODEL_LOADERS,
 };

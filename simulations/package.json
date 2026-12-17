@@ -312,6 +312,38 @@
       "types": "./tb-x2-sensors-lab/plugin.ts",
       "default": "./tb-x2-sensors-lab/plugin.ts"
     },
+    "./tb-x1-impulse-momentum": {
+      "types": "./tb-x1-impulse-momentum/plugin.ts",
+      "default": "./tb-x1-impulse-momentum/plugin.ts"
+    },
+    "./tb-x1-spring-oscillator": {
+      "types": "./tb-x1-spring-oscillator/plugin.ts",
+      "default": "./tb-x1-spring-oscillator/plugin.ts"
+    },
+    "./tb-x1-wave-formation": {
+      "types": "./tb-x1-wave-formation/plugin.ts",
+      "default": "./tb-x1-wave-formation/plugin.ts"
+    },
+    "./tb-x1-polarization-fiber": {
+      "types": "./tb-x1-polarization-fiber/plugin.ts",
+      "default": "./tb-x1-polarization-fiber/plugin.ts"
+    },
+    "./tb-x3-oil-film-molecular-force": {
+      "types": "./tb-x3-oil-film-molecular-force/plugin.ts",
+      "default": "./tb-x3-oil-film-molecular-force/plugin.ts"
+    },
+    "./tb-x3-boyle-gas-basic": {
+      "types": "./tb-x3-boyle-gas-basic/plugin.ts",
+      "default": "./tb-x3-boyle-gas-basic/plugin.ts"
+    },
+    "./tb-x3-blackbody-debroglie": {
+      "types": "./tb-x3-blackbody-debroglie/plugin.ts",
+      "default": "./tb-x3-blackbody-debroglie/plugin.ts"
+    },
+    "./tb-x3-nuclear-fission-fusion": {
+      "types": "./tb-x3-nuclear-fission-fusion/plugin.ts",
+      "default": "./tb-x3-nuclear-fission-fusion/plugin.ts"
+    },
     "./gk-mech-incline-pulley-system": {
       "types": "./gk-mech-incline-pulley-system/plugin.ts",
       "default": "./gk-mech-incline-pulley-system/plugin.ts"
