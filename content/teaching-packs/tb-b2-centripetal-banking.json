@@ -1,0 +1,133 @@
+{
+  "id": "pack-tb-b2-centripetal-banking",
+  "title": "向心力演示器与生活中的圆周运动",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第二册",
+    "chapter": "第六章 圆周运动",
+    "section": "第2–4节 向心力与生活中的圆周运动",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "通过向心力演示器控制变量实验，定量验证 F_n = mω²r 中力与角速度平方的正比关系",
+      "理解火车转弯外轨垫高设计速度 v₀ = √(gR tanθ) 及其超速/欠速时轮缘挤压力方向",
+      "掌握汽车过凸形拱桥最高点动力学方程 mg − N = mv²/R 与临界腾空条件 v = √(gR)"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b2-cb-train-bank",
+      "title": "铁路弯道外轨垫高与设计速度 POE 探究",
+      "modelId": "tb-b2-centripetal-banking",
+      "presetId": "train-ideal-speed",
+      "predictPrompt": "弯道半径 R = 40 m、外轨垫高倾角 θ = 14°（g = 9.8 m/s²），则理想设计速度 v₀ = √(gR tanθ) 约为多少？若列车提速至 20 m/s 过弯，哪侧轨道会受到轮缘挤压？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生画出重力、支持力的合成三角形求设计速度 v₀",
+        "观察“火车按设计速度平稳过弯”与“火车超速过弯”预设下铁轨侧向挤压力 railSideForceN 的变化"
+      ],
+      "dataTableHeaders": ["运行预设", "弯道半径 R (m)", "倾角 θ (°)", "车速 v (m/s)", "侧向挤压力 (N)"],
+      "explainPrompt": "为什么当列车速率大于设计速度 v₀ 时，重力与支持力的合力不足以提供所需向心力？",
+      "conclusionSummary": "恰好以 v₀ = √(gR tanθ) ≈ 9.89 m/s 过弯时轮缘无侧向挤压；超速时外轨向内提供额外向心力（外轨受损），欠速时内轨向外挤压（内轨受损）。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b2-cb-mother",
+      "tier": "母题",
+      "stem": "利用向心力演示器探究向心力与角速度的关系：左右两球质量均为 m = 1 kg、转动半径相同，调节变速塔轮使右球角速度为左球的 2 倍。求左右标尺示数比及右球所受向心力读数。",
+      "options": [
+        "标尺比 4:1, F_n2 = 4 N",
+        "标尺比 2:1, F_n2 = 2 N",
+        "标尺比 1:4, F_n2 = 0.25 N",
+        "标尺比 4:1, F_n2 = 1 N"
+      ],
+      "answer": "A",
+      "analysis": "由向心力公式 F_n = mω²r，当 m 与 r 保持不变时，F_n ∝ ω²；角速度之比 ω₂:ω₁ = 2:1，则向心力及标尺露格数之比为 4:1，右球为 4 N。",
+      "modelId": "tb-b2-centripetal-banking",
+      "presetId": "demo-omega-square",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "fn1": 1.0,
+          "fn2": 4.0,
+          "scaleRatio": 4.0
+        }
+      }
+    },
+    {
+      "id": "q-b2-cb-basic",
+      "tier": "基础",
+      "stem": "质量 m = 2 kg 模型列车驶入半径 R = 40 m、外轨垫高 θ = 14° 的弯道（g = 9.8 m/s²），当前行驶速度 v = 10 m/s。求理想设计速度 v₀、所需向心力 F_需 及轮缘侧向挤压力。",
+      "options": [
+        "v₀ ≈ 9.89 m/s, F_需 = 5.0 N, 侧压力 ≈ 0.11 N",
+        "v₀ ≈ 14.0 m/s, F_需 = 5.0 N, 侧压力 ≈ 4.90 N",
+        "v₀ ≈ 9.89 m/s, F_需 = 10.0 N, 侧压力 = 0 N",
+        "v₀ ≈ 8.31 m/s, F_需 = 5.0 N, 侧压力 ≈ 1.54 N"
+      ],
+      "answer": "A",
+      "analysis": "设计速度 v₀ = √(9.8×40×tan14°) ≈ 9.886 m/s，非常接近 10 m/s；所需向心力 mv²/R = 2×100/40 = 5.0 N，仅需外轨提供约 0.110 N 的微小侧向挤压力。",
+      "modelId": "tb-b2-centripetal-banking",
+      "presetId": "train-ideal-speed",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "idealBankSpeed": 9.886181,
+          "centripetalReqN": 5.0,
+          "railSideForceN": 0.109809
+        }
+      }
+    },
+    {
+      "id": "q-b2-cb-advanced",
+      "tier": "进阶",
+      "stem": "质量 m = 2 kg 的实验小车驶过半径 R = 25 m 的凸形拱桥顶部（g = 9.8 m/s²），当前车速 v = 16 m/s。求小车不脱离桥面的临界飞离速度 v_crit、桥面支持力 N 及所需向心力。",
+      "options": [
+        "v_crit ≈ 15.65 m/s, N = 0 N, F_需 = 20.48 N",
+        "v_crit ≈ 15.65 m/s, N = 19.6 N, F_需 = 20.48 N",
+        "v_crit ≈ 19.80 m/s, N = 0.88 N, F_需 = 20.48 N",
+        "v_crit ≈ 11.07 m/s, N = 0 N, F_需 = 10.24 N"
+      ],
+      "answer": "A",
+      "analysis": "临界飞离速度 v_crit = √(gR) = √(9.8×25) ≈ 15.6525 m/s；因车速 16 m/s > 15.65 m/s，所需向心力 mv²/R = 2×256/25 = 20.48 N 大于重力 19.6 N，小车已腾空，支持力 N = 0 N。",
+      "modelId": "tb-b2-centripetal-banking",
+      "presetId": "convex-bridge-liftoff",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "bridgeCritSpeed": 15.652476,
+          "bridgeNormalN": 0.0,
+          "centripetalReqN": 20.48
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b2-cb-rail-force",
+      "title": "误以为“火车过弯向心力只靠外轨挤压提供”",
+      "misconception": "忽略外轨垫高带来的倾斜支持力水平分力，以为任何转弯都靠铁轨横向推火车。",
+      "scientificConcept": "外轨高于内轨时，支持力与重力的合力指向弯道内侧；仅当车速偏离设计速度 v₀ = √(gR tanθ) 时才需要内外轨补充侧压力。",
+      "counterExampleModelId": "tb-b2-centripetal-banking",
+      "counterExamplePresetId": "train-overspeed",
+      "diagnosticQuestion": "对比 train-ideal-speed（10 m/s）与 train-overspeed（20 m/s）的铁轨侧压力 railSideForceN 差异有多大？"
+    },
+    {
+      "id": "mis-b2-cb-bridge-normal",
+      "title": "误以为“高速过凸形拱桥顶部时压力更大”",
+      "misconception": "把凹形桥谷底的“超重挤压”直觉误套用到凸形拱桥顶部。",
+      "scientificConcept": "凸形桥顶部向心加速度向下，满足 mg − N = mv²/R，速度越快支持力 N 越小，达到 √(gR) 时 N 减为零。",
+      "counterExampleModelId": "tb-b2-centripetal-banking",
+      "counterExamplePresetId": "convex-bridge-liftoff",
+      "diagnosticQuestion": "在 convex-bridge-liftoff 预设中，为什么支持力 bridgeNormalN 会降为 0？"
+    }
+  ]
+}

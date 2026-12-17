@@ -1,0 +1,129 @@
+{
+  "id": "pack-tb-b3-closed-circuit-ui",
+  "title": "闭合电路欧姆定律与路端电压 U-I 图像",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第三册",
+    "chapter": "第十二章 电能 能量守恒定律",
+    "section": "第2节 闭合电路的欧姆定律",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解闭合电路欧姆定律 I = E/(R + r) 与路端电压公式 U = E − Ir",
+      "能从电源的 U-I 图像纵轴截距读出电动势 E、斜率绝对值读出内阻 r 及横轴截距读出短路电流",
+      "区分电源输出功率极值条件（R = r 时 P_max = E²/(4r)）与电源效率 η = R/(R + r) 的单调变化规律"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b3-cc-max-power",
+      "title": "外电阻 R = r 时输出功率极大值与效率特征 POE 探究",
+      "modelId": "tb-b3-closed-circuit-ui",
+      "presetId": "max-output-power",
+      "predictPrompt": "电源电动势 E = 6 V、内阻 r = 2 Ω。当外电阻 R 从 2 Ω 增大到 10 Ω 时，路端电压 U、电源效率 η 与输出功率 P_出 分别如何变化？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生分别计算 R = 2 Ω 与 R = 10 Ω 时的电流、路端电压、输出功率和效率",
+        "依次切换“最大输出功率匹配点”与“增大外电阻 R”预设，再启动“自动滑片扫频”观察 P_出-R 曲线峰值"
+      ],
+      "dataTableHeaders": ["外电阻 R (Ω)", "干路电流 I (A)", "路端电压 U (V)", "输出功率 P_出 (W)", "电源效率 η (%)"],
+      "explainPrompt": "为什么外电阻 R 增大后电源效率从 50% 升到 83.3%，但输出功率反而从 4.5 W 下降到 2.5 W？",
+      "conclusionSummary": "当外电阻 R = r = 2 Ω 时电源输出功率达最大值 P_max = E²/(4r) = 4.5 W，此时效率恰好为 50%；外电阻越大效率越高，但输出功率在 R > r 区间随 R 增大而减小。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b3-cc-mother",
+      "tier": "母题",
+      "stem": "电源电动势 E = 6.0 V、内阻 r = 2.0 Ω，外接纯电阻负载 R = 2.0 Ω。求电路干路电流 I、路端电压 U、输出功率 P_出 以及电源效率 η。",
+      "options": [
+        "I = 1.5 A, U = 3.0 V, P_出 = 4.5 W, η = 50%",
+        "I = 3.0 A, U = 6.0 V, P_出 = 18.0 W, η = 100%",
+        "I = 1.5 A, U = 6.0 V, P_出 = 9.0 W, η = 50%",
+        "I = 1.5 A, U = 3.0 V, P_出 = 4.5 W, η = 100%"
+      ],
+      "answer": "A",
+      "analysis": "由闭合电路欧姆定律 I = E/(R+r) = 6/(2+2) = 1.5 A；路端电压 U = IR = 3.0 V；输出功率 P_出 = UI = 4.5 W（等于最大输出功率）；效率 η = U/E = 3/6 = 50%。",
+      "modelId": "tb-b3-closed-circuit-ui",
+      "presetId": "max-output-power",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "currentA": 1.5,
+          "terminalVoltageV": 3.0,
+          "outputPowerW": 4.5,
+          "totalPowerW": 9.0,
+          "efficiencyPct": 50.0
+        }
+      }
+    },
+    {
+      "id": "q-b3-cc-basic",
+      "tier": "基础",
+      "stem": "保持电源 E = 6.0 V、r = 2.0 Ω 不变，将外电阻增大至 R = 10.0 Ω。求干路电流 I、路端电压 U、输出功率 P_出 及电源效率 η。",
+      "options": [
+        "I = 0.5 A, U = 5.0 V, P_出 = 2.5 W, η ≈ 83.3%",
+        "I = 0.5 A, U = 5.0 V, P_出 = 5.0 W, η ≈ 83.3%",
+        "I = 0.6 A, U = 6.0 V, P_出 = 3.6 W, η = 100%",
+        "I = 0.5 A, U = 1.0 V, P_出 = 0.5 W, η ≈ 16.7%"
+      ],
+      "answer": "A",
+      "analysis": "总电阻 12 Ω，电流 I = 6/12 = 0.5 A，路端电压 U = 0.5×10 = 5.0 V，输出功率 P_出 = 5×0.5 = 2.5 W，效率 η = 10/(10+2) ≈ 83.33%。",
+      "modelId": "tb-b3-closed-circuit-ui",
+      "presetId": "high-efficiency-load",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "currentA": 0.5,
+          "terminalVoltageV": 5.0,
+          "outputPowerW": 2.5,
+          "efficiencyPct": 83.333333
+        }
+      }
+    },
+    {
+      "id": "q-b3-cc-advanced",
+      "tier": "进阶",
+      "stem": "当上述电源（E = 6.0 V, r = 2.0 Ω）外接极小电阻 R = 0.1 Ω 模拟近似短路工况时，求干路电流 I、路端电压 U、输出功率 P_出 与电源总功率 P_总。",
+      "options": [
+        "I ≈ 2.857 A, U ≈ 0.286 V, P_出 ≈ 0.816 W, P_总 ≈ 17.143 W",
+        "I = 3.000 A, U = 6.000 V, P_出 = 18.00 W, P_总 = 18.000 W",
+        "I ≈ 2.857 A, U ≈ 5.714 V, P_出 ≈ 16.33 W, P_总 ≈ 17.143 W",
+        "I ≈ 0.300 A, U ≈ 0.030 V, P_出 ≈ 0.009 W, P_总 ≈ 1.800 W"
+      ],
+      "answer": "A",
+      "analysis": "I = 6 / 2.1 ≈ 2.8571 A，路端电压 U = 0.1 × 2.8571 ≈ 0.2857 V，外电路仅获得 0.8163 W，而电源内部消耗绝大部分总功率 P_总 = EI ≈ 17.1429 W（效率仅 4.76%）。",
+      "modelId": "tb-b3-closed-circuit-ui",
+      "presetId": "short-circuit-limit",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "currentA": 2.857143,
+          "terminalVoltageV": 0.285714,
+          "outputPowerW": 0.816327,
+          "totalPowerW": 17.142857,
+          "efficiencyPct": 4.761905
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b3-cc-power-eff",
+      "title": "混淆“输出功率最大”与“电源效率最高”",
+      "misconception": "学生常以为外电阻 R = r 时输出功率最大，此时电源效率也是最高的。",
+      "scientificConcept": "输出功率在 R = r 时取极大值，对应效率仅 50%；电源效率 η = R/(R + r) 随外电阻 R 单调递增，R 越大效率越高。",
+      "counterExampleModelId": "tb-b3-closed-circuit-ui",
+      "counterExamplePresetId": "max-output-power",
+      "diagnosticQuestion": "比较 R = 2 Ω（max-output-power）与 R = 10 Ω（high-efficiency-load）两预设的 outputPowerW 和 efficiencyPct 读数。"
+    }
+  ]
+}

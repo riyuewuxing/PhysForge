@@ -1,0 +1,122 @@
+{
+  "id": "pack-tb-b1-force-composition",
+  "title": "力的合成与分解（平行四边形定则）",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第一册",
+    "chapter": "第三章 相互作用——力",
+    "section": "第4节 力的合成和分解",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解合力与分力的等效替代关系，掌握平行四边形定则作图与余弦定量计算",
+      "探究合力大小随两分力夹角变化的规律，明确合力可以小于分力",
+      "掌握斜面情景下重力按作用效果正交分解为下滑分力 mgsinθ 与压斜面分力 mgcosθ"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b1-force-obtuse",
+      "title": "两等大分力夹角增至 150° 时合力大小变化探究",
+      "modelId": "tb-b1-force-composition",
+      "presetId": "obtuse-angle-150",
+      "predictPrompt": "两个大小均为 10 N 的分力 F₁、F₂ 从夹角 60° 逐渐拉开至 150°，它们的合力是一直增大还是减小？在 150° 时合力是否比单个分力 10 N 更小？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生在纸上用平行四边形定则分别作出 60°、120° 和 150° 时的对角线",
+        "切换至 150° 预设并对比 60° 与 120° 预设，记录合力大小 F 及角平分线夹角"
+      ],
+      "dataTableHeaders": ["分力 F₁ (N)", "分力 F₂ (N)", "夹角 θ (°)", "合力 F (N)", "合力与分力大小比较"],
+      "explainPrompt": "利用 F = √(F₁² + F₂² + 2F₁F₂cosθ) 解释为何 θ > 120° 时等大分力的合力反而小于分力。",
+      "conclusionSummary": "合力遵循平行四边形矢量叠加，随夹角增大而单调减小；其取值范围为 |F₁ − F₂| ≤ F ≤ F₁ + F₂，完全可以小于任一分力。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b1-fc-mother",
+      "tier": "母题",
+      "stem": "共点力 F₁ = 10 N 与 F₂ = 10 N 夹角 θ = 60° 共同作用在物体上，求合力大小 F 及合力与 F₁ 的夹角 α。",
+      "options": [
+        "F ≈ 17.32 N, α = 30°",
+        "F = 20.00 N, α = 30°",
+        "F = 10.00 N, α = 60°",
+        "F ≈ 14.14 N, α = 45°"
+      ],
+      "answer": "A",
+      "analysis": "由平行四边形定则 F = √(10² + 10² + 2×10×10×cos60°) = 10√3 ≈ 17.3205 N；因两分力等大，平行四边形为菱形，对角线平分 60° 夹角得 α = 30°。",
+      "modelId": "tb-b1-force-composition",
+      "presetId": "parallelogram-60",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "resultantN": 17.320508,
+          "resultantAngleDeg": 30.0
+        }
+      }
+    },
+    {
+      "id": "q-b1-fc-basic",
+      "tier": "基础",
+      "stem": "两个大小均为 12 N 的共点力成 120° 夹角，则它们的合力大小与分力 F₁ 之间的夹角分别为多少？",
+      "options": [
+        "12 N, 60°",
+        "24 N, 60°",
+        "6 N, 60°",
+        "20.78 N, 30°"
+      ],
+      "answer": "A",
+      "analysis": "当两等大分力夹角为 120° 时，平行四边形与对角线构成两个等边三角形，故合力大小 F = F₁ = F₂ = 12 N，方向沿角平分线即与 F₁ 成 60°。",
+      "modelId": "tb-b1-force-composition",
+      "presetId": "equal-forces-120",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "resultantN": 12.0,
+          "resultantAngleDeg": 60.0
+        }
+      }
+    },
+    {
+      "id": "q-b1-fc-advanced",
+      "tier": "进阶",
+      "stem": "质量 m = 5 kg 的木块静止在倾角 θ = 30° 的斜面上（g = 9.8 m/s²）。按重力实际作用效果将其正交分解，求沿斜面向下的分力 G₁ 与垂直压紧斜面的分力 G₂。",
+      "options": [
+        "G₁ = 24.5 N, G₂ ≈ 42.44 N",
+        "G₁ ≈ 42.44 N, G₂ = 24.5 N",
+        "G₁ = 49.0 N, G₂ = 24.5 N",
+        "G₁ = 24.5 N, G₂ = 49.0 N"
+      ],
+      "answer": "A",
+      "analysis": "重力 G = mg = 5 × 9.8 = 49 N；沿斜面下滑效果分力 G₁ = mg·sin30° = 24.5 N，垂直斜面压紧效果分力 G₂ = mg·cos30° ≈ 42.4352 N。",
+      "modelId": "tb-b1-force-composition",
+      "presetId": "incline-gravity-30",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "gravityN": 49.0,
+          "gParallelN": 24.5,
+          "gPerpN": 42.435245
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b1-fc-bigger",
+      "title": "误以为“合力总比每一个分力都大”",
+      "misconception": "受标量加法经验影响，学生常认为两个力合成后总力一定会变大。",
+      "scientificConcept": "力是矢量，满足平行四边形定则：当两等大分力夹角大于 120° 时，合力不仅小于两力之和，甚至严格小于单个分力。",
+      "counterExampleModelId": "tb-b1-force-composition",
+      "counterExamplePresetId": "obtuse-angle-150",
+      "diagnosticQuestion": "查看夹角 150° 预设下，两 10 N 分力的合力读数是多少牛顿？"
+    }
+  ]
+}

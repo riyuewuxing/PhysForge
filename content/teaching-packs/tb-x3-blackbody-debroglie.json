@@ -1,0 +1,121 @@
+{
+  "id": "pack-tb-x3-blackbody-debroglie",
+  "title": "黑体辐射谱与物质波（德布罗意波长）",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修三",
+    "chapter": "第四章 原子结构和波粒二象性",
+    "section": "第1、4节 普朗克黑体辐射理论与粒子的波动性",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解黑体辐射实验规律（维恩位移定律 λ_max T = b 与斯特藩-玻尔兹曼定律 P ∝ T⁴）",
+      "认识经典瑞利-金斯公式在短波处的“紫外灾难”如何催生普朗克能量子假设 ε = hν",
+      "掌握德布罗意物质波公式 λ = h/p = h/√(2mE_k)，解释电子可发生衍射而宏观篮球波动性不可测的物理原因"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x3-bd-wien",
+      "title": "黑体温度变化时辐射强度与峰值波长移动 POE 探究",
+      "modelId": "tb-x3-blackbody-debroglie",
+      "presetId": "solar-blackbody-5800k",
+      "predictPrompt": "太阳表面黑体温度约 T = 5800 K 时，辐射峰值波长 λ_max ≈ 500 nm（黄绿可见光区）。当把黑体降温至 T = 3200 K（白炽灯丝或炉火）时，峰值波长 λ_max 会向短波（紫外）还是长波（红外）移动？总辐射功率大约降至原来的多少？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生利用维恩位移定律 λ_max T = const 与斯特藩 T⁴ 定律进行估算",
+        "对比“太阳表面黑体谱（5800 K）”与“炉火低温对照（3200 K）”预设下的 λ_max 与相对总功率读数"
+      ],
+      "dataTableHeaders": ["黑体温度 T (K)", "维恩峰值 λ_max (nm)", "相对总功率 (P/P₀)", "相对峰值强度", "紫外灾难曲线对比"],
+      "explainPrompt": "为什么经典物理的瑞利-金斯曲线在紫外短波段会发散无穷大，而普朗克能量子假说能让辐射强度在短波处趋近于零？",
+      "conclusionSummary": "温度降低时 λ_max 从 499.6 nm 红移至红外区 905.6 nm，总辐射功率按 (3200/5800)⁴ ≈ 0.0927 剧降；普朗克提出能量量子化 ε = hν 成功消除了“紫外灾难”。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x3-bd-mother",
+      "tier": "母题",
+      "stem": "将太阳光近似视为 T₁ = 5800 K 的黑体辐射（峰值波长 λ₁ ≈ 499.6 nm），若炉火温度为 T₂ = 3200 K。求 3200 K 黑体的维恩峰值波长 λ₂、相对 5800 K 的斯特藩总辐射功率比及相对峰值强度比。",
+      "options": [
+        "λ₂ ≈ 905.6 nm, 总功率比 ≈ 0.0927, 峰值强度比 ≈ 0.0511",
+        "λ₂ ≈ 275.6 nm, 总功率比 ≈ 0.5517, 峰值强度比 ≈ 0.3044",
+        "λ₂ ≈ 905.6 nm, 总功率比 ≈ 0.5517, 峰值强度比 ≈ 0.5517",
+        "λ₂ ≈ 1642 nm, 总功率比 ≈ 0.0927, 峰值强度比 ≈ 0.0927"
+      ],
+      "answer": "A",
+      "analysis": "由维恩位移定律 λ₂ = λ₁·(5800/3200) ≈ 905.55 nm（落入近红外区）；总辐射功率比 (3200/5800)⁴ ≈ 0.09266；单色峰值强度按 T⁵ 标度，(3200/5800)⁵ ≈ 0.05112。",
+      "modelId": "tb-x3-blackbody-debroglie",
+      "presetId": "furnace-heating-uv-catastrophe",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "wienPeakNm": 905.553736,
+          "relativeStefanPower": 0.092659,
+          "relativePeakIntensity": 0.051122
+        }
+      }
+    },
+    {
+      "id": "q-x3-bd-basic",
+      "tier": "基础",
+      "stem": "电子经 100 V 电压加速获得动能 E_k = 100 eV，求该电子的德布罗意物质波波长 λ_e（nm）以及波长的常用对数 log₁₀(λ/m)。为什么该电子束能产生清晰的晶体衍射？",
+      "options": [
+        "λ_e ≈ 0.1226 nm, log₁₀(λ/m) ≈ −9.911, 与晶体原子间距（~0.1 nm）同量级",
+        "λ_e ≈ 1.226 nm, log₁₀(λ/m) ≈ −8.911, 波长远大于原子间距",
+        "λ_e ≈ 0.0123 nm, log₁₀(λ/m) ≈ −10.911, 与原子核大小同量级",
+        "λ_e ≈ 12.26 nm, log₁₀(λ/m) ≈ −7.911, 与可见光波长相同"
+      ],
+      "answer": "A",
+      "analysis": "由 λ = h/√(2m_e eU) ≈ 1.2264 / √100 ≈ 0.12264 nm（即 1.226×10⁻¹⁰ m，log₁₀ ≈ −9.9114），恰好与金属晶体原子点阵间距相当，满足明显衍射条件。",
+      "modelId": "tb-x3-blackbody-debroglie",
+      "presetId": "electron-matter-wave",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "electronLambdaNm": 0.122643,
+          "deBroglieLog10M": -9.911359
+        }
+      }
+    },
+    {
+      "id": "q-x3-bd-advanced",
+      "tier": "进阶",
+      "stem": "将 100 eV 相同动能赋给一个质量 0.60 kg 的宏观篮球，对比电子，求宏观篮球物质波波长的常用对数数量级 log₁₀(λ/m)。",
+      "options": [
+        "约 −24.82（即 10⁻²⁵ m 量级，波动性完全不可观测）",
+        "约 −9.91（与电子物质波波长完全相同）",
+        "约 −15.00（与原子核直径同一量级）",
+        "约 −3.50（可发生宏观单缝衍射）"
+      ],
+      "answer": "A",
+      "analysis": "由 λ = h/√(2mE_k)，相同动能下物质波波长反比于 √m；篮球质量约为电子质量的 6.6×10²⁹ 倍，故波长缩短约 10¹⁵ 倍，log₁₀(λ/m) ≈ −24.8207，远小于任何物理障碍物尺度。",
+      "modelId": "tb-x3-blackbody-debroglie",
+      "presetId": "macro-basketball-matter-wave",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "deBroglieLog10M": -24.82069
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x3-bd-macro-wave",
+      "title": "误以为“宏观物体因为有能量就没有波长，或物质波只属于微观粒子”",
+      "misconception": "觉得日常的篮球完全没有波动性，或者不知道为什么日常观测不到宏观物体的衍射。",
+      "scientificConcept": "一切实物粒子都具有波粒二象性并对应德布罗意波长 λ = h/p；宏观物体并非没有波长，而是动量 p 极大导致 λ 极小（~10⁻²⁵ 到 10⁻³⁴ m），无法找到足够小的衍射狭缝。",
+      "counterExampleModelId": "tb-x3-blackbody-debroglie",
+      "counterExamplePresetId": "macro-basketball-matter-wave",
+      "diagnosticQuestion": "比较 100 eV 电子（log₁₀λ ≈ −9.91）与 100 eV 篮球（log₁₀λ ≈ −24.82）的波长数量级差距有多大？"
+    }
+  ]
+}

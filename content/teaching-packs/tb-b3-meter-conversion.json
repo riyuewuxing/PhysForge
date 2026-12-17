@@ -1,0 +1,128 @@
+{
+  "id": "pack-tb-b3-meter-conversion",
+  "title": "表头改装电流表、电压表与欧姆表",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第三册",
+    "chapter": "第十一章 电路及其应用",
+    "section": "第4节 串联电路和并联电路（电表改装与欧姆表）",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "掌握小量程灵敏电流计（I_g, R_g）并联小电阻扩程为大量程电流表的分流计算",
+      "掌握表头串联大电阻改装为电压表的分压计算及整表内阻演化规律",
+      "理解欧姆表内部闭合电路欧姆定律原理、中值电阻 R_中 = E/I_g 意义及“左密右疏”非线性刻度成因"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b3-mc-ohmmeter",
+      "title": "欧姆表“中值电阻半偏”与非线性刻度分布 POE 探究",
+      "modelId": "tb-b3-meter-conversion",
+      "presetId": "ohmmeter-midscale",
+      "predictPrompt": "欧姆表内置电源 E = 1.5 V、表头满偏电流 I_g = 500 μA、内阻 R_g = 200 Ω。调零后表内总电阻 R_内 是多少？当待测电阻 R_x = 12 kΩ（中值电阻的 4 倍）时，表头指针偏转到满偏的百分之多少？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生计算中值电阻 R_中 = E/I_g 与调零电阻 R_调 = R_中 − R_g",
+        "对比“欧姆表中值电阻半偏”与“左密右疏非线性刻度”两预设，记录不同 R_x 对应的表头电流与偏转比"
+      ],
+      "dataTableHeaders": ["待测电阻 R_x (kΩ)", "欧姆表内阻 R_eq (Ω)", "表头电流 I (μA)", "偏转比 I/I_g", "表盘示数 (kΩ)"],
+      "explainPrompt": "结合 I = E / (R_内 + R_x) 的反比例函数关系，解释为何欧姆表刻度“左密右疏”且高阻区读数误差大？",
+      "conclusionSummary": "欧姆表总内阻等于中值电阻 R_中 = E/I_g = 3000 Ω；当 R_x = 3 kΩ 时电流半偏（50%）；R_x = 12 kΩ 时仅偏转 20%，因此测量时应换挡使指针尽量指在中值刻度附近。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b3-mc-mother",
+      "tier": "母题",
+      "stem": "一灵敏电流计满偏电流 I_g = 500 μA、表头内阻 R_g = 200 Ω，欲将其改装为量程 I = 10 mA 的电流表。求应并联的分流电阻 R_p 阻值、改装后电流表内阻 R_A 以及通入 6.0 mA 电流时通过表头的实际电流。",
+      "options": [
+        "R_p ≈ 10.53 Ω, R_A = 10.0 Ω, I_g实 = 300 μA",
+        "R_p = 10.00 Ω, R_A ≈ 10.53 Ω, I_g实 = 300 μA",
+        "R_p = 3800 Ω, R_A = 4000 Ω, I_g实 = 300 μA",
+        "R_p ≈ 10.53 Ω, R_A = 10.0 Ω, I_g实 = 500 μA"
+      ],
+      "answer": "A",
+      "analysis": "满偏电压 U_g = I_g R_g = 0.1 V，扩程至 10 mA 需整表内阻 R_A = U_g/I = 0.1/0.01 = 10 Ω；并联分流电阻 R_p = I_g R_g / (I − I_g) = 0.1 / 0.0095 ≈ 10.5263 Ω；通入 6 mA（60% 量程）时表头分得 0.6×500 = 300 μA。",
+      "modelId": "tb-b3-meter-conversion",
+      "presetId": "ammeter-10ma",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "addedResistorOhm": 10.526316,
+          "equivalentROhm": 10.0,
+          "meterCurrentMicroA": 300.0,
+          "deflectionRatio": 0.6
+        }
+      }
+    },
+    {
+      "id": "q-b3-mc-basic",
+      "tier": "基础",
+      "stem": "将 I_g = 500 μA、R_g = 200 Ω 的表头改装成量程为 3.0 V 的电压表。求需串联的分压电阻 R_s、电压表内阻 R_V 以及接入 2.4 V 待测电压时的指针偏转比。",
+      "options": [
+        "R_s = 5800 Ω, R_V = 6000 Ω, 偏转比 0.80",
+        "R_s = 6000 Ω, R_V = 6200 Ω, 偏转比 0.80",
+        "R_s = 5800 Ω, R_V = 6000 Ω, 偏转比 0.60",
+        "R_s = 133.3 Ω, R_V = 333.3 Ω, 偏转比 0.80"
+      ],
+      "answer": "A",
+      "analysis": "电压表总内阻 R_V = U_m/I_g = 3 / 0.0005 = 6000 Ω，故串联电阻 R_s = 6000 − 200 = 5800 Ω；接入 2.4 V 时电流 I = 2.4/6000 = 400 μA，偏转比 400/500 = 0.8。",
+      "modelId": "tb-b3-meter-conversion",
+      "presetId": "voltmeter-3v",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "addedResistorOhm": 5800.0,
+          "equivalentROhm": 6000.0,
+          "meterCurrentMicroA": 400.0,
+          "deflectionRatio": 0.8
+        }
+      }
+    },
+    {
+      "id": "q-b3-mc-advanced",
+      "tier": "进阶",
+      "stem": "用 E = 1.5 V 电池与 I_g = 500 μA、R_g = 200 Ω 表头组装欧姆表，欧姆调零后接入待测电阻 R_x = 12 kΩ。求调零串联电阻 R_调、中值电阻 R_中 以及此时表头实际电流和偏转比。",
+      "options": [
+        "R_调 = 2800 Ω, R_中 = 3000 Ω, I = 100 μA, 偏转比 0.20",
+        "R_调 = 3000 Ω, R_中 = 3200 Ω, I = 100 μA, 偏转比 0.20",
+        "R_调 = 2800 Ω, R_中 = 3000 Ω, I = 125 μA, 偏转比 0.25",
+        "R_调 = 2800 Ω, R_中 = 3000 Ω, I = 250 μA, 偏转比 0.50"
+      ],
+      "answer": "A",
+      "analysis": "欧姆表总内阻（即中值电阻）R_中 = E/I_g = 1.5/0.0005 = 3000 Ω，故需串联调零电阻 3000 − 200 = 2800 Ω；接 R_x = 12000 Ω 后总阻 15000 Ω，电流 I = 1.5/15000 = 100 μA，偏转比 0.2。",
+      "modelId": "tb-b3-meter-conversion",
+      "presetId": "ohmmeter-nonlinear",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "addedResistorOhm": 2800.0,
+          "equivalentROhm": 3000.0,
+          "meterCurrentMicroA": 100.0,
+          "deflectionRatio": 0.2,
+          "scaleReading": 12.0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b3-mc-ohm-linear",
+      "title": "误以为“欧姆表刻度与电流表一样也是均匀分布的”",
+      "misconception": "习惯电压表、电流表指针偏转角正比于读数，误判 R_x = 4 R_中 时指针应该向右偏更多而不是只偏转 20%。",
+      "scientificConcept": "欧姆表电流 I = E / (R_中 + R_x) 与待测电阻呈非线性反比例关系，导致“零欧姆在最右、无穷大在最左”，且越往左高阻刻度越密集。",
+      "counterExampleModelId": "tb-b3-meter-conversion",
+      "counterExamplePresetId": "ohmmeter-nonlinear",
+      "diagnosticQuestion": "比较 R_x = 3 kΩ（半偏 50%）与 R_x = 12 kΩ（偏转 20%）的偏转比变化，说明为什么不能靠线性比例读欧姆表？"
+    }
+  ]
+}

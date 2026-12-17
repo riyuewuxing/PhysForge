@@ -1,0 +1,125 @@
+{
+  "id": "pack-tb-x2-sensors-lab",
+  "title": "常见传感器与自动控制电路（光控/温控/霍尔）",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第五章 传感器",
+    "section": "第1–2节 认识传感器与常见传感器的工作原理",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解光敏电阻（光照越强阻值越小）和 NTC 负温度系数热敏电阻（温度越高阻值越小）的物理特性",
+      "掌握分压式自动控制电路中参考电阻 R_ref 与触发阈值电压对路灯、火警报警器灵敏度的调节规律",
+      "理解霍尔元件将非电学磁感应强度 B 线性转换为霍尔电压 U_H 的传感机理"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x2-sl-photo-lamp",
+      "title": "光控自动路灯白天熄灭、夜间点亮的分压阈值 POE 探究",
+      "modelId": "tb-x2-sensors-lab",
+      "presetId": "photo-streetlamp-night",
+      "predictPrompt": "光控路灯采样电路由 E = 6 V 电源、定值电阻 R_ref = 8 kΩ 与光敏电阻 R_G 串联分压，输出端取 R_G 两端电压 U_out 并在超过 3.0 V 时触发亮灯。若光照从 15%（天黑）升至 75%（白天），R_G 与 U_out 如何变化？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生分析光照增强时 R_G 阻值变化及串联分压比 R_G/(R_G + R_ref) 的变化方向",
+        "对比“光控路灯：天黑自动亮灯”与“光控路灯：白天自动熄灭”两预设下传感器阻值与输出电压"
+      ],
+      "dataTableHeaders": ["光照强度 (%)", "光敏电阻 R_G (kΩ)", "采样电压 U_out (V)", "触发阈值 (V)", "路灯状态"],
+      "explainPrompt": "如果想让路灯在天更黑（R_G 更大）时才亮，串联定值电阻 R_ref 应该调大还是调小？",
+      "conclusionSummary": "天黑时光照弱，R_G ≈ 14.62 kΩ > 8 kΩ，分压 U_out ≈ 3.88 V > 3.0 V 触发亮灯；白天强光下 R_G 降至 1.12 kΩ，U_out 降至 0.74 V 低于阈值灭灯。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x2-sl-mother",
+      "tier": "母题",
+      "stem": "光控路灯电路供电电压 E = 6.0 V，参考电阻 R_ref = 8.0 kΩ 与光敏电阻 R_G 串联，以 R_G 两端电压为采样输出 U_out（阈值 3.0 V）。在 15% 微光下测得 R_G ≈ 14.624 kΩ，求采样电压 U_out 与执行器触发态。",
+      "options": [
+        "U_out ≈ 3.878 V, 触发态 = 1（亮灯）",
+        "U_out ≈ 2.122 V, 触发态 = 0（灭灯）",
+        "U_out ≈ 3.000 V, 触发态 = 1（亮灯）",
+        "U_out ≈ 5.265 V, 触发态 = 1（亮灯）"
+      ],
+      "answer": "A",
+      "analysis": "由串联分压公式 U_out = E·R_G / (R_G + R_ref) = 6 × 14.62352 / (14.62352 + 8) ≈ 3.8783 V > 3.0 V，满足亮灯触发条件（actuatorOn = 1）。",
+      "modelId": "tb-x2-sensors-lab",
+      "presetId": "photo-streetlamp-night",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "sensorKOhm": 14.62352,
+          "outputVoltageV": 3.878314,
+          "actuatorOn": 1.0
+        }
+      }
+    },
+    {
+      "id": "q-x2-sl-basic",
+      "tier": "基础",
+      "stem": "在高温火警报警器电路中（E = 6.0 V, 阈值 3.5 V），定值电阻 R_ref = 4.0 kΩ 与 NTC 热敏电阻 R_T 串联，以 R_ref 两端电压为输出 U_out。当温度升至 72 °C 时 R_T 降至约 1.675 kΩ，求采样电压 U_out 与报警状态。",
+      "options": [
+        "U_out ≈ 4.229 V, 触发报警（actuatorOn = 1）",
+        "U_out ≈ 1.771 V, 未触发报警（actuatorOn = 0）",
+        "U_out ≈ 3.000 V, 未触发报警（actuatorOn = 0）",
+        "U_out ≈ 4.229 V, 未触发报警（actuatorOn = 0）"
+      ],
+      "answer": "A",
+      "analysis": "NTC 热敏电阻温度升高阻值急剧下降，导致分压输出 U_out = 6 × 4 / (4 + 1.674917) ≈ 4.2291 V > 3.5 V，成功拉响火警警报。",
+      "modelId": "tb-x2-sensors-lab",
+      "presetId": "thermistor-fire-alarm",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "sensorKOhm": 1.674917,
+          "outputVoltageV": 4.229137,
+          "actuatorOn": 1.0
+        }
+      }
+    },
+    {
+      "id": "q-x2-sl-advanced",
+      "tier": "进阶",
+      "stem": "霍尔磁控门禁系统中，磁铁靠近霍尔元件提供磁感应强度 B = 65 mT（激励值 65），经线性信号放大后的采样输出 U_out = 3.90 V（阈值 3.0 V），原级霍尔电势差读数 U_H = 11.7 mV。若磁场减弱一半，原级霍尔电压 U_H 将变为多少？",
+      "options": [
+        "5.85 mV（因 U_H 严格正比于 B）",
+        "11.7 mV（霍尔电压与 B 无关）",
+        "23.4 mV（霍尔电压反比于 B）",
+        "2.93 mV（霍尔电压正比于 B²）"
+      ],
+      "answer": "A",
+      "analysis": "由霍尔电压公式 U_H = k·IB/d 知在控制电流恒定时 U_H 与磁感应强度 B 严格成正比，故 B = 65 mT 时 U_H = 11.7 mV、U_out = 3.9 V > 3.0 V 触发；B 减半则 U_H 线性减半为 5.85 mV。",
+      "modelId": "tb-x2-sensors-lab",
+      "presetId": "hall-magnetic-switch",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "effectiveStimulus": 65.0,
+          "outputVoltageV": 3.9,
+          "hallVoltageMv": 11.7,
+          "actuatorOn": 1.0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x2-sl-output-terminal",
+      "title": "未看清输出电压取在“传感器两端”还是“定值电阻两端”",
+      "misconception": "死记“光照强电压就高”或“温度高电压就低”，不检查分压电路中采样端究竟接在 R_sen 还是 R_ref 两端。",
+      "scientificConcept": "传感器阻值只决定其自身电阻变化趋势；输出电压上升还是下降，取决于采样端口接在传感器两端还是串联参考电阻两端。",
+      "counterExampleModelId": "tb-x2-sensors-lab",
+      "counterExamplePresetId": "photo-streetlamp-day",
+      "diagnosticQuestion": "比较光控路灯白天（R_G = 1.12 kΩ, U_out = 0.74 V）与高温火警（R_T = 1.67 kΩ, U_out = 4.23 V）：为何两个传感电阻都很小，U_out 却一低一高？"
+    }
+  ]
+}

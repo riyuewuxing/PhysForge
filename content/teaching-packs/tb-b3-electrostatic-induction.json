@@ -1,0 +1,123 @@
+{
+  "id": "pack-tb-b3-electrostatic-induction",
+  "title": "静电感应、验电器与静电屏蔽",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第三册",
+    "chapter": "第九章 静电场及其应用",
+    "section": "第1–2、4节 电荷与静电现象的应用",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解静电感应“近异远同”的自由电子迁移机制与电荷守恒定律",
+      "破解枕形导体接地问题易错点：无论接在 A 端还是 B 端，大地均成为新的远端，仅留近端异种束缚电荷",
+      "理解法拉第金属网罩静电屏蔽原理：感应电场与外电场在罩内叠加抵消使内部合场强趋近于零"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b3-ei-grounded",
+      "title": "带电棒靠近枕形导体并接地后的净电荷归属 POE 探究",
+      "modelId": "tb-b3-electrostatic-induction",
+      "presetId": "conductor-grounded",
+      "predictPrompt": "带正电棒（+6 μC）靠近左端 A、右端 B 接触的枕形导体，若用手摸一下导体（即接地），然后移开手指。导体最终带正电、负电还是不带电？若是摸在近端 A 而不是远端 B，结果会不同吗？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生画出接地后电子从大地流向导体的迁移路径",
+        "对比“枕形导体感应起电”与“导体接地导出远端电荷”两个预设，读取 A 端电荷 q_A、B 端电荷 q_B 与净电荷"
+      ],
+      "dataTableHeaders": ["是否接地", "近端 A 电荷 q_A (μC)", "远端 B 电荷 q_B (μC)", "导体净电荷 (μC)", "箔片张角 θ (°)"],
+      "explainPrompt": "用“地球与导体共同构成一个超大整体导体”解释，为何接地时近端负电荷不溜走，而远端正电荷消失？",
+      "conclusionSummary": "接地后大地成为新的“远端”，原本位于 B 端的正感应电荷被大地电子中和归零，而近端 A 处约 −3.07 μC 的负电荷受正电棒吸引束缚而被保留。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b3-ei-mother",
+      "tier": "母题",
+      "stem": "将带 +6 μC 电荷的玻璃棒置于距绝缘枕形导体 AB 距离 d = 0.75 m 处（未接地且未分离）。仿真测得近端 A 感应电荷 q_A ≈ −2.899 μC，求远端 B 电荷 q_B 及导体总净电荷。",
+      "options": [
+        "q_B ≈ +2.899 μC, 净电荷 = 0 μC",
+        "q_B ≈ −2.899 μC, 净电荷 ≈ −5.798 μC",
+        "q_B = 0 μC, 净电荷 ≈ −2.899 μC",
+        "q_B = +6.000 μC, 净电荷 ≈ +3.101 μC"
+      ],
+      "answer": "A",
+      "analysis": "未接触且未接地时，枕形导体内部自由电子向近端 A 迁移，使近端带负电 q_A ≈ −2.8988 μC、远端等量带正电 q_B ≈ +2.8988 μC，满足电荷守恒，总净电荷严格为零。",
+      "modelId": "tb-b3-electrostatic-induction",
+      "presetId": "conductor-near-far",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "chargeAMicroC": -2.898757,
+          "chargeBMicroC": 2.898757,
+          "netChargeMicroC": 0.0
+        }
+      }
+    },
+    {
+      "id": "q-b3-ei-basic",
+      "tier": "基础",
+      "stem": "将上述 +6 μC 带电棒靠近枕形导体至 d = 0.70 m 并把导体接地。求此时远端 B 电荷 q_B、近端 A 电荷 q_A 以及导体携带的净电荷。",
+      "options": [
+        "q_B = 0 μC, q_A ≈ −3.070 μC, 净电荷 ≈ −3.070 μC",
+        "q_B ≈ +3.070 μC, q_A = 0 μC, 净电荷 ≈ +3.070 μC",
+        "q_B = 0 μC, q_A = 0 μC, 净电荷 = 0 μC",
+        "q_B ≈ +3.070 μC, q_A ≈ −3.070 μC, 净电荷 = 0 μC"
+      ],
+      "answer": "A",
+      "analysis": "导体接地时大地成为新的远端，远端感应正电荷被中和（q_B = 0），近端异种电荷 −3.0695 μC 被带电棒束缚保留，因此整个导体带负净电荷 −3.0695 μC。",
+      "modelId": "tb-b3-electrostatic-induction",
+      "presetId": "conductor-grounded",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "chargeAMicroC": -3.069515,
+          "chargeBMicroC": 0.0,
+          "netChargeMicroC": -3.069515
+        }
+      }
+    },
+    {
+      "id": "q-b3-ei-advanced",
+      "tier": "进阶",
+      "stem": "将 +8 μC 强带电体放在距法拉第金属网罩 0.90 m 处（开启静电屏蔽），外部电场强度 E_外 ≈ 88.77 kV/m。求网罩内部合场强 E_内（kV/m）及屏蔽衰减后残余比例。",
+      "options": [
+        "E_内 ≈ 0.355 kV/m（趋近于零，衰减逾 99.6%）",
+        "E_内 ≈ 88.77 kV/m（外场无衰减直接穿透）",
+        "E_内 ≈ 44.38 kV/m（减弱为外场的一半）",
+        "E_内 ≈ 177.5 kV/m（感应电荷场强同向叠加翻倍）"
+      ],
+      "answer": "A",
+      "analysis": "金属网罩在静电平衡时，表面感应电荷产生的附加电场在内部与外电场方向相反、几乎完全抵消，使罩内合场强降至仅约 0.3551 kV/m（理想密闭导体壳内严格为零）。",
+      "modelId": "tb-b3-electrostatic-induction",
+      "presetId": "faraday-shielding",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "externalFieldKvM": 88.765926,
+          "internalFieldKvM": 0.355064
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b3-ei-ground-end",
+      "title": "误以为“接地摸近端就会把近端电荷导走”",
+      "misconception": "学生常机械记忆“摸哪端就导走哪端电荷”，误判手摸 A 端时近端负电荷会被导走、只剩 B 端正电荷。",
+      "scientificConcept": "无论导线接在近端还是远端，导体与大地均连成等势体；远在地球一端的正电才会被中和，靠近带电棒一端的异种电荷始终被电场力束缚留存。",
+      "counterExampleModelId": "tb-b3-electrostatic-induction",
+      "counterExamplePresetId": "conductor-grounded",
+      "diagnosticQuestion": "观察接地预设下的 chargeAMicroC 与 chargeBMicroC，确认被导走归零的是哪一端电荷？"
+    }
+  ]
+}

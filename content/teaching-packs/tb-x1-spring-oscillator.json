@@ -1,0 +1,130 @@
+{
+  "id": "pack-tb-x1-spring-oscillator",
+  "title": "简谐运动与弹簧振子全物理量演化",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修一",
+    "chapter": "第二章 机械振动",
+    "section": "第1–2节 简谐运动及其描述",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解简谐运动动力学特征 F = −kx 与加速度 a = −(k/m)x 的同相位反向同步规律",
+      "掌握弹簧振子周期公式 T = 2π√(m/k) 及其等时性（周期与振幅无关）",
+      "理解振动过程中动能与弹性势能的互补转化以及平衡位置与端点处的极值对称性"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x1-so-isochronism",
+      "title": "弹簧振子振幅翻倍后的周期不变性与能量变化 POE 探究",
+      "modelId": "tb-x1-spring-oscillator",
+      "presetId": "standard-shm",
+      "predictPrompt": "质量 m = 1.0 kg 的振子连在 k = 16 N/m 的轻弹簧上，最初振幅 A = 0.60 m，周期 T = π/2 ≈ 1.571 s。若将振幅拉大一倍至 A′ = 1.20 m 释放，振动周期 T 会变大、变小还是不变？总机械能会变成原来的几倍？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生分别预测周期 T 与总能量 E_总 = ½kA² 的变化倍数",
+        "对比“标准简谐运动”与“等时性验证（振幅翻倍）”预设的 periodS 与 totalEnergyJ 读数"
+      ],
+      "dataTableHeaders": ["预设名称", "振幅 A (m)", "振子质量 m (kg)", "周期 T (s)", "总机械能 E_总 (J)"],
+      "explainPrompt": "为何振幅增大一倍后路程加倍，但返回平衡位置所需的时间却完全没有延长？",
+      "conclusionSummary": "振幅加倍时回复力与最大速度同步加倍，行程与速率同比例放大，故周期 T = 2π√(m/k) ≈ 1.571 s 严格不变（等时性），而总能量 E = ½kA² 变为 4 倍（由 2.88 J 增至 11.52 J）。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x1-so-mother",
+      "tier": "母题",
+      "stem": "弹簧振子 m = 1.0 kg、k = 16 N/m，从右侧最大位移 A = 0.60 m 处无初速释放（φ₀ = 0°）。求振子的固有周期 T、总机械能 E_总 以及 t = 1.0 s 时振子的位移 x 与动能 E_k。",
+      "options": [
+        "T ≈ 1.571 s, E_总 = 2.88 J, x ≈ −0.392 m, E_k ≈ 1.650 J",
+        "T ≈ 3.142 s, E_总 = 2.88 J, x ≈ +0.392 m, E_k ≈ 1.230 J",
+        "T ≈ 1.571 s, E_总 = 5.76 J, x ≈ −0.392 m, E_k ≈ 1.650 J",
+        "T ≈ 1.571 s, E_总 = 2.88 J, x ≈ −0.600 m, E_k = 0 J"
+      ],
+      "answer": "A",
+      "analysis": "ω = √(k/m) = 4 rad/s，周期 T = 2π/4 = π/2 ≈ 1.5708 s；总机械能 E = ½kA² = 0.5×16×0.36 = 2.88 J；t = 1.0 s 时 x = 0.6 cos(4) ≈ −0.3922 m，E_p = ½kx² ≈ 1.2305 J，E_k = 2.88 − 1.2305 ≈ 1.6495 J。",
+      "modelId": "tb-x1-spring-oscillator",
+      "presetId": "standard-shm",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "periodS": 1.570796,
+          "totalEnergyJ": 2.88,
+          "xM": -0.392186,
+          "vMs": 1.816326,
+          "kineticEnergyJ": 1.64952,
+          "potentialEnergyJ": 1.23048
+        }
+      }
+    },
+    {
+      "id": "q-x1-so-basic",
+      "tier": "基础",
+      "stem": "保持弹簧劲度系数 k = 16 N/m 不变，将振子质量增大至原来的 4 倍（m = 4.0 kg，振幅 A = 0.80 m）。求新系统的周期 T、总机械能 E_总 及 t = 1.0 s 时的位移 x。",
+      "options": [
+        "T ≈ 3.142 s, E_总 = 5.12 J, x ≈ −0.333 m",
+        "T ≈ 6.283 s, E_总 = 5.12 J, x ≈ −0.333 m",
+        "T ≈ 1.571 s, E_总 = 20.48 J, x ≈ −0.523 m",
+        "T ≈ 3.142 s, E_总 = 10.24 J, x ≈ +0.333 m"
+      ],
+      "answer": "A",
+      "analysis": "由 T = 2π√(m/k)，质量增至 4 倍后周期翻倍为 T = π ≈ 3.1416 s；最大弹性势能只取决于 k 与 A，故总机械能 E = 0.5×16×0.64 = 5.12 J；t = 1.0 s 时 ω = 2 rad/s，x = 0.8 cos(2) ≈ −0.3329 m。",
+      "modelId": "tb-x1-spring-oscillator",
+      "presetId": "heavy-mass-period",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "periodS": 3.141593,
+          "totalEnergyJ": 5.12,
+          "xM": -0.332917,
+          "vMs": -1.454876
+        }
+      }
+    },
+    {
+      "id": "q-x1-so-advanced",
+      "tier": "进阶",
+      "stem": "振子 m = 1.0 kg、k = 16 N/m、振幅 A = 0.80 m，在初相位 φ₀ = 90°（恰经过平衡位置 x = 0）时刻开始计时。求 t = 0 瞬间振子的速度 v、加速度 a、动能 E_k 与弹性势能 E_p。",
+      "options": [
+        "v = −3.2 m/s, a = 0 m/s², E_k = 5.12 J, E_p = 0 J",
+        "v = 0 m/s, a = −12.8 m/s², E_k = 0 J, E_p = 5.12 J",
+        "v = −3.2 m/s, a = −12.8 m/s², E_k = 5.12 J, E_p = 5.12 J",
+        "v = −1.6 m/s, a = 0 m/s², E_k = 1.28 J, E_p = 3.84 J"
+      ],
+      "answer": "A",
+      "analysis": "振子过平衡位置 x = 0 时形变为零，故回复力与加速度均为 0、弹性势能 E_p = 0；此时速率达到最大 |v_m| = ωA = 4×0.8 = 3.2 m/s，动能占全部机械能 E_k = 5.12 J。",
+      "modelId": "tb-x1-spring-oscillator",
+      "presetId": "extreme-vs-equilibrium",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "xM": 0.0,
+          "vMs": -3.2,
+          "aMs2": 0.0,
+          "kineticEnergyJ": 5.12,
+          "potentialEnergyJ": 0.0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x1-so-amp-period",
+      "title": "误以为“振幅越大弹簧振子往返一圈周期越长”",
+      "misconception": "类比匀速运动，认为路程变长了一倍，完成一次全振动所需时间也应增加。",
+      "scientificConcept": "简谐运动回复力与位移成正比，振幅翻倍时平均加速度与平均速度同比例翻倍，周期 T = 2π√(m/k) 仅取决于质量与劲度系数，严格具有等时性。",
+      "counterExampleModelId": "tb-x1-spring-oscillator",
+      "counterExamplePresetId": "isochronism-double-amplitude",
+      "diagnosticQuestion": "比较振幅 0.60 m 与 1.20 m 两个预设的 periodS 读数，周期有变化吗？"
+    }
+  ]
+}

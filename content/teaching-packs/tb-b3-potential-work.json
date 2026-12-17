@@ -1,0 +1,132 @@
+{
+  "id": "pack-tb-b3-potential-work",
+  "title": "电场力做功、电势能与等势面",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第三册",
+    "chapter": "第十章 静电场中的能量",
+    "section": "第1–3节 电势能、电势、电势差及与电场强度的关系",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "验证静电场力做功与路径无关，只取决于初末位置电势差 W_AB = qU_AB",
+      "理解沿等势面移动电荷时静电场力不做功，电场线永远垂直于等势面并指向电势降低的方向",
+      "掌握正负电荷电势能变化规律（负电荷顺电场线移动时电势降低、但电势能增大）"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b3-pw-negative",
+      "title": "负电荷顺电场线移动时电势与电势能反向变化 POE 探究",
+      "modelId": "tb-b3-potential-work",
+      "presetId": "negative-charge-ep",
+      "predictPrompt": "在水平向右的匀强电场（E = 500 V/m）中，将 q = −4 μC 的负电荷从左向右顺着电场线移动到电势差 U_AB = 1400 V 的终点。沿途电势 φ 会升高还是降低？该负电荷的电势能 E_p 是增大还是减小？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生分别判断 φ 的变化方向与电场力 F = qE 的方向",
+        "运行仿真至 t = 3.0 s，记录沿途电势 phiCurrent、电势能 epCurrentMj 与电场力做功 deltaEkMj"
+      ],
+      "dataTableHeaders": ["时刻 t (s)", "所在电势 φ (V)", "电势能 E_p (mJ)", "电场力已做功 W (mJ)", "全程理论功 (mJ)"],
+      "explainPrompt": "为什么同样是从高电势顺着电场线走向低电势，正电荷电势能减小而负电荷电势能却在增大？",
+      "conclusionSummary": "顺电场线电势必然降低（从 800 V 降至 −250 V）；但负电荷受力逆电场线，顺电场线移动时电场力做负功，由 W = −ΔE_p 知电势能从 −3.2 mJ 增大到 +1.0 mJ。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b3-pw-mother",
+      "tier": "母题",
+      "stem": "在场强 E = 500 V/m 的匀强电场中，将正电荷 q = +4.0 μC 沿大幅绕行曲线（全路径长约 3.234 m）从 A 点移至 B 点（电势差 U_AB = 1500 V）。求路径积分功 W_path、qU_AB 理论功以及 t = 2.0 s 时电荷已获动能增量 ΔE_k。",
+      "options": [
+        "W_path = 6.0 mJ, qU_AB = 6.0 mJ, ΔE_k ≈ 2.868 mJ",
+        "W_path = 9.7 mJ, qU_AB = 6.0 mJ, ΔE_k ≈ 2.868 mJ",
+        "W_path = 6.0 mJ, qU_AB = 3.0 mJ, ΔE_k ≈ 1.434 mJ",
+        "W_path = −6.0 mJ, qU_AB = −6.0 mJ, ΔE_k ≈ −2.868 mJ"
+      ],
+      "answer": "A",
+      "analysis": "静电场力是保守力，做功与路径无关：沿弯曲路径积分严格等于 W_exact = qU_AB = 4×10⁻⁶ × 1500 = 6.0 mJ；t = 2.0 s 时电势由 800 V 降至 83.04 V，电势能减少量即为做功 2.8678 mJ。",
+      "modelId": "tb-b3-potential-work",
+      "presetId": "uniform-curved-path",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 2.0,
+        "expectedMetrics": {
+          "uAB": 1500.0,
+          "workPathMj": 6.0,
+          "workExactMj": 6.0,
+          "phiCurrent": 83.04093,
+          "epCurrentMj": 0.332164,
+          "deltaEkMj": 2.867836
+        }
+      }
+    },
+    {
+      "id": "q-b3-pw-basic",
+      "tier": "基础",
+      "stem": "将 q = +4.0 μC 电荷置于 E = 500 V/m 匀强电场中，终点与起点位于同一条垂直于电场线的等势线上，中间路径向外凸出绕行 0.9 m。求初末两点电势差 U_AB、全程静电场力总功及 t = 2.0 s 折返最大偏离处的电势能。",
+      "options": [
+        "U_AB = 0 V, 总功 = 0 mJ, t = 2.0 s 时 E_p = 4.1 mJ",
+        "U_AB = 450 V, 总功 = 1.8 mJ, t = 2.0 s 时 E_p = 4.1 mJ",
+        "U_AB = 0 V, 总功 = 0 mJ, t = 2.0 s 时 E_p = 3.2 mJ",
+        "U_AB = 0 V, 总功 = 3.2 mJ, t = 2.0 s 时 E_p = 0 mJ"
+      ],
+      "answer": "A",
+      "analysis": "初末在同一等势面上，U_AB = 0、总功严格为零；途中向逆电场方向偏离时电场力做负功（−0.9 mJ），电势能暂升至 3.2 + 0.9 = 4.1 mJ，回到 B 点后恢复 3.2 mJ。",
+      "modelId": "tb-b3-potential-work",
+      "presetId": "uniform-equipotential",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 2.0,
+        "expectedMetrics": {
+          "uAB": 0.0,
+          "workPathMj": 0.0,
+          "workExactMj": 0.0,
+          "phiCurrent": 1025.0,
+          "epCurrentMj": 4.1,
+          "deltaEkMj": -0.9
+        }
+      }
+    },
+    {
+      "id": "q-b3-pw-advanced",
+      "tier": "进阶",
+      "stem": "将负电荷 q = −4.0 μC 沿顺电场线方向移动（U_AB = 1400 V）。求全过程静电场力做的总功 W_AB，以及在 t = 3.0 s 电势降至 φ = −250 V 时的瞬时电势能 E_p。",
+      "options": [
+        "W_AB = −5.6 mJ, E_p = +1.0 mJ",
+        "W_AB = +5.6 mJ, E_p = −1.0 mJ",
+        "W_AB = −5.6 mJ, E_p = −1.0 mJ",
+        "W_AB = +5.6 mJ, E_p = +1.0 mJ"
+      ],
+      "answer": "A",
+      "analysis": "全程做功 W_AB = qU_AB = (−4×10⁻⁶)×1400 = −5.6 mJ（做负功）；t = 3.0 s 时电势 φ = −250 V，由 E_p = qφ = (−4×10⁻⁶)×(−250) = +1.0×10⁻³ J = +1.0 mJ。",
+      "modelId": "tb-b3-potential-work",
+      "presetId": "negative-charge-ep",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 3.0,
+        "expectedMetrics": {
+          "uAB": 1400.0,
+          "workExactMj": -5.6,
+          "phiCurrent": -250.0,
+          "epCurrentMj": 1.0,
+          "deltaEkMj": -4.2
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b3-pw-neg-ep",
+      "title": "误以为“电势降低的方向电势能一定减小”",
+      "misconception": "学生记牢“顺电场线电势降低”，却未区分试探电荷正负，误认为电势能也随电势一起减小。",
+      "scientificConcept": "电势能 E_p = qφ 与电荷正负有关：正电荷电势越高电势能越大；负电荷恰恰相反，所在处电势越低，其电势能反而越大。",
+      "counterExampleModelId": "tb-b3-potential-work",
+      "counterExamplePresetId": "negative-charge-ep",
+      "diagnosticQuestion": "观察负电荷顺电场线移动预设中，phiCurrent 从 +800 V 降到 −250 V 的同时，epCurrentMj 是如何变化的？"
+    }
+  ]
+}

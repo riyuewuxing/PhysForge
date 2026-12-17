@@ -1,0 +1,127 @@
+{
+  "id": "pack-tb-x2-lenz-law",
+  "title": "楞次定律与“增反减同 / 来拒去留”",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第二章 电磁感应",
+    "section": "第1–2节 楞次定律与法拉第电磁感应定律",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解楞次定律本质：感应电流的磁场总是阻碍引起感应电流的磁通量变化（“增反减同”）",
+      "熟练使用“来拒去留”力学推论判定磁铁插入或拔出闭合线圈时磁铁所受磁阻力方向",
+      "掌握法拉第电磁感应定律 E = −N·ΔΦ/Δt 与闭合电路感应电流、阻力的定量耦合求解"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x2-ll-approach-recede",
+      "title": "条形磁铁插入与拔出线圈的“增反减同 / 来拒去留” POE 探究",
+      "modelId": "tb-x2-lenz-law",
+      "presetId": "n-pole-approach",
+      "predictPrompt": "条形磁铁 N 极向下插入 120 匝闭合线圈（R = 4 Ω）时，线圈上端等效成什么磁极？若改将 S 极向下插入线圈，线圈对磁铁是吸引还是排斥？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生依次判断“原磁场方向 → 原磁通增减 → 感应磁场方向 → 磁铁受力方向”四步因果链",
+        "对比“N 极插入线圈”、“N 极拔出线圈”与“S 极插入线圈”三个预设的磁通量、感应电流符号与阻力方向"
+      ],
+      "dataTableHeaders": ["运动预设", "t = 1.0 s 磁通 Φ (mWb)", "感应电动势 E (V)", "感应电流 I_感 (A)", "磁铁受力 F_阻 (N)"],
+      "explainPrompt": "从能量守恒定律角度说明，为什么无论是 N 极还是 S 极靠近线圈，磁铁总是受到向上的排斥阻力（F_阻 > 0）？",
+      "conclusionSummary": "“阻碍变化”并非阻止运动：磁铁靠近时磁通量增加，线圈排斥磁铁（来拒）；磁铁远离时磁通量减小，线圈吸引磁铁（去留），外力克服磁阻力做功转化为电能。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x2-ll-mother",
+      "tier": "母题",
+      "stem": "条形磁铁 N 极向下靠近 120 匝闭合线圈（R = 4 Ω），在 t = 1.0 s 时线圈磁通量增至 Φ ≈ 22.00 mWb（变化率 dΦ/dt ≈ +83.64 mWb/s）。求此时感应电动势 E、感应电流 I_感 及磁铁受到的阻碍力 F_阻。",
+      "options": [
+        "E ≈ −10.04 V, I_感 ≈ −2.51 A, F_阻 ≈ +17.99 N（排斥）",
+        "E ≈ +10.04 V, I_感 ≈ +2.51 A, F_阻 ≈ −17.99 N（吸引）",
+        "E ≈ −0.084 V, I_感 ≈ −0.021 A, F_阻 ≈ +0.15 N（排斥）",
+        "E ≈ −10.04 V, I_感 ≈ −2.51 A, F_阻 = 0 N"
+      ],
+      "answer": "A",
+      "analysis": "由法拉第电磁感应定律 E = −N·dΦ/dt = −120×0.083643 ≈ −10.0372 V；感应电流 I_感 = E/R ≈ −2.5093 A；按“来拒去留”此时产生正值排斥阻力 F_阻 ≈ 17.990 N。",
+      "modelId": "tb-x2-lenz-law",
+      "presetId": "n-pole-approach",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "fluxMwb": 22.003279,
+          "emfV": -10.03719,
+          "inducedCurrentA": -2.509297,
+          "opposingForceN": 17.99021
+        }
+      }
+    },
+    {
+      "id": "q-x2-ll-basic",
+      "tier": "基础",
+      "stem": "将上述磁铁 N 极从线圈上方抽离拔出（R = 4 Ω, N = 120 匝），在 t = 1.0 s 时磁通量减小至 Φ ≈ 8.119 mWb（变化率 ≈ −26.22 mWb/s）。求感应电动势 E、感应电流 I_感 与磁铁受力 F_阻 方向。",
+      "options": [
+        "E ≈ +3.146 V, I_感 ≈ +0.786 A, F_阻 ≈ −1.767 N（向下挽留）",
+        "E ≈ −3.146 V, I_感 ≈ −0.786 A, F_阻 ≈ +1.767 N（向上排斥）",
+        "E ≈ +3.146 V, I_感 ≈ +0.786 A, F_阻 ≈ +1.767 N（向上排斥）",
+        "E ≈ +0.026 V, I_感 ≈ +0.007 A, F_阻 ≈ −1.767 N（向下挽留）"
+      ],
+      "answer": "A",
+      "analysis": "N 极拔出时向下原磁通减小，感应电动势反向为正 E = −120×(−0.026216) ≈ +3.1459 V，电流 I_感 ≈ +0.7865 A，线圈上端等效 S 极吸引磁铁（去留），F_阻 ≈ −1.7673 N。",
+      "modelId": "tb-x2-lenz-law",
+      "presetId": "n-pole-recede",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "fluxMwb": 8.119271,
+          "emfV": 3.145944,
+          "inducedCurrentA": 0.786486,
+          "opposingForceN": -1.767315
+        }
+      }
+    },
+    {
+      "id": "q-x2-ll-advanced",
+      "tier": "进阶",
+      "stem": "将磁铁倒置使 S 极向下、以相同运动规律插入 120 匝线圈，t = 1.0 s 时穿过线圈磁通量 Φ ≈ −22.00 mWb。与 N 极插入相比，感应电流方向和磁铁受力方向分别有何变化？",
+      "options": [
+        "感应电流反向（+2.509 A），但阻碍力仍为排斥力（+17.99 N）",
+        "感应电流不变（−2.509 A），阻碍力变为吸引力（−17.99 N）",
+        "感应电流与阻碍力双双反向",
+        "感应电流与阻碍力均完全不变"
+      ],
+      "answer": "A",
+      "analysis": "S 极插入时原磁场反向（Φ < 0），因而感应电动势和电流均反向（I_感 ≈ +2.5093 A）；但因为仍是靠近插入，磁通绝对值增大，线圈上端等效 S 极依然排斥磁铁（F_阻 ≈ +17.990 N）。",
+      "modelId": "tb-x2-lenz-law",
+      "presetId": "s-pole-approach",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "fluxMwb": -22.003279,
+          "emfV": 10.03719,
+          "inducedCurrentA": 2.509297,
+          "opposingForceN": 17.99021
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x2-ll-oppose-field",
+      "title": "误以为“感应电流的磁场方向总是与原磁场方向相反”",
+      "misconception": "将“增反减同”简化为“反”，误判磁铁拔出时感应磁场仍然与原磁场反向。",
+      "scientificConcept": "楞次定律阻碍的是磁通量的“变化”，而不是阻碍原磁场本身：磁通量增大时感应磁场与原磁场反向，磁通量减小时与原磁场同向（以弥补减少）。",
+      "counterExampleModelId": "tb-x2-lenz-law",
+      "counterExamplePresetId": "n-pole-recede",
+      "diagnosticQuestion": "比较 N 极插入（n-pole-approach）与 N 极拔出（n-pole-recede）时感应电流符号及阻力符号为何同时翻转？"
+    }
+  ]
+}
