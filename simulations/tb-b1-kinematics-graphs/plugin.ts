@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   kinematicsGraphsEngine,
   type KinematicsGraphsParams,
@@ -143,12 +144,7 @@ export const kinematicsGraphsPlugin: SimulationPluginV2<KinematicsGraphsParams, 
     { key: 'lastDeltaX', label: '相邻点距 Δx', unit: 'm', color: '#a78bfa' },
   ],
 
-  defaultView: {
-    scale: 1.08,
-    offsetRatioX: -0.02,
-    offsetRatioY: 0.02,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -3.28, maxX: 2.78, minY: -1.32, maxY: 1.62 }),
 
   engine: kinematicsGraphsEngine,
 

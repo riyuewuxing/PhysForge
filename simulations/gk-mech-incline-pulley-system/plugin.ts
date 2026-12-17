@@ -6,6 +6,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   inclinePulleyEngine,
   type InclinePulleyParams,
@@ -137,12 +138,7 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
     { key: 'massRatioB', label: '质量分配比 m_B/(m_A+m_B)', unit: '', color: '#fbbf24' },
   ],
 
-  defaultView: {
-    scale: 1.04,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.52, maxX: 2.52, minY: -1.27, maxY: 1.69 }),
 
   engine: inclinePulleyEngine,
 

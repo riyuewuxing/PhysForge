@@ -5,6 +5,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   WAVE_PARTICLE_COUNT,
   WAVE_SPACING_M,
@@ -144,12 +145,7 @@ export const waveFormationPlugin: SimulationPluginV2<WaveFormationParams, WaveFo
     { key: 'waveSpeedMs', label: '波速 v = λ/T', unit: 'm/s', color: '#fbbf24' },
   ],
 
-  defaultView: {
-    scale: 1.0,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.85, maxX: 2.8, minY: -1.62, maxY: 1.68 }),
 
   engine: waveFormationEngine,
 

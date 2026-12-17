@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   forceCompositionEngine,
   type ForceCompositionParams,
@@ -145,12 +146,7 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
     { key: 'gPerpN', label: '压斜面分力 G₂', unit: 'N', color: '#a78bfa' },
   ],
 
-  defaultView: {
-    scale: 1.08,
-    offsetRatioX: -0.02,
-    offsetRatioY: 0.02,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.75, maxX: 2.75, minY: -1.52, maxY: 1.95 }),
 
   engine: forceCompositionEngine,
 

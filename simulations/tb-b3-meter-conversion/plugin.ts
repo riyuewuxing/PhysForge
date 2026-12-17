@@ -6,6 +6,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   meterConversionEngine,
   type MeterConversionParams,
@@ -96,12 +97,7 @@ export const meterConversionPlugin: SimulationPluginV2<MeterConversionParams, Me
     { key: 'equivalentROhm', label: '整表内阻 R_eq', unit: 'Ω', color: '#a78bfa' },
   ],
 
-  defaultView: {
-    scale: 1.05,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.77, maxX: 2.77, minY: -1.79, maxY: 1.67 }),
 
   engine: meterConversionEngine,
 

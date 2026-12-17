@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   electrostaticInductionEngine,
   type ElectrostaticInductionParams,
@@ -159,12 +160,7 @@ export const electrostaticInductionPlugin: SimulationPluginV2<
     { key: 'internalFieldKvM', label: '罩内合场强 E_内', unit: 'kV/m', color: '#4ade80' },
   ],
 
-  defaultView: {
-    scale: 1.08,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.85, maxX: 2.8, minY: -1.35, maxY: 1.95 }),
 
   engine: electrostaticInductionEngine,
 

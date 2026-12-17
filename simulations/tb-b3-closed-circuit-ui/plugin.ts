@@ -5,6 +5,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   closedCircuitEngine,
   type ClosedCircuitParams,
@@ -80,12 +81,7 @@ export const closedCircuitPlugin: SimulationPluginV2<ClosedCircuitParams, Closed
     { key: 'efficiencyPct', label: '电源效率 η', unit: '%', color: '#a78bfa' },
   ],
 
-  defaultView: {
-    scale: 1.04,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.77, maxX: 2.77, minY: -1.62, maxY: 1.67 }),
 
   engine: closedCircuitEngine,
 

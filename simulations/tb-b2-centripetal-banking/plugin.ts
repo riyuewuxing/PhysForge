@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   centripetalBankingEngine,
   type CentripetalBankingParams,
@@ -149,12 +150,7 @@ export const centripetalBankingPlugin: SimulationPluginV2<CentripetalBankingPara
     { key: 'railSideForceN', label: '铁轨侧向挤压力', unit: 'N', color: '#fbbf24' },
   ],
 
-  defaultView: {
-    scale: 1.06,
-    offsetRatioX: -0.02,
-    offsetRatioY: 0.02,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.35, maxX: 2.75, minY: -1.15, maxY: 1.55 }),
 
   engine: centripetalBankingEngine,
 
@@ -329,6 +325,29 @@ export const centripetalBankingPlugin: SimulationPluginV2<CentripetalBankingPara
 
     ctx.save();
     if (params.mode === 'demonstrator') {
+      // 底座机架与传动皮带连接两座塔轮
+      const baseTL = worldToScreen(-1.95, -0.58, viewport);
+      const baseBR = worldToScreen(1.15, -0.92, viewport);
+      ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.32)' : 'rgba(30,41,59,0.88)';
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(baseTL.x, baseTL.y, baseBR.x - baseTL.x, baseBR.y - baseTL.y, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // 传动皮带（连通左/右塔轮底座）
+      const beltL = worldToScreen(-1.15, -0.74, viewport);
+      const beltR = worldToScreen(0.35, -0.74, viewport);
+      ctx.strokeStyle = accentAmber;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(beltL.x, beltL.y - 6);
+      ctx.lineTo(beltR.x, beltR.y - 6);
+      ctx.moveTo(beltL.x, beltL.y + 6);
+      ctx.lineTo(beltR.x, beltR.y + 6);
+      ctx.stroke();
+
       // 双旋转长槽 + 弹簧测力标尺
       const centers = [
         { x: -1.15, theta: state.theta1, fn: state.fn1, label: '左参考球 (1kg, ω₁)', col: accentBlue },
@@ -340,42 +359,70 @@ export const centripetalBankingPlugin: SimulationPluginV2<CentripetalBankingPara
         const rSlot = 0.55;
         const pOrbit = worldToScreen(c.x + rSlot * Math.cos(c.theta), -0.35 + rSlot * 0.35 * Math.sin(c.theta), viewport);
 
-        // 椭圆槽透视
+        // 椭圆槽底座透视与边框填充
+        ctx.fillStyle = isPaper ? 'rgba(203,213,225,0.45)' : 'rgba(51,65,85,0.45)';
         ctx.strokeStyle = borderCol;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.moveTo(worldToScreen(c.x - rSlot, -0.35, viewport).x, pCenter.y);
-        ctx.lineTo(worldToScreen(c.x + rSlot, -0.35, viewport).x, pCenter.y);
+        ctx.ellipse(pCenter.x, pCenter.y, rSlot * ppm, rSlot * 0.35 * ppm, 0, 0, Math.PI * 2);
+        ctx.fill();
         ctx.stroke();
 
-        // 转轴立柱 + 标尺条
-        const pColTop = worldToScreen(c.x, 0.95, viewport);
+        // 转轴立柱 + 标尺套筒底框 + 刻度线
+        const pColTop = worldToScreen(c.x, 1.05, viewport);
+        const tubeTL = worldToScreen(c.x - 0.14, 1.02, viewport);
+        const tubeBR = worldToScreen(c.x + 0.14, 0.12, viewport);
+        ctx.fillStyle = panelFill;
         ctx.strokeStyle = muted;
-        ctx.lineWidth = 3;
+        ctx.lineWidth = 1.8;
+        ctx.fillRect(tubeTL.x, tubeTL.y, tubeBR.x - tubeTL.x, tubeBR.y - tubeTL.y);
+        ctx.strokeRect(tubeTL.x, tubeTL.y, tubeBR.x - tubeTL.x, tubeBR.y - tubeTL.y);
+        ctx.strokeStyle = muted;
+        ctx.lineWidth = 1.2;
+        for (let k = 1; k <= 6; k++) {
+          const ty = tubeBR.y - ((tubeBR.y - tubeTL.y) * k) / 7;
+          ctx.beginPath();
+          ctx.moveTo(tubeTL.x, ty);
+          ctx.lineTo(tubeTL.x + 8, ty);
+          ctx.moveTo(tubeBR.x - 8, ty);
+          ctx.lineTo(tubeBR.x, ty);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = muted;
+        ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.moveTo(pCenter.x, pCenter.y);
-        ctx.lineTo(pColTop.x, pColTop.y);
+        ctx.lineTo(tubeBR.x - (tubeBR.x - tubeTL.x) / 2, tubeBR.y);
         ctx.stroke();
 
         // 标尺格数指示条（直接正比于向心力）
-        const barH = clamp(c.fn / Math.max(state.fn1, 1), 0.2, 12) * 0.09;
-        const bTL = worldToScreen(c.x - 0.08, 0.2 + barH, viewport);
-        const bBR = worldToScreen(c.x + 0.08, 0.2, viewport);
+        const barH = clamp(c.fn / Math.max(state.fn1, 1), 0.2, 9) * 0.088;
+        const bTL = worldToScreen(c.x - 0.08, 0.16 + barH, viewport);
+        const bBR = worldToScreen(c.x + 0.08, 0.16, viewport);
         ctx.fillStyle = c.col;
         ctx.fillRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y);
 
-        // 转动小球
+        // 连接线与转动小球
+        ctx.strokeStyle = c.col;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(pCenter.x, pCenter.y);
+        ctx.lineTo(pOrbit.x, pOrbit.y);
+        ctx.stroke();
         ctx.fillStyle = c.col;
         ctx.beginPath();
-        ctx.arc(pOrbit.x, pOrbit.y, Math.max(8, ppm * 0.08), 0, Math.PI * 2);
+        ctx.arc(pOrbit.x, pOrbit.y, Math.max(9, ppm * 0.085), 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
 
         ctx.fillStyle = ink;
         ctx.font = 'bold 11px system-ui, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(c.label, pCenter.x, pCenter.y + 30);
+        ctx.fillText(c.label, pCenter.x, baseBR.y + 16);
         ctx.fillStyle = c.col;
-        ctx.fillText(`F=${c.fn.toFixed(1)} N`, pColTop.x, pColTop.y - 12);
+        ctx.fillText(`F=${c.fn.toFixed(1)} N`, pColTop.x, pColTop.y - 10);
       }
 
       if (activeLayers.has('gauges')) {

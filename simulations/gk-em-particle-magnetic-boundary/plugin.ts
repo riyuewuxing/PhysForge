@@ -6,6 +6,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   particleMagneticBoundaryEngine,
   type ParticleMagneticBoundaryParams,
@@ -109,12 +110,7 @@ export const particleMagneticBoundaryPlugin: SimulationPluginV2<
     { key: 'hitSpanM', label: '边界弦长/跨度', unit: 'm', color: '#fb7185' },
   ],
 
-  defaultView: {
-    scale: 1.02,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.35, maxX: 2.35, minY: -1.85, maxY: 1.82 }),
 
   engine: particleMagneticBoundaryEngine,
 
@@ -254,12 +250,17 @@ export const particleMagneticBoundaryPlugin: SimulationPluginV2<
       ctx.restore();
     }
 
-    // 2. 动态圆族（对比包络，直观呈现高考几何辅助圆）
+    // 2. 动态圆族（对比包络，裁剪在场区及略外扩范围内避免辅助圆向下外溢遮挡）
     if (activeLayers.has('family-arcs')) {
       ctx.save();
-      ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.45)' : 'rgba(148,163,184,0.28)';
+      const clipTL = worldToScreen(-2.3, 1.55, viewport);
+      const clipBR = worldToScreen(2.3, -1.55, viewport);
+      ctx.beginPath();
+      ctx.rect(clipTL.x, clipTL.y, clipBR.x - clipTL.x, clipBR.y - clipTL.y);
+      ctx.clip();
+      ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.5)' : 'rgba(148,163,184,0.34)';
       ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.5;
       if (params.mode === 'scaling-circle') {
         for (const mult of [0.55, 0.85, 1.35]) {
           const rr = R * mult;

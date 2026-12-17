@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   galileoInclineEngine,
   type GalileoInclineParams,
@@ -130,12 +131,7 @@ export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, Gali
     { key: 'forceBA', label: '反作用力 F_BA', unit: 'N', color: '#fb7185' },
   ],
 
-  defaultView: {
-    scale: 1.08,
-    offsetRatioX: -0.02,
-    offsetRatioY: 0.04,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.72, maxX: 2.79, minY: -1.13, maxY: 1.6 }),
 
   engine: galileoInclineEngine,
 
@@ -415,9 +411,35 @@ export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, Gali
       ctx.fillText(`初始高度 h₀=${params.releaseHeightM.toFixed(1)}m`, hR.x, hR.y - 8);
     }
 
+    // 斜面实体三角楔块填充（增强视觉厚度与课堂投影辨识度）
+    const pLeftBase = worldToScreen(-trackLen * Math.cos(LEFT_ANGLE_RAD), baseY, viewport);
+    const pRightBase = worldToScreen(trackLen * Math.cos(rightRad), baseY, viewport);
+    ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(30,41,59,0.78)';
+    ctx.beginPath();
+    ctx.moveTo(pLeftBase.x, pLeftBase.y);
+    ctx.lineTo(pLeftTop.x, pLeftTop.y);
+    ctx.lineTo(pBend.x, pBend.y);
+    ctx.closePath();
+    ctx.fill();
+    if (params.rightAngleDeg > 0.5) {
+      ctx.beginPath();
+      ctx.moveTo(pBend.x, pBend.y);
+      ctx.lineTo(pRightEnd.x, pRightEnd.y);
+      ctx.lineTo(pRightBase.x, pRightBase.y);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // 水平底边基准线
+    ctx.strokeStyle = borderCol;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pLeftBase.x - 16, pBend.y);
+    ctx.lineTo(pRightBase.x + 16, pBend.y);
+    ctx.stroke();
+
     // 轨道主体
-    ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
-    ctx.lineWidth = 4;
+    ctx.strokeStyle = isPaper ? '#1e293b' : '#cbd5e1';
+    ctx.lineWidth = 5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.beginPath();
@@ -425,6 +447,13 @@ export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, Gali
     ctx.lineTo(pBend.x, pBend.y);
     ctx.lineTo(pRightEnd.x, pRightEnd.y);
     ctx.stroke();
+
+    // 两侧倾角标注
+    ctx.fillStyle = muted;
+    ctx.font = '600 11px ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('35°', pBend.x - 42, pBend.y - 8);
+    ctx.fillText(`β=${params.rightAngleDeg.toFixed(0)}°`, pBend.x + 14, pBend.y - 8);
 
     // 若 β = 0 且滚动远出轨道，平直轨道上用周期性滚动刻度线表示无限平直延伸
     const visX =

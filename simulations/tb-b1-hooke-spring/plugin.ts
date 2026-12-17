@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   computeEffectiveK,
   hookeSpringEngine,
@@ -125,12 +126,7 @@ export const hookeSpringPlugin: SimulationPluginV2<HookeSpringParams, HookeSprin
     { key: 'v', label: '振动速度 v', unit: 'm/s', color: '#f472b6' },
   ],
 
-  defaultView: {
-    scale: 1.08,
-    offsetRatioX: -0.02,
-    offsetRatioY: 0.02,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.22, maxX: 2.77, minY: -1.57, maxY: 1.68 }),
 
   engine: hookeSpringEngine,
 

@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   ampereForceEngine,
   type AmpereForceParams,
@@ -149,12 +150,7 @@ export const ampereForcePlugin: SimulationPluginV2<AmpereForceParams, AmpereForc
     { key: 'galvoAngleDeg', label: '表针偏转角 α', unit: '°', color: '#fbbf24' },
   ],
 
-  defaultView: {
-    scale: 1.05,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.45, maxX: 2.45, minY: -1.62, maxY: 1.62 }),
 
   engine: ampereForceEngine,
 

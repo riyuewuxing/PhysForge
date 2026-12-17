@@ -5,6 +5,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   dynamicCircuitBridgeEngine,
   type DynamicCircuitBridgeParams,
@@ -63,12 +64,7 @@ export const dynamicCircuitBridgePlugin: SimulationPluginV2<
     { key: 'balanceDelta', label: '平衡判据 R₁R₄-R₂R₃', unit: 'Ω²', color: '#4ade80' },
   ],
 
-  defaultView: {
-    scale: 1.04,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.66, maxX: 2.67, minY: -1.65, maxY: 1.62 }),
 
   engine: dynamicCircuitBridgeEngine,
 

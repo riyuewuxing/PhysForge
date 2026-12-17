@@ -6,6 +6,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   circularTransmissionEngine,
   type CircularTransmissionParams,
@@ -139,12 +140,7 @@ export const circularTransmissionPlugin: SimulationPluginV2<CircularTransmission
     { key: 'omegaB', label: 'B 角速度 |ω_B|', unit: 'rad/s', color: '#4ade80' },
   ],
 
-  defaultView: {
-    scale: 1.04,
-    offsetRatioX: -0.02,
-    offsetRatioY: 0.02,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.4, maxX: 2.87, minY: -1.13, maxY: 1.5 }),
 
   engine: circularTransmissionEngine,
 

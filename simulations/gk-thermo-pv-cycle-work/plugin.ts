@@ -5,6 +5,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   getCycleVertices,
   thermoPvCycleEngine,
@@ -70,12 +71,7 @@ export const thermoPvCyclePlugin: SimulationPluginV2<ThermoPvCycleParams, Thermo
     { key: 'netWorkCycleJ', label: '循环净功 W_净', unit: 'J', color: '#a78bfa' },
   ],
 
-  defaultView: {
-    scale: 1.04,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.95, maxX: 2.72, minY: -1.44, maxY: 1.64 }),
 
   engine: thermoPvCycleEngine,
 

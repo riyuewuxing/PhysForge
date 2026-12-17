@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   motionCompositionEngine,
   type MotionCompositionParams,
@@ -142,12 +143,7 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
     { key: 'speed', label: '合速度大小 v', unit: 'm/s', color: '#fb7185' },
   ],
 
-  defaultView: {
-    scale: 1.08,
-    offsetRatioX: -0.02,
-    offsetRatioY: 0.02,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.72, maxX: 2.72, minY: -1.35, maxY: 1.55 }),
 
   engine: motionCompositionEngine,
 

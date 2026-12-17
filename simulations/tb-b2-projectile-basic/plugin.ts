@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   projectileBasicEngine,
   type ProjectileBasicParams,
@@ -130,12 +131,7 @@ export const projectileBasicPlugin: SimulationPluginV2<ProjectileBasicParams, Pr
     { key: 'speed', label: '合速度 v', unit: 'm/s', color: '#fbbf24' },
   ],
 
-  defaultView: {
-    scale: 1.06,
-    offsetRatioX: -0.02,
-    offsetRatioY: 0.03,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.57, maxX: 2.77, minY: -1.43, maxY: 1.65 }),
 
   engine: projectileBasicEngine,
 
@@ -250,22 +246,68 @@ export const projectileBasicPlugin: SimulationPluginV2<ProjectileBasicParams, Pr
     const baseP = worldToScreen(ORIGIN_X, GROUND_Y, viewport);
 
     ctx.save();
-    // 高台立柱与光滑水平轨道
+    // 高台实体填充 + 底座剖面斜线 + 光滑水平轨道
+    const platL = worldToScreen(-2.45, GROUND_Y + params.heightM * sY, viewport);
+    const platBR = worldToScreen(ORIGIN_X, GROUND_Y, viewport);
+    ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.26)' : 'rgba(30,41,59,0.82)';
+    ctx.fillRect(platL.x, platL.y, platBR.x - platL.x, platBR.y - platL.y);
+    ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.35)' : 'rgba(148,163,184,0.22)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let hx = platL.x; hx < platBR.x + (platBR.y - platL.y); hx += 12) {
+      ctx.moveTo(Math.max(platL.x, hx), platL.y);
+      ctx.lineTo(Math.max(platL.x, hx - (platBR.y - platL.y)), platBR.y);
+    }
+    ctx.stroke();
+
+    // 地面基底带与刻度
+    const gBot = worldToScreen(2.65, GROUND_Y - 0.16, viewport);
+    ctx.fillStyle = isPaper ? 'rgba(100,116,139,0.2)' : 'rgba(30,41,59,0.72)';
+    ctx.fillRect(gL.x, gL.y, gR.x - gL.x, gBot.y - gL.y);
     ctx.strokeStyle = ink;
-    ctx.lineWidth = 2.6;
+    ctx.lineWidth = 2.8;
     ctx.beginPath();
     ctx.moveTo(gL.x, gL.y);
     ctx.lineTo(gR.x, gR.y);
-    ctx.moveTo(baseP.x, baseP.y);
+    ctx.moveTo(platL.x, platL.y);
     ctx.lineTo(topP.x, topP.y);
+    ctx.lineTo(baseP.x, baseP.y);
     ctx.stroke();
 
-    // 抛物线虚线理论轨道
-    ctx.strokeStyle = isPaper ? 'rgba(2,132,199,0.35)' : 'rgba(56,189,248,0.35)';
-    ctx.setLineDash([4, 4]);
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
+    // 抛物线背景参考区域与虚线理论轨道
     const tFlight = Math.sqrt((2 * params.heightM) / g);
+    ctx.fillStyle = isPaper ? 'rgba(2,132,199,0.06)' : 'rgba(56,189,248,0.08)';
+    ctx.beginPath();
+    ctx.moveTo(topP.x, baseP.y);
+    ctx.lineTo(topP.x, topP.y);
+    for (let i = 0; i <= 32; i++) {
+      const tt = (tFlight * i) / 32;
+      const w = toW(params.v0 * tt, params.heightM - 0.5 * g * tt * tt);
+      const sp = worldToScreen(w.x, w.y, viewport);
+      ctx.lineTo(sp.x, sp.y);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    // 竖直等高 1:3:5 参照水平虚线与高度标尺
+    ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.25)' : 'rgba(148,163,184,0.18)';
+    ctx.setLineDash([3, 4]);
+    ctx.lineWidth = 1.2;
+    for (const frac of [0.25, 0.5, 0.75, 1.0]) {
+      const hy = GROUND_Y + params.heightM * sY * frac;
+      const hl = worldToScreen(ORIGIN_X, hy, viewport);
+      const hr = worldToScreen(2.45, hy, viewport);
+      ctx.beginPath();
+      ctx.moveTo(hl.x, hl.y);
+      ctx.lineTo(hr.x, hr.y);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = isPaper ? 'rgba(2,132,199,0.72)' : 'rgba(56,189,248,0.68)';
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
     for (let i = 0; i <= 32; i++) {
       const tt = (tFlight * i) / 32;
       const w = toW(params.v0 * tt, params.heightM - 0.5 * g * tt * tt);

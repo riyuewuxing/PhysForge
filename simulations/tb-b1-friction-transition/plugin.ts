@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   frictionTransitionEngine,
   type FrictionTransitionParams,
@@ -162,12 +163,7 @@ export const frictionTransitionPlugin: SimulationPluginV2<FrictionTransitionPara
     { key: 'a', label: '木块加速度 a', unit: 'm/s²', color: '#4ade80' },
   ],
 
-  defaultView: {
-    scale: 1.08,
-    offsetRatioX: -0.02,
-    offsetRatioY: 0.02,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.72, maxX: 2.77, minY: -1.07, maxY: 1.57 }),
 
   engine: frictionTransitionEngine,
 

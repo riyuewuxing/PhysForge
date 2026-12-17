@@ -6,6 +6,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   springOscillatorEngine,
   type SpringOscillatorParams,
@@ -126,12 +127,7 @@ export const springOscillatorPlugin: SimulationPluginV2<SpringOscillatorParams, 
     { key: 'potentialEnergyJ', label: '弹性势能 Ep', unit: 'J', color: '#a78bfa' },
   ],
 
-  defaultView: {
-    scale: 1.0,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.8, maxX: 2.86, minY: -1.7, maxY: 1.68 }),
 
   engine: springOscillatorEngine,
 

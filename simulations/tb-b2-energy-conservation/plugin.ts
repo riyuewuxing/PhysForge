@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   energyConservationEngine,
   type EnergyConservationParams,
@@ -99,12 +100,7 @@ export const energyConservationPlugin: SimulationPluginV2<EnergyConservationPara
     { key: 'totalEnergy', label: '总能量 E_总', unit: 'J', color: '#4ade80' },
   ],
 
-  defaultView: {
-    scale: 1.06,
-    offsetRatioX: -0.02,
-    offsetRatioY: 0.02,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.72, maxX: 2.84, minY: -1.07, maxY: 1.54 }),
 
   engine: energyConservationEngine,
 

@@ -6,6 +6,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import { lenzLawEngine, type LenzLawParams, type LenzLawState } from './engine.js';
 import { lenzLawPresets } from './presets.js';
 
@@ -130,12 +131,7 @@ export const lenzLawPlugin: SimulationPluginV2<LenzLawParams, LenzLawState> = {
     { key: 'opposingForceN', label: '来拒去留阻力 F_阻', unit: 'N', color: '#fb7185' },
   ],
 
-  defaultView: {
-    scale: 1.05,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.5, maxX: 2.5, minY: -1.55, maxY: 1.82 }),
 
   engine: lenzLawEngine,
 

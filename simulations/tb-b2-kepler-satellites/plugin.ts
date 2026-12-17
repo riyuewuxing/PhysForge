@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   keplerSatellitesEngine,
   type KeplerSatellitesParams,
@@ -123,12 +124,7 @@ export const keplerSatellitesPlugin: SimulationPluginV2<KeplerSatellitesParams, 
     { key: 'accelCustomMs2', label: '自定义轨向心加速度', unit: 'm/s²', color: '#fb7185' },
   ],
 
-  defaultView: {
-    scale: 1.04,
-    offsetRatioX: -0.02,
-    offsetRatioY: 0.02,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.47, maxX: 2.92, minY: -1.71, maxY: 1.74 }),
 
   engine: keplerSatellitesEngine,
 
@@ -367,9 +363,10 @@ export const keplerSatellitesPlugin: SimulationPluginV2<KeplerSatellitesParams, 
     const b = a * Math.sqrt(1 - e * e);
     const c = a * e;
 
-    // 椭圆轨迹采样
+    // 椭圆轨道内部柔光填充 + 加粗轨道线
+    ctx.fillStyle = isPaper ? 'rgba(2,132,199,0.06)' : 'rgba(56,189,248,0.08)';
     ctx.strokeStyle = accentBlue;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.8;
     ctx.beginPath();
     for (let i = 0; i <= 72; i++) {
       const E = (i * Math.PI * 2) / 72;
@@ -380,7 +377,25 @@ export const keplerSatellitesPlugin: SimulationPluginV2<KeplerSatellitesParams, 
       else ctx.lineTo(sp.x, sp.y);
     }
     ctx.closePath();
+    ctx.fill();
     ctx.stroke();
+
+    // 长轴虚线 + 近日点/远日点标注
+    const pPeri = worldToScreen(FOCUS_X + (a - c) * KEPLER_SCALE, CENTER_Y, viewport);
+    const pApo = worldToScreen(FOCUS_X + (-a - c) * KEPLER_SCALE, CENTER_Y, viewport);
+    ctx.strokeStyle = borderCol;
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(pApo.x, pApo.y);
+    ctx.lineTo(pPeri.x, pPeri.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = muted;
+    ctx.font = '600 11px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('近日点(快)', pPeri.x, pPeri.y + 18);
+    ctx.fillText('远日点(慢)', pApo.x, pApo.y + 18);
 
     // 等时扇形面积填充
     if (activeLayers.has('sectors')) {
@@ -407,12 +422,42 @@ export const keplerSatellitesPlugin: SimulationPluginV2<KeplerSatellitesParams, 
       drawSector(state.sectorApo.points, isPaper ? 'rgba(2,132,199,0.28)' : 'rgba(56,189,248,0.26)', `S₂=${state.sectorApo.area.toFixed(2)}`);
     }
 
-    // 中心恒星
-    const starR = Math.max(10, ppm * 0.12);
+    // 中心恒星（带光晕）
+    const starR = Math.max(11, ppm * 0.13);
+    const halo = ctx.createRadialGradient(pFocus.x, pFocus.y, starR * 0.3, pFocus.x, pFocus.y, starR * 2.4);
+    halo.addColorStop(0, isPaper ? 'rgba(245,158,11,0.55)' : 'rgba(251,191,36,0.55)');
+    halo.addColorStop(1, 'rgba(251,191,36,0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(pFocus.x, pFocus.y, starR * 2.4, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = accentAmber;
     ctx.beginPath();
     ctx.arc(pFocus.x, pFocus.y, starR, 0, Math.PI * 2);
     ctx.fill();
+
+    // 右上开普勒第二/三定律实时对账卡片
+    const kCardTL = worldToScreen(0.95, 1.38, viewport);
+    const kCardBR = worldToScreen(2.75, 0.32, viewport);
+    ctx.fillStyle = panelFill;
+    ctx.strokeStyle = borderCol;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.roundRect(kCardTL.x, kCardTL.y, kCardBR.x - kCardTL.x, kCardBR.y - kCardTL.y, 10);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = ink;
+    ctx.font = 'bold 12px system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('开普勒定律实时验证', kCardTL.x + 12, kCardTL.y + 12);
+    ctx.font = '600 11px ui-monospace, monospace';
+    ctx.fillStyle = accentAmber;
+    ctx.fillText(`近日扇形 S₁ = ${state.sectorPeri.area.toFixed(3)}`, kCardTL.x + 12, kCardTL.y + 38);
+    ctx.fillStyle = accentBlue;
+    ctx.fillText(`远日扇形 S₂ = ${state.sectorApo.area.toFixed(3)}`, kCardTL.x + 12, kCardTL.y + 60);
+    ctx.fillStyle = accentGreen;
+    ctx.fillText(`a=${a.toFixed(1)} · e=${e.toFixed(2)} · S₁≡S₂`, kCardTL.x + 12, kCardTL.y + 82);
 
     // 行星位置与速度矢量
     const wx = FOCUS_X + state.x * KEPLER_SCALE;

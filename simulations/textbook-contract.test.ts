@@ -45,6 +45,7 @@ function makeRecordingContext(): { ctx: CanvasRenderingContext2D; points: Canvas
     moveTo: (x: number, y: number) => push(x, y),
     lineTo: (x: number, y: number) => push(x, y),
     arc: (x: number, y: number) => push(x, y),
+    ellipse: (x: number, y: number) => push(x, y),
     rect: (x: number, y: number) => push(x, y),
     roundRect: (x: number, y: number) => push(x, y),
     fillRect: (x: number, y: number) => push(x, y),

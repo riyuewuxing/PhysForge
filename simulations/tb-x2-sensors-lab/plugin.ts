@@ -5,6 +5,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   sensorsLabEngine,
   type SensorsLabParams,
@@ -106,12 +107,7 @@ export const sensorsLabPlugin: SimulationPluginV2<SensorsLabParams, SensorsLabSt
     { key: 'actuatorOn', label: '执行器触发态', unit: '0/1', color: '#fb7185' },
   ],
 
-  defaultView: {
-    scale: 1.04,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.72, maxX: 2.72, minY: -1.65, maxY: 1.64 }),
 
   engine: sensorsLabEngine,
 

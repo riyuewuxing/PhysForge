@@ -6,6 +6,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   evalFieldAt,
   evalPathPoint,
@@ -141,12 +142,7 @@ export const potentialWorkPlugin: SimulationPluginV2<PotentialWorkParams, Potent
     { key: 'uAB', label: '电势差 U_AB', unit: 'V', color: '#4ade80' },
   ],
 
-  defaultView: {
-    scale: 1.05,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.65, maxX: 2.35, minY: -1.92, maxY: 1.62 }),
 
   engine: potentialWorkEngine,
 

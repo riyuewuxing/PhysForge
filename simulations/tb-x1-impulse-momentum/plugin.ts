@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   impulseMomentumEngine,
   type ImpulseMomentumParams,
@@ -121,12 +122,7 @@ export const impulseMomentumPlugin: SimulationPluginV2<ImpulseMomentumParams, Im
     { key: 'netImpulseNs', label: '合外力冲量 I_合', unit: 'N·s', color: '#4ade80' },
   ],
 
-  defaultView: {
-    scale: 1.02,
-    offsetRatioX: 0,
-    offsetRatioY: 0.02,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.72, maxX: 2.84, minY: -1.67, maxY: 1.67 }),
 
   engine: impulseMomentumEngine,
 

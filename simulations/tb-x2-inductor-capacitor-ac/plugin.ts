@@ -5,6 +5,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   inductorCapacitorAcEngine,
   type InductorCapacitorAcParams,
@@ -106,12 +107,7 @@ export const inductorCapacitorAcPlugin: SimulationPluginV2<
     { key: 'xlOhm', label: '感抗 X_L', unit: 'Ω', color: '#fbbf24' },
   ],
 
-  defaultView: {
-    scale: 1.04,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.72, maxX: 2.72, minY: -1.65, maxY: 1.67 }),
 
   engine: inductorCapacitorAcEngine,
 

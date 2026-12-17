@@ -6,6 +6,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   bulletBlockEngine,
   type BulletBlockParams,
@@ -96,12 +97,7 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
     { key: 'totalMomentum', label: '系统总动量 p', unit: 'kg·m/s', color: '#4ade80' },
   ],
 
-  defaultView: {
-    scale: 1.04,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.62, maxX: 2.62, minY: -1.74, maxY: 1.65 }),
 
   engine: bulletBlockEngine,
 

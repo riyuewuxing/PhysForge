@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   workPowerVehicleEngine,
   type WorkPowerVehicleParams,
@@ -132,12 +133,7 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
     { key: 'a', label: '加速度 a', unit: 'm/s²', color: '#fb7185' },
   ],
 
-  defaultView: {
-    scale: 1.06,
-    offsetRatioX: -0.02,
-    offsetRatioY: 0.02,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.77, maxX: 2.84, minY: -1.04, maxY: 1.5 }),
 
   engine: workPowerVehicleEngine,
 

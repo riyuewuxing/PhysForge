@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   apparentWeightEngine,
   type ApparentWeightParams,
@@ -160,12 +161,7 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
     { key: 'apparentMassKg', label: '台秤视重质量', unit: 'kg', color: '#4ade80' },
   ],
 
-  defaultView: {
-    scale: 1.12,
-    offsetRatioX: -0.01,
-    offsetRatioY: 0.01,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.15, maxX: 2.75, minY: -2.15, maxY: 2.35 }),
 
   engine: apparentWeightEngine,
 

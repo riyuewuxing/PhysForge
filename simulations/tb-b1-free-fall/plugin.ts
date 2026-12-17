@@ -7,6 +7,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import { freeFallEngine, type FreeFallParams, type FreeFallState } from './engine.js';
 import { freeFallPresets } from './presets.js';
 
@@ -96,12 +97,7 @@ export const freeFallPlugin: SimulationPluginV2<FreeFallParams, FreeFallState> =
     { key: 'heightGap', label: '高度差 Δy', unit: 'm', color: '#fb7185' },
   ],
 
-  defaultView: {
-    scale: 1.08,
-    offsetRatioX: -0.02,
-    offsetRatioY: 0.02,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.85, maxX: 2.65, minY: -1.52, maxY: 2.15 }),
 
   engine: freeFallEngine,
 

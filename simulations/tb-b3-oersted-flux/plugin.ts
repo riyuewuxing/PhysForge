@@ -6,6 +6,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   oerstedFluxEngine,
   type OerstedFluxParams,
@@ -148,12 +149,7 @@ export const oerstedFluxPlugin: SimulationPluginV2<OerstedFluxParams, OerstedFlu
     { key: 'deltaFluxWb', label: '变化量 ΔΦ', unit: 'Wb', color: '#fbbf24' },
   ],
 
-  defaultView: {
-    scale: 1.05,
-    offsetRatioX: 0,
-    offsetRatioY: 0,
-    minScale: 0.45,
-  },
+  defaultView: createSafeDefaultView({ minX: -2.82, maxX: 2.35, minY: -1.69, maxY: 1.59 }),
 
   engine: oerstedFluxEngine,
 
@@ -253,14 +249,25 @@ export const oerstedFluxPlugin: SimulationPluginV2<OerstedFluxParams, OerstedFlu
       const compassR = Math.max(66, 0.92 * ppm);
 
       ctx.save();
-      // 指南针底盘（俯视图：上北下南）
-      ctx.fillStyle = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.72)';
-      ctx.strokeStyle = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.4)';
-      ctx.lineWidth = 2;
+      // 指南针外环金属刻度盘（俯视图：上北下南，强化大屏辨识度）
+      ctx.fillStyle = isPaper ? 'rgba(226,232,240,0.9)' : 'rgba(30,41,59,0.85)';
+      ctx.strokeStyle = isPaper ? '#475569' : 'rgba(148,163,184,0.65)';
+      ctx.lineWidth = 3.2;
       ctx.beginPath();
       ctx.arc(center.x, center.y, compassR, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
+      // 360° 罗盘刻度线
+      ctx.strokeStyle = muted;
+      for (let deg = 0; deg < 360; deg += 15) {
+        const a = (deg * Math.PI) / 180;
+        const inner = deg % 45 === 0 ? compassR - 11 : compassR - 6;
+        ctx.lineWidth = deg % 45 === 0 ? 2 : 1;
+        ctx.beginPath();
+        ctx.moveTo(center.x + Math.cos(a) * inner, center.y + Math.sin(a) * inner);
+        ctx.lineTo(center.x + Math.cos(a) * (compassR - 1), center.y + Math.sin(a) * (compassR - 1));
+        ctx.stroke();
+      }
 
       ctx.fillStyle = muted;
       ctx.font = '700 12px system-ui, sans-serif';
