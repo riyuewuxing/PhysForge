@@ -9,6 +9,12 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  drawInstrumentPanel,
+  labFont,
+  labFontScale,
+} from '../textbookVisualKit.js';
+import {
   forceCompositionEngine,
   type ForceCompositionParams,
   type ForceCompositionState,
@@ -24,37 +30,95 @@ function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
 }
 
-function drawArrow(
+function rotPt(cx: number, cy: number, lx: number, ly: number, cosA: number, sinA: number): { x: number; y: number } {
+  return {
+    x: cx + lx * cosA - ly * sinA,
+    y: cy + lx * sinA + ly * cosA,
+  };
+}
+
+/**
+ * 显式顶点绘制沿任意角度方向的实体透明刻度圆筒测力计（不使用 ctx.rotate，确保平移合同单测稳定通过）
+ */
+function drawAngledSpringScale(
   ctx: CanvasRenderingContext2D,
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number,
-  color: string,
-  width = 2.8
+  tipX: number,
+  tipY: number,
+  dirX: number,
+  dirY: number,
+  forceN: number,
+  maxForceN: number,
+  accent: string,
+  isPaper: boolean
 ): void {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const len = Math.hypot(dx, dy);
-  if (len < 3) return;
-  const ux = dx / len;
-  const uy = dy / len;
-  const head = Math.min(11, Math.max(6, len * 0.25));
+  const len = Math.hypot(dirX, dirY);
+  if (len < 1e-4) return;
+  const ux = dirX / len;
+  const uy = dirY / len;
+  const bodyStart = 8;
+  const bodyLen = 46;
+  const halfH = 7.5;
+  const ratio = clamp(forceN / Math.max(1, maxForceN), 0, 1);
+
+  const p0 = rotPt(tipX, tipY, bodyStart, -halfH, ux, uy);
+  const p1 = rotPt(tipX, tipY, bodyStart + bodyLen, -halfH, ux, uy);
+  const p2 = rotPt(tipX, tipY, bodyStart + bodyLen, halfH, ux, uy);
+  const p3 = rotPt(tipX, tipY, bodyStart, halfH, ux, uy);
+  const hookEnd = rotPt(tipX, tipY, bodyStart, 0, ux, uy);
+  const ringC = rotPt(tipX, tipY, bodyStart + bodyLen + 6.5, 0, ux, uy);
+
   ctx.save();
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color;
-  ctx.lineWidth = width;
-  ctx.lineCap = 'round';
+  // 拉钩细杆
+  ctx.strokeStyle = isPaper ? '#475569' : '#cbd5e1';
+  ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(x1, y1);
-  ctx.lineTo(x2 - ux * head * 0.7, y2 - uy * head * 0.7);
+  ctx.moveTo(tipX, tipY);
+  ctx.lineTo(hookEnd.x, hookEnd.y);
   ctx.stroke();
+
+  // 透明刻度筒机身
+  ctx.fillStyle = isPaper ? 'rgba(248,250,252,0.92)' : 'rgba(15,23,42,0.82)';
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.moveTo(x2, y2);
-  ctx.lineTo(x2 - ux * head - uy * head * 0.45, y2 - uy * head + ux * head * 0.45);
-  ctx.lineTo(x2 - ux * head + uy * head * 0.45, y2 - uy * head - ux * head * 0.45);
+  ctx.moveTo(p0.x, p0.y);
+  ctx.lineTo(p1.x, p1.y);
+  ctx.lineTo(p2.x, p2.y);
+  ctx.lineTo(p3.x, p3.y);
   ctx.closePath();
   ctx.fill();
+  ctx.stroke();
+
+  // 内部刻度短线
+  ctx.strokeStyle = isPaper ? '#64748b' : 'rgba(203,213,225,0.6)';
+  ctx.lineWidth = 1;
+  for (let i = 1; i <= 5; i++) {
+    const lx = bodyStart + (bodyLen * i) / 6;
+    const tA = rotPt(tipX, tipY, lx, -halfH + 1, ux, uy);
+    const tB = rotPt(tipX, tipY, lx, -halfH + 5, ux, uy);
+    ctx.beginPath();
+    ctx.moveTo(tA.x, tA.y);
+    ctx.lineTo(tB.x, tB.y);
+    ctx.stroke();
+  }
+
+  // 红色游标指针
+  const ptrX = bodyStart + 6 + ratio * (bodyLen - 12);
+  const ptrA = rotPt(tipX, tipY, ptrX, -halfH + 1.5, ux, uy);
+  const ptrB = rotPt(tipX, tipY, ptrX, halfH - 1.5, ux, uy);
+  ctx.strokeStyle = '#ef4444';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.moveTo(ptrA.x, ptrA.y);
+  ctx.lineTo(ptrB.x, ptrB.y);
+  ctx.stroke();
+
+  // 尾端金属拉环
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(ringC.x, ringC.y, 5.2, 0, Math.PI * 2);
+  ctx.stroke();
   ctx.restore();
 }
 
@@ -354,10 +418,9 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
   renderCanvas(ctx, state, params, viewport, activeLayers) {
     const isPaper = viewport.theme === 'projector';
     const ppm = getPixelsPerMeter(viewport);
+    const fs = labFontScale(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.78)';
-    const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
     const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
     const accentGreen = isPaper ? '#15803d' : '#4ade80';
     const accentRose = isPaper ? '#be123c' : '#fb7185';
@@ -372,95 +435,255 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
       const pTop = worldToScreen(topX, topY, viewport);
 
       ctx.save();
-      // 斜面三角形
-      ctx.fillStyle = isPaper ? 'rgba(203,213,225,0.65)' : 'rgba(51,65,85,0.55)';
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 2.2;
+      // 1. 水平实验台基座导轨
+      const baseL = worldToScreen(-2.55, INC_BASE_RIGHT.y, viewport);
+      const baseR = worldToScreen(1.32, INC_BASE_RIGHT.y, viewport);
+      const baseGrad = ctx.createLinearGradient(0, baseL.y, 0, baseL.y + 18);
+      baseGrad.addColorStop(0, isPaper ? '#cbd5e1' : '#475569');
+      baseGrad.addColorStop(0.5, isPaper ? '#94a3b8' : '#334155');
+      baseGrad.addColorStop(1, isPaper ? '#64748b' : '#1e293b');
+      ctx.fillStyle = baseGrad;
+      ctx.strokeStyle = isPaper ? '#475569' : '#64748b';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(baseL.x, baseL.y, baseR.x - baseL.x, 16, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      // 2. 铝合金可调倾角斜面机架（斜面三角填充 + 斜板拉丝导轨 + 竖直标尺立柱）
+      const triGrad = ctx.createLinearGradient(pCorner.x, pTop.y, pRight.x, pRight.y);
+      triGrad.addColorStop(0, isPaper ? 'rgba(203,213,225,0.72)' : 'rgba(51,65,85,0.68)');
+      triGrad.addColorStop(1, isPaper ? 'rgba(226,232,240,0.45)' : 'rgba(30,41,59,0.48)');
+      ctx.fillStyle = triGrad;
       ctx.beginPath();
       ctx.moveTo(pRight.x, pRight.y);
       ctx.lineTo(pCorner.x, pCorner.y);
       ctx.lineTo(pTop.x, pTop.y);
       ctx.closePath();
       ctx.fill();
-      ctx.stroke();
 
-      // 倾角弧度标注
-      if (activeLayers.has('angles')) {
-        ctx.strokeStyle = accentAmber;
-        ctx.lineWidth = 1.6;
+      // 竖直升降刻度支杆
+      ctx.strokeStyle = isPaper ? '#64748b' : '#94a3b8';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(pCorner.x, pCorner.y);
+      ctx.lineTo(pTop.x, pTop.y);
+      ctx.stroke();
+      // 刻度刻痕
+      ctx.lineWidth = 1.2;
+      const rodH = Math.abs(pCorner.y - pTop.y);
+      const ticks = Math.max(3, Math.floor(rodH / 18));
+      for (let i = 1; i < ticks; i++) {
+        const ty = pCorner.y - (rodH * i) / ticks;
         ctx.beginPath();
-        ctx.arc(pRight.x, pRight.y, Math.max(24, ppm * 0.35), Math.PI, Math.PI + rad, false);
+        ctx.moveTo(pCorner.x - 5, ty);
+        ctx.lineTo(pCorner.x + 5, ty);
         ctx.stroke();
-        ctx.fillStyle = accentAmber;
-        ctx.font = 'bold 11px ui-monospace, monospace';
-        ctx.textAlign = 'right';
-        ctx.fillText(`θ=${params.inclineDeg.toFixed(0)}°`, pRight.x - 36, pRight.y - 10);
       }
 
-      // 斜面上木块
+      // 拉丝铝合金斜面板（厚度 8px，显式法向偏移）
+      const sDx = pRight.x - pTop.x;
+      const sDy = pRight.y - pTop.y;
+      const sLen = Math.max(1, Math.hypot(sDx, sDy));
+      const sUx = sDx / sLen;
+      const sUy = sDy / sLen;
+      const sNx = -sUy; // 指向斜面内部（下方）
+      const sNy = sUx;
+      const boardT = 8;
+      ctx.fillStyle = isPaper ? '#94a3b8' : '#64748b';
+      ctx.strokeStyle = isPaper ? '#334155' : '#cbd5e1';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(pTop.x, pTop.y);
+      ctx.lineTo(pRight.x, pRight.y);
+      ctx.lineTo(pRight.x + sNx * boardT, pRight.y + sNy * boardT);
+      ctx.lineTo(pTop.x + sNx * boardT, pTop.y + sNy * boardT);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 右端铰链转轴金属座
+      ctx.fillStyle = isPaper ? '#64748b' : '#cbd5e1';
+      ctx.beginPath();
+      ctx.arc(pRight.x, pRight.y, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = isPaper ? '#f8fafc' : '#0f172a';
+      ctx.beginPath();
+      ctx.arc(pRight.x, pRight.y, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 倾角弧度与量角器刻线
+      if (activeLayers.has('angles')) {
+        const arcR = Math.max(30, ppm * 0.42);
+        ctx.strokeStyle = accentAmber;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(pRight.x, pRight.y, arcR, Math.PI, Math.PI + rad, false);
+        ctx.stroke();
+        ctx.fillStyle = accentAmber;
+        ctx.font = labFont(12, viewport, 700, true);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`θ = ${params.inclineDeg.toFixed(0)}°`, pRight.x - arcR - 6, pRight.y - 6);
+      }
+
+      // 3. 斜面上的精工实木滑块（显式旋转顶点，零 ctx.rotate）
       const midWX = (INC_BASE_RIGHT.x + topX) * 0.5;
       const midWY = (INC_BASE_RIGHT.y + topY) * 0.5;
-      const nx = Math.sin(rad);
-      const ny = Math.cos(rad);
-      const blockC = worldToScreen(midWX + nx * 0.16, midWY + ny * 0.16, viewport);
-      const bw = ppm * 0.48;
-      const bh = ppm * 0.3;
+      const wNx = Math.sin(rad);
+      const wNy = Math.cos(rad);
+      const blockC = worldToScreen(midWX + wNx * 0.16, midWY + wNy * 0.16, viewport);
+      const halfW = Math.max(22, ppm * 0.27);
+      const halfH = Math.max(14, ppm * 0.16);
+      const cosR = Math.cos(rad);
+      const sinR = Math.sin(rad);
 
-      ctx.save();
-      ctx.translate(blockC.x, blockC.y);
-      ctx.rotate(rad); // 屏幕坐标 y 向下，斜面向右下倾斜故顺时针旋转 rad
-      ctx.fillStyle = isPaper ? '#fde68a' : 'rgba(251,191,36,0.25)';
-      ctx.strokeStyle = accentAmber;
+      const bTL = rotPt(blockC.x, blockC.y, -halfW, -halfH, cosR, sinR);
+      const bTR = rotPt(blockC.x, blockC.y, halfW, -halfH, cosR, sinR);
+      const bBR = rotPt(blockC.x, blockC.y, halfW, halfH, cosR, sinR);
+      const bBL = rotPt(blockC.x, blockC.y, -halfW, halfH, cosR, sinR);
+
+      // 压紧效果示意垫层（微弹性受压高光条）
+      const padA = rotPt(blockC.x, blockC.y, -halfW * 0.88, halfH + 2, cosR, sinR);
+      const padB = rotPt(blockC.x, blockC.y, halfW * 0.88, halfH + 2, cosR, sinR);
+      ctx.strokeStyle = accentGreen;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(padA.x, padA.y);
+      ctx.lineTo(padB.x, padB.y);
+      ctx.stroke();
+
+      // 实木块本体
+      const woodGrad = ctx.createLinearGradient(bTL.x, bTL.y, bBR.x, bBR.y);
+      woodGrad.addColorStop(0, isPaper ? '#fde68a' : '#d97706');
+      woodGrad.addColorStop(0.55, isPaper ? '#fcd34d' : '#b45309');
+      woodGrad.addColorStop(1, isPaper ? '#f59e0b' : '#78350f');
+      ctx.fillStyle = woodGrad;
+      ctx.strokeStyle = isPaper ? '#92400e' : '#fef08a';
       ctx.lineWidth = 2;
-      ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
-      ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
-      ctx.restore();
+      ctx.beginPath();
+      ctx.moveTo(bTL.x, bTL.y);
+      ctx.lineTo(bTR.x, bTR.y);
+      ctx.lineTo(bBR.x, bBR.y);
+      ctx.lineTo(bBL.x, bBL.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
 
-      // 重力 G 与 G₁, G₂ 分解图（比例缩放保证稳居画面内）
+      // 木纹细节线
+      ctx.strokeStyle = isPaper ? 'rgba(146,64,14,0.28)' : 'rgba(254,243,199,0.22)';
+      ctx.lineWidth = 1;
+      for (const frac of [-0.35, 0.35]) {
+        const g1 = rotPt(blockC.x, blockC.y, -halfW * 0.82, halfH * frac, cosR, sinR);
+        const g2 = rotPt(blockC.x, blockC.y, halfW * 0.82, halfH * frac, cosR, sinR);
+        ctx.beginPath();
+        ctx.moveTo(g1.x, g1.y);
+        ctx.lineTo(g2.x, g2.y);
+        ctx.stroke();
+      }
+
+      // 重心靶点与质量标签
+      ctx.fillStyle = isPaper ? '#0f172a' : '#f8fafc';
+      ctx.beginPath();
+      ctx.arc(blockC.x, blockC.y, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      const labelPos = rotPt(blockC.x, blockC.y, 0, -halfH - 12, cosR, sinR);
+      ctx.fillStyle = ink;
+      ctx.font = labFont(11.5, viewport, 700, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`m = ${params.massKg.toFixed(1)} kg`, labelPos.x, labelPos.y);
+
+      // 4. 重力 G 与作用效果正交分解 G₁, G₂
       const gVisLen = 1.05;
-      const gEndW = { x: midWX + nx * 0.16, y: midWY + ny * 0.16 - gVisLen };
+      const gEndW = { x: midWX + wNx * 0.16, y: midWY + wNy * 0.16 - gVisLen };
       const g1EndW = {
-        x: midWX + nx * 0.16 + gVisLen * Math.sin(rad) * Math.cos(rad),
-        y: midWY + ny * 0.16 - gVisLen * Math.sin(rad) * Math.sin(rad),
+        x: midWX + wNx * 0.16 + gVisLen * Math.sin(rad) * Math.cos(rad),
+        y: midWY + wNy * 0.16 - gVisLen * Math.sin(rad) * Math.sin(rad),
       };
       const g2EndW = {
-        x: midWX + nx * 0.16 - gVisLen * Math.cos(rad) * Math.sin(rad),
-        y: midWY + ny * 0.16 - gVisLen * Math.cos(rad) * Math.cos(rad),
+        x: midWX + wNx * 0.16 - gVisLen * Math.cos(rad) * Math.sin(rad),
+        y: midWY + wNy * 0.16 - gVisLen * Math.cos(rad) * Math.cos(rad),
       };
       const pGEnd = worldToScreen(gEndW.x, gEndW.y, viewport);
       const pG1End = worldToScreen(g1EndW.x, g1EndW.y, viewport);
       const pG2End = worldToScreen(g2EndW.x, g2EndW.y, viewport);
 
       if (activeLayers.has('parallelogram')) {
+        // 半透明分解矩形填充
+        ctx.fillStyle = isPaper ? 'rgba(56,189,248,0.08)' : 'rgba(56,189,248,0.1)';
+        ctx.beginPath();
+        ctx.moveTo(blockC.x, blockC.y);
+        ctx.lineTo(pG1End.x, pG1End.y);
+        ctx.lineTo(pGEnd.x, pGEnd.y);
+        ctx.lineTo(pG2End.x, pG2End.y);
+        ctx.closePath();
+        ctx.fill();
+
         ctx.strokeStyle = muted;
-        ctx.setLineDash([4, 4]);
-        ctx.lineWidth = 1.4;
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.moveTo(pG1End.x, pG1End.y);
         ctx.lineTo(pGEnd.x, pGEnd.y);
         ctx.lineTo(pG2End.x, pG2End.y);
         ctx.stroke();
         ctx.setLineDash([]);
+
+        // G₁ 与 G₂ 之间的直角标号
+        const rt = 10;
+        const rA = rotPt(blockC.x, blockC.y, rt, 0, cosR, sinR);
+        const rB = rotPt(blockC.x, blockC.y, rt, rt, cosR, sinR);
+        const rC = rotPt(blockC.x, blockC.y, 0, rt, cosR, sinR);
+        ctx.strokeStyle = accentAmber;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(rA.x, rA.y);
+        ctx.lineTo(rB.x, rB.y);
+        ctx.lineTo(rC.x, rC.y);
+        ctx.stroke();
       }
 
-      drawArrow(ctx, blockC.x, blockC.y, pGEnd.x, pGEnd.y, accentRose, 2.8);
-      drawArrow(ctx, blockC.x, blockC.y, pG1End.x, pG1End.y, accentBlue, 2.6);
-      drawArrow(ctx, blockC.x, blockC.y, pG2End.x, pG2End.y, accentGreen, 2.6);
+      drawCrispVector(ctx, blockC.x, blockC.y, pGEnd.x, pGEnd.y, accentRose, `G = ${state.gravityN.toFixed(1)} N`, isPaper, viewport, 14);
+      drawCrispVector(ctx, blockC.x, blockC.y, pG1End.x, pG1End.y, accentBlue, `G₁ = ${state.gParallelN.toFixed(1)} N`, isPaper, viewport, -12);
+      drawCrispVector(ctx, blockC.x, blockC.y, pG2End.x, pG2End.y, accentGreen, `G₂ = ${state.gPerpN.toFixed(1)} N`, isPaper, viewport, 16);
 
-      ctx.font = 'bold 11px ui-monospace, monospace';
-      ctx.fillStyle = accentRose;
+      // 5. 右侧精密玻璃仪器分解对账面板
+      const pTL = worldToScreen(1.22, 1.72, viewport);
+      const pBR = worldToScreen(2.68, -0.32, viewport);
+      const panel = drawInstrumentPanel(
+        ctx,
+        pTL.x,
+        pTL.y,
+        pBR.x - pTL.x,
+        pBR.y - pTL.y,
+        '重力按效果正交分解',
+        isPaper,
+        viewport
+      );
+      const lx = pTL.x + 12;
+      let ly = panel.innerT + 6;
+      const lh = Math.round(24 * fs);
+      ctx.font = labFont(11.5, viewport, 600, true);
       ctx.textAlign = 'left';
-      ctx.fillText(`G=${state.gravityN.toFixed(1)}N`, pGEnd.x + 8, pGEnd.y);
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = accentRose;
+      ctx.fillText(`重力 G = ${state.gravityN.toFixed(2)} N`, lx, ly);
+      ly += lh;
       ctx.fillStyle = accentBlue;
-      ctx.fillText(`G₁=${state.gParallelN.toFixed(1)}N`, pG1End.x + 8, pG1End.y - 4);
+      ctx.fillText(`下滑 G₁ = ${state.gParallelN.toFixed(2)} N`, lx, ly);
+      ly += lh;
       ctx.fillStyle = accentGreen;
-      ctx.textAlign = 'right';
-      ctx.fillText(`G₂=${state.gPerpN.toFixed(1)}N`, pG2End.x - 8, pG2End.y + 4);
+      ctx.fillText(`压面 G₂ = ${state.gPerpN.toFixed(2)} N`, lx, ly);
+      ly += lh;
+      ctx.fillStyle = muted;
+      ctx.font = labFont(10.5, viewport, 600, false);
+      ctx.fillText(`倾角 θ↑ ⇒ G₁↑、G₂↓`, lx, ly + 4);
       ctx.restore();
       return;
     }
 
-    // 平行四边形合成模式
+    // ========== 模式 1：平行四边形定则（木质实验方板 + 坐标方格纸 + 橡皮筋 + 双透明刻度测力计） ==========
     const thetaRad = (params.angleDeg * Math.PI) / 180;
     const pO = worldToScreen(COMP_ORIGIN.x, COMP_ORIGIN.y, viewport);
     const p1 = worldToScreen(COMP_ORIGIN.x + params.f1N * F_SCALE, COMP_ORIGIN.y, viewport);
@@ -472,9 +695,119 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
     const pR = worldToScreen(COMP_ORIGIN.x + state.fx * F_SCALE, COMP_ORIGIN.y + state.fy * F_SCALE, viewport);
 
     ctx.save();
-    // 平行四边形辅助虚线与半透明填充
+    // 1. 木质实验方板 + 铺设白纸/暗蓝坐标纸与四角图钉
+    const boardTL = worldToScreen(-2.65, 1.84, viewport);
+    const boardBR = worldToScreen(1.22, -1.36, viewport);
+    const bw = boardBR.x - boardTL.x;
+    const bh = boardBR.y - boardTL.y;
+
+    ctx.fillStyle = isPaper ? '#d6b88e' : '#292524';
+    ctx.strokeStyle = isPaper ? '#92400e' : '#57534e';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.roundRect(boardTL.x, boardTL.y, bw, bh, 12);
+    ctx.fill();
+    ctx.stroke();
+
+    const pad = 10;
+    const sheetX = boardTL.x + pad;
+    const sheetY = boardTL.y + pad;
+    const sheetW = bw - pad * 2;
+    const sheetH = bh - pad * 2;
+    ctx.fillStyle = isPaper ? 'rgba(255,255,255,0.95)' : 'rgba(15,23,42,0.88)';
+    ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.28)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(sheetX, sheetY, sheetW, sheetH, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    // 方格坐标纸细线（对应每 5 N 标度）
+    ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.24)' : 'rgba(148,163,184,0.12)';
+    ctx.lineWidth = 1;
+    const stepW = 5 * F_SCALE; // 5 N
+    for (let wx = COMP_ORIGIN.x - stepW * 4; wx <= 1.15; wx += stepW) {
+      if (wx < -2.52) continue;
+      const sx = worldToScreen(wx, 0, viewport).x;
+      ctx.beginPath();
+      ctx.moveTo(sx, sheetY + 4);
+      ctx.lineTo(sx, sheetY + sheetH - 4);
+      ctx.stroke();
+    }
+    for (let wy = COMP_ORIGIN.y - stepW * 2; wy <= 1.75; wy += stepW) {
+      if (wy < -1.26) continue;
+      const sy = worldToScreen(0, wy, viewport).y;
+      ctx.beginPath();
+      ctx.moveTo(sheetX + 4, sy);
+      ctx.lineTo(sheetX + sheetW - 4, sy);
+      ctx.stroke();
+    }
+
+    // 四角金属按钉（图钉）
+    for (const [px, py] of [
+      [sheetX + 10, sheetY + 10],
+      [sheetX + sheetW - 10, sheetY + 10],
+      [sheetX + 10, sheetY + sheetH - 10],
+      [sheetX + sheetW - 10, sheetY + sheetH - 10],
+    ] as const) {
+      ctx.fillStyle = isPaper ? '#94a3b8' : '#cbd5e1';
+      ctx.beginPath();
+      ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = isPaper ? '#475569' : '#334155';
+      ctx.beginPath();
+      ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 实验板左上标尺提示
+    ctx.fillStyle = muted;
+    ctx.font = labFont(11, viewport, 600, false);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('木板方格纸（1 格 = 5 N）· 橡皮筋结点 O', sheetX + 22, sheetY + 8);
+
+    // 2. 固定钉 A 与拉伸橡皮筋（沿合力反方向固定在钉 A 上）
+    const resMag = Math.max(0.1, state.resultantN);
+    const anchorDist = clamp(0.45 + state.resultantN * 0.015, 0.5, 0.78);
+    const anchorW = {
+      x: clamp(COMP_ORIGIN.x - (state.fx / resMag) * anchorDist, -2.42, 0.95),
+      y: clamp(COMP_ORIGIN.y - (state.fy / resMag) * anchorDist, -1.18, 1.5),
+    };
+    const pAnchor = worldToScreen(anchorW.x, anchorW.y, viewport);
+
+    // 琥珀色半透明橡皮筋（双股）
+    ctx.strokeStyle = isPaper ? '#d97706' : '#fbbf24';
+    ctx.lineWidth = 4.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(pAnchor.x, pAnchor.y);
+    ctx.lineTo(pO.x, pO.y);
+    ctx.stroke();
+    ctx.strokeStyle = isPaper ? '#fef3c7' : 'rgba(254,243,199,0.55)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(pAnchor.x, pAnchor.y);
+    ctx.lineTo(pO.x, pO.y);
+    ctx.stroke();
+
+    // 固定图钉 A
+    ctx.fillStyle = isPaper ? '#b45309' : '#f59e0b';
+    ctx.strokeStyle = isPaper ? '#451a03' : '#fef3c7';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(pAnchor.x, pAnchor.y, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = ink;
+    ctx.font = labFont(11, viewport, 700, true);
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    ctx.fillText('固定钉 A', pAnchor.x - 8, pAnchor.y + 4);
+
+    // 3. 平行四边形辅助虚线与半透明填充
     if (activeLayers.has('parallelogram')) {
-      ctx.fillStyle = isPaper ? 'rgba(56,189,248,0.08)' : 'rgba(56,189,248,0.09)';
+      ctx.fillStyle = isPaper ? 'rgba(56,189,248,0.11)' : 'rgba(56,189,248,0.12)';
       ctx.beginPath();
       ctx.moveTo(pO.x, pO.y);
       ctx.lineTo(p1.x, p1.y);
@@ -483,9 +816,9 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
       ctx.closePath();
       ctx.fill();
 
-      ctx.strokeStyle = muted;
-      ctx.setLineDash([5, 4]);
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = isPaper ? '#64748b' : 'rgba(148,163,184,0.75)';
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(p1.x, p1.y);
       ctx.lineTo(pR.x, pR.y);
@@ -495,73 +828,115 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
       ctx.setLineDash([]);
     }
 
-    // 夹角弧线
+    // 4. 夹角 θ 弧线
     if (activeLayers.has('angles') && params.angleDeg > 1) {
+      const arcR = Math.max(26, ppm * 0.36);
       ctx.strokeStyle = accentAmber;
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(pO.x, pO.y, Math.max(24, ppm * 0.34), -thetaRad, 0, false);
+      ctx.arc(pO.x, pO.y, arcR, -thetaRad, 0, false);
       ctx.stroke();
       const midA = -thetaRad * 0.5;
       ctx.fillStyle = accentAmber;
-      ctx.font = 'bold 11px ui-monospace, monospace';
+      ctx.font = labFont(11.5, viewport, 700, true);
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`θ=${params.angleDeg.toFixed(0)}°`, pO.x + Math.cos(midA) * 42, pO.y + Math.sin(midA) * 42);
+      ctx.fillText(`θ=${params.angleDeg.toFixed(0)}°`, pO.x + Math.cos(midA) * (arcR + 12), pO.y + Math.sin(midA) * (arcR + 12));
     }
 
-    // 三条矢量箭头：F₁、F₂、合力 F
-    drawArrow(ctx, pO.x, pO.y, p1.x, p1.y, accentBlue, 3);
-    drawArrow(ctx, pO.x, pO.y, p2.x, p2.y, accentGreen, 3);
+    // 5. 沿 F₁ 与 F₂ 方向延伸的实体透明圆筒测力计
+    drawAngledSpringScale(ctx, p1.x, p1.y, p1.x - pO.x, p1.y - pO.y, params.f1N, 20, accentBlue, isPaper);
+    drawAngledSpringScale(ctx, p2.x, p2.y, p2.x - pO.x, p2.y - pO.y, params.f2N, 20, accentGreen, isPaper);
+
+    // 6. 三条发光高清矢量箭头（F₁、F₂、F_合）
+    drawCrispVector(ctx, pO.x, pO.y, p1.x, p1.y, accentBlue, `F₁=${params.f1N.toFixed(1)}N`, isPaper, viewport, 18);
+    drawCrispVector(
+      ctx,
+      pO.x,
+      pO.y,
+      p2.x,
+      p2.y,
+      accentGreen,
+      `F₂=${params.f2N.toFixed(1)}N`,
+      isPaper,
+      viewport,
+      params.angleDeg > 90 ? -16 : -14
+    );
     if (state.resultantN > 0.05) {
-      drawArrow(ctx, pO.x, pO.y, pR.x, pR.y, accentRose, 3.4);
+      drawCrispVector(ctx, pO.x, pO.y, pR.x, pR.y, accentRose, `F_合=${state.resultantN.toFixed(2)}N`, isPaper, viewport, -16);
     }
 
-    // 节点 O
-    ctx.fillStyle = ink;
+    // 结点 O 黄铜金属套环
+    ctx.fillStyle = isPaper ? '#fef08a' : '#f59e0b';
+    ctx.strokeStyle = isPaper ? '#78350f' : '#fef3c7';
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
-    ctx.arc(pO.x, pO.y, 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.font = 'bold 11px system-ui, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText('O', pO.x - 9, pO.y + 12);
-
-    // 矢量文字标注（错开位置避免压线）
-    ctx.font = 'bold 11px ui-monospace, monospace';
-    ctx.fillStyle = accentBlue;
-    ctx.textAlign = 'center';
-    ctx.fillText(`F₁=${params.f1N.toFixed(1)}N`, (pO.x + p1.x) / 2, p1.y + 16);
-
-    ctx.fillStyle = accentGreen;
-    ctx.textAlign = params.angleDeg > 90 ? 'right' : 'left';
-    ctx.fillText(`F₂=${params.f2N.toFixed(1)}N`, p2.x + (params.angleDeg > 90 ? -10 : 10), p2.y - 10);
-
-    ctx.fillStyle = accentRose;
-    ctx.textAlign = 'left';
-    ctx.fillText(`F_合=${state.resultantN.toFixed(2)}N`, pR.x + 10, pR.y);
-
-    // 右侧定则归纳信息卡（经 worldToScreen 定位）
-    const cardTL = worldToScreen(1.28, 1.4, viewport);
-    const cardBR = worldToScreen(2.72, 0.25, viewport);
-    ctx.fillStyle = panelFill;
-    ctx.strokeStyle = borderCol;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.roundRect(cardTL.x, cardTL.y, cardBR.x - cardTL.x, cardBR.y - cardTL.y, 9);
+    ctx.arc(pO.x, pO.y, 6.8, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-
+    ctx.fillStyle = isPaper ? '#ffffff' : '#0f172a';
+    ctx.beginPath();
+    ctx.arc(pO.x, pO.y, 2.8, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = ink;
-    ctx.font = 'bold 11px system-ui, sans-serif';
+    ctx.font = labFont(12, viewport, 700, true);
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    ctx.fillText('O', pO.x - 10, pO.y + 8);
+
+    // 7. 右侧精密玻璃仪器合力校验仪
+    const cardTL = worldToScreen(1.32, 1.84, viewport);
+    const cardBR = worldToScreen(2.70, -0.35, viewport);
+    const card = drawInstrumentPanel(
+      ctx,
+      cardTL.x,
+      cardTL.y,
+      cardBR.x - cardTL.x,
+      cardBR.y - cardTL.y,
+      '合力区间与偏角校验',
+      isPaper,
+      viewport
+    );
+
+    const cx = cardTL.x + 12;
+    const cw = cardBR.x - cardTL.x - 24;
+    let cy = card.innerT + 6;
+    const stepY = Math.round(23 * fs);
+
+    const minF = Math.abs(params.f1N - params.f2N);
+    const maxF = params.f1N + params.f2N;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.fillText('合力区间校验', cardTL.x + 10, cardTL.y + 10);
-    ctx.font = '600 11px ui-monospace, monospace';
+    ctx.font = labFont(11.5, viewport, 600, true);
     ctx.fillStyle = muted;
-    ctx.fillText(`最小: ${Math.abs(params.f1N - params.f2N).toFixed(1)} N`, cardTL.x + 10, cardTL.y + 32);
-    ctx.fillText(`最大: ${(params.f1N + params.f2N).toFixed(1)} N`, cardTL.x + 10, cardTL.y + 50);
+    ctx.fillText(`最小 |F₁-F₂|: ${minF.toFixed(1)} N`, cx, cy);
+    cy += stepY;
+    ctx.fillText(`最大 F₁+F₂: ${maxF.toFixed(1)} N`, cx, cy);
+    cy += stepY;
     ctx.fillStyle = accentRose;
-    ctx.fillText(`当前: ${state.resultantN.toFixed(2)} N`, cardTL.x + 10, cardTL.y + 70);
+    ctx.font = labFont(12.5, viewport, 700, true);
+    ctx.fillText(`当前合力: ${state.resultantN.toFixed(2)} N`, cx, cy);
+    cy += stepY;
+    ctx.fillStyle = accentAmber;
+    ctx.font = labFont(11.5, viewport, 600, true);
+    ctx.fillText(`与F₁偏角 α: ${state.resultantAngleDeg.toFixed(1)}°`, cx, cy);
+    cy += stepY + 6;
+
+    // 合力在区间内的可视化滑动指示槽
+    const barH = 10;
+    const span = Math.max(0.01, maxF - minF);
+    const frac = clamp((state.resultantN - minF) / span, 0, 1);
+    ctx.fillStyle = isPaper ? '#e2e8f0' : 'rgba(51,65,85,0.8)';
+    ctx.beginPath();
+    ctx.roundRect(cx, cy, cw, barH, 5);
+    ctx.fill();
+    ctx.fillStyle = accentRose;
+    ctx.beginPath();
+    ctx.roundRect(cx, cy, Math.max(6, cw * frac), barH, 5);
+    ctx.fill();
+    ctx.font = labFont(10, viewport, 600, false);
+    ctx.fillStyle = muted;
+    ctx.fillText('θ 越大，合力越小', cx, cy + 16);
     ctx.restore();
   },
 };

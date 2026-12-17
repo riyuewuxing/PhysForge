@@ -8,6 +8,11 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  drawInstrumentPanel,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   evalFieldAt,
   evalPathPoint,
   potentialWorkEngine,
@@ -21,36 +26,44 @@ function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
 }
 
-function drawArrow(
+function drawSubtleFieldArrow(
   ctx: CanvasRenderingContext2D,
   x1: number,
   y1: number,
   x2: number,
   y2: number,
-  color: string,
-  width = 2.4
+  color: string
 ): void {
   const dx = x2 - x1;
   const dy = y2 - y1;
   const len = Math.hypot(dx, dy);
-  if (len < 4) return;
+  if (len < 12) return;
   const ux = dx / len;
   const uy = dy / len;
-  const head = Math.min(10, Math.max(5, len * 0.28));
+  const mx = (x1 + x2) * 0.5;
+  const my = (y1 + y2) * 0.5;
+  const head = 8;
   ctx.save();
   ctx.strokeStyle = color;
   ctx.fillStyle = color;
-  ctx.lineWidth = width;
+  ctx.lineWidth = 1.6;
   ctx.beginPath();
   ctx.moveTo(x1, y1);
-  ctx.lineTo(x2 - ux * head * 0.7, y2 - uy * head * 0.7);
+  ctx.lineTo(x2, y2);
   ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(x2, y2);
-  ctx.lineTo(x2 - ux * head - uy * head * 0.45, y2 - uy * head + ux * head * 0.45);
-  ctx.lineTo(x2 - ux * head + uy * head * 0.45, y2 - uy * head - ux * head * 0.45);
-  ctx.closePath();
-  ctx.fill();
+
+  // 中段与末端双箭头更易辨认电场线方向
+  for (const [ax, ay] of [
+    [mx, my],
+    [x2, y2],
+  ] as const) {
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.lineTo(ax - ux * head - uy * head * 0.42, ay - uy * head + ux * head * 0.42);
+    ctx.lineTo(ax - ux * head + uy * head * 0.42, ay - uy * head - ux * head * 0.42);
+    ctx.closePath();
+    ctx.fill();
+  }
   ctx.restore();
 }
 
@@ -241,82 +254,181 @@ export const potentialWorkPlugin: SimulationPluginV2<PotentialWorkParams, Potent
     const isPaper = viewport.theme === 'projector';
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
+    const accentViolet = isPaper ? '#6d28d9' : '#c4b5fd';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
 
-    // 1. 等势面与电场线
+    // 1. 静电势场实验腔体背景与电势色阶场
+    const chamberTL = worldToScreen(-2.55, 1.54, viewport);
+    const chamberBR = worldToScreen(2.26, -1.26, viewport);
+    const chW = chamberBR.x - chamberTL.x;
+    const chH = chamberBR.y - chamberTL.y;
+
+    ctx.save();
+    ctx.fillStyle = isPaper ? 'rgba(248,250,252,0.92)' : 'rgba(15,23,42,0.72)';
+    ctx.strokeStyle = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.34)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.roundRect(chamberTL.x, chamberTL.y, chW, chH, 10);
+    ctx.fill();
+    ctx.stroke();
+
     if (params.mode === 'uniform-field') {
+      // 沿电场线方向电势降低的柔和色阶渐变（左高红暖 → 中紫 → 右低蓝冷）
+      const potGrad = ctx.createLinearGradient(chamberTL.x + 18, 0, chamberBR.x - 18, 0);
+      potGrad.addColorStop(0, isPaper ? 'rgba(251,113,133,0.12)' : 'rgba(251,113,133,0.14)');
+      potGrad.addColorStop(0.5, isPaper ? 'rgba(167,139,250,0.06)' : 'rgba(167,139,250,0.08)');
+      potGrad.addColorStop(1, isPaper ? 'rgba(56,189,248,0.12)' : 'rgba(56,189,248,0.14)');
+      ctx.fillStyle = potGrad;
+      ctx.fillRect(chamberTL.x + 16, chamberTL.y + 4, chW - 32, chH - 8);
+
+      // 左右平行金属高压极板（带极性标识与立柱）
+      const plateW = 12;
+      const lGrad = ctx.createLinearGradient(chamberTL.x + 6, 0, chamberTL.x + 6 + plateW, 0);
+      lGrad.addColorStop(0, '#be123c');
+      lGrad.addColorStop(0.5, '#fb7185');
+      lGrad.addColorStop(1, '#9f1239');
+      ctx.fillStyle = lGrad;
+      ctx.beginPath();
+      ctx.roundRect(chamberTL.x + 6, chamberTL.y + 18, plateW, chH - 36, 3);
+      ctx.fill();
+
+      const rGrad = ctx.createLinearGradient(chamberBR.x - 6 - plateW, 0, chamberBR.x - 6, 0);
+      rGrad.addColorStop(0, '#0369a1');
+      rGrad.addColorStop(0.5, '#38bdf8');
+      rGrad.addColorStop(1, '#075985');
+      ctx.fillStyle = rGrad;
+      ctx.beginPath();
+      ctx.roundRect(chamberBR.x - 6 - plateW, chamberTL.y + 18, plateW, chH - 36, 3);
+      ctx.fill();
+
+      ctx.font = labFont(11, viewport, 700, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ffffff';
+      for (const pyFrac of [0.22, 0.5, 0.78]) {
+        ctx.fillText('+', chamberTL.x + 6 + plateW * 0.5, chamberTL.y + chH * pyFrac);
+        ctx.fillText('−', chamberBR.x - 6 - plateW * 0.5, chamberTL.y + chH * pyFrac);
+      }
+
       if (activeLayers.has('equipotential')) {
-        ctx.save();
-        ctx.strokeStyle = isPaper ? 'rgba(124,58,237,0.35)' : 'rgba(167,139,250,0.35)';
+        ctx.strokeStyle = isPaper ? 'rgba(109,40,217,0.42)' : 'rgba(196,181,253,0.42)';
         ctx.setLineDash([5, 5]);
-        ctx.lineWidth = 1.5;
-        ctx.font = '600 11px ui-monospace, monospace';
-        ctx.fillStyle = isPaper ? '#6d28d9' : '#c4b5fd';
+        ctx.lineWidth = 1.6;
+        ctx.font = labFont(11, viewport, 700, true);
+        ctx.fillStyle = accentViolet;
         ctx.textAlign = 'center';
-        for (let wx = -2.0; wx <= 2.01; wx += 0.8) {
-          const top = worldToScreen(wx, 1.45, viewport);
-          const bot = worldToScreen(wx, -1.35, viewport);
+        ctx.textBaseline = 'top';
+        for (let wx = -1.6; wx <= 1.61; wx += 0.8) {
+          const top = worldToScreen(wx, 1.46, viewport);
+          const bot = worldToScreen(wx, -1.2, viewport);
           ctx.beginPath();
-          ctx.moveTo(top.x, top.y);
+          ctx.moveTo(top.x, top.y + 16);
           ctx.lineTo(bot.x, bot.y);
           ctx.stroke();
           const phi = -params.fieldStrength * wx;
-          ctx.fillText(`${phi.toFixed(0)}V`, top.x, top.y - 8);
+          ctx.fillText(`${phi >= 0 ? '+' : ''}${phi.toFixed(0)}V`, top.x, top.y + 2);
         }
         ctx.setLineDash([]);
-        ctx.restore();
       }
+
       if (activeLayers.has('field-lines')) {
-        for (const wy of [-1.0, -0.35, 0.35, 1.0]) {
-          const pL = worldToScreen(-2.3, wy, viewport);
-          const pR = worldToScreen(2.1, wy, viewport);
-          drawArrow(ctx, pL.x, pL.y, pR.x, pR.y, isPaper ? 'rgba(2,132,199,0.32)' : 'rgba(56,189,248,0.28)', 1.8);
+        const fCol = isPaper ? 'rgba(2,132,199,0.42)' : 'rgba(56,189,248,0.36)';
+        for (const wy of [-0.92, -0.32, 0.32, 0.92]) {
+          const pL = worldToScreen(-2.22, wy, viewport);
+          const pR = worldToScreen(1.94, wy, viewport);
+          drawSubtleFieldArrow(ctx, pL.x, pL.y, pR.x, pR.y, fCol);
         }
+        ctx.fillStyle = accentBlue;
+        ctx.font = labFont(11, viewport, 700, false);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`匀强电场 E = ${params.fieldStrength.toFixed(0)} V/m →`, chamberBR.x - 24, chamberBR.y - 8);
       }
     } else {
-      const src = worldToScreen(-2.4, 0, viewport);
+      const src = worldToScreen(-2.22, 0, viewport);
+      // 点电荷径向辐射光晕
+      const aura = ctx.createRadialGradient(src.x, src.y, 10, src.x, src.y, chW * 0.65);
+      aura.addColorStop(0, isPaper ? 'rgba(251,113,133,0.18)' : 'rgba(251,113,133,0.2)');
+      aura.addColorStop(0.5, isPaper ? 'rgba(167,139,250,0.06)' : 'rgba(167,139,250,0.06)');
+      aura.addColorStop(1, 'rgba(56,189,248,0)');
+      ctx.fillStyle = aura;
+      ctx.fillRect(chamberTL.x + 2, chamberTL.y + 2, chW - 4, chH - 4);
+
+      if (activeLayers.has('field-lines')) {
+        const fCol = isPaper ? 'rgba(2,132,199,0.38)' : 'rgba(56,189,248,0.32)';
+        for (const deg of [-34, -17, 0, 17, 34]) {
+          const rad = (deg * Math.PI) / 180;
+          const pStart = worldToScreen(-2.22 + 0.35 * Math.cos(rad), 0.35 * Math.sin(rad), viewport);
+          const pEnd = worldToScreen(
+            clamp(-2.22 + 3.8 * Math.cos(rad), -2.4, 2.08),
+            clamp(3.8 * Math.sin(rad), -1.12, 1.38),
+            viewport
+          );
+          drawSubtleFieldArrow(ctx, pStart.x, pStart.y, pEnd.x, pEnd.y, fCol);
+        }
+      }
+
       if (activeLayers.has('equipotential')) {
-        ctx.save();
-        ctx.strokeStyle = isPaper ? 'rgba(124,58,237,0.38)' : 'rgba(167,139,250,0.38)';
+        ctx.strokeStyle = isPaper ? 'rgba(109,40,217,0.42)' : 'rgba(196,181,253,0.44)';
         ctx.setLineDash([5, 5]);
-        ctx.lineWidth = 1.5;
-        for (const r of [0.8, 1.4, 2.1, 3.0, 4.1]) {
-          const edge = worldToScreen(-2.4 + r, 0, viewport);
+        ctx.lineWidth = 1.6;
+        ctx.font = labFont(10.5, viewport, 700, true);
+        ctx.fillStyle = accentViolet;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        for (const r of [0.85, 1.5, 2.3, 3.3]) {
+          const edge = worldToScreen(-2.22 + r, 0, viewport);
           const rPx = Math.abs(edge.x - src.x);
+          const halfArc = clamp(Math.asin(Math.min(0.95, (chH * 0.44) / Math.max(1, rPx))), 0.25, 0.85);
           ctx.beginPath();
-          ctx.arc(src.x, src.y, rPx, -0.95, 0.95);
+          ctx.arc(src.x, src.y, rPx, -halfArc, halfArc);
           ctx.stroke();
+          const phi = params.fieldStrength / r;
+          const lbl = worldToScreen(-2.22 + r * Math.cos(halfArc * 0.82), r * Math.sin(halfArc * 0.82), viewport);
+          ctx.fillText(`${phi.toFixed(0)}V`, lbl.x, lbl.y - 3);
         }
         ctx.setLineDash([]);
-        ctx.restore();
       }
-      ctx.save();
-      ctx.fillStyle = '#fb7185';
+
+      // 3D 金属球形孤立源电荷 +Q
+      const qGrad = ctx.createRadialGradient(src.x - 5, src.y - 5, 2, src.x, src.y, 18);
+      qGrad.addColorStop(0, '#fecdd3');
+      qGrad.addColorStop(0.45, '#fb7185');
+      qGrad.addColorStop(1, '#9f1239');
+      ctx.fillStyle = qGrad;
+      ctx.strokeStyle = isPaper ? '#881337' : '#ffe4e6';
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.arc(src.x, src.y, 16, 0, Math.PI * 2);
+      ctx.arc(src.x, src.y, 17, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
       ctx.fillStyle = '#ffffff';
-      ctx.font = '700 13px system-ui, sans-serif';
+      ctx.font = labFont(12.5, viewport, 700, true);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('+Q', src.x, src.y);
-      ctx.restore();
     }
 
-    // 2. 直线对照虚线 + 实际弯曲路径
+    // 2. 直线对照虚线 vs 发光弯曲实际路径
     const pA = worldToScreen(START_A.x, START_A.y, viewport);
     const pB = worldToScreen(params.endX, params.endY, viewport);
-    ctx.save();
+
     ctx.strokeStyle = muted;
-    ctx.setLineDash([4, 4]);
-    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.moveTo(pA.x, pA.y);
     ctx.lineTo(pB.x, pB.y);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.strokeStyle = '#fbbf24';
-    ctx.lineWidth = 2.8;
+    // 曲线路径发光底轨 + 主轨 + 已走高亮段
+    ctx.strokeStyle = isPaper ? 'rgba(217,119,6,0.28)' : 'rgba(251,191,36,0.22)';
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
     ctx.beginPath();
     for (let i = 0; i <= 60; i++) {
       const pt = evalPathPoint(i / 60, params);
@@ -326,62 +438,157 @@ export const potentialWorkPlugin: SimulationPluginV2<PotentialWorkParams, Potent
     }
     ctx.stroke();
 
-    // A、B 端点标记
+    ctx.strokeStyle = accentAmber;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const pt = evalPathPoint(i / 60, params);
+      const sp = worldToScreen(pt.x, pt.y, viewport);
+      if (i === 0) ctx.moveTo(sp.x, sp.y);
+      else ctx.lineTo(sp.x, sp.y);
+    }
+    ctx.stroke();
+
+    // A、B 金属测针标点与电势标牌
     for (const [sp, tag, phi] of [
       [pA, 'A', state.phiA],
       [pB, 'B', state.phiB],
     ] as const) {
-      ctx.fillStyle = '#22c55e';
+      ctx.fillStyle = isPaper ? '#ffffff' : '#0f172a';
+      ctx.strokeStyle = accentGreen;
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.arc(sp.x, sp.y, 6, 0, Math.PI * 2);
+      ctx.arc(sp.x, sp.y, 7.5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = ink;
-      ctx.font = '700 12px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`${tag} (${phi.toFixed(0)}V)`, sp.x, sp.y + 18);
-    }
-    ctx.restore();
+      ctx.stroke();
 
-    // 3. 移动中的检验电荷与实时电场力矢量
-    const pQ = worldToScreen(state.x, state.y, viewport);
-    const qCol = params.testChargeMicroC >= 0 ? '#fb7185' : '#38bdf8';
-    ctx.save();
-    ctx.fillStyle = qCol;
-    ctx.beginPath();
-    ctx.arc(pQ.x, pQ.y, 11, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '700 12px ui-monospace, monospace';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(params.testChargeMicroC >= 0 ? '+q' : '-q', pQ.x, pQ.y);
-    ctx.restore();
-
-    const { ex, ey } = evalFieldAt(state.x, state.y, params);
-    const fScale = 0.032 * params.testChargeMicroC;
-    const fEnd = worldToScreen(state.x + clamp(ex * fScale * 0.015, -0.9, 0.9), state.y + clamp(ey * fScale * 0.015, -0.9, 0.9), viewport);
-    drawArrow(ctx, pQ.x, pQ.y, fEnd.x, fEnd.y, '#ef4444', 2.8);
-
-    // 4. 底部结论与实时能量对账卡（世界坐标）
-    if (activeLayers.has('energy-bars')) {
-      const cTL = worldToScreen(-2.3, -1.42, viewport);
-      const cBR = worldToScreen(2.2, -1.85, viewport);
-      ctx.save();
-      ctx.fillStyle = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.75)';
-      ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.3)';
-      ctx.lineWidth = 1.4;
+      ctx.fillStyle = accentGreen;
       ctx.beginPath();
-      ctx.roundRect(cTL.x, cTL.y, cBR.x - cTL.x, cBR.y - cTL.y, 8);
+      ctx.arc(sp.x, sp.y, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      const pillText = `${tag} (${phi.toFixed(0)} V)`;
+      ctx.font = labFont(11.5, viewport, 700, true);
+      const tw = ctx.measureText(pillText).width + 12;
+      const py = sp.y + 14;
+      ctx.fillStyle = isPaper ? 'rgba(255,255,255,0.92)' : 'rgba(15,23,42,0.86)';
+      ctx.strokeStyle = accentGreen;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(sp.x - tw * 0.5, py, tw, 20, 5);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = ink;
-      ctx.font = '600 12px ui-monospace, monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
+      ctx.fillText(pillText, sp.x, py + 10);
+    }
+
+    // 3. 3D 光泽检验电荷 +q / -q 与高清电场力矢量 F_电
+    const pQ = worldToScreen(state.x, state.y, viewport);
+    const isPosQ = params.testChargeMicroC >= 0;
+    const qGrad = ctx.createRadialGradient(pQ.x - 4, pQ.y - 4, 2, pQ.x, pQ.y, 13);
+    if (isPosQ) {
+      qGrad.addColorStop(0, '#fecdd3');
+      qGrad.addColorStop(0.5, '#fb7185');
+      qGrad.addColorStop(1, '#be123c');
+    } else {
+      qGrad.addColorStop(0, '#bae6fd');
+      qGrad.addColorStop(0.5, '#38bdf8');
+      qGrad.addColorStop(1, '#0369a1');
+    }
+    ctx.fillStyle = qGrad;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(pQ.x, pQ.y, 12.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = labFont(12, viewport, 700, true);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(isPosQ ? '+q' : '−q', pQ.x, pQ.y);
+
+    const { ex, ey } = evalFieldAt(state.x, state.y, params);
+    const fScale = 0.032 * params.testChargeMicroC;
+    const fEnd = worldToScreen(
+      state.x + clamp(ex * fScale * 0.015, -0.88, 0.88),
+      state.y + clamp(ey * fScale * 0.015, -0.88, 0.88),
+      viewport
+    );
+    drawCrispVector(ctx, pQ.x, pQ.y, fEnd.x, fEnd.y, accentRose, 'F_电=qE', isPaper, viewport, -15);
+    ctx.restore();
+
+    // 4. 底部精密双联仪器条（左：电势能/动能增量实时柱状图；右：路径无关验证对账表）
+    if (activeLayers.has('energy-bars')) {
+      const cTL = worldToScreen(-2.55, -1.33, viewport);
+      const cBR = worldToScreen(2.26, -1.89, viewport);
+      const bw = cBR.x - cTL.x;
+      const bh = cBR.y - cTL.y;
+
+      drawInstrumentPanel(
+        ctx,
+        cTL.x,
+        cTL.y,
+        bw,
+        bh,
+        `静电场保守性校验 · U_AB = ${state.uAB.toFixed(0)} V（做功与路径无关）`,
+        isPaper,
+        viewport
+      );
+
+      ctx.save();
+      const midX = cTL.x + bw * 0.44;
+      const contentTop = cTL.y + Math.round(28 * (viewport.height / 660 > 1 ? Math.min(1.85, Math.min(viewport.width / 1200, viewport.height / 660)) : 0.96));
+      const contentH = Math.max(24, cBR.y - contentTop - 6);
+
+      // 左侧实时能量双水平条（E_p vs ΔE_k）
+      const eRef = Math.max(0.5, Math.abs(state.epAMj), Math.abs(state.epCurrentMj), Math.abs(state.workExactMj));
+      const barMaxW = Math.max(40, midX - cTL.x - 115);
+      const rows = [
+        { label: `E_p ${state.epCurrentMj.toFixed(2)} mJ`, val: state.epCurrentMj, col: '#fb923c' },
+        { label: `ΔE_k ${state.deltaEkMj.toFixed(2)} mJ`, val: state.deltaEkMj, col: accentBlue },
+      ];
+      rows.forEach((row, idx) => {
+        const ry = contentTop + 4 + idx * (contentH * 0.48);
+        const frac = clamp(Math.abs(row.val) / eRef, 0, 1);
+        ctx.fillStyle = isPaper ? '#e2e8f0' : 'rgba(51,65,85,0.75)';
+        ctx.beginPath();
+        ctx.roundRect(cTL.x + 12, ry, barMaxW, 10, 4);
+        ctx.fill();
+        ctx.fillStyle = row.col;
+        ctx.beginPath();
+        ctx.roundRect(cTL.x + 12, ry, Math.max(5, barMaxW * frac), 10, 4);
+        ctx.fill();
+
+        ctx.fillStyle = ink;
+        ctx.font = labFont(10.5, viewport, 600, true);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(row.label, cTL.x + 18 + barMaxW, ry + 5);
+      });
+
+      // 中间分隔线
+      ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.28)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(midX, contentTop + 2);
+      ctx.lineTo(midX, cBR.y - 6);
+      ctx.stroke();
+
+      // 右侧弧长与路径积分对比
+      const rx = midX + 12;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.font = labFont(11, viewport, 700, true);
+      ctx.fillStyle = accentAmber;
+      ctx.fillText(`绕行弧长 L = ${state.pathLengthM.toFixed(2)} m`, rx, contentTop + contentH * 0.28);
+      ctx.fillStyle = accentGreen;
       ctx.fillText(
-        `弧长 L=${state.pathLengthM.toFixed(2)}m | 曲线积分 W=${state.workPathMj.toFixed(2)}mJ | 解析 qU_AB=${state.workExactMj.toFixed(2)}mJ`,
-        (cTL.x + cBR.x) / 2,
-        (cTL.y + cBR.y) / 2
+        `曲线积分 W = ${state.workPathMj.toFixed(2)} mJ  ≡  解析 qU_AB = ${state.workExactMj.toFixed(2)} mJ`,
+        rx,
+        contentTop + contentH * 0.74
       );
       ctx.restore();
     }
