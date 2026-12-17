@@ -29,7 +29,7 @@ export interface KinematicsGraphsState {
   dots: readonly TapeDot[];
 }
 
-const MAX_DOTS = 48;
+const MAX_DOTS = 240;
 const EPS = 1e-9;
 
 function effectiveAccel(v: number, params: KinematicsGraphsParams, stopped: boolean): number {

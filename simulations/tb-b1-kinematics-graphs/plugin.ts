@@ -355,70 +355,100 @@ export const kinematicsGraphsPlugin: SimulationPluginV2<KinematicsGraphsParams, 
 
       drawLabTrack(ctx, pL.x, pL.y, pR.x, railH, isPaper, true);
 
-      // 滚动厘米/米标尺，清晰体现运动速度与方向
+      // 固定静止桌面标尺（彻底消灭传送带刻度滚屏）：按本次演示量程平滑外扩，0m 与打点计时器牢牢钉在导轨上不动
       ctx.save();
-      const meterSpan = 14;
-      const centerMeter = state.x;
-      const minTickM = Math.floor(centerMeter - meterSpan * 0.5);
-      const maxTickM = Math.ceil(centerMeter + meterSpan * 0.5);
-      ctx.font = labFont(11, viewport, 600, true);
+      let minVisM = 0;
+      let maxVisM = 12;
+      if (params.brakeStop && params.v0 * params.accelA < -1e-6) {
+        const stopX = -(params.v0 * params.v0) / (2 * params.accelA);
+        minVisM = Math.min(0, Math.floor(stopX * 1.15));
+        maxVisM = Math.max(10, Math.ceil(stopX * 1.15));
+      } else {
+        const previewX = params.v0 * 2.5 + 0.5 * params.accelA * 6.25;
+        if (params.v0 < 0 || previewX < 0) minVisM = Math.min(-10, Math.floor(previewX * 1.1));
+        if (params.v0 > 0 || previewX > 0) maxVisM = Math.max(12, Math.min(20, Math.ceil(previewX * 1.1)));
+      }
+      for (const dot of state.dots) {
+        if (dot.x < minVisM) minVisM = Math.floor(dot.x * 1.12);
+        if (dot.x > maxVisM) maxVisM = Math.ceil(dot.x * 1.12);
+      }
+      if (state.x < minVisM) minVisM = Math.floor(state.x * 1.12);
+      if (state.x > maxVisM) maxVisM = Math.ceil(state.x * 1.12);
+      const spanM = Math.max(8, maxVisM - minVisM);
+      const tickStep = spanM <= 14 ? 2 : spanM <= 32 ? 4 : spanM <= 65 ? 10 : Math.ceil(spanM / 6 / 10) * 10;
+
+      const usableL = trackL + 0.58;
+      const usableR = trackR - 0.36;
+      const mapMeterToWorldX = (mVal: number) => usableL + ((mVal - minVisM) / spanM) * (usableR - usableL);
+
+      const firstTick = Math.ceil(minVisM / tickStep) * tickStep;
+      ctx.font = labFont(10.5, viewport, 600, true);
       ctx.fillStyle = muted;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      for (let m = minTickM; m <= maxTickM; m += 2) {
-        const wx = -1.05 + (m - centerMeter) * 0.17;
-        if (wx < trackL + 0.42 || wx > trackR - 0.12) continue;
+      for (let m = firstTick; m <= maxVisM + 1e-6; m += tickStep) {
+        const wx = mapMeterToWorldX(m);
+        if (wx < trackL + 0.14 || wx > trackR - 0.08) continue;
         const pt = worldToScreen(wx, trackY, viewport);
-        ctx.strokeStyle = isPaper ? '#64748b' : 'rgba(148,163,184,0.5)';
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = m === 0 ? accentAmber : isPaper ? '#64748b' : 'rgba(148,163,184,0.5)';
+        ctx.lineWidth = m === 0 ? 2 : 1.4;
         ctx.beginPath();
         ctx.moveTo(pt.x, pt.y + railH * 0.5);
-        ctx.lineTo(pt.x, pt.y + railH * 0.5 + 7);
+        ctx.lineTo(pt.x, pt.y + railH * 0.5 + (m === 0 ? 9 : 7));
         ctx.stroke();
+        ctx.fillStyle = m === 0 ? accentAmber : muted;
         ctx.fillText(`${m}m`, pt.x, pt.y + railH * 0.5 + 9);
       }
 
-      // 铝合金精工小车（轮毂辐条按 state.x 真实滚转）
-      const cartCenterX = -1.02;
-      const cartWpx = Math.max(82, ppm * 0.88);
-      const cartHpx = Math.max(44, ppm * 0.44);
-      const cartScreen = worldToScreen(cartCenterX, trackY, viewport);
+      // 铝合金精工小车：沿静止导轨真实滑行（轮毂按真实位移滚转，车停轮停！）
+      const cartWorldX = mapMeterToWorldX(state.x);
+      const cartWpx = Math.max(70, ppm * 0.72);
+      const cartHpx = Math.max(38, ppm * 0.38);
+      const cartScreen = worldToScreen(cartWorldX, trackY, viewport);
       const railTopY = cartScreen.y - railH * 0.5;
-      const wheelPhaseRad = state.x * 5.2;
+      const wheelPhaseRad = state.x * 4.5;
 
-      const cartAnchors = drawLabCart(ctx, cartScreen.x, railTopY, cartWpx, cartHpx, {
-        wheelPhaseRad,
-        readoutText: state.stopped ? '已刹停 0.0' : `v=${state.v.toFixed(1)} m/s`,
-        brakeAlert: state.stopped,
-        showWeights: true,
-        showTapeClamp: true,
-        isPaper,
-        viewport,
-      });
-
-      // 导轨左端螺栓固定的电火花打点计时器，纸带从限位孔笔直连到小车尾部黄铜夹
-      const timerPos = worldToScreen(trackL + 0.28, trackY, viewport);
-      const timerW = Math.max(50, ppm * 0.46);
-      const timerH = Math.max(40, ppm * 0.36);
+      // 固定螺栓安装的电火花打点计时器（钉死在静止导轨 0m 左侧，绝不随车飘移）
+      const zeroWorldX = mapMeterToWorldX(0);
+      const timerWorldX = Math.max(trackL + 0.26, zeroWorldX - 0.34);
+      const timerPos = worldToScreen(timerWorldX, trackY, viewport);
+      const timerW = Math.max(46, ppm * 0.42);
+      const timerH = Math.max(36, ppm * 0.34);
       const timerCy = railTopY - timerH * 0.5;
 
-      // 真实连线纸带（从计时器右侧限位孔牵引至小车尾部夹具）
+      // 先画真实牵引纸带（从固定打点计时器右侧限位孔一路真实拉长至小车尾部夹具，并同步印出计数点）
+      const clampXEst = cartScreen.x - cartWpx * 0.5 - 6;
+      const clampYEst = railTopY - cartHpx * 0.52;
       if (activeLayers.has('tape')) {
+        const tapeStartX = timerPos.x + timerW * 0.44;
         ctx.save();
-        ctx.strokeStyle = isPaper ? '#b45309' : '#fef3c7';
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.moveTo(timerPos.x + timerW * 0.45, cartAnchors.clampY);
-        ctx.lineTo(cartAnchors.clampX + 2, cartAnchors.clampY);
-        ctx.stroke();
-        ctx.strokeStyle = isPaper ? '#78350f' : '#cbd5e1';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(
-          timerPos.x + timerW * 0.45,
-          cartAnchors.clampY - 2.5,
-          Math.max(4, cartAnchors.clampX - (timerPos.x + timerW * 0.45) + 2),
-          5
-        );
+        if (clampXEst >= tapeStartX + 4) {
+          // 纸带张紧拉长态
+          ctx.fillStyle = isPaper ? '#fef3c7' : '#f5eedc';
+          ctx.strokeStyle = isPaper ? '#b45309' : '#a89978';
+          ctx.lineWidth = 1.2;
+          ctx.fillRect(tapeStartX, clampYEst - 3, clampXEst - tapeStartX + 2, 6);
+          ctx.strokeRect(tapeStartX, clampYEst - 3, clampXEst - tapeStartX + 2, 6);
+          // 纸带本体同步印出真实空间分布的点迹（点距稀疏度随加速度肉眼直见）
+          ctx.fillStyle = '#1e1b4b';
+          let lastDotPx = -Infinity;
+          for (const d of state.dots) {
+            const dxPx = worldToScreen(mapMeterToWorldX(d.x), trackY, viewport).x - cartWpx * 0.5 - 6;
+            if (dxPx < tapeStartX + 3 || dxPx > clampXEst - 2 || dxPx - lastDotPx < 5) continue;
+            lastDotPx = dxPx;
+            ctx.beginPath();
+            ctx.arc(dxPx, clampYEst, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else {
+          // 小车在零点左侧/折返松弛态
+          ctx.strokeStyle = isPaper ? '#b45309' : '#f5eedc';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(tapeStartX, clampYEst);
+          ctx.quadraticCurveTo((tapeStartX + clampXEst) * 0.5, clampYEst + 12, clampXEst, clampYEst);
+          ctx.stroke();
+        }
         ctx.restore();
       }
 
@@ -434,10 +464,20 @@ export const kinematicsGraphsPlugin: SimulationPluginV2<KinematicsGraphsParams, 
         viewport
       );
 
+      const cartAnchors = drawLabCart(ctx, cartScreen.x, railTopY, cartWpx, cartHpx, {
+        wheelPhaseRad,
+        readoutText: state.stopped ? '已刹停 0.0' : `v=${state.v.toFixed(1)}`,
+        brakeAlert: state.stopped,
+        showWeights: true,
+        showTapeClamp: true,
+        isPaper,
+        viewport,
+      });
+
       // 瞬时速度发光矢量与胶囊读数
       if (Math.abs(state.v) > 0.08) {
         const vY = cartAnchors.topCenterY - 12;
-        const vLenPx = clamp(state.v * ppm * 0.085, -ppm * 0.95, ppm * 0.95);
+        const vLenPx = clamp(state.v * ppm * 0.065, -ppm * 0.72, ppm * 0.72);
         drawCrispVector(
           ctx,
           cartScreen.x,

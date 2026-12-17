@@ -1,8 +1,11 @@
 import type { InvariantReport, PhysicsEvent, SimulationEngine, StepResult } from '@physforge/sim-sdk';
 
 export type FrictionDriveMode = 'ramp' | 'manual';
+export type FrictionApparatusMode = 'pull-block' | 'pull-board';
 
 export interface FrictionTransitionParams extends Record<string, number | boolean | string> {
+  /** 实验装置：静板拉木块 vs 教材改进定测力计抽长木板 */
+  apparatusMode: FrictionApparatusMode;
   driveMode: FrictionDriveMode;
   /** 手动模式下的水平拉力 F_pull (N) */
   pullForceN: number;
@@ -23,6 +26,7 @@ export interface FrictionSample {
 
 export interface FrictionTransitionState {
   t: number;
+  /** pull-block: 木块相对静止桌面位移(m)；pull-board: 活动长木板向右抽出位移(m) */
   x: number;
   v: number;
   a: number;
@@ -31,13 +35,16 @@ export interface FrictionTransitionState {
   maxStaticN: number;
   kineticN: number;
   isSliding: boolean;
+  hitEndStop: boolean;
   breakawayTime: number | null;
   samples: readonly FrictionSample[];
 }
 
 const G = 9.8;
 const MAX_PULL_RAMP_N = 40;
-const MAX_SAMPLES = 64;
+/** 桌面长木板有效物理滑行/抽出行程 (m)：既满足 6s 级教学与单测，又避免桌面实验跑到上百米 */
+export const FRICTION_TRACK_MAX_X_M = 4.0;
+const MAX_SAMPLES = 600;
 
 function effectiveParams(params: FrictionTransitionParams): {
   m: number;
@@ -62,11 +69,14 @@ function getPullForceAt(t: number, params: FrictionTransitionParams): number {
 
 function appendSample(samples: readonly FrictionSample[], sample: FrictionSample): readonly FrictionSample[] {
   const last = samples[samples.length - 1];
-  if (last && Math.abs(last.fPull - sample.fPull) < 0.25 && Math.abs(last.fFric - sample.fFric) < 0.25) {
+  if (last && Math.abs(last.fPull - sample.fPull) < 0.2 && Math.abs(last.fFric - sample.fFric) < 0.2) {
     return samples;
   }
-  const next = [...samples, sample];
-  return next.length > MAX_SAMPLES ? next.slice(next.length - MAX_SAMPLES) : next;
+  if (samples.length >= MAX_SAMPLES) {
+    // 永不裁切早期静摩擦斜升与突破峰，仅刷新尾端最新点
+    return [...samples.slice(0, MAX_SAMPLES - 1), sample];
+  }
+  return [...samples, sample];
 }
 
 export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams, FrictionTransitionState> = {
@@ -86,6 +96,7 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
       maxStaticN: fMax,
       kineticN: fK,
       isSliding,
+      hitEndStop: false,
       breakawayTime: isSliding ? 0 : null,
       samples: [{ fPull, fFric: frictionN }],
     };
@@ -95,16 +106,28 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
     if (dt <= 0) return { nextState: state, events: [] };
 
     const { m, fMax, fK } = effectiveParams(params);
+    const isPullBoard = params.apparatusMode === 'pull-board';
+    // 抽木板模式中下方活动木板本身质量取 1.5 kg（光滑台面），突出「无论抽板加速多快，木块测力计始终稳读 f_k」
+    const movingMass = isPullBoard ? 1.5 : m;
     const events: PhysicsEvent[] = [];
     let tCur = state.t;
     let xCur = state.x;
     let vCur = state.v;
     let isSliding = state.isSliding;
+    let hitEndStop = state.hitEndStop;
     let breakawayTime = state.breakawayTime;
     let samples = state.samples;
     let remaining = dt;
 
     while (remaining > 1e-10) {
+      if (hitEndStop) {
+        tCur += remaining;
+        remaining = 0;
+        const fPullEnd = getPullForceAt(tCur, params);
+        samples = appendSample(samples, { fPull: fPullEnd, fFric: isSliding ? fK : Math.min(fPullEnd, fMax) });
+        break;
+      }
+
       const fPullStart = getPullForceAt(tCur, params);
 
       if (!isSliding) {
@@ -150,15 +173,15 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
         break;
       }
 
-      // 滑动状态：a = (F_pull(t) - f_k) / m，若手动模式拉力减小到小于 f_k 导致 v->0 则捕获停驻
+      // 滑动状态：a = (F_pull(t) - f_k) / movingMass，若手动模式拉力减小到小于 f_k 导致 v->0 则捕获停驻
       const subDt = Math.min(remaining, 0.01);
       const fPullMid = getPullForceAt(tCur + 0.5 * subDt, params);
-      const aCur = (fPullMid - fK) / m;
+      const aCur = (fPullMid - fK) / movingMass;
 
       if (vCur > 1e-9 && aCur < -1e-9) {
         const dtToZero = -vCur / aCur;
         if (dtToZero <= subDt + 1e-9) {
-          xCur += vCur * dtToZero + 0.5 * aCur * dtToZero * dtToZero;
+          xCur = Math.min(FRICTION_TRACK_MAX_X_M, xCur + vCur * dtToZero + 0.5 * aCur * dtToZero * dtToZero);
           vCur = 0;
           tCur += dtToZero;
           remaining = Math.max(0, remaining - dtToZero);
@@ -167,24 +190,37 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
             events.push({
               id: `stick-${tCur.toFixed(4)}`,
               time: tCur,
-              label: '木块减速停驻，恢复静摩擦锁定',
+              label: isPullBoard ? '活动木板停驻，恢复静摩擦锁定' : '木块减速停驻，恢复静摩擦锁定',
             });
           }
           continue;
         }
       }
 
-      xCur += vCur * subDt + 0.5 * aCur * subDt * subDt;
-      vCur = Math.max(0, vCur + aCur * subDt);
+      const nextX = xCur + vCur * subDt + 0.5 * aCur * subDt * subDt;
+      const nextV = Math.max(0, vCur + aCur * subDt);
       tCur += subDt;
       remaining -= subDt;
+      if (nextX >= FRICTION_TRACK_MAX_X_M) {
+        xCur = FRICTION_TRACK_MAX_X_M;
+        vCur = 0;
+        hitEndStop = true;
+        events.push({
+          id: `end-stop-${tCur.toFixed(4)}`,
+          time: tCur,
+          label: isPullBoard ? '长木板已抽出最大行程' : '木块已滑抵长木板右端缓冲挡板',
+        });
+      } else {
+        xCur = nextX;
+        vCur = nextV;
+      }
       const fPullEnd = getPullForceAt(tCur, params);
       samples = appendSample(samples, { fPull: fPullEnd, fFric: fK });
     }
 
     const finalPull = getPullForceAt(tCur, params);
     const finalFriction = isSliding ? fK : Math.min(finalPull, fMax);
-    const finalAccel = isSliding ? (finalPull - fK) / m : 0;
+    const finalAccel = hitEndStop ? 0 : isSliding ? (finalPull - fK) / movingMass : 0;
 
     return {
       nextState: {
@@ -197,6 +233,7 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
         maxStaticN: fMax,
         kineticN: fK,
         isSliding,
+        hitEndStop,
         breakawayTime,
         samples,
       },
@@ -220,6 +257,19 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
 
   checkInvariants(state, _initial, params): InvariantReport[] {
     const { m, fMax, fK } = effectiveParams(params);
+    const movingMass = params.apparatusMode === 'pull-board' ? 1.5 : m;
+    if (state.hitEndStop) {
+      const stopErr = Math.abs(state.x - FRICTION_TRACK_MAX_X_M) + Math.abs(state.v) + Math.abs(state.a);
+      return [
+        {
+          name: '行程终点缓冲止挡（x = L_板，v = 0）',
+          measuredError: stopErr,
+          tolerance: 1e-5,
+          passed: stopErr < 1e-5,
+          unit: 'm',
+        },
+      ];
+    }
     if (!state.isSliding) {
       const staticErr = Math.abs(state.frictionN - state.fPull) + Math.abs(state.v);
       return [
@@ -234,7 +284,7 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
     }
 
     const kineticErr = Math.abs(state.frictionN - fK);
-    const newtonErr = Math.abs(state.a - (state.fPull - fK) / m);
+    const newtonErr = Math.abs(state.a - (state.fPull - fK) / movingMass);
     return [
       {
         name: '滑动摩擦力恒定定律 f_滑 = μ_k·N',
@@ -244,7 +294,10 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
         unit: 'N',
       },
       {
-        name: '滑动加速阶段牛顿第二定律 a = (F_拉 - f_k)/m',
+        name:
+          params.apparatusMode === 'pull-board'
+            ? '活动木板加速方程 a_板 = (F_抽 - f_k)/m_板（木块静止平衡 T = f_k）'
+            : '滑动加速阶段牛顿第二定律 a = (F_拉 - f_k)/m',
         measuredError: newtonErr,
         tolerance: 1e-5,
         passed: newtonErr < 1e-5,
