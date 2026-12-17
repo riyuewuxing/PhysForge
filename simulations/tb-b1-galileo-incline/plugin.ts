@@ -1,0 +1,468 @@
+import {
+  getPixelsPerMeter,
+  worldToScreen,
+  type ControlHandle,
+  type DiagramIR,
+  type ForceVectorItem,
+  type FormulaDisplayItem,
+  type SimulationPluginV2,
+} from '@physforge/sim-sdk';
+import {
+  galileoInclineEngine,
+  type GalileoInclineParams,
+  type GalileoInclineState,
+} from './engine.js';
+import { galileoInclinePresets } from './presets.js';
+
+const LEFT_ANGLE_RAD = (35 * Math.PI) / 180;
+const VIS_SCALE = 0.42; // 1 m physical track -> 0.42 world units
+
+function clamp(v: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, v));
+}
+
+function drawArrow(
+  ctx: CanvasRenderingContext2D,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  color: string,
+  width = 2.6
+): void {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  if (len < 3) return;
+  const ux = dx / len;
+  const uy = dy / len;
+  const head = Math.min(10, Math.max(6, len * 0.25));
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2 - ux * head * 0.7, y2 - uy * head * 0.7);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - ux * head - uy * head * 0.45, y2 - uy * head + ux * head * 0.45);
+  ctx.lineTo(x2 - ux * head + uy * head * 0.45, y2 - uy * head - ux * head * 0.45);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, GalileoInclineState> = {
+  meta: {
+    id: 'tb-b1-galileo-incline',
+    title: '伽利略理想斜面与牛顿第一/三定律',
+    textbookRef: '人教版 必修第一册 第四章 第1、3节',
+    curriculumTags: ['物理观念', '科学思维', '科学探究'],
+    difficulty: '基础新授',
+    version: '1.0.0',
+  },
+
+  paramSchema: [
+    {
+      key: 'mode',
+      kind: 'select',
+      label: '实验专题',
+      defaultValue: 'galileo-incline',
+      options: [
+        { label: '伽利略理想双斜面与外推', value: 'galileo-incline' },
+        { label: '牛顿第三定律双车力传感器对拉', value: 'action-reaction' },
+      ],
+    },
+    {
+      key: 'rightAngleDeg',
+      kind: 'number',
+      label: '右斜面倾角 β',
+      unit: '°',
+      min: 0,
+      max: 45,
+      step: 1,
+      defaultValue: 25,
+    },
+    {
+      key: 'frictionMu',
+      kind: 'number',
+      label: '轨道动摩擦因数 μ',
+      min: 0,
+      max: 0.25,
+      step: 0.01,
+      defaultValue: 0,
+    },
+    {
+      key: 'releaseHeightM',
+      kind: 'number',
+      label: '左侧释放高度 h₀',
+      unit: 'm',
+      min: 1.0,
+      max: 4.0,
+      step: 0.2,
+      defaultValue: 2.5,
+    },
+    {
+      key: 'massRatio',
+      kind: 'number',
+      label: '双车质量比 m_B / m_A',
+      min: 0.5,
+      max: 4.0,
+      step: 0.5,
+      defaultValue: 2.0,
+    },
+  ],
+
+  presets: galileoInclinePresets,
+
+  layers: [
+    { id: 'reference-line', label: '等高基准虚线 (h₀)', defaultVisible: true },
+    { id: 'vectors', label: '速度与相互作用力矢量', defaultVisible: true },
+  ],
+
+  telemetryChannels: [
+    { key: 'y', label: '小球高度 y', unit: 'm', color: '#38bdf8' },
+    { key: 'v', label: '切向速度 v', unit: 'm/s', color: '#fbbf24' },
+    { key: 'forceAB', label: '作用力 F_AB', unit: 'N', color: '#4ade80' },
+    { key: 'forceBA', label: '反作用力 F_BA', unit: 'N', color: '#fb7185' },
+  ],
+
+  defaultView: {
+    scale: 1.08,
+    offsetRatioX: -0.02,
+    offsetRatioY: 0.04,
+    minScale: 0.45,
+  },
+
+  engine: galileoInclineEngine,
+
+  getControlHandles(_state, params): ControlHandle[] {
+    if (params.mode === 'action-reaction') {
+      return [
+        {
+          id: 'mass-ratio-handle',
+          label: `质量比 m_B/m_A = ${params.massRatio.toFixed(1)}`,
+          position: { x: 0.9 + params.massRatio * 0.25, y: 0.35 },
+          origin: { x: 0.9, y: 0.35 },
+          handleKind: 'point',
+          color: '#fb7185',
+          onDrag(worldPos) {
+            const nextRatio = clamp(Math.round(((worldPos.x - 0.9) / 0.25) * 2) / 2, 0.5, 4.0);
+            return { massRatio: nextRatio };
+          },
+        },
+      ];
+    }
+
+    const rightRad = (params.rightAngleDeg * Math.PI) / 180;
+    const len = 5.4 * VIS_SCALE;
+    return [
+      {
+        id: 'right-angle-handle',
+        label: `右斜面倾角 β = ${params.rightAngleDeg.toFixed(0)}°`,
+        position: { x: len * Math.cos(rightRad), y: -0.9 + len * Math.sin(rightRad) },
+        origin: { x: 0, y: -0.9 },
+        handleKind: 'angle',
+        color: '#38bdf8',
+        onDrag(worldPos) {
+          const dx = Math.max(0.2, worldPos.x);
+          const dy = Math.max(0, worldPos.y - -0.9);
+          const nextDeg = clamp(Math.round((Math.atan2(dy, dx) * 180) / Math.PI), 0, 45);
+          return { rightAngleDeg: nextDeg };
+        },
+      },
+    ];
+  },
+
+  getForceVectors(state, params): ForceVectorItem[] {
+    if (params.mode === 'action-reaction') {
+      return [
+        {
+          id: 'f-ab',
+          label: `F_AB = ${state.forceAB.toFixed(1)} N`,
+          origin: { x: clamp(state.cartBX, 0.15, 2.2), y: -0.1 },
+          force: { x: state.forceAB, y: 0 },
+          color: '#4ade80',
+        },
+        {
+          id: 'f-ba',
+          label: `F_BA = ${state.forceBA.toFixed(1)} N`,
+          origin: { x: clamp(state.cartAX, -2.2, -0.15), y: -0.1 },
+          force: { x: state.forceBA, y: 0 },
+          color: '#fb7185',
+        },
+      ];
+    }
+
+    const visX = clamp(state.x * VIS_SCALE, -2.4, 2.4);
+    const visY = -0.9 + state.y * VIS_SCALE;
+    return [
+      {
+        id: 'ball-gravity',
+        label: 'mg = 9.8 N/kg',
+        origin: { x: visX, y: visY },
+        force: { x: 0, y: -9.8 },
+        color: '#fbbf24',
+        category: 'gravity',
+      },
+    ];
+  },
+
+  formatFormulas(state, params): FormulaDisplayItem[] {
+    if (params.mode === 'action-reaction') {
+      const mA = 2.0;
+      const mB = 2.0 * params.massRatio;
+      return [
+        {
+          id: 'newton-third',
+          label: '牛顿第三定律（与质量/运动状态无关）',
+          latex: '\\vec{F}_{AB} = -\\vec{F}_{BA}',
+          substitutedLatex: `F_{AB} = ${state.forceAB.toFixed(2)}\\,\\text{N},\\quad F_{BA} = ${state.forceBA.toFixed(2)}\\,\\text{N}`,
+        },
+        {
+          id: 'newton-second-diff',
+          label: '加速度反比于质量（解释“鸡蛋碰石头”）',
+          latex: 'a_A = \\frac{F_{BA}}{m_A},\\quad a_B = \\frac{F_{AB}}{m_B}',
+          substitutedLatex: `m_A=${mA.toFixed(1)}\\,\\text{kg},\\,m_B=${mB.toFixed(1)}\\,\\text{kg} \\Rightarrow |a_A/a_B| = ${params.massRatio.toFixed(1)}`,
+        },
+      ];
+    }
+
+    return [
+      {
+        id: 'galileo-energy',
+        label: '理想斜面等高外推原理',
+        latex: '\\frac{1}{2}v^2 + g y = g h_0 - W_{\\text{阻}}',
+        substitutedLatex: `h_0 = ${params.releaseHeightM.toFixed(2)}\\,\\text{m},\\quad y = ${state.y.toFixed(2)}\\,\\text{m},\\quad h_{\\text{右峰}} = ${state.peakRightHeightM.toFixed(2)}\\,\\text{m}`,
+      },
+      {
+        id: 'galileo-speed',
+        label: '轨道瞬时切向速度',
+        latex: 'v = \\pm\\sqrt{2 g (h_0 - y)}',
+        substitutedLatex: `v = ${state.v.toFixed(2)}\\,\\text{m/s},\\quad \\beta = ${params.rightAngleDeg.toFixed(0)}^\\circ`,
+      },
+    ];
+  },
+
+  exportDiagramIR(state, params): DiagramIR {
+    if (params.mode === 'action-reaction') {
+      return {
+        width: 800,
+        height: 550,
+        viewBox: { minX: -2.6, maxX: 2.6, minY: -1.5, maxY: 1.5 },
+        title: '牛顿第三定律双车力传感器对拉图',
+        primitives: [
+          { kind: 'hatchedGround', x1: -2.4, y1: -0.45, x2: 2.4, y2: -0.45, depth: 0.16 },
+          { kind: 'block', cx: -0.9, cy: -0.15, width: 0.65, height: 0.45, label: 'A (2kg)' },
+          { kind: 'block', cx: 0.9, cy: -0.15, width: 0.85, height: 0.55, label: `B (${(2 * params.massRatio).toFixed(1)}kg)` },
+          { kind: 'spring', x1: -0.55, y1: -0.15, x2: 0.45, y2: -0.15, coils: 5, amplitude: 0.08 },
+          { kind: 'text', x: 0, y: 0.85, text: `F_AB=${state.forceAB.toFixed(1)}N | F_BA=${state.forceBA.toFixed(1)}N`, align: 'middle' },
+        ],
+      };
+    }
+
+    const rightRad = (params.rightAngleDeg * Math.PI) / 180;
+    const lEndX = -5.4 * VIS_SCALE * Math.cos(LEFT_ANGLE_RAD);
+    const lEndY = -0.9 + 5.4 * VIS_SCALE * Math.sin(LEFT_ANGLE_RAD);
+    const rEndX = 5.4 * VIS_SCALE * Math.cos(rightRad);
+    const rEndY = -0.9 + 5.4 * VIS_SCALE * Math.sin(rightRad);
+    return {
+      width: 800,
+      height: 550,
+      viewBox: { minX: -2.6, maxX: 2.6, minY: -1.5, maxY: 1.6 },
+      title: '伽利略理想双斜面实验图',
+      primitives: [
+        { kind: 'polyline', points: [{ x: lEndX, y: lEndY }, { x: 0, y: -0.9 }, { x: rEndX, y: rEndY }] },
+        { kind: 'circle', cx: clamp(state.x * VIS_SCALE, -2.2, 2.2), cy: -0.9 + state.y * VIS_SCALE + 0.08, r: 0.08, fill: true },
+        { kind: 'text', x: 0, y: 1.15, text: `h0=${params.releaseHeightM.toFixed(1)}m | β=${params.rightAngleDeg.toFixed(0)}° | μ=${params.frictionMu.toFixed(2)}`, align: 'middle' },
+      ],
+    };
+  },
+
+  renderCanvas(ctx, state, params, viewport, activeLayers) {
+    const isPaper = viewport.theme === 'projector';
+    const ppm = getPixelsPerMeter(viewport);
+    const ink = isPaper ? '#0f172a' : '#e2e8f0';
+    const muted = isPaper ? '#475569' : '#94a3b8';
+    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.78)';
+    const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+
+    if (params.mode === 'action-reaction') {
+      const groundY = -0.45;
+      const gL = worldToScreen(-2.6, groundY, viewport);
+      const gR = worldToScreen(2.6, groundY, viewport);
+
+      ctx.save();
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(gL.x, gL.y);
+      ctx.lineTo(gR.x, gR.y);
+      ctx.stroke();
+
+      const xA = clamp(state.cartAX * 0.45 - 0.55, -2.1, -0.35);
+      const xB = clamp(state.cartBX * 0.45 + 0.55, 0.35, 2.1);
+
+      // 小车 A
+      const aTL = worldToScreen(xA - 0.34, groundY + 0.48, viewport);
+      const aBR = worldToScreen(xA + 0.34, groundY + 0.05, viewport);
+      ctx.fillStyle = isPaper ? '#dbeafe' : 'rgba(56,189,248,0.24)';
+      ctx.strokeStyle = accentBlue;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.roundRect(aTL.x, aTL.y, aBR.x - aTL.x, aBR.y - aTL.y, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = ink;
+      ctx.font = 'bold 11px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('A (2.0 kg)', (aTL.x + aBR.x) / 2, (aTL.y + aBR.y) / 2);
+
+      // 小车 B
+      const bScale = clamp(0.85 + params.massRatio * 0.14, 0.85, 1.45);
+      const bTL = worldToScreen(xB - 0.34 * bScale, groundY + 0.48 * bScale, viewport);
+      const bBR = worldToScreen(xB + 0.34 * bScale, groundY + 0.05, viewport);
+      ctx.fillStyle = isPaper ? '#fce7f3' : 'rgba(251,113,133,0.22)';
+      ctx.strokeStyle = accentRose;
+      ctx.beginPath();
+      ctx.roundRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = ink;
+      ctx.fillText(`B (${(2 * params.massRatio).toFixed(1)} kg)`, (bTL.x + bBR.x) / 2, (bTL.y + bBR.y) / 2);
+
+      // 力传感器连接线
+      const sL = worldToScreen(xA + 0.34, groundY + 0.25, viewport);
+      const sR = worldToScreen(xB - 0.34 * bScale, groundY + 0.25, viewport);
+      ctx.strokeStyle = accentAmber;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(sL.x, sL.y);
+      ctx.lineTo(sR.x, sR.y);
+      ctx.stroke();
+
+      // 相互作用力箭头
+      if (activeLayers.has('vectors') && Math.abs(state.forceAB) > 0.2) {
+        const lenW = clamp(state.forceAB * 0.045, -0.7, 0.7);
+        const fAS = worldToScreen(xA, groundY + 0.68, viewport);
+        const fAE = worldToScreen(xA - lenW, groundY + 0.68, viewport);
+        const fBS = worldToScreen(xB, groundY + 0.68, viewport);
+        const fBE = worldToScreen(xB + lenW, groundY + 0.68, viewport);
+        drawArrow(ctx, fAS.x, fAS.y, fAE.x, fAE.y, accentRose, 2.8);
+        drawArrow(ctx, fBS.x, fBS.y, fBE.x, fBE.y, accentGreen, 2.8);
+        ctx.font = 'bold 11px ui-monospace, monospace';
+        ctx.fillStyle = accentRose;
+        ctx.fillText(`F_BA=${state.forceBA.toFixed(1)}N`, fAS.x, fAS.y - 14);
+        ctx.fillStyle = accentGreen;
+        ctx.fillText(`F_AB=${state.forceAB.toFixed(1)}N`, fBS.x, fBS.y - 14);
+      }
+
+      // 顶部实时对照卡片
+      const cardTL = worldToScreen(-1.5, 1.35, viewport);
+      const cardBR = worldToScreen(1.5, 0.72, viewport);
+      ctx.fillStyle = panelFill;
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(cardTL.x, cardTL.y, cardBR.x - cardTL.x, cardBR.y - cardTL.y, 9);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = ink;
+      ctx.font = 'bold 12px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        `F_AB = ${state.forceAB.toFixed(2)} N   |   F_BA = ${state.forceBA.toFixed(2)} N   |   合力 = ${(state.forceAB + state.forceBA).toFixed(4)} N`,
+        (cardTL.x + cardBR.x) / 2,
+        (cardTL.y + cardBR.y) / 2
+      );
+      ctx.restore();
+      return;
+    }
+
+    // 伽利略理想斜面模式
+    const baseY = -0.9;
+    const rightRad = (params.rightAngleDeg * Math.PI) / 180;
+    const trackLen = 5.4 * VIS_SCALE;
+    const pLeftTop = worldToScreen(-trackLen * Math.cos(LEFT_ANGLE_RAD), baseY + trackLen * Math.sin(LEFT_ANGLE_RAD), viewport);
+    const pBend = worldToScreen(0, baseY, viewport);
+    const pRightEnd = worldToScreen(trackLen * Math.cos(rightRad), baseY + trackLen * Math.sin(rightRad), viewport);
+
+    ctx.save();
+    // 等高基准虚线 h₀
+    if (activeLayers.has('reference-line')) {
+      const hY = baseY + params.releaseHeightM * VIS_SCALE;
+      const hL = worldToScreen(-2.4, hY, viewport);
+      const hR = worldToScreen(2.4, hY, viewport);
+      ctx.strokeStyle = accentAmber;
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(hL.x, hL.y);
+      ctx.lineTo(hR.x, hR.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = accentAmber;
+      ctx.font = '600 11px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`初始高度 h₀=${params.releaseHeightM.toFixed(1)}m`, hR.x, hR.y - 8);
+    }
+
+    // 轨道主体
+    ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(pLeftTop.x, pLeftTop.y);
+    ctx.lineTo(pBend.x, pBend.y);
+    ctx.lineTo(pRightEnd.x, pRightEnd.y);
+    ctx.stroke();
+
+    // 若 β = 0 且滚动远出轨道，平直轨道上用周期性滚动刻度线表示无限平直延伸
+    const visX =
+      params.rightAngleDeg === 0 && state.x * VIS_SCALE > trackLen
+        ? trackLen * 0.65
+        : clamp(state.x * VIS_SCALE, -trackLen, trackLen);
+    const visY = baseY + state.y * VIS_SCALE;
+    const ballP = worldToScreen(visX, visY + 0.085, viewport);
+    const rBall = Math.max(8, ppm * 0.085);
+
+    const grad = ctx.createRadialGradient(ballP.x - rBall * 0.3, ballP.y - rBall * 0.3, 1, ballP.x, ballP.y, rBall);
+    grad.addColorStop(0, '#e0f2fe');
+    grad.addColorStop(0.5, accentBlue);
+    grad.addColorStop(1, isPaper ? '#075985' : '#0c4a6e');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(ballP.x, ballP.y, rBall, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 状态与高度数值卡
+    const infoTL = worldToScreen(-1.55, 1.48, viewport);
+    const infoBR = worldToScreen(1.55, 0.96, viewport);
+    ctx.fillStyle = panelFill;
+    ctx.strokeStyle = borderCol;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(infoTL.x, infoTL.y, infoBR.x - infoTL.x, infoBR.y - infoTL.y, 9);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = ink;
+    ctx.font = '600 11px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(
+      `当前高度 y=${state.y.toFixed(2)}m | 右侧最高点=${state.peakRightHeightM.toFixed(2)}m | v=${state.v.toFixed(2)}m/s | μ=${params.frictionMu.toFixed(2)}`,
+      (infoTL.x + infoBR.x) / 2,
+      (infoTL.y + infoBR.y) / 2
+    );
+    ctx.restore();
+  },
+};
