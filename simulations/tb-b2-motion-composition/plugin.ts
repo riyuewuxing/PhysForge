@@ -9,6 +9,12 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  drawGlassVacuumTube,
+  drawInstrumentPanel,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   motionCompositionEngine,
   type MotionCompositionParams,
   type MotionCompositionState,
@@ -290,7 +296,6 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
   renderCanvas(ctx, state, params, viewport, activeLayers) {
     const isPaper = viewport.theme === 'projector';
     const ppm = getPixelsPerMeter(viewport);
-    const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
     const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
     const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
@@ -300,20 +305,62 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
 
     if (params.mode === 'river-boat') {
       const bankBotY = RIVER_ORIGIN.y;
-      const bankTopY = 1.15;
+      const bankTopY = 1.12;
       const riverScaleY = (bankTopY - bankBotY) / Math.max(5, params.riverWidthM);
       const riverScaleX = riverScaleY;
 
-      const pBL = worldToScreen(-2.6, bankBotY, viewport);
-      const pTR = worldToScreen(2.6, bankTopY, viewport);
+      const panelTL = worldToScreen(-2.68, 1.56, viewport);
+      const panelBR = worldToScreen(2.68, -1.42, viewport);
+      drawInstrumentPanel(
+        ctx,
+        panelTL.x,
+        panelTL.y,
+        panelBR.x - panelTL.x,
+        panelBR.y - panelTL.y,
+        `小船渡河合成（河宽 d=${params.riverWidthM.toFixed(0)}m · 航时 t=${state.t.toFixed(2)}s · 下游漂移 x=${state.x.toFixed(2)}m）`,
+        isPaper,
+        viewport
+      );
+
+      const pBL = worldToScreen(-2.58, bankBotY, viewport);
+      const pTR = worldToScreen(2.58, bankTopY, viewport);
+      const riverW = pTR.x - pBL.x;
+      const riverH = pBL.y - pTR.y;
 
       ctx.save();
-      // 河水区域
-      ctx.fillStyle = isPaper ? 'rgba(186,230,253,0.45)' : 'rgba(14,165,233,0.12)';
-      ctx.fillRect(pBL.x, pTR.y, pTR.x - pBL.x, pBL.y - pTR.y);
+      // 河水渐变与动态水流波纹线
+      const waterGrad = ctx.createLinearGradient(0, pTR.y, 0, pBL.y);
+      if (isPaper) {
+        waterGrad.addColorStop(0, 'rgba(125,211,252,0.52)');
+        waterGrad.addColorStop(0.5, 'rgba(186,230,253,0.45)');
+        waterGrad.addColorStop(1, 'rgba(125,211,252,0.52)');
+      } else {
+        waterGrad.addColorStop(0, 'rgba(14,165,233,0.22)');
+        waterGrad.addColorStop(0.5, 'rgba(3,105,161,0.14)');
+        waterGrad.addColorStop(1, 'rgba(14,165,233,0.22)');
+      }
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(pBL.x, pTR.y, riverW, riverH);
 
-      // 上下河岸线
-      ctx.strokeStyle = isPaper ? '#15803d' : '#4ade80';
+      // 动态水流波纹（随 params.vx 向右滚动）
+      ctx.strokeStyle = isPaper ? 'rgba(2,132,199,0.26)' : 'rgba(125,211,252,0.24)';
+      ctx.lineWidth = 1.5;
+      const flowShift = (state.t * params.vx * 26) % 72;
+      for (let row = 1; row <= 4; row++) {
+        const wy = pTR.y + (riverH * row) / 5;
+        for (let sx = pBL.x + ((row * 29 + flowShift) % 72); sx < pTR.x - 24; sx += 72) {
+          ctx.beginPath();
+          ctx.moveTo(sx, wy);
+          ctx.lineTo(sx + 26, wy);
+          ctx.stroke();
+        }
+      }
+
+      // 上下立体绿岸护坡
+      ctx.fillStyle = isPaper ? 'rgba(34,197,94,0.22)' : 'rgba(21,128,61,0.28)';
+      ctx.fillRect(pBL.x, pTR.y - 12, riverW, 12);
+      ctx.fillRect(pBL.x, pBL.y, riverW, 12);
+      ctx.strokeStyle = accentGreen;
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(pBL.x, pBL.y);
@@ -326,18 +373,24 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
       const refB = worldToScreen(RIVER_ORIGIN.x, bankBotY, viewport);
       const refT = worldToScreen(RIVER_ORIGIN.x, bankTopY, viewport);
       ctx.strokeStyle = borderCol;
-      ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1.4;
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(refB.x, refB.y);
       ctx.lineTo(refT.x, refT.y);
       ctx.stroke();
       ctx.setLineDash([]);
+      ctx.fillStyle = muted;
+      ctx.font = labFont(10.5, viewport, 700, false);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('正对岸参考线', refT.x, refT.y - 14);
 
-      // 航迹轨迹
+      // 发光实际合运动航迹
       if (state.trail.length >= 2) {
-        ctx.strokeStyle = accentRose;
-        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = 'rgba(251,113,133,0.32)';
+        ctx.lineWidth = 6.5;
+        ctx.lineCap = 'round';
         ctx.beginPath();
         state.trail.forEach((pt, idx) => {
           const sp = worldToScreen(
@@ -349,17 +402,46 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
           else ctx.lineTo(sp.x, sp.y);
         });
         ctx.stroke();
+        ctx.strokeStyle = accentRose;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
       }
 
-      // 小船位置与速度矢量三角形
+      // 俯视尖头船体（显式按船头朝向 rad 旋转顶点）
       const bx = clamp(RIVER_ORIGIN.x + state.x * riverScaleX, -2.5, 2.5);
       const by = bankBotY + state.y * riverScaleY;
       const boatP = worldToScreen(bx, by, viewport);
       const rad = (params.boatHeadingDeg * Math.PI) / 180;
+      const screenAng = -rad; // 世界 y 向上 → 屏幕 y 向下
+      const cos = Math.cos(screenAng);
+      const sin = Math.sin(screenAng);
+      const bPt = (lx: number, ly: number): [number, number] => [boatP.x + lx * cos - ly * sin, boatP.y + lx * sin + ly * cos];
+      const bLen = Math.max(24, ppm * 0.24);
+      const bWid = bLen * 0.44;
+      const [bowX, bowY] = bPt(bLen * 0.65, 0);
+      const [p1x, p1y] = bPt(bLen * 0.1, -bWid * 0.5);
+      const [p2x, p2y] = bPt(-bLen * 0.55, -bWid * 0.42);
+      const [p3x, p3y] = bPt(-bLen * 0.55, bWid * 0.42);
+      const [p4x, p4y] = bPt(bLen * 0.1, bWid * 0.5);
 
       ctx.fillStyle = accentAmber;
+      ctx.strokeStyle = isPaper ? '#78350f' : '#fef3c7';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(boatP.x, boatP.y, Math.max(7, ppm * 0.07), 0, Math.PI * 2);
+      ctx.moveTo(bowX, bowY);
+      ctx.lineTo(p1x, p1y);
+      ctx.lineTo(p2x, p2y);
+      ctx.lineTo(p3x, p3y);
+      ctx.lineTo(p4x, p4y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 船舱细节
+      const [c1x, c1y] = bPt(bLen * 0.08, 0);
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(c1x, c1y, 3.2, 0, Math.PI * 2);
       ctx.fill();
 
       if (activeLayers.has('vectors')) {
@@ -371,84 +453,101 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
           viewport
         );
         const pResTip = worldToScreen(bx + state.vxCur * vScale, by + state.vyCur * vScale, viewport);
-        drawArrow(ctx, boatP.x, boatP.y, pBoatTip.x, pBoatTip.y, accentAmber, 2.6);
-        drawArrow(ctx, pBoatTip.x, pBoatTip.y, pWaterTip.x, pWaterTip.y, accentBlue, 2.4);
-        drawArrow(ctx, boatP.x, boatP.y, pResTip.x, pResTip.y, accentRose, 2.8);
-
-        ctx.font = 'bold 11px ui-monospace, monospace';
-        ctx.fillStyle = accentAmber;
-        ctx.textAlign = 'right';
-        ctx.fillText(`v_船=${params.vy.toFixed(1)}`, pBoatTip.x - 8, pBoatTip.y);
-        ctx.fillStyle = accentRose;
-        ctx.textAlign = 'left';
-        ctx.fillText(`v_合=${Math.hypot(state.vxCur, state.vyCur).toFixed(2)}`, pResTip.x + 8, pResTip.y);
+        drawCrispVector(ctx, boatP.x, boatP.y, pBoatTip.x, pBoatTip.y, accentAmber, `v_船=${params.vy.toFixed(1)}`, isPaper, viewport, -15);
+        drawCrispVector(ctx, pBoatTip.x, pBoatTip.y, pWaterTip.x, pWaterTip.y, accentBlue, `v_水=${params.vx.toFixed(1)}`, isPaper, viewport, -15);
+        drawCrispVector(ctx, boatP.x, boatP.y, pResTip.x, pResTip.y, accentRose, `v_合=${Math.hypot(state.vxCur, state.vyCur).toFixed(2)}`, isPaper, viewport, 16);
       }
-
-      const titleP = worldToScreen(0, 1.38, viewport);
-      ctx.fillStyle = ink;
-      ctx.font = 'bold 12px ui-monospace, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(
-        `河宽 d=${params.riverWidthM.toFixed(0)}m | 过河 t=${state.t.toFixed(2)}s | 下游偏移 x=${state.x.toFixed(2)}m`,
-        titleP.x,
-        titleP.y
-      );
       ctx.restore();
       return;
     }
 
-    // 蜡块合成模式
+    // 蜡块合成模式（仪器实验台 + 弧面反光玻璃水柱管 + 立体红蜡块 + 双轴投影 + 发光轨迹）
+    const panelTL = worldToScreen(-2.35, 1.56, viewport);
+    const panelBR = worldToScreen(2.52, -1.36, viewport);
+    drawInstrumentPanel(
+      ctx,
+      panelTL.x,
+      panelTL.y,
+      panelBR.x - panelTL.x,
+      panelBR.y - panelTL.y,
+      params.ax > 0.01
+        ? `红蜡块运动合成（匀速 y + 匀加速 x · a_x=${params.ax.toFixed(1)} m/s² → 抛物线）`
+        : '红蜡块运动合成（双轴匀速直线 → 斜直线合运动）',
+      isPaper,
+      viewport
+    );
+
     const visScale = 0.22;
     const visX = clamp(WAX_ORIGIN.x + state.x * visScale, WAX_ORIGIN.x, 2.25);
-    const visY = clamp(WAX_ORIGIN.y + state.y * visScale, WAX_ORIGIN.y, 1.25);
+    const visY = clamp(WAX_ORIGIN.y + state.y * visScale, WAX_ORIGIN.y, 1.2);
 
     ctx.save();
-    // 玻璃管（随 x 水平移动）
-    const tubeTL = worldToScreen(visX - 0.13, 1.28, viewport);
-    const tubeBR = worldToScreen(visX + 0.13, WAX_ORIGIN.y - 0.1, viewport);
-    ctx.fillStyle = isPaper ? 'rgba(224,242,254,0.65)' : 'rgba(56,189,248,0.1)';
-    ctx.strokeStyle = accentBlue;
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.roundRect(tubeTL.x, tubeTL.y, tubeBR.x - tubeTL.x, tubeBR.y - tubeTL.y, 6);
-    ctx.fill();
-    ctx.stroke();
-
-    // 坐标轴参照线
+    // 坐标网格底板
     const axO = worldToScreen(WAX_ORIGIN.x, WAX_ORIGIN.y, viewport);
     const axX = worldToScreen(2.3, WAX_ORIGIN.y, viewport);
-    const axY = worldToScreen(WAX_ORIGIN.x, 1.32, viewport);
-    ctx.strokeStyle = muted;
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(axO.x, axY.y);
-    ctx.lineTo(axO.x, axO.y);
-    ctx.lineTo(axX.x, axO.y);
-    ctx.stroke();
+    const axY = worldToScreen(WAX_ORIGIN.x, 1.24, viewport);
+    ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.14)';
+    ctx.lineWidth = 1;
+    for (let k = 1; k <= 4; k++) {
+      const gx = axO.x + ((axX.x - axO.x) * k) / 4;
+      const gy = axO.y + ((axY.y - axO.y) * k) / 4;
+      ctx.beginPath();
+      ctx.moveTo(gx, axY.y);
+      ctx.lineTo(gx, axO.y);
+      ctx.moveTo(axO.x, gy);
+      ctx.lineTo(axX.x, gy);
+      ctx.stroke();
+    }
 
-    // 蜡块合运动轨迹
+    // 弧面反光玻璃水柱管（随 x 水平移动）
+    const tubeTL = worldToScreen(visX - 0.14, 1.22, viewport);
+    const tubeBR = worldToScreen(visX + 0.14, WAX_ORIGIN.y - 0.08, viewport);
+    drawGlassVacuumTube(ctx, tubeTL.x, tubeTL.y, tubeBR.x - tubeTL.x, tubeBR.y - tubeTL.y, true, isPaper);
+
+    // 主坐标轴与轴标
+    ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(axO.x, axY.y - 4);
+    ctx.lineTo(axO.x, axO.y);
+    ctx.lineTo(axX.x + 4, axO.y);
+    ctx.stroke();
+    ctx.fillStyle = muted;
+    ctx.font = labFont(11, viewport, 700, true);
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('y', axO.x - 8, axY.y + 4);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('x', axX.x - 4, axO.y + 6);
+
+    // 发光合运动轨迹
     if (state.trail.length >= 2) {
-      ctx.strokeStyle = accentRose;
-      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = 'rgba(251,113,133,0.32)';
+      ctx.lineWidth = 6.5;
+      ctx.lineCap = 'round';
       ctx.beginPath();
       state.trail.forEach((pt, idx) => {
         const px = clamp(WAX_ORIGIN.x + pt.x * visScale, WAX_ORIGIN.x, 2.25);
-        const py = clamp(WAX_ORIGIN.y + pt.y * visScale, WAX_ORIGIN.y, 1.25);
+        const py = clamp(WAX_ORIGIN.y + pt.y * visScale, WAX_ORIGIN.y, 1.2);
         const sp = worldToScreen(px, py, viewport);
         if (idx === 0) ctx.moveTo(sp.x, sp.y);
         else ctx.lineTo(sp.x, sp.y);
       });
       ctx.stroke();
+      ctx.strokeStyle = accentRose;
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
     }
 
-    // 分运动投影虚线与投影点
+    // 分运动投影虚线与坐标轴高亮投影滑块
     const waxP = worldToScreen(visX, visY, viewport);
     if (activeLayers.has('projections')) {
       const projX = worldToScreen(visX, WAX_ORIGIN.y, viewport);
       const projY = worldToScreen(WAX_ORIGIN.x, visY, viewport);
       ctx.strokeStyle = borderCol;
       ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.moveTo(waxP.x, waxP.y);
       ctx.lineTo(projX.x, projX.y);
@@ -457,38 +556,40 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.fillStyle = accentBlue;
-      ctx.beginPath();
-      ctx.arc(projX.x, projX.y, 4.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = accentGreen;
-      ctx.beginPath();
-      ctx.arc(projY.x, projY.y, 4.5, 0, Math.PI * 2);
-      ctx.fill();
+      for (const [pt, col] of [[projX, accentBlue], [projY, accentGreen]] as const) {
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
     }
 
-    // 红蜡块实体
-    const wR = Math.max(7, ppm * 0.065);
-    ctx.fillStyle = accentRose;
+    // 立体高光红蜡块实体
+    const wR = Math.max(8, ppm * 0.072);
+    const waxGrad = ctx.createLinearGradient(waxP.x - wR, waxP.y - wR * 1.2, waxP.x + wR, waxP.y + wR * 1.2);
+    waxGrad.addColorStop(0, '#fda4af');
+    waxGrad.addColorStop(0.45, '#e11d48');
+    waxGrad.addColorStop(1, '#881337');
+    ctx.fillStyle = waxGrad;
+    ctx.strokeStyle = '#fecdd3';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.roundRect(waxP.x - wR, waxP.y - wR * 1.2, wR * 2, wR * 2.4, 3);
+    ctx.roundRect(waxP.x - wR, waxP.y - wR * 1.25, wR * 2, wR * 2.5, 4);
     ctx.fill();
+    ctx.stroke();
 
-    // 速度切线与合外力矢量
+    // 清晰带胶囊标签的速度切线与合外力矢量
     if (activeLayers.has('vectors')) {
       const vScale = 0.14;
       const vEnd = worldToScreen(visX + state.vxCur * vScale, visY + state.vyCur * vScale, viewport);
-      drawArrow(ctx, waxP.x, waxP.y, vEnd.x, vEnd.y, accentAmber, 2.6);
-      ctx.font = 'bold 11px ui-monospace, monospace';
-      ctx.fillStyle = accentAmber;
-      ctx.textAlign = 'left';
-      ctx.fillText(`v=${Math.hypot(state.vxCur, state.vyCur).toFixed(2)}`, vEnd.x + 6, vEnd.y);
+      drawCrispVector(ctx, waxP.x, waxP.y, vEnd.x, vEnd.y, accentAmber, `v=${Math.hypot(state.vxCur, state.vyCur).toFixed(2)}`, isPaper, viewport, -16);
 
       if (params.ax > 0.01) {
         const fEnd = worldToScreen(visX + params.ax * 0.28, visY, viewport);
-        drawArrow(ctx, waxP.x, waxP.y, fEnd.x, fEnd.y, accentBlue, 2.4);
-        ctx.fillStyle = accentBlue;
-        ctx.fillText(`F_合(a_x=${params.ax.toFixed(1)})`, fEnd.x + 6, fEnd.y + 12);
+        drawCrispVector(ctx, waxP.x, waxP.y, fEnd.x, fEnd.y, accentBlue, `F_合(a_x=${params.ax.toFixed(1)})`, isPaper, viewport, 18);
       }
     }
     ctx.restore();

@@ -7,6 +7,10 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawInstrumentPanel,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   selfInductanceEngine,
   type SelfInductanceParams,
   type SelfInductanceState,
@@ -172,148 +176,305 @@ export const selfInductancePlugin: SimulationPluginV2<SelfInductanceParams, Self
     const isPaper = viewport.theme === 'projector';
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.74)';
     const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
 
-    // 1. 左侧电路与发光灯泡
+    // 1. 左侧仪器级自感实验电路台（双支路连线 + 立体灯丝灯泡 + 3D 铁芯漆包线线圈 + 闸刀开关 S）
     if (activeLayers.has('circuit')) {
-      const boxTL = worldToScreen(-2.6, 1.5, viewport);
-      const boxBR = worldToScreen(-0.15, -1.12, viewport);
+      const boxTL = worldToScreen(-2.62, 1.52, viewport);
+      const boxBR = worldToScreen(-0.12, -1.18, viewport);
+      drawInstrumentPanel(
+        ctx,
+        boxTL.x,
+        boxTL.y,
+        boxBR.x - boxTL.x,
+        boxBR.y - boxTL.y,
+        params.mode === 'power-on'
+          ? '通电自感双支路对比实验台'
+          : '断电自感“闪亮一下再熄灭”实验台',
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.8;
+      // 主回路发光铜导线拓扑
+      const topY = worldToScreen(-1.38, 0.88, viewport).y;
+      const midY = worldToScreen(-1.38, 0.16, viewport).y;
+      const botY = worldToScreen(-1.38, -0.32, viewport).y;
+      const leftX = worldToScreen(-2.32, 0, viewport).x;
+      const rightX = worldToScreen(-0.42, 0, viewport).x;
+
+      const isClosed = params.mode === 'power-on' || !state.switchOpened;
+      // 内部并联环（灯泡与自感支路始终构成闭合自感回路）
+      ctx.strokeStyle = isClosed ? accentBlue : (Math.abs(state.bulbACurrentA) > 0.03 ? accentRose : muted);
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.roundRect(boxTL.x, boxTL.y, boxBR.x - boxTL.x, boxBR.y - boxTL.y, 12);
-      ctx.fill();
+      ctx.roundRect(leftX, topY, rightX - leftX, midY - topY, 6);
       ctx.stroke();
 
+      // 电源与开关底部主干支路
+      ctx.strokeStyle = isClosed ? accentBlue : muted;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(leftX, midY);
+      ctx.lineTo(leftX, botY);
+      ctx.lineTo((leftX + rightX) * 0.5 - 26, botY);
+      ctx.moveTo((leftX + rightX) * 0.5 + 26, botY);
+      ctx.lineTo(rightX, botY);
+      ctx.lineTo(rightX, midY);
+      ctx.stroke();
+
+      // 可动闸刀开关 S
+      const swL = (leftX + rightX) * 0.5 - 26;
+      const swR = (leftX + rightX) * 0.5 + 26;
+      ctx.fillStyle = accentAmber;
+      ctx.beginPath();
+      ctx.arc(swL, botY, 4, 0, Math.PI * 2);
+      ctx.arc(swR, botY, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = isClosed ? accentGreen : accentRose;
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(swL, botY);
+      if (isClosed) {
+        ctx.lineTo(swR, botY);
+      } else {
+        ctx.lineTo(swR - 8, botY - 22);
+      }
+      ctx.stroke();
+      ctx.fillStyle = isClosed ? accentGreen : accentRose;
+      ctx.font = labFont(10.5, viewport, 700, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(isClosed ? '开关 S：闭合' : '开关 S：已断开', (swL + swR) * 0.5, botY + 8);
+
+      // 立体白炽灯丝灯泡绘制函数
       const drawBulb = (wx: number, wy: number, label: string, currentA: number, refSteadyA: number) => {
         const pt = worldToScreen(wx, wy, viewport);
         const rel = clamp(Math.abs(currentA) / Math.max(0.05, refSteadyA), 0, 2.5);
-        const glowR = 16 + rel * 18;
+        const glowR = 20 + rel * 24;
         ctx.save();
         if (rel > 0.03) {
           const g = ctx.createRadialGradient(pt.x, pt.y, 4, pt.x, pt.y, glowR);
-          g.addColorStop(0, `rgba(250, 204, 21, ${clamp(0.45 * rel, 0.15, 0.95)})`);
+          g.addColorStop(0, `rgba(254, 240, 138, ${clamp(0.55 * rel, 0.2, 0.98)})`);
+          g.addColorStop(0.45, `rgba(250, 204, 21, ${clamp(0.32 * rel, 0.08, 0.68)})`);
           g.addColorStop(1, 'rgba(250, 204, 21, 0)');
           ctx.fillStyle = g;
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, glowR, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.fillStyle = rel > 1.25 ? '#fef08a' : rel > 0.2 ? '#facc15' : isPaper ? '#e2e8f0' : '#334155';
-        ctx.strokeStyle = '#f59e0b';
+        // 金属螺口底座
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(pt.x - 8, pt.y + 15, 16, 7);
+        // 玻璃球泡
+        ctx.fillStyle = rel > 1.25 ? '#fef9c3' : rel > 0.2 ? '#fde047' : isPaper ? 'rgba(226,232,240,0.85)' : 'rgba(30,41,59,0.92)';
+        ctx.strokeStyle = rel > 1.25 ? '#fb7185' : '#f59e0b';
         ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 16, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 18, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
+
+        // 内部钨丝发光灯丝
+        ctx.strokeStyle = rel > 0.15 ? '#ffffff' : muted;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(pt.x - 6, pt.y + 10);
+        ctx.lineTo(pt.x - 4, pt.y - 2);
+        ctx.lineTo(pt.x, pt.y + 3);
+        ctx.lineTo(pt.x + 4, pt.y - 2);
+        ctx.lineTo(pt.x + 6, pt.y + 10);
+        ctx.stroke();
+
+        // 玻璃镜面高光点
+        ctx.fillStyle = 'rgba(255,255,255,0.6)';
+        ctx.beginPath();
+        ctx.arc(pt.x - 6, pt.y - 6, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
         ctx.fillStyle = ink;
-        ctx.font = '700 11px system-ui, sans-serif';
+        ctx.font = labFont(10.5, viewport, 700, true);
         ctx.textAlign = 'center';
-        ctx.fillText(`${label} (${currentA.toFixed(2)}A)`, pt.x, pt.y + 30);
+        ctx.textBaseline = 'top';
+        ctx.fillText(`${label}`, pt.x, pt.y + 25);
+        ctx.fillStyle = rel > 1.15 ? accentRose : accentAmber;
+        ctx.fillText(`${currentA.toFixed(2)} A`, pt.x, pt.y + 39);
         ctx.restore();
       };
 
       const iRefA = params.emfV / (params.mode === 'power-on' ? params.coilROhm + params.bulbROhm : params.bulbROhm);
-      drawBulb(-1.85, 0.55, params.mode === 'power-on' ? 'A₁(串电感)' : '灯泡 A', state.bulbACurrentA, iRefA);
-
       if (params.mode === 'power-on') {
-        drawBulb(-0.85, 0.55, 'A₂(纯电阻)', state.bulb2CurrentA, iRefA);
+        drawBulb(-1.82, 0.88, 'A₁(串电感)', state.bulbACurrentA, iRefA);
+        drawBulb(-0.92, 0.16, 'A₂(纯电阻)', state.bulb2CurrentA, iRefA);
       } else {
-        // 绘制带铁芯电感 L
-        const lTL = worldToScreen(-1.18, 0.72, viewport);
-        const lBR = worldToScreen(-0.48, 0.38, viewport);
-        ctx.fillStyle = isPaper ? '#dbeafe' : 'rgba(56,189,248,0.22)';
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2.2;
-        ctx.fillRect(lTL.x, lTL.y, lBR.x - lTL.x, lBR.y - lTL.y);
-        ctx.strokeRect(lTL.x, lTL.y, lBR.x - lTL.x, lBR.y - lTL.y);
-        ctx.fillStyle = ink;
-        ctx.font = '700 11px ui-monospace, monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(`L=${params.inductanceH}H`, (lTL.x + lBR.x) / 2, (lTL.y + lBR.y) / 2);
-        ctx.fillText(`I_L=${state.coilCurrentA.toFixed(2)}A`, (lTL.x + lBR.x) / 2, lBR.y + 18);
+        drawBulb(-1.38, 0.88, '灯泡 A', state.bulbACurrentA, iRefA);
       }
 
-      // 状态结论
-      const stPt = worldToScreen(-1.38, -0.58, viewport);
-      const willFlash = params.coilROhm < params.bulbROhm;
-      ctx.fillStyle = params.mode === 'power-off' && state.switchOpened && state.flashRatio > 1.15 ? '#fb7185' : ink;
-      ctx.font = '700 12px system-ui, sans-serif';
+      // 3D 带铁芯漆包铜线自感线圈 L
+      const lCx = params.mode === 'power-on' ? -0.92 : -1.38;
+      const lCy = params.mode === 'power-on' ? 0.88 : 0.16;
+      const lPt = worldToScreen(lCx, lCy, viewport);
+      const lW = 74;
+      const lH = 28;
+      ctx.fillStyle = isPaper ? '#64748b' : '#334155';
+      ctx.fillRect(lPt.x - lW * 0.5 - 4, lPt.y - lH * 0.3, lW + 8, lH * 0.6);
+      ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(lPt.x - lW * 0.5 - 4, lPt.y - lH * 0.3, lW + 8, lH * 0.6);
+      for (let c = 0; c < 6; c++) {
+        const cx = lPt.x - lW * 0.42 + (lW * 0.84 * c) / 5;
+        const wireG = ctx.createLinearGradient(cx, lPt.y - lH * 0.5, cx, lPt.y + lH * 0.5);
+        wireG.addColorStop(0, '#92400e');
+        wireG.addColorStop(0.35, '#fde68a');
+        wireG.addColorStop(0.7, '#d97706');
+        wireG.addColorStop(1, '#78350f');
+        ctx.strokeStyle = wireG;
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx, lPt.y - lH * 0.5);
+        ctx.lineTo(cx + 3, lPt.y + lH * 0.5);
+        ctx.stroke();
+      }
+      ctx.fillStyle = accentBlue;
+      ctx.font = labFont(10.5, viewport, 700, true);
       ctx.textAlign = 'center';
-      ctx.fillText(
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`自感 L=${params.inductanceH}H · I_L=${state.coilCurrentA.toFixed(2)}A`, lPt.x, lPt.y - lH * 0.55 - 2);
+
+      // 底部高对比结论横幅
+      const stPt = worldToScreen(-1.38, -0.84, viewport);
+      const willFlash = params.coilROhm < params.bulbROhm;
+      const isFlashing = params.mode === 'power-off' && state.switchOpened && state.flashRatio > 1.15;
+      const badgeCol = isFlashing ? accentRose : accentGreen;
+      const verdictText =
         params.mode === 'power-on'
-          ? '通电自感：A₂立刻亮，A₁渐亮'
+          ? '● 通电自感：A₂ 立即亮，A₁ 因自感阻碍渐亮'
           : state.switchOpened
             ? willFlash
-              ? `开关已断！I_A反向闪亮 (${state.flashRatio.toFixed(1)}×功率)`
-              : '开关已断！R_L ≥ R_A，直接渐灭不闪亮'
-            : `开关闭合稳态中（将于 t=${params.switchOffTimeS.toFixed(1)}s 断开）`,
-        stPt.x,
-        stPt.y
-      );
+              ? `★ 断电闪亮！I_A 反向突跳（${state.flashRatio.toFixed(1)}× 功率）`
+              : '● 开关已断：R_L ≥ R_A，直接渐灭不闪亮'
+            : `● 稳态运行中（将于 t=${params.switchOffTimeS.toFixed(1)}s 断开）`;
+      ctx.fillStyle = isPaper ? 'rgba(241,245,249,0.95)' : '#07101e';
+      ctx.strokeStyle = badgeCol;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(boxTL.x + 12, stPt.y - 14, boxBR.x - boxTL.x - 24, 28, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = badgeCol;
+      ctx.font = labFont(11, viewport, 700, false);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(verdictText, stPt.x, stPt.y);
       ctx.restore();
     }
 
-    // 2. 右侧实时 I_A(t) 与 I_L(t) 波形图
+    // 2. 右侧仪器级实时 I_A(t) 示波图（带网格、零基线、断电红虚线与实时高亮扫描点）
     if (activeLayers.has('waveform')) {
-      const wTL = worldToScreen(0.1, 1.5, viewport);
-      const wBR = worldToScreen(2.6, -1.12, viewport);
+      const wTL = worldToScreen(0.08, 1.52, viewport);
+      const wBR = worldToScreen(2.64, -1.18, viewport);
+      const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+        ctx,
+        wTL.x,
+        wTL.y,
+        wBR.x - wTL.x,
+        wBR.y - wTL.y,
+        '灯泡电流 I_A(t) 示波图（含断电反向闪亮突跳）',
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.roundRect(wTL.x, wTL.y, wBR.x - wTL.x, wBR.y - wTL.y, 12);
-      ctx.fill();
-      ctx.stroke();
-
-      const ox = wTL.x + 34;
-      const oy = params.mode === 'power-off' ? (wTL.y + wBR.y) * 0.56 : wBR.y - 32;
-      const pw = wBR.x - wTL.x - 50;
-      const halfH = params.mode === 'power-off' ? (wBR.y - wTL.y) * 0.34 : wBR.y - wTL.y - 64;
-
-      ctx.strokeStyle = muted;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(ox, wTL.y + 30);
-      ctx.lineTo(ox, wBR.y - 20);
-      ctx.moveTo(ox, oy);
-      ctx.lineTo(ox + pw, oy);
-      ctx.stroke();
-
+      const ox = innerL + 4;
+      const pw = Math.max(40, innerR - ox);
+      const oy = params.mode === 'power-off' ? innerT + (innerB - innerT) * 0.54 : innerB - 4;
+      const halfH = params.mode === 'power-off' ? (innerB - innerT) * 0.44 : (innerB - innerT) - 8;
       const tMax = 4.5;
       const iMax = Math.max(params.emfV / Math.min(params.coilROhm, params.bulbROhm), 0.5) * 1.15;
 
-      // 绘制 I_A(t) 完整理论曲线（黄色）
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 2.6;
+      // 网格与刻度
+      ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.16)';
+      ctx.lineWidth = 1;
+      ctx.font = labFont(10, viewport, 600, true);
+      ctx.fillStyle = muted;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      const yTicks = params.mode === 'power-off' ? [-1, -0.5, 0, 0.5, 1] : [0, 0.5, 1];
+      for (const f of yTicks) {
+        const gy = oy - f * halfH;
+        ctx.beginPath();
+        ctx.moveTo(ox, gy);
+        ctx.lineTo(ox + pw, gy);
+        ctx.stroke();
+        ctx.fillText(`${(iMax * f).toFixed(1)}`, ox - 5, gy);
+      }
+
+      // 断电时刻垂直警示虚线
+      if (params.mode === 'power-off') {
+        const swX = ox + clamp(params.switchOffTimeS / tMax, 0, 1) * pw;
+        ctx.strokeStyle = accentRose;
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(swX, innerT);
+        ctx.lineTo(swX, innerB);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = accentRose;
+        ctx.font = labFont(10, viewport, 700, true);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(`t断=${params.switchOffTimeS.toFixed(1)}s`, swX + 4, innerT + 2);
+      }
+
+      // 主轴
+      ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
+      ctx.moveTo(ox, innerT - 2);
+      ctx.lineTo(ox, innerB + 2);
+      ctx.moveTo(ox, oy);
+      ctx.lineTo(ox + pw + 3, oy);
+      ctx.stroke();
+
+      // 完整理论电流曲线（外晕 + 亮芯）
+      const pts: Array<{ x: number; y: number }> = [];
       for (let i = 0; i <= 120; i++) {
         const tt = (tMax * i) / 120;
         const sSample = selfInductanceEngine.step(selfInductanceEngine.createInitialState(params), params, tt).nextState;
-        const px = ox + (tt / tMax) * pw;
-        const py = oy - (sSample.bulbACurrentA / iMax) * halfH;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        pts.push({ x: ox + (tt / tMax) * pw, y: oy - (sSample.bulbACurrentA / iMax) * halfH });
       }
+      ctx.strokeStyle = 'rgba(251,191,36,0.28)';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      ctx.stroke();
+      ctx.strokeStyle = accentAmber;
+      ctx.lineWidth = 2.6;
       ctx.stroke();
 
-      // 当前时刻扫描点
-      const curX = ox + (state.t / tMax) * pw;
+      // 当前时刻脉冲高亮扫描点
+      const curX = ox + clamp(state.t / tMax, 0, 1) * pw;
       const curY = oy - (state.bulbACurrentA / iMax) * halfH;
-      ctx.fillStyle = '#fb7185';
+      ctx.fillStyle = accentRose;
       ctx.beginPath();
-      ctx.arc(curX, curY, 5.5, 0, Math.PI * 2);
+      ctx.arc(curX, curY, 6, 0, Math.PI * 2);
       ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
 
-      ctx.fillStyle = ink;
-      ctx.font = '700 12px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('灯泡电流 I_A(t) 实时波形（含断电反向突跳）', wTL.x + 14, wTL.y + 18);
+      ctx.fillStyle = borderCol;
+      ctx.font = labFont(10.5, viewport, 700, true);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillText(`t = ${state.t.toFixed(2)} s · I_A = ${state.bulbACurrentA.toFixed(2)} A`, ox + pw, innerB - 12);
       ctx.restore();
     }
   },
