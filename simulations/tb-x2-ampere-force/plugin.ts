@@ -9,6 +9,12 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  drawInstrumentPanel,
+  drawLabTrack,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   ampereForceEngine,
   type AmpereForceParams,
   type AmpereForceState,
@@ -256,123 +262,225 @@ export const ampereForcePlugin: SimulationPluginV2<AmpereForceParams, AmpereForc
     const ppm = getPixelsPerMeter(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
 
     if (params.mode === 'wire-rail') {
-      // 匀强磁场区域（垂直纸面向里 ⊗）
-      const bTL = worldToScreen(-1.65, 1.15, viewport);
-      const bBR = worldToScreen(1.65, -1.15, viewport);
+      const panelTL = worldToScreen(-1.95, 1.56, viewport);
+      const panelBR = worldToScreen(1.95, -1.32, viewport);
+      drawInstrumentPanel(
+        ctx,
+        panelTL.x,
+        panelTL.y,
+        panelBR.x - panelTL.x,
+        panelBR.y - panelTL.y,
+        `安培力与左手定则（B 垂直向里 ⊗ · θ=${params.angleDeg}° · F_安 = ${state.ampereForceN.toFixed(2)} N）`,
+        isPaper,
+        viewport
+      );
+
+      // 匀强磁场实验区域（带微光边界与均匀 ⊗ 阵）
+      const bTL = worldToScreen(-1.68, 1.06, viewport);
+      const bBR = worldToScreen(1.68, -1.12, viewport);
       ctx.save();
-      ctx.fillStyle = isPaper ? 'rgba(56,189,248,0.08)' : 'rgba(56,189,248,0.07)';
-      ctx.strokeStyle = isPaper ? '#0284c7' : 'rgba(56,189,248,0.45)';
+      ctx.fillStyle = isPaper ? 'rgba(56,189,248,0.08)' : 'rgba(14,165,233,0.09)';
+      ctx.strokeStyle = isPaper ? 'rgba(2,132,199,0.5)' : 'rgba(56,189,248,0.42)';
       ctx.lineWidth = 1.6;
-      ctx.fillRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y);
-      ctx.strokeRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y);
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.roundRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.setLineDash([]);
 
       if (activeLayers.has('bfield')) {
-        ctx.fillStyle = isPaper ? 'rgba(2,132,199,0.45)' : 'rgba(56,189,248,0.45)';
-        ctx.font = '600 13px ui-monospace, monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        for (let gx = -1.3; gx <= 1.31; gx += 0.65) {
-          for (let gy = -0.8; gy <= 0.81; gy += 0.8) {
+        ctx.strokeStyle = isPaper ? 'rgba(2,132,199,0.42)' : 'rgba(56,189,248,0.42)';
+        ctx.lineWidth = 1.5;
+        for (let gx = -1.35; gx <= 1.36; gx += 0.54) {
+          for (let gy = -0.82; gy <= 0.83; gy += 0.54) {
             const pt = worldToScreen(gx, gy, viewport);
-            ctx.fillText('⊗', pt.x, pt.y);
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(pt.x - 3.6, pt.y - 3.6);
+            ctx.lineTo(pt.x + 3.6, pt.y + 3.6);
+            ctx.moveTo(pt.x + 3.6, pt.y - 3.6);
+            ctx.lineTo(pt.x - 3.6, pt.y + 3.6);
+            ctx.stroke();
           }
         }
+        ctx.fillStyle = accentBlue;
+        ctx.font = labFont(11, viewport, 700, true);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillText(`B = ${params.bFieldT.toFixed(1)} T (⊗)`, bBR.x - 8, bTL.y + 6);
       }
 
-      // 上下光滑金属导轨
-      for (const ry of [0.85, -0.85]) {
-        const l = worldToScreen(-1.65, ry, viewport);
-        const r = worldToScreen(1.65, ry, viewport);
-        ctx.strokeStyle = muted;
-        ctx.lineWidth = 4;
+      // 上下双拉丝铝合金光滑金属导轨
+      for (const ry of [0.84, -0.84]) {
+        const l = worldToScreen(-1.68, ry, viewport);
+        const r = worldToScreen(1.68, ry, viewport);
+        drawLabTrack(ctx, l.x, l.y, r.x, 9, isPaper, false);
+      }
+
+      // 立体高光紫铜导体棒（带运动发光尾迹与上下接触铜滑块）
+      const rodTop = worldToScreen(state.wireX, 0.94, viewport);
+      const rodBot = worldToScreen(state.wireX, -0.94, viewport);
+      const rodMid = worldToScreen(state.wireX, 0, viewport);
+      const rodW = Math.max(10, ppm * 0.11);
+
+      if (Math.abs(state.wireV) > 0.08) {
+        const wakeDir = state.wireV >= 0 ? -1 : 1;
+        const wakeLen = clamp(Math.abs(state.wireV) * 18, 24, 96);
+        const wakeGrad = ctx.createLinearGradient(rodMid.x, 0, rodMid.x + wakeDir * wakeLen, 0);
+        wakeGrad.addColorStop(0, 'rgba(251,191,36,0.34)');
+        wakeGrad.addColorStop(1, 'rgba(251,191,36,0)');
+        ctx.fillStyle = wakeGrad;
+        ctx.fillRect(Math.min(rodMid.x, rodMid.x + wakeDir * wakeLen), rodTop.y + 8, wakeLen, rodBot.y - rodTop.y - 16);
+      }
+
+      const copperGrad = ctx.createLinearGradient(rodMid.x - rodW * 0.5, 0, rodMid.x + rodW * 0.5, 0);
+      copperGrad.addColorStop(0, '#92400e');
+      copperGrad.addColorStop(0.32, '#fef08a');
+      copperGrad.addColorStop(0.68, '#f59e0b');
+      copperGrad.addColorStop(1, '#78350f');
+      ctx.fillStyle = copperGrad;
+      ctx.strokeStyle = isPaper ? '#78350f' : '#fde68a';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(rodMid.x - rodW * 0.5, rodTop.y, rodW, rodBot.y - rodTop.y, rodW * 0.45);
+      ctx.fill();
+      ctx.stroke();
+
+      // 上下导电滑动铜刷块
+      for (const ry of [0.84, -0.84]) {
+        const bp = worldToScreen(state.wireX, ry, viewport);
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.moveTo(l.x, l.y);
-        ctx.lineTo(r.x, r.y);
+        ctx.roundRect(bp.x - rodW * 0.72, bp.y - 6, rodW * 1.44, 12, 3);
+        ctx.fill();
         ctx.stroke();
       }
 
-      // 导体棒
-      const rodTop = worldToScreen(state.wireX, 0.92, viewport);
-      const rodBot = worldToScreen(state.wireX, -0.92, viewport);
-      const rodMid = worldToScreen(state.wireX, 0, viewport);
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 8;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(rodTop.x, rodTop.y);
-      ctx.lineTo(rodBot.x, rodBot.y);
-      ctx.stroke();
-
       if (activeLayers.has('vectors')) {
-        // 电流方向箭头
         if (Math.abs(params.currentA) > 0.1) {
-          const dirY = params.currentA > 0 ? -1 : 1; // 向上电流 -> 屏幕 y 减小
-          drawArrow(ctx, rodMid.x - 16, rodMid.y - dirY * 26, rodMid.x - 16, rodMid.y + dirY * 38, '#fbbf24', 2.8);
-          ctx.fillStyle = '#fbbf24';
-          ctx.font = '700 12px system-ui, sans-serif';
-          ctx.textAlign = 'right';
-          ctx.fillText(`I=${params.currentA.toFixed(1)}A`, rodMid.x - 22, rodMid.y);
+          const dirY = params.currentA > 0 ? -1 : 1;
+          drawCrispVector(
+            ctx,
+            rodMid.x - 18,
+            rodMid.y - dirY * 28,
+            rodMid.x - 18,
+            rodMid.y + dirY * 42,
+            accentAmber,
+            `I=${params.currentA.toFixed(1)}A`,
+            isPaper,
+            viewport,
+            dirY > 0 ? 18 : -18
+          );
         }
-        // 安培力矢量
         if (Math.abs(state.ampereForceN) > 0.01) {
-          const fEnd = worldToScreen(state.wireX + clamp(state.ampereForceN * 0.42, -1.1, 1.1), 0, viewport);
-          drawArrow(ctx, rodMid.x, rodMid.y, fEnd.x, fEnd.y, '#fb7185', 3.4);
-          ctx.fillStyle = '#fb7185';
-          ctx.font = '700 12px system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(`F_安=${state.ampereForceN.toFixed(2)}N`, (rodMid.x + fEnd.x) / 2, rodMid.y - 14);
+          const fEnd = worldToScreen(state.wireX + clamp(state.ampereForceN * 0.45, -1.15, 1.15), 0, viewport);
+          drawCrispVector(
+            ctx,
+            rodMid.x + rodW * 0.5,
+            rodMid.y,
+            fEnd.x,
+            fEnd.y,
+            accentRose,
+            `F_安=${state.ampereForceN.toFixed(2)}N`,
+            isPaper,
+            viewport,
+            -16
+          );
         }
       }
 
       if (activeLayers.has('hud')) {
-        const hud = worldToScreen(0, 1.48, viewport);
-        ctx.fillStyle = ink;
-        ctx.font = '700 12px ui-monospace, monospace';
+        const hud = worldToScreen(0, -1.22, viewport);
+        ctx.fillStyle = accentGreen;
+        ctx.font = labFont(11.5, viewport, 700, true);
         ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         ctx.fillText(
-          `左手定则：B 垂直向里(⊗) | θ=${params.angleDeg}° | F_安 = BIL sinθ = ${state.ampereForceN.toFixed(2)} N`,
+          `v = ${state.wireV.toFixed(2)} m/s  |  a = ${state.accelMps2.toFixed(2)} m/s²  |  F_安 = BIL sin${params.angleDeg}°`,
           hud.x,
           hud.y
         );
       }
       ctx.restore();
     } else {
-      // 磁电式电流表：N/S 弧形磁极 + 圆柱铁芯 + 辐向磁感线 + 偏转线圈与均匀刻度盘
-      const c = worldToScreen(0, -0.25, viewport);
-      const outerR = Math.max(76, 1.05 * ppm);
-      const coreR = Math.max(34, 0.46 * ppm);
+      // 模式二：磁电式电流表内部构造（精密烤漆弧形 N/S 极靴 + 辐向磁感线 + 软铁圆柱芯 + 漆包铜线圈 + 线性均匀表盘）
+      const panelTL = worldToScreen(-2.05, 1.58, viewport);
+      const panelBR = worldToScreen(2.05, -1.48, viewport);
+      drawInstrumentPanel(
+        ctx,
+        panelTL.x,
+        panelTL.y,
+        panelBR.x - panelTL.x,
+        panelBR.y - panelTL.y,
+        '磁电式电流表原理（辐向磁场 → 磁力矩恒垂直 → 均匀线性刻度）',
+        isPaper,
+        viewport
+      );
+
+      const c = worldToScreen(0, -0.22, viewport);
+      const outerR = Math.max(76, 0.96 * ppm);
+      const coreR = Math.max(34, 0.43 * ppm);
 
       ctx.save();
-      // N 极（左红）与 S 极（右蓝）
-      ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 14;
+      // 弧形烤漆永磁铁极靴（左红 N 极 / 右蓝 S 极，厚实体环段）
+      const poleThick = Math.max(16, outerR * 0.22);
+      ctx.lineCap = 'butt';
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = poleThick;
       ctx.beginPath();
-      ctx.arc(c.x, c.y, outerR, Math.PI * 0.65, Math.PI * 1.35);
+      ctx.arc(c.x, c.y, outerR, Math.PI * 0.68, Math.PI * 1.32);
       ctx.stroke();
-      ctx.strokeStyle = '#38bdf8';
+      ctx.strokeStyle = 'rgba(254,202,202,0.5)';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(c.x, c.y, outerR, -Math.PI * 0.35, Math.PI * 0.35);
+      ctx.arc(c.x, c.y, outerR - poleThick * 0.36, Math.PI * 0.7, Math.PI * 1.3);
       ctx.stroke();
 
-      // 辐向磁感线
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = poleThick;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, outerR, -Math.PI * 0.32, Math.PI * 0.32);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(186,230,253,0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, outerR - poleThick * 0.36, -Math.PI * 0.3, Math.PI * 0.3);
+      ctx.stroke();
+
+      // 辐向磁感线（带中心微箭头，直指圆心对称穿过气隙）
       if (activeLayers.has('bfield')) {
-        ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.45)' : 'rgba(148,163,184,0.45)';
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = isPaper ? 'rgba(71,85,105,0.5)' : 'rgba(148,163,184,0.48)';
+        ctx.lineWidth = 1.5;
         for (let k = -2; k <= 2; k++) {
-          const ang = k * 0.32;
+          const ang = k * 0.26;
+          const rStart = outerR - poleThick * 0.52;
+          const rEnd = coreR + 3;
           ctx.beginPath();
-          ctx.moveTo(c.x - Math.cos(ang) * (outerR - 10), c.y - Math.sin(ang) * (outerR - 10));
-          ctx.lineTo(c.x - Math.cos(ang) * (coreR + 2), c.y - Math.sin(ang) * (coreR + 2));
-          ctx.moveTo(c.x + Math.cos(ang) * (coreR + 2), c.y + Math.sin(ang) * (coreR + 2));
-          ctx.lineTo(c.x + Math.cos(ang) * (outerR - 10), c.y + Math.sin(ang) * (outerR - 10));
+          ctx.moveTo(c.x - Math.cos(ang) * rStart, c.y - Math.sin(ang) * rStart);
+          ctx.lineTo(c.x - Math.cos(ang) * rEnd, c.y - Math.sin(ang) * rEnd);
+          ctx.moveTo(c.x + Math.cos(ang) * rEnd, c.y + Math.sin(ang) * rEnd);
+          ctx.lineTo(c.x + Math.cos(ang) * rStart, c.y + Math.sin(ang) * rStart);
           ctx.stroke();
         }
       }
 
-      // 软铁圆柱芯
-      ctx.fillStyle = isPaper ? '#cbd5e1' : '#334155';
+      // 拉丝圆柱软铁芯
+      const coreGrad = ctx.createRadialGradient(c.x - coreR * 0.3, c.y - coreR * 0.3, 4, c.x, c.y, coreR);
+      coreGrad.addColorStop(0, isPaper ? '#f8fafc' : '#64748b');
+      coreGrad.addColorStop(0.65, isPaper ? '#cbd5e1' : '#334155');
+      coreGrad.addColorStop(1, isPaper ? '#64748b' : '#0f172a');
+      ctx.fillStyle = coreGrad;
       ctx.strokeStyle = muted;
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -380,46 +488,99 @@ export const ampereForcePlugin: SimulationPluginV2<AmpereForceParams, AmpereForc
       ctx.fill();
       ctx.stroke();
 
-      // 线圈与指针（偏角 needleAngleDeg）
+      // 中心螺旋游丝示意
+      ctx.strokeStyle = accentAmber;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let t = 0; t <= 40; t++) {
+        const a = (t / 40) * Math.PI * 4;
+        const rr = 4 + (t / 40) * (coreR * 0.45);
+        const sx = c.x + Math.cos(a) * rr;
+        const sy = c.y + Math.sin(a) * rr;
+        if (t === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+
+      // 偏转漆包铜线圈（带两端电流进出标点）
       const rad = (state.needleAngleDeg * Math.PI) / 180;
-      const coilR = (coreR + outerR) * 0.48;
+      const coilR = (coreR + outerR - poleThick * 0.5) * 0.5;
       const x1 = c.x - Math.cos(rad) * coilR;
       const y1 = c.y - Math.sin(rad) * coilR;
       const x2 = c.x + Math.cos(rad) * coilR;
       const y2 = c.y + Math.sin(rad) * coilR;
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(x1, y1);
       ctx.lineTo(x2, y2);
       ctx.stroke();
 
-      // 上方均匀刻度扇弧
-      const scaleR = outerR + 36;
-      ctx.strokeStyle = muted;
-      ctx.lineWidth = 2;
+      for (const [px, py, sym] of [[x1, y1, '⊙'], [x2, y2, '⊗']] as const) {
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = '#fde68a';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(px, py, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fde68a';
+        ctx.font = labFont(9.5, viewport, 700, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(sym, px, py + 0.5);
+      }
+
+      // 上方精密均匀刻度扇弧
+      const scaleR = outerR + 30;
+      const sStart = -Math.PI * 0.84;
+      const sEnd = -Math.PI * 0.16;
+      ctx.strokeStyle = isPaper ? '#334155' : '#cbd5e1';
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.arc(c.x, c.y, scaleR, -Math.PI * 0.86, -Math.PI * 0.14);
+      ctx.arc(c.x, c.y, scaleR, sStart, sEnd);
       ctx.stroke();
 
-      // 指针指向上方刻度
+      for (let k = -4; k <= 4; k++) {
+        const a = -Math.PI * 0.5 + (k / 4) * (Math.PI * 0.34);
+        const major = k % 2 === 0;
+        ctx.strokeStyle = k === 0 ? accentAmber : ink;
+        ctx.lineWidth = major ? 2 : 1.1;
+        ctx.beginPath();
+        ctx.moveTo(c.x + Math.cos(a) * (scaleR - (major ? 9 : 5)), c.y + Math.sin(a) * (scaleR - (major ? 9 : 5)));
+        ctx.lineTo(c.x + Math.cos(a) * (scaleR + 3), c.y + Math.sin(a) * (scaleR + 3));
+        ctx.stroke();
+      }
+
+      // 灵敏红色指针与中心轴承帽
       const needleAng = -Math.PI / 2 + rad;
-      ctx.strokeStyle = '#fb7185';
+      ctx.strokeStyle = accentRose;
       ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(c.x, c.y);
       ctx.lineTo(c.x + Math.cos(needleAng) * (scaleR - 4), c.y + Math.sin(needleAng) * (scaleR - 4));
       ctx.stroke();
+      ctx.fillStyle = accentAmber;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, 5.5, 0, Math.PI * 2);
+      ctx.fill();
 
-      ctx.fillStyle = ink;
-      ctx.font = '700 13px system-ui, sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = labFont(14, viewport, 700, false);
       ctx.textAlign = 'center';
-      ctx.fillText('N', c.x - outerR - 20, c.y);
-      ctx.fillText('S', c.x + outerR + 20, c.y);
+      ctx.textBaseline = 'middle';
+      ctx.fillText('N', c.x - outerR, c.y);
+      ctx.fillText('S', c.x + outerR, c.y);
+
+      ctx.fillStyle = accentGreen;
+      ctx.font = labFont(12, viewport, 700, true);
+      ctx.textBaseline = 'top';
       ctx.fillText(
-        `辐向磁场 M = NBIS = ${state.torqueMnm.toFixed(2)} mN·m → 偏角 α = ${state.galvoAngleDeg.toFixed(1)}° (线性均匀刻度)`,
+        `磁力矩 M = NBIS = ${state.torqueMnm.toFixed(2)} mN·m   |   偏角 α = ${state.galvoAngleDeg.toFixed(1)}° ∝ I`,
         c.x,
-        c.y + outerR + 26
+        c.y + outerR + 18
       );
       ctx.restore();
     }

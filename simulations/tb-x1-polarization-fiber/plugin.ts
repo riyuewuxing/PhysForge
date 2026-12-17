@@ -7,6 +7,10 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawInstrumentPanel,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   polarizationFiberEngine,
   type PolarizationFiberParams,
   type PolarizationFiberState,
@@ -215,55 +219,72 @@ export const polarizationFiberPlugin: SimulationPluginV2<PolarizationFiberParams
     const isPaper = viewport.theme === 'projector';
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.74)';
     const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
 
     if (params.mode === 'polarization') {
-      // === 模式一：偏振与马吕斯定律 ===
+      // === 模式一：光学导轨偏振实验台与马吕斯定律 ===
       if (activeLayers.has('main-apparatus')) {
         const boxTL = worldToScreen(-2.68, 1.56, viewport);
         const boxBR = worldToScreen(2.68, -0.42, viewport);
-        ctx.save();
-        ctx.fillStyle = panelFill;
-        ctx.strokeStyle = borderCol;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.roundRect(boxTL.x, boxTL.y, boxBR.x - boxTL.x, boxBR.y - boxTL.y, 12);
-        ctx.fill();
-        ctx.stroke();
+        drawInstrumentPanel(
+          ctx,
+          boxTL.x,
+          boxTL.y,
+          boxBR.x - boxTL.x,
+          boxBR.y - boxTL.y,
+          `光的偏振实验台（起偏 P₁=0° → 检偏 P₂=${params.analyzerAngleDeg.toFixed(0)}° · 透射光强 ${(state.analyzerRatio * 100).toFixed(1)}% I₀）`,
+          isPaper,
+          viewport
+        );
 
-        const axisY = 0.35;
-        // 中心光轴
+        ctx.save();
+        const axisY = 0.36;
         const axL = worldToScreen(-2.35, axisY, viewport);
         const axR = worldToScreen(2.25, axisY, viewport);
-        ctx.strokeStyle = muted;
-        ctx.setLineDash([4, 4]);
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.45)' : 'rgba(148,163,184,0.34)';
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(axL.x, axL.y);
         ctx.lineTo(axR.x, axR.y);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // 光源符号
-        const srcS = worldToScreen(-2.22, axisY, viewport);
-        ctx.fillStyle = '#fbbf24';
+        // 发光卤素光源灯座
+        const srcS = worldToScreen(-2.24, axisY, viewport);
+        const halo = ctx.createRadialGradient(srcS.x, srcS.y, 4, srcS.x, srcS.y, 26);
+        halo.addColorStop(0, 'rgba(254,240,138,0.95)');
+        halo.addColorStop(0.55, 'rgba(251,191,36,0.45)');
+        halo.addColorStop(1, 'rgba(251,191,36,0)');
+        ctx.fillStyle = halo;
         ctx.beginPath();
-        ctx.arc(srcS.x, srcS.y, 14, 0, Math.PI * 2);
+        ctx.arc(srcS.x, srcS.y, 26, 0, Math.PI * 2);
         ctx.fill();
+        ctx.fillStyle = '#fef08a';
+        ctx.strokeStyle = accentAmber;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(srcS.x, srcS.y, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
         ctx.fillStyle = ink;
-        ctx.font = '700 11px system-ui, sans-serif';
+        ctx.font = labFont(11, viewport, 700, false);
         ctx.textAlign = 'center';
-        ctx.fillText('自然光 I₀', srcS.x, srcS.y + 30);
+        ctx.textBaseline = 'top';
+        ctx.fillText('自然光 I₀', srcS.x, srcS.y + 24);
 
-        // 起偏器前：全方向偏振箭头（横波振动多方向）
+        // 起偏器前：全方向横波振动箭头
         const phase = state.t * 4.5;
         for (let k = 0; k < 4; k++) {
-          const xw = -1.9 + k * 0.22;
+          const xw = -1.88 + k * 0.21;
           const pS = worldToScreen(xw, axisY, viewport);
-          const amp = 16 * Math.sin(phase - k * 0.9);
-          ctx.strokeStyle = '#fbbf24';
-          ctx.lineWidth = 1.8;
+          const amp = 17 * Math.sin(phase - k * 0.9);
+          ctx.strokeStyle = accentAmber;
+          ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(pS.x, pS.y - amp);
           ctx.lineTo(pS.x, pS.y + amp);
@@ -272,30 +293,33 @@ export const polarizationFiberPlugin: SimulationPluginV2<PolarizationFiberParams
           ctx.stroke();
         }
 
-        // 起偏器 P1（竖直透振缝）
+        // 金属外框起偏器 P1（竖直透振缝 + 角度刻度外圈）
         const p1C = worldToScreen(-0.9, axisY, viewport);
-        const rPx = Math.abs(worldToScreen(-0.9 + 0.52, axisY, viewport).x - p1C.x);
-        ctx.fillStyle = isPaper ? 'rgba(56,189,248,0.18)' : 'rgba(56,189,248,0.16)';
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2.4;
+        const rPx = Math.abs(worldToScreen(-0.9 + 0.5, axisY, viewport).x - p1C.x);
+        ctx.fillStyle = isPaper ? 'rgba(56,189,248,0.18)' : 'rgba(14,165,233,0.18)';
+        ctx.strokeStyle = accentBlue;
+        ctx.lineWidth = 3.2;
         ctx.beginPath();
         ctx.arc(p1C.x, p1C.y, rPx, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
+        ctx.strokeStyle = isPaper ? '#0369a1' : '#7dd3fc';
+        ctx.lineWidth = 1.8;
         for (let g = -2; g <= 2; g++) {
-          const gx = p1C.x + g * (rPx * 0.28);
+          const gx = p1C.x + g * (rPx * 0.27);
           const dy = Math.sqrt(Math.max(0, rPx * rPx - (gx - p1C.x) ** 2)) * 0.85;
           ctx.beginPath();
           ctx.moveTo(gx, p1C.y - dy);
           ctx.lineTo(gx, p1C.y + dy);
           ctx.stroke();
         }
-        ctx.fillStyle = isPaper ? '#0369a1' : '#7dd3fc';
-        ctx.fillText('起偏器 P₁ (0°)', p1C.x, p1C.y + rPx + 16);
+        ctx.fillStyle = accentBlue;
+        ctx.font = labFont(11, viewport, 700, false);
+        ctx.fillText('起偏器 P₁ (0°)', p1C.x, p1C.y + rPx + 8);
 
-        // P1 → P2 之间：竖直线偏振光（光强 0.5 I₀）
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2.2;
+        // P1 → P2 之间：发光竖直线偏振光（光强 0.5 I₀）
+        ctx.strokeStyle = accentBlue;
+        ctx.lineWidth = 2.8;
         ctx.beginPath();
         for (let i = 0; i <= 40; i++) {
           const xw = -0.35 + (i / 40) * 0.35;
@@ -305,36 +329,38 @@ export const polarizationFiberPlugin: SimulationPluginV2<PolarizationFiberParams
         }
         ctx.stroke();
 
-        // 检偏器 P2（可旋转 θ）
+        // 可旋转金属外框检偏器 P2（带刻度刻痕）
         const p2C = worldToScreen(0.55, axisY, viewport);
         const thetaRad = (params.analyzerAngleDeg * Math.PI) / 180;
-        ctx.fillStyle = isPaper ? 'rgba(251,191,36,0.18)' : 'rgba(251,191,36,0.15)';
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 2.4;
+        ctx.fillStyle = isPaper ? 'rgba(251,191,36,0.18)' : 'rgba(245,158,11,0.16)';
+        ctx.strokeStyle = accentAmber;
+        ctx.lineWidth = 3.2;
         ctx.beginPath();
         ctx.arc(p2C.x, p2C.y, rPx, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
         const ux = Math.sin(thetaRad);
-        const uy = -Math.cos(thetaRad); // 屏幕 y 向下
+        const uy = -Math.cos(thetaRad);
         const nx = Math.cos(thetaRad);
         const ny = Math.sin(thetaRad);
+        ctx.strokeStyle = accentAmber;
+        ctx.lineWidth = 1.8;
         for (let g = -2; g <= 2; g++) {
-          const ox = p2C.x + nx * g * (rPx * 0.28);
-          const oy = p2C.y + ny * g * (rPx * 0.28);
-          const span = Math.sqrt(Math.max(0, rPx * rPx - (g * rPx * 0.28) ** 2)) * 0.85;
+          const ox = p2C.x + nx * g * (rPx * 0.27);
+          const oy = p2C.y + ny * g * (rPx * 0.27);
+          const span = Math.sqrt(Math.max(0, rPx * rPx - (g * rPx * 0.27) ** 2)) * 0.85;
           ctx.beginPath();
           ctx.moveTo(ox - ux * span, oy - uy * span);
           ctx.lineTo(ox + ux * span, oy + uy * span);
           ctx.stroke();
         }
-        ctx.fillStyle = isPaper ? '#b45309' : '#fbbf24';
-        ctx.fillText(`检偏器 P₂ (θ=${params.analyzerAngleDeg.toFixed(0)}°)`, p2C.x, p2C.y + rPx + 16);
+        ctx.fillStyle = accentAmber;
+        ctx.fillText(`检偏器 P₂ (θ=${params.analyzerAngleDeg.toFixed(0)}°)`, p2C.x, p2C.y + rPx + 8);
 
-        // P2 后：沿 θ 投影衰减波（振幅 ∝ |cosθ|）与接收光屏
+        // P2 后：衰减透射波
         const cosT = Math.cos(thetaRad);
-        ctx.strokeStyle = `rgba(251, 191, 36, ${0.25 + 0.75 * Math.abs(cosT)})`;
-        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = `rgba(251, 191, 36, ${(0.25 + 0.75 * Math.abs(cosT)).toFixed(2)})`;
+        ctx.lineWidth = 2.8;
         ctx.beginPath();
         for (let i = 0; i <= 36; i++) {
           const xw = 1.12 + (i / 36) * 0.58;
@@ -344,54 +370,79 @@ export const polarizationFiberPlugin: SimulationPluginV2<PolarizationFiberParams
         }
         ctx.stroke();
 
-        // 接收光屏亮暗矩形
-        const scrTL = worldToScreen(1.82, axisY + 0.45, viewport);
-        const scrBR = worldToScreen(2.38, axisY - 0.45, viewport);
-        const brightness = state.analyzerRatio / 0.5; // [0, 1]
-        ctx.fillStyle = isPaper ? '#1e293b' : '#020617';
-        ctx.fillRect(scrTL.x, scrTL.y, scrBR.x - scrTL.x, scrBR.y - scrTL.y);
-        const spotC = worldToScreen(2.1, axisY, viewport);
-        const spotGrad = ctx.createRadialGradient(spotC.x, spotC.y, 2, spotC.x, spotC.y, 30);
-        spotGrad.addColorStop(0, `rgba(253, 224, 71, ${brightness.toFixed(2)})`);
-        spotGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+        // 暗盒接收光屏（真实中心亮斑晕染）
+        const scrTL = worldToScreen(1.82, axisY + 0.44, viewport);
+        const scrBR = worldToScreen(2.42, axisY - 0.44, viewport);
+        const brightness = state.analyzerRatio / 0.5;
+        ctx.fillStyle = '#050a14';
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(scrTL.x, scrTL.y, scrBR.x - scrTL.x, scrBR.y - scrTL.y, 7);
+        ctx.fill();
+        ctx.stroke();
+        const spotC = worldToScreen(2.12, axisY, viewport);
+        const spotR = Math.min(scrBR.x - scrTL.x, scrBR.y - scrTL.y) * 0.44;
+        const spotGrad = ctx.createRadialGradient(spotC.x, spotC.y, 2, spotC.x, spotC.y, spotR);
+        spotGrad.addColorStop(0, `rgba(254, 240, 138, ${brightness.toFixed(2)})`);
+        spotGrad.addColorStop(0.55, `rgba(251, 191, 36, ${(brightness * 0.55).toFixed(2)})`);
+        spotGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
         ctx.fillStyle = spotGrad;
         ctx.beginPath();
-        ctx.arc(spotC.x, spotC.y, 30, 0, Math.PI * 2);
+        ctx.arc(spotC.x, spotC.y, spotR, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = borderCol;
-        ctx.strokeRect(scrTL.x, scrTL.y, scrBR.x - scrTL.x, scrBR.y - scrTL.y);
         ctx.fillStyle = ink;
-        ctx.fillText(`接收屏 I₂=${(state.analyzerRatio * 100).toFixed(1)}% I₀`, spotC.x, scrBR.y + 16);
+        ctx.font = labFont(11, viewport, 700, true);
+        ctx.fillText(`I₂ = ${(state.analyzerRatio * 100).toFixed(1)}% I₀`, spotC.x, scrBR.y + 8);
         ctx.restore();
       }
 
       if (activeLayers.has('law-curve')) {
-        const pTL = worldToScreen(-2.68, -0.52, viewport);
-        const pBR = worldToScreen(2.68, -1.52, viewport);
+        const pTL = worldToScreen(-2.68, -0.5, viewport);
+        const pBR = worldToScreen(2.68, -1.54, viewport);
+        const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+          ctx,
+          pTL.x,
+          pTL.y,
+          pBR.x - pTL.x,
+          pBR.y - pTL.y,
+          `马吕斯定律 I₂ / I₁ = cos²θ   （θ=90° 完全消光 · 当前 cos²${params.analyzerAngleDeg.toFixed(0)}° = ${(state.analyzerRatio / 0.5).toFixed(3)}）`,
+          isPaper,
+          viewport
+        );
+
         ctx.save();
-        ctx.fillStyle = panelFill;
-        ctx.strokeStyle = borderCol;
+        const ox = innerL + 6;
+        const oy = innerB;
+        const pw = Math.max(40, innerR - ox);
+        const ph = Math.max(28, oy - innerT);
+
+        // 网格与角度刻度 (0° / 45° / 90° / 135° / 180°)
+        ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.16)';
+        ctx.lineWidth = 1;
+        ctx.font = labFont(10, viewport, 600, true);
+        ctx.fillStyle = muted;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (const deg of [0, 45, 90, 135, 180]) {
+          const gx = ox + (deg / 180) * pw;
+          ctx.beginPath();
+          ctx.moveTo(gx, innerT);
+          ctx.lineTo(gx, oy);
+          ctx.stroke();
+          ctx.fillText(`${deg}°`, gx, oy + 4);
+        }
+
+        ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
         ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 10);
-        ctx.fill();
-        ctx.stroke();
-
-        const ox = pTL.x + 48;
-        const oy = pBR.y - 24;
-        const pw = pBR.x - pTL.x - 84;
-        const ph = pBR.y - pTL.y - 46;
-
-        ctx.strokeStyle = muted;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(ox, oy - ph);
+        ctx.moveTo(ox, innerT - 2);
         ctx.lineTo(ox, oy);
-        ctx.lineTo(ox + pw, oy);
+        ctx.lineTo(ox + pw + 3, oy);
         ctx.stroke();
 
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = accentAmber;
+        ctx.lineWidth = 2.8;
         ctx.beginPath();
         for (let i = 0; i <= 90; i++) {
           const deg = i * 2;
@@ -405,112 +456,132 @@ export const polarizationFiberPlugin: SimulationPluginV2<PolarizationFiberParams
 
         const curX = ox + (params.analyzerAngleDeg / 180) * pw;
         const curY = oy - (state.analyzerRatio / 0.5) * ph;
-        ctx.fillStyle = '#fb7185';
+        ctx.fillStyle = accentRose;
         ctx.beginPath();
-        ctx.arc(curX, curY, 5.5, 0, Math.PI * 2);
+        ctx.arc(curX, curY, 6, 0, Math.PI * 2);
         ctx.fill();
-
-        ctx.fillStyle = ink;
-        ctx.font = '700 11px system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(
-          `马吕斯定律曲线 I₂/I₁ = cos²θ   （θ=90° 完全消光，当前 θ=${params.analyzerAngleDeg.toFixed(0)}°, I₂/I₁=${(state.analyzerRatio / 0.5).toFixed(3)}）`,
-          pTL.x + 14,
-          pTL.y + 16
-        );
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
         ctx.restore();
       }
       return;
     }
 
-    // === 模式二：光导纤维全反射 ===
+    // === 模式二：光导纤维全反射仪器台 ===
     if (activeLayers.has('main-apparatus')) {
       const boxTL = worldToScreen(-2.68, 1.56, viewport);
       const boxBR = worldToScreen(2.68, -0.58, viewport);
+      drawInstrumentPanel(
+        ctx,
+        boxTL.x,
+        boxTL.y,
+        boxBR.x - boxTL.x,
+        boxBR.y - boxTL.y,
+        `光导纤维全反射（纤芯 n₁=${params.coreIndexN1.toFixed(2)} · 包层 n₂=${params.cladIndexN2.toFixed(2)} · 临界角 C=${state.criticalAngleDeg.toFixed(1)}°）`,
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
+      const fiberLeft = -1.95;
+      const fiberRight = 2.45;
+      const centerY = 0.42;
+      const coreHalfH = 0.4;
+      const cladHalfH = 0.7;
+
+      // 低折射率包层（半透玻璃渐变）
+      const cladTL = worldToScreen(fiberLeft, centerY + cladHalfH, viewport);
+      const cladBR = worldToScreen(fiberRight, centerY - cladHalfH, viewport);
+      const cladGrad = ctx.createLinearGradient(0, cladTL.y, 0, cladBR.y);
+      cladGrad.addColorStop(0, isPaper ? 'rgba(148,163,184,0.34)' : 'rgba(100,116,139,0.28)');
+      cladGrad.addColorStop(0.5, isPaper ? 'rgba(226,232,240,0.18)' : 'rgba(51,65,85,0.16)');
+      cladGrad.addColorStop(1, isPaper ? 'rgba(148,163,184,0.34)' : 'rgba(100,116,139,0.28)');
+      ctx.fillStyle = cladGrad;
+      ctx.strokeStyle = muted;
       ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.roundRect(boxTL.x, boxTL.y, boxBR.x - boxTL.x, boxBR.y - boxTL.y, 12);
+      ctx.roundRect(cladTL.x, cladTL.y, cladBR.x - cladTL.x, cladBR.y - cladTL.y, 5);
       ctx.fill();
       ctx.stroke();
 
-      const fiberLeft = -1.95;
-      const fiberRight = 2.45;
-      const centerY = 0.45;
-      const coreHalfH = 0.42;
-      const cladHalfH = 0.72;
-
-      // 包层
-      const cladTL = worldToScreen(fiberLeft, centerY + cladHalfH, viewport);
-      const cladBR = worldToScreen(fiberRight, centerY - cladHalfH, viewport);
-      ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.22)' : 'rgba(100,116,139,0.22)';
-      ctx.strokeStyle = muted;
-      ctx.lineWidth = 1.4;
-      ctx.fillRect(cladTL.x, cladTL.y, cladBR.x - cladTL.x, cladBR.y - cladTL.y);
-      ctx.strokeRect(cladTL.x, cladTL.y, cladBR.x - cladTL.x, cladBR.y - cladTL.y);
-
-      // 纤芯
+      // 高折射率纤芯（透亮蓝光玻璃）
       const coreTL = worldToScreen(fiberLeft, centerY + coreHalfH, viewport);
       const coreBR = worldToScreen(fiberRight, centerY - coreHalfH, viewport);
-      ctx.fillStyle = isPaper ? 'rgba(56,189,248,0.18)' : 'rgba(56,189,248,0.14)';
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 1.8;
+      const coreGrad = ctx.createLinearGradient(0, coreTL.y, 0, coreBR.y);
+      coreGrad.addColorStop(0, isPaper ? 'rgba(125,211,252,0.42)' : 'rgba(56,189,248,0.24)');
+      coreGrad.addColorStop(0.5, isPaper ? 'rgba(224,242,254,0.28)' : 'rgba(14,165,233,0.12)');
+      coreGrad.addColorStop(1, isPaper ? 'rgba(125,211,252,0.42)' : 'rgba(56,189,248,0.24)');
+      ctx.fillStyle = coreGrad;
+      ctx.strokeStyle = accentBlue;
+      ctx.lineWidth = 2;
       ctx.fillRect(coreTL.x, coreTL.y, coreBR.x - coreTL.x, coreBR.y - coreTL.y);
       ctx.strokeRect(coreTL.x, coreTL.y, coreBR.x - coreTL.x, coreBR.y - coreTL.y);
 
-      // 入射光线（从空气进入端面 center）
-      const entryY = 0.25;
+      // 激光入射光束（带外晕光效）
+      const entryY = 0.24;
       const alphaInRad = (params.entryAngleDeg * Math.PI) / 180;
       const srcPt = worldToScreen(fiberLeft - 0.68 * Math.cos(alphaInRad), entryY - 0.68 * Math.sin(alphaInRad), viewport);
       const endPt = worldToScreen(fiberLeft, entryY, viewport);
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.moveTo(srcPt.x, srcPt.y);
-      ctx.lineTo(endPt.x, endPt.y);
-      ctx.stroke();
 
-      // 纤芯内光路追迹
+      const drawLaserRay = (pts: Array<{ x: number; y: number }>, color: string) => {
+        if (pts.length < 2) return;
+        ctx.save();
+        ctx.strokeStyle = color === accentRose ? 'rgba(251,113,133,0.34)' : 'rgba(251,191,36,0.34)';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      drawLaserRay([srcPt, endPt], accentAmber);
+
+      // 纤芯内光路追迹 + 反射点光斑
       const coreRad = (state.coreAngleDeg * Math.PI) / 180;
       const slope = Math.tan(coreRad);
       let curX = fiberLeft;
       let curY = entryY;
-      let dirY = 1; // 向上斜射往顶壁
-      ctx.beginPath();
-      ctx.moveTo(endPt.x, endPt.y);
+      let dirY = 1;
+      const rayPts: Array<{ x: number; y: number }> = [endPt];
+      const hitPts: Array<{ x: number; y: number }> = [];
 
       for (let bounce = 0; bounce < 8 && curX < fiberRight; bounce++) {
         const targetWallY = dirY > 0 ? centerY + coreHalfH : centerY - coreHalfH;
         const dxToWall = Math.abs(targetWallY - curY) / Math.max(1e-4, slope);
         if (curX + dxToWall >= fiberRight) {
           const exitY = curY + dirY * (fiberRight - curX) * slope;
-          const pExit = worldToScreen(fiberRight, exitY, viewport);
-          ctx.lineTo(pExit.x, pExit.y);
+          rayPts.push(worldToScreen(fiberRight, exitY, viewport));
           break;
         }
         curX += dxToWall;
         curY = targetWallY;
         const hitP = worldToScreen(curX, curY, viewport);
-        ctx.lineTo(hitP.x, hitP.y);
+        rayPts.push(hitP);
+        hitPts.push(hitP);
 
         if (!state.isTotalInternalReflection) {
-          // 发生包层折射漏光！
-          ctx.stroke();
+          drawLaserRay(rayPts, accentAmber);
           const refrRad = (state.refractedAngleDeg * Math.PI) / 180;
           const leakDx = 0.45 * Math.sin(refrRad);
           const leakDy = dirY * 0.45 * Math.cos(refrRad);
           const leakP = worldToScreen(curX + leakDx, curY + leakDy, viewport);
           ctx.save();
-          ctx.strokeStyle = '#fb7185';
-          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = accentRose;
+          ctx.lineWidth = 2.6;
+          ctx.setLineDash([5, 4]);
           ctx.beginPath();
           ctx.moveTo(hitP.x, hitP.y);
           ctx.lineTo(leakP.x, leakP.y);
           ctx.stroke();
-          ctx.fillStyle = '#fb7185';
-          ctx.font = '700 11px system-ui, sans-serif';
+          ctx.fillStyle = accentRose;
+          ctx.font = labFont(11, viewport, 700, false);
           ctx.fillText('θ_i < C 折射漏光！', hitP.x + 8, hitP.y - dirY * 18);
           ctx.restore();
           break;
@@ -518,59 +589,75 @@ export const polarizationFiberPlugin: SimulationPluginV2<PolarizationFiberParams
         dirY *= -1;
       }
       if (state.isTotalInternalReflection) {
-        ctx.stroke();
+        drawLaserRay(rayPts, accentAmber);
+        for (const hp of hitPts) {
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(hp.x, hp.y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
-
-      ctx.fillStyle = ink;
-      ctx.font = '700 12px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(
-        `纤芯 n₁=${params.coreIndexN1.toFixed(2)} | 包层 n₂=${params.cladIndexN2.toFixed(2)} | 临界角 C=${state.criticalAngleDeg.toFixed(1)}° | 界面入射角 θ_i=${state.claddingIncidenceDeg.toFixed(1)}°`,
-        boxTL.x + 14,
-        boxTL.y + 18
-      );
       ctx.restore();
     }
 
     if (activeLayers.has('law-curve')) {
-      const pTL = worldToScreen(-2.68, -0.68, viewport);
-      const pBR = worldToScreen(2.68, -1.52, viewport);
-      ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 10);
-      ctx.fill();
-      ctx.stroke();
-
-      const barL = pTL.x + 28;
-      const barW = pBR.x - pTL.x - 56;
-      const barY = (pTL.y + pBR.y) / 2 + 8;
-
-      ctx.fillStyle = ink;
-      ctx.font = '700 11px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(
+      const pTL = worldToScreen(-2.68, -0.66, viewport);
+      const pBR = worldToScreen(2.68, -1.54, viewport);
+      const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+        ctx,
+        pTL.x,
+        pTL.y,
+        pBR.x - pTL.x,
+        pBR.y - pTL.y,
         state.isTotalInternalReflection
-          ? `★ 全反射导光条件满足：θ_i (${state.claddingIncidenceDeg.toFixed(1)}°) ≥ C (${state.criticalAngleDeg.toFixed(1)}°)，最大受光角 α_max = ${state.maxAcceptanceDeg.toFixed(1)}°`
-          : `✖ 未满足全反射条件：θ_i (${state.claddingIncidenceDeg.toFixed(1)}°) < C (${state.criticalAngleDeg.toFixed(1)}°)，光线漏出包层！`,
-        pTL.x + 14,
-        pTL.y + 18
+          ? `★ 全反射导光成立：θ_i (${state.claddingIncidenceDeg.toFixed(1)}°) ≥ C (${state.criticalAngleDeg.toFixed(1)}°) · α_max=${state.maxAcceptanceDeg.toFixed(1)}°`
+          : `✖ 未满足全反射：θ_i (${state.claddingIncidenceDeg.toFixed(1)}°) < C (${state.criticalAngleDeg.toFixed(1)}°) · 光线漏出包层`,
+        isPaper,
+        viewport
       );
 
-      // 临界角标尺条 (45° ~ 90°)
-      ctx.fillStyle = isPaper ? 'rgba(225,29,72,0.16)' : 'rgba(251,113,133,0.22)';
+      ctx.save();
+      const barL = innerL - 12;
+      const barW = Math.max(80, innerR - barL);
+      const barY = (innerT + innerB) * 0.5;
       const critFrac = clamp((state.criticalAngleDeg - 45) / 45, 0, 1);
-      ctx.fillRect(barL, barY - 8, critFrac * barW, 16);
-      ctx.fillStyle = isPaper ? 'rgba(21,128,61,0.18)' : 'rgba(74,222,128,0.24)';
-      ctx.fillRect(barL + critFrac * barW, barY - 8, (1 - critFrac) * barW, 16);
+
+      ctx.fillStyle = isPaper ? 'rgba(225,29,72,0.22)' : 'rgba(251,113,133,0.28)';
+      ctx.beginPath();
+      ctx.roundRect(barL, barY - 10, critFrac * barW, 20, [5, 0, 0, 5]);
+      ctx.fill();
+
+      ctx.fillStyle = isPaper ? 'rgba(21,128,61,0.22)' : 'rgba(74,222,128,0.28)';
+      ctx.beginPath();
+      ctx.roundRect(barL + critFrac * barW, barY - 10, (1 - critFrac) * barW, 20, [0, 5, 5, 0]);
+      ctx.fill();
+
+      // 临界角分界竖线
+      const cx = barL + critFrac * barW;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, barY - 14);
+      ctx.lineTo(cx, barY + 14);
+      ctx.stroke();
 
       const curFrac = clamp((state.claddingIncidenceDeg - 45) / 45, 0, 1);
-      ctx.fillStyle = '#fbbf24';
+      ctx.fillStyle = accentAmber;
       ctx.beginPath();
-      ctx.arc(barL + curFrac * barW, barY, 6, 0, Math.PI * 2);
+      ctx.arc(barL + curFrac * barW, barY, 7, 0, Math.PI * 2);
       ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      ctx.font = labFont(10.5, viewport, 700, true);
+      ctx.fillStyle = accentRose;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('折射漏光区 (45°–C)', barL + 4, barY + 13);
+      ctx.fillStyle = accentGreen;
+      ctx.textAlign = 'right';
+      ctx.fillText('全反射导光区 (C–90°)', barL + barW - 4, barY + 13);
       ctx.restore();
     }
   },

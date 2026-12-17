@@ -8,6 +8,12 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  drawInstrumentPanel,
+  drawLabTrack,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   inclinePulleyEngine,
   type InclinePulleyParams,
   type InclinePulleyState,
@@ -235,23 +241,55 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
     const isPaper = viewport.theme === 'projector';
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
 
     if (!activeLayers.has('system')) return;
 
     if (params.mode === 'incline-pulley') {
+      const panelTL = worldToScreen(-2.35, 1.62, viewport);
+      const panelBR = worldToScreen(1.85, -1.35, viewport);
       const rad = (params.inclineDeg * Math.PI) / 180;
       const baseLeft = -2.0;
       const baseY = -1.15;
-      const apexX = 0.75;
-      const apexY = baseY + Math.min(2.15, (apexX - baseLeft) * Math.tan(rad));
+      const apexX = 0.72;
+      const apexY = baseY + Math.min(2.1, (apexX - baseLeft) * Math.tan(rad));
+      const slopeLen = Math.hypot(apexX - baseLeft, apexY - baseY);
+
+      drawInstrumentPanel(
+        ctx,
+        panelTL.x,
+        panelTL.y,
+        panelBR.x - panelTL.x,
+        panelBR.y - panelTL.y,
+        `斜面滑轮连接体（θ=${params.inclineDeg}° · a=${state.accelMps2.toFixed(2)} m/s² · 绳张力 T=${state.internalForceN.toFixed(1)} N）`,
+        isPaper,
+        viewport
+      );
+
       const pL = worldToScreen(baseLeft, baseY, viewport);
       const pR = worldToScreen(apexX, baseY, viewport);
       const pTop = worldToScreen(apexX, apexY, viewport);
 
       ctx.save();
-      // 斜面三角形
-      ctx.fillStyle = isPaper ? '#e2e8f0' : 'rgba(148,163,184,0.18)';
-      ctx.strokeStyle = muted;
+      // 水平实验桌面
+      const floorL = worldToScreen(-2.22, baseY, viewport);
+      const floorR = worldToScreen(1.65, baseY, viewport);
+      drawLabTrack(ctx, floorL.x, floorL.y + 4, floorR.x, 8, isPaper, false);
+
+      // 工业质感斜劈主体（拉丝暗钢渐变 + 倾角弧标注）
+      const wedgeGrad = ctx.createLinearGradient(pL.x, pTop.y, pR.x, pR.y);
+      if (isPaper) {
+        wedgeGrad.addColorStop(0, '#e2e8f0');
+        wedgeGrad.addColorStop(1, '#94a3b8');
+      } else {
+        wedgeGrad.addColorStop(0, '#334155');
+        wedgeGrad.addColorStop(1, '#1e293b');
+      }
+      ctx.fillStyle = wedgeGrad;
+      ctx.strokeStyle = isPaper ? '#475569' : '#64748b';
       ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.moveTo(pL.x, pL.y);
@@ -261,127 +299,219 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
       ctx.fill();
       ctx.stroke();
 
-      // 滑轮
-      const pulley = worldToScreen(apexX + 0.08, apexY + 0.08, viewport);
-      ctx.fillStyle = isPaper ? '#ffffff' : '#1e293b';
-      ctx.strokeStyle = '#fbbf24';
+      // 斜面顶面光滑金属导轨边
+      ctx.strokeStyle = accentBlue;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(pL.x, pL.y);
+      ctx.lineTo(pTop.x, pTop.y);
+      ctx.stroke();
+
+      // 倾角扇弧标识 θ
+      const sDx = pTop.x - pL.x;
+      const sDy = pTop.y - pL.y;
+      const screenSlopeAng = Math.atan2(sDy, sDx);
+      ctx.strokeStyle = accentAmber;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(pL.x, pL.y, 32, screenSlopeAng, 0);
+      ctx.stroke();
+      ctx.fillStyle = accentAmber;
+      ctx.font = labFont(11, viewport, 700, true);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`${params.inclineDeg}°`, pL.x + 36, pL.y - 4);
+
+      // 顶部固定定滑轮（金属支架 + 实转轮辐 + 中心黄铜轴）
+      const pulley = worldToScreen(apexX + 0.12, apexY + 0.12, viewport);
+      const pr = 17;
+      ctx.strokeStyle = muted;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(pTop.x, pTop.y);
+      ctx.lineTo(pulley.x, pulley.y);
+      ctx.stroke();
+
+      // A 在斜面上的贴合中心与 B 悬挂中心
+      const fracA = clamp(0.45 + state.dispM * 0.22, 0.18, 0.78);
+      const baseAx = pL.x + sDx * fracA;
+      const baseAy = pL.y + sDy * fracA;
+      const sLenPx = Math.hypot(sDx, sDy) || 1;
+      const tx = sDx / sLenPx;
+      const ty = sDy / sLenPx;
+      const nx = ty; // 垂直斜面朝上外法向 (因为 sDx>0, sDy<0 -> nx<0, ny<0 朝左上)
+      const ny = -tx;
+      const bwA = 62;
+      const bhA = 36;
+      const pA = { x: baseAx + nx * (bhA * 0.5 + 2), y: baseAy + ny * (bhA * 0.5 + 2) };
+
+      const bx = apexX + 0.12;
+      const by = clamp(apexY - 0.85 - state.dispM * 0.35, -0.92, apexY - 0.36);
+      const pB = worldToScreen(bx, by, viewport);
+      pB.x = pulley.x + pr;
+
+      // 高光张紧细绳（精准切过滑轮外缘）
+      ctx.strokeStyle = accentAmber;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(pA.x + tx * (bwA * 0.5), pA.y + ty * (bwA * 0.5));
+      ctx.lineTo(pulley.x + nx * pr, pulley.y + ny * pr);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(pulley.x + pr, pulley.y);
+      ctx.lineTo(pB.x, pB.y - 20);
+      ctx.stroke();
+
+      // 定滑轮本体与随位移实转辐条
+      const pGrad = ctx.createRadialGradient(pulley.x - 4, pulley.y - 4, 2, pulley.x, pulley.y, pr);
+      pGrad.addColorStop(0, '#f8fafc');
+      pGrad.addColorStop(0.65, '#94a3b8');
+      pGrad.addColorStop(1, '#334155');
+      ctx.fillStyle = pGrad;
+      ctx.strokeStyle = accentAmber;
       ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.arc(pulley.x, pulley.y, 14, 0, Math.PI * 2);
+      ctx.arc(pulley.x, pulley.y, pr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      const rotP = state.dispM * 4.2;
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1.6;
+      for (let s = 0; s < 3; s++) {
+        const a = rotP + (s * Math.PI) / 3;
+        ctx.beginPath();
+        ctx.moveTo(pulley.x - Math.cos(a) * (pr - 4), pulley.y - Math.sin(a) * (pr - 4));
+        ctx.lineTo(pulley.x + Math.cos(a) * (pr - 4), pulley.y + Math.sin(a) * (pr - 4));
+        ctx.stroke();
+      }
+      ctx.fillStyle = accentAmber;
+      ctx.beginPath();
+      ctx.arc(pulley.x, pulley.y, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 沿斜面倾角贴合绘制的拉丝金属物块 A（显式 4 顶点避免录制变换偏移）
+      const c0 = { x: pA.x - tx * bwA * 0.5 + nx * bhA * 0.5, y: pA.y - ty * bwA * 0.5 + ny * bhA * 0.5 };
+      const c1 = { x: pA.x + tx * bwA * 0.5 + nx * bhA * 0.5, y: pA.y + ty * bwA * 0.5 + ny * bhA * 0.5 };
+      const c2 = { x: pA.x + tx * bwA * 0.5 - nx * bhA * 0.5, y: pA.y + ty * bwA * 0.5 - ny * bhA * 0.5 };
+      const c3 = { x: pA.x - tx * bwA * 0.5 - nx * bhA * 0.5, y: pA.y - ty * bwA * 0.5 - ny * bhA * 0.5 };
+      const aGrad = ctx.createLinearGradient(c0.x, c0.y, c2.x, c2.y);
+      aGrad.addColorStop(0, isPaper ? '#bae6fd' : '#38bdf8');
+      aGrad.addColorStop(1, isPaper ? '#0369a1' : '#0f2744');
+      ctx.fillStyle = aGrad;
+      ctx.strokeStyle = accentBlue;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(c0.x, c0.y);
+      ctx.lineTo(c1.x, c1.y);
+      ctx.lineTo(c2.x, c2.y);
+      ctx.lineTo(c3.x, c3.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = labFont(11, viewport, 700, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`A ${params.massAKg}kg`, pA.x, pA.y);
+
+      // 竖直悬挂立体金属物块 B（带顶部吊环）
+      const bwB = 56;
+      const bhB = 40;
+      const bGrad = ctx.createLinearGradient(pB.x - bwB * 0.5, pB.y - bhB * 0.5, pB.x + bwB * 0.5, pB.y + bhB * 0.5);
+      bGrad.addColorStop(0, isPaper ? '#fecdd3' : '#fb7185');
+      bGrad.addColorStop(1, isPaper ? '#9f1239' : '#4c0519');
+      ctx.fillStyle = bGrad;
+      ctx.strokeStyle = accentRose;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.roundRect(pB.x - bwB * 0.5, pB.y - bhB * 0.5, bwB, bhB, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(`B ${params.massBKg}kg`, pB.x, pB.y);
+
+      if (activeLayers.has('forces')) {
+        drawCrispVector(ctx, pB.x, pB.y - bhB * 0.5, pB.x, pB.y - bhB * 0.5 - 48, accentGreen, `T=${state.internalForceN.toFixed(1)}N`, isPaper, viewport, -16);
+        drawCrispVector(ctx, pB.x, pB.y + bhB * 0.5, pB.x, pB.y + bhB * 0.5 + 44, accentAmber, `m_Bg=${(params.massBKg * 9.8).toFixed(0)}N`, isPaper, viewport, 16);
+      }
+
+      ctx.fillStyle = muted;
+      ctx.font = labFont(10.5, viewport, 600, true);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(`斜长=${slopeLen.toFixed(1)}m · μ=${params.frictionMu.toFixed(2)}`, panelTL.x + 14, panelBR.y - 22);
+      ctx.restore();
+    } else {
+      // 模式二：水平双物块推动模型（铝合金导轨 + 紧贴挤压 A/B 立体金属块 + 内力高光接触缝）
+      const panelTL = worldToScreen(-2.55, 1.48, viewport);
+      const panelBR = worldToScreen(2.55, -1.15, viewport);
+      drawInstrumentPanel(
+        ctx,
+        panelTL.x,
+        panelTL.y,
+        panelBR.x - panelTL.x,
+        panelBR.y - panelTL.y,
+        `双物块整体法/隔离法（μ=${params.frictionMu.toFixed(2)} · a=${state.accelMps2.toFixed(2)} m/s² · 内力 N_AB=${state.internalForceN.toFixed(1)} N）`,
+        isPaper,
+        viewport
+      );
+
+      const gL = worldToScreen(-2.35, -0.58, viewport);
+      const gR = worldToScreen(2.35, -0.58, viewport);
+      ctx.save();
+      drawLabTrack(ctx, gL.x, gL.y, gR.x, 10, isPaper, true);
+      const railTopY = gL.y - 5;
+
+      const shift = clamp(state.dispM * 0.45, -0.6, 0.9);
+      const aTL = worldToScreen(-0.92 + shift, 0.28, viewport);
+      const aBR = worldToScreen(-0.08 + shift, -0.58, viewport);
+      const bTL = worldToScreen(-0.08 + shift, 0.28, viewport);
+      const bBR = worldToScreen(0.95 + shift, -0.58, viewport);
+      const ah = railTopY - aTL.y;
+
+      // 立体拉丝物块 A
+      const aG = ctx.createLinearGradient(0, aTL.y, 0, railTopY);
+      aG.addColorStop(0, isPaper ? '#bae6fd' : '#38bdf8');
+      aG.addColorStop(1, isPaper ? '#0369a1' : '#0f2744');
+      ctx.fillStyle = aG;
+      ctx.strokeStyle = accentBlue;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.roundRect(aTL.x, aTL.y, aBR.x - aTL.x, ah, [6, 2, 2, 4]);
       ctx.fill();
       ctx.stroke();
 
-      // A 在斜面上位置
-      const slopeLen = Math.hypot(apexX - baseLeft, apexY - baseY);
-      const fracA = clamp(0.45 + state.dispM * 0.22, 0.18, 0.78);
-      const ax = baseLeft + (apexX - baseLeft) * fracA;
-      const ay = baseY + (apexY - baseY) * fracA + 0.2;
-      const pA = worldToScreen(ax, ay, viewport);
-
-      // B 悬挂位置
-      const bx = apexX + 0.22;
-      const by = clamp(apexY - 0.85 - state.dispM * 0.35, -1.0, apexY - 0.35);
-      const pB = worldToScreen(bx, by, viewport);
-
-      // 细绳
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 2.2;
+      // 立体拉丝物块 B
+      const bG = ctx.createLinearGradient(0, bTL.y, 0, railTopY);
+      bG.addColorStop(0, isPaper ? '#fecdd3' : '#fb7185');
+      bG.addColorStop(1, isPaper ? '#9f1239' : '#4c0519');
+      ctx.fillStyle = bG;
+      ctx.strokeStyle = accentRose;
       ctx.beginPath();
-      ctx.moveTo(pA.x, pA.y);
-      ctx.lineTo(pulley.x, pulley.y);
-      ctx.lineTo(pB.x, pB.y);
+      ctx.roundRect(bTL.x, bTL.y, bBR.x - bTL.x, ah, [2, 6, 4, 2]);
+      ctx.fill();
       ctx.stroke();
 
-      // 物块 A 与 B
-      for (const [pt, col, txt] of [
-        [pA, '#38bdf8', `A ${params.massAKg}kg`],
-        [pB, '#fb7185', `B ${params.massBKg}kg`],
-      ] as const) {
-        ctx.fillStyle = isPaper ? '#ffffff' : '#0f172a';
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 2.4;
-        ctx.fillRect(pt.x - 28, pt.y - 18, 56, 36);
-        ctx.strokeRect(pt.x - 28, pt.y - 18, 56, 36);
-        ctx.fillStyle = ink;
-        ctx.font = '700 11px ui-monospace, monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(txt, pt.x, pt.y);
-      }
-
-      if (activeLayers.has('forces')) {
-        drawArrow(ctx, pB.x, pB.y - 18, pB.x, pB.y - 58, '#4ade80', 2.8);
-        ctx.fillStyle = '#4ade80';
-        ctx.font = '700 11px ui-monospace, monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText(`T=${state.internalForceN.toFixed(1)}N`, pB.x + 12, pB.y - 42);
-      }
-
-      const hud = worldToScreen(0, 1.52, viewport);
-      ctx.fillStyle = ink;
-      ctx.font = '700 12px ui-monospace, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(
-        `斜面倾角 ${params.inclineDeg}° (斜长=${slopeLen.toFixed(1)}m) | a=${state.accelMps2.toFixed(2)} m/s² | 绳张力 T=${state.internalForceN.toFixed(1)} N`,
-        hud.x,
-        hud.y
-      );
-      ctx.restore();
-    } else {
-      // 水平双物块推动模型
-      const gL = worldToScreen(-2.4, -0.55, viewport);
-      const gR = worldToScreen(2.4, -0.55, viewport);
-      ctx.save();
-      ctx.strokeStyle = muted;
-      ctx.lineWidth = 2.5;
+      // A/B 挤压接触面内力高光条
+      ctx.strokeStyle = accentGreen;
+      ctx.lineWidth = 3.5;
       ctx.beginPath();
-      ctx.moveTo(gL.x, gL.y);
-      ctx.lineTo(gR.x, gR.y);
+      ctx.moveTo(bTL.x, bTL.y + 4);
+      ctx.lineTo(bTL.x, railTopY - 4);
       ctx.stroke();
 
-      const shift = clamp(state.dispM * 0.45, -0.6, 0.9);
-      const aTL = worldToScreen(-0.9 + shift, 0.25, viewport);
-      const aBR = worldToScreen(-0.1 + shift, -0.55, viewport);
-      const bTL = worldToScreen(-0.1 + shift, 0.25, viewport);
-      const bBR = worldToScreen(0.9 + shift, -0.55, viewport);
-
-      ctx.fillStyle = isPaper ? '#dbeafe' : 'rgba(56,189,248,0.22)';
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2.2;
-      ctx.fillRect(aTL.x, aTL.y, aBR.x - aTL.x, aBR.y - aTL.y);
-      ctx.strokeRect(aTL.x, aTL.y, aBR.x - aTL.x, aBR.y - aTL.y);
-
-      ctx.fillStyle = isPaper ? '#ffe4e6' : 'rgba(251,113,133,0.22)';
-      ctx.strokeStyle = '#fb7185';
-      ctx.fillRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y);
-      ctx.strokeRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y);
-
-      ctx.fillStyle = ink;
-      ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = labFont(12, viewport, 700, true);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`A (${params.massAKg}kg)`, (aTL.x + aBR.x) / 2, (aTL.y + aBR.y) / 2);
-      ctx.fillText(`B (${params.massBKg}kg)`, (bTL.x + bBR.x) / 2, (bTL.y + bBR.y) / 2);
+      ctx.fillText(`A (${params.massAKg}kg)`, (aTL.x + aBR.x) / 2, aTL.y + ah * 0.5);
+      ctx.fillText(`B (${params.massBKg}kg)`, (bTL.x + bBR.x) / 2, bTL.y + ah * 0.5);
 
       if (activeLayers.has('forces')) {
-        const midY = (aTL.y + aBR.y) / 2;
-        drawArrow(ctx, aTL.x - 65, midY, aTL.x - 4, midY, '#fbbf24', 3.2);
-        ctx.fillStyle = '#fbbf24';
-        ctx.fillText(`F=${params.externalForceN}N`, aTL.x - 35, midY - 16);
-
-        drawArrow(ctx, bTL.x, midY, bTL.x + 54, midY, '#4ade80', 3.2);
-        ctx.fillStyle = '#4ade80';
-        ctx.fillText(`N_AB=${state.internalForceN.toFixed(1)}N`, bTL.x + 30, bTL.y - 14);
+        const midY = aTL.y + ah * 0.5;
+        drawCrispVector(ctx, aTL.x - 74, midY, aTL.x - 4, midY, accentAmber, `F=${params.externalForceN}N`, isPaper, viewport, -18);
+        drawCrispVector(ctx, bTL.x, midY, bTL.x + 62, midY, accentGreen, `N_AB=${state.internalForceN.toFixed(1)}N`, isPaper, viewport, -20);
       }
-
-      const hud = worldToScreen(0, 1.35, viewport);
-      ctx.fillStyle = ink;
-      ctx.font = '700 12px ui-monospace, monospace';
-      ctx.fillText(
-        `动摩擦 μ=${params.frictionMu.toFixed(2)} | a=${state.accelMps2.toFixed(2)} m/s² | 内力 N_AB = [m_B/(m_A+m_B)]F = ${state.internalForceN.toFixed(1)} N`,
-        hud.x,
-        hud.y
-      );
       ctx.restore();
     }
   },
