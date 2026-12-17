@@ -64,7 +64,8 @@ export function beginDirectCaptionPass(
   surface:DirectScalarSurface|null
 ){
   if(!root||!surface?.editable||!root.children.length)return;
-  if(!inkOwners.has(surface.source.meta.id)){
+  const isTextbookOrGaokao = surface.source.meta.id.startsWith('tb-') || surface.source.meta.id.startsWith('gk-');
+  if(!isTextbookOrGaokao && !inkOwners.has(surface.source.meta.id)){
     // The only additional lanes belong to already-mounted, named
     // classroom inputs. Never ask a restricted plugin for other modes.
     if(typeof __PF_NATIVE_FAMILY__==='string'&&__PF_NATIVE_FAMILY__)return;

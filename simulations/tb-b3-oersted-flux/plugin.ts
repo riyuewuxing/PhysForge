@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
@@ -161,37 +162,86 @@ export const oerstedFluxPlugin: SimulationPluginV2<OerstedFluxParams, OerstedFlu
 
   engine: oerstedFluxEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    if (params.mode === 'oersted') {
+      return [
+        {
+          id: 'oersted-wire-dist',
+          label: `导线距 d=${params.wireDistCm}cm`,
+          keys: ['wireDistCm'],
+          position: { x: -1.78, y: -0.95 },
+          requiredLayer: 'field-lines',
+        },
+      ];
+    }
+    return [
+      {
+        id: 'flux-field-coil',
+        label: `磁场 B=${params.bFieldT}T / S=${params.coilAreaM2}m²`,
+        keys: ['bFieldT', 'coilAreaM2', 'omegaRadS'],
+        position: { x: -1.85, y: 1.15 },
+        requiredLayer: 'field-lines',
+      },
+    ];
+  },
+
   getControlHandles(state, params): ControlHandle[] {
     if (params.mode === 'oersted') {
-      const y = clamp(params.currentA * 0.08, -1.2, 1.2);
+      // 直接绑定在架空紫铜直导线本体上（x = -0.35），上下拉导线电流箭头改变大小与正负方向
+      const wireX = -0.35;
+      const tipY = -0.05 + clamp(params.currentA * 0.08, -1.15, 1.15);
       return [
         {
           id: 'drag-current',
-          label: `电流 I=${params.currentA >= 0 ? '+' : ''}${params.currentA.toFixed(1)}A`,
-          position: { x: -1.9, y },
-          origin: { x: -1.9, y: 0 },
+          label: `上下拖导线调电流 I = ${params.currentA >= 0 ? '+' : ''}${params.currentA.toFixed(1)} A`,
+          position: { x: wireX, y: tipY },
+          origin: { x: wireX, y: -0.05 },
+          hitSegment: { from: { x: wireX, y: -1.35 }, to: { x: wireX, y: 1.32 } },
+          showLabelWhenIdle: false,
           handleKind: 'vector',
           color: '#fbbf24',
           onDrag(worldPos) {
-            const nextI = clamp(Math.round((worldPos.y / 0.08) * 2) / 2, -15, 15);
+            const nextI = clamp(Math.round(((worldPos.y + 0.05) / 0.08) * 2) / 2, -15, 15);
             return { currentA: nextI };
           },
         },
       ];
     }
+    const cx = -0.35;
     const rad = (state.currentAngleDeg * Math.PI) / 180;
+    const halfL = 0.92;
+    const nTip = { x: cx + Math.cos(rad) * 0.96, y: Math.sin(rad) * 0.96 };
+    const p1 = { x: cx - Math.sin(rad) * halfL, y: Math.cos(rad) * halfL };
+    const p2 = { x: cx + Math.sin(rad) * halfL, y: -Math.cos(rad) * halfL };
     return [
       {
         id: 'drag-coil-angle',
-        label: `法线夹角 α=${Math.round(params.coilAngleDeg)}°`,
-        position: { x: Math.cos(rad) * 1.15, y: Math.sin(rad) * 1.15 },
-        origin: { x: 0, y: 0 },
-        handleKind: 'vector',
+        label: `拖动法线或线圈调夹角 α = ${Math.round(params.coilAngleDeg)}°`,
+        position: nTip,
+        origin: { x: cx, y: 0 },
+        hitSegment: { from: { x: cx, y: 0 }, to: nTip },
+        showLabelWhenIdle: false,
+        handleKind: 'angle',
         color: '#4ade80',
         onDrag(worldPos) {
-          let deg = (Math.atan2(worldPos.y, worldPos.x) * 180) / Math.PI;
+          let deg = (Math.atan2(worldPos.y, worldPos.x - cx) * 180) / Math.PI;
           if (deg < 0) deg = Math.abs(deg);
           return { omegaRadS: 0, coilAngleDeg: clamp(Math.round(deg / 5) * 5, 0, 180) };
+        },
+      },
+      {
+        id: 'drag-coil-plane',
+        label: `转动线圈平面 (α=${Math.round(params.coilAngleDeg)}°)`,
+        position: p1,
+        origin: { x: cx, y: 0 },
+        hitSegment: { from: p1, to: p2 },
+        showWhenIdle: false,
+        handleKind: 'angle',
+        color: '#4ade80',
+        onDrag(worldPos) {
+          const planeAng = (Math.atan2(worldPos.y, worldPos.x - cx) * 180) / Math.PI;
+          const normalDeg = Math.abs(90 - planeAng);
+          return { omegaRadS: 0, coilAngleDeg: clamp(Math.round(normalDeg / 5) * 5, 0, 180) };
         },
       },
     ];
@@ -498,16 +548,13 @@ export const oerstedFluxPlugin: SimulationPluginV2<OerstedFluxParams, OerstedFlu
         ctx.fillText(text, hud.x, hud.y);
       }
 
-      // 左侧电流拖动垂直滑槽（与 drag-current 手柄 x=-1.9 对齐）
-      const trT = worldToScreen(-1.9, 1.2, viewport);
-      const trB = worldToScreen(-1.9, -1.2, viewport);
-      ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.36)';
-      ctx.lineWidth = 5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(trT.x, trT.y);
-      ctx.lineTo(trB.x, trB.y);
-      ctx.stroke();
+      // 底部直操提示（已消灭左侧假滑槽，改为直接上下拖架空紫铜直导线）
+      const tip = worldToScreen(-0.35, -1.58, viewport);
+      ctx.fillStyle = muted;
+      ctx.font = labFont(10, viewport, 600, false);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('上下拖动架空紫铜导线直接改变电流大小与方向', tip.x, tip.y);
       ctx.restore();
     } else {
       // === 模式二：匀强磁场磁通量 Φ = BS cosα 精密实验台 ===

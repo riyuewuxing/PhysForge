@@ -1,11 +1,14 @@
 import {
   getPixelsPerMeter,
+  screenToWorld,
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
+  type Viewport,
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
@@ -13,6 +16,7 @@ import {
   drawCrispVector,
   drawInstrumentPanel,
   labFont,
+  labFontScale,
 } from '../textbookVisualKit.js';
 import {
   impulseMomentumEngine,
@@ -25,6 +29,26 @@ const GRAVITY = 9.8;
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
+}
+
+function getImpulsePlotBox(viewport?: Viewport): {
+  xMin: number;
+  xMax: number;
+  yBot: number;
+  yTop: number;
+} {
+  if (!viewport) return { xMin: 0.36, xMax: 2.6, yBot: -0.78, yTop: 1.16 };
+  const pTL = worldToScreen(0.05, 1.55, viewport);
+  const pBR = worldToScreen(2.74, -1.02, viewport);
+  const fs = labFontScale(viewport);
+  const headerH = Math.round(26 * fs);
+  const ox = pTL.x + Math.round(36 * fs) + 6;
+  const oy = pBR.y - Math.round(24 * fs) - 8;
+  const innerT = pTL.y + headerH + 14;
+  const innerR = pBR.x - 16;
+  const wTL = screenToWorld(ox, innerT, viewport);
+  const wBR = screenToWorld(innerR, oy, viewport);
+  return { xMin: wTL.x, xMax: wBR.x, yBot: wBR.y, yTop: wTL.y };
 }
 
 function drawArrow(
@@ -132,15 +156,35 @@ export const impulseMomentumPlugin: SimulationPluginV2<ImpulseMomentumParams, Im
 
   engine: impulseMomentumEngine,
 
-  getControlHandles(_state, params): ControlHandle[] {
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'impulse-ball-props',
+        label: `落球 m=${params.massKg.toFixed(2)}kg / e=${params.restitution.toFixed(2)}`,
+        keys: ['massKg', 'restitution'],
+        position: { x: -2.42, y: 1.38 },
+        requiredLayer: 'apparatus',
+      },
+    ];
+  },
+
+  getControlHandles(_state, params, viewport): ControlHandle[] {
     const dropY = -1.15 + (params.dropHeightM / 5.0) * 2.45;
-    const cushionHandleX = 0.25 + ((params.impactTimeMs - 10) / 240) * 2.1;
+    const plot = getImpulsePlotBox(viewport);
+    const tFrac = clamp(params.impactTimeMs / 260, 10 / 260, 250 / 260);
+    const edgeX = plot.xMin + tFrac * (plot.xMax - plot.xMin);
+    const edgeMidY = (plot.yBot + plot.yTop) * 0.5;
+    const padH = params.impactTimeMs <= 30 ? 0.14 : 0.22 + ((params.impactTimeMs - 30) / 220) * 0.22;
+
     return [
       {
         id: 'drag-drop-height',
-        label: `释放高度 h = ${params.dropHeightM.toFixed(1)} m`,
+        label: `上下拖钢球调释放高度 h = ${params.dropHeightM.toFixed(1)} m`,
         position: { x: -1.55, y: dropY },
         origin: { x: -1.55, y: -1.15 },
+        hitSegment: { from: { x: -1.55, y: -1.15 }, to: { x: -1.55, y: dropY + 0.16 } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'apparatus',
         handleKind: 'vector',
         color: '#38bdf8',
         onDrag(worldPos) {
@@ -151,13 +195,30 @@ export const impulseMomentumPlugin: SimulationPluginV2<ImpulseMomentumParams, Im
       },
       {
         id: 'drag-impact-time',
-        label: `缓冲 Δt = ${params.impactTimeMs.toFixed(0)} ms`,
-        position: { x: cushionHandleX, y: -1.25 },
-        origin: { x: 0.25, y: -1.25 },
+        label: `左右拖脉冲右界调缓冲 Δt = ${params.impactTimeMs.toFixed(0)} ms`,
+        position: { x: edgeX, y: edgeMidY },
+        hitSegment: { from: { x: edgeX, y: plot.yBot }, to: { x: edgeX, y: plot.yTop } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'impulse-plot',
         handleKind: 'point',
         color: '#4ade80',
         onDrag(worldPos) {
-          const frac = clamp((worldPos.x - 0.25) / 2.1, 0, 1);
+          const frac = clamp((worldPos.x - plot.xMin) / Math.max(0.2, plot.xMax - plot.xMin), 0, 1);
+          const nextMs = clamp(Math.round((frac * 260) / 5) * 5, 10, 250);
+          return { impactTimeMs: nextMs };
+        },
+      },
+      {
+        id: 'drag-cushion-pad',
+        label: `上下拖缓冲垫调软硬 Δt = ${params.impactTimeMs.toFixed(0)} ms`,
+        position: { x: -1.55, y: -1.35 + padH },
+        hitSegment: { from: { x: -2.11, y: -1.35 + padH }, to: { x: -0.99, y: -1.35 + padH } },
+        showWhenIdle: false,
+        requiredLayer: 'apparatus',
+        handleKind: 'point',
+        color: '#4ade80',
+        onDrag(worldPos) {
+          const frac = clamp((worldPos.y - (-1.35 + 0.12)) / 0.34, 0, 1);
           const nextMs = clamp(Math.round((10 + frac * 240) / 5) * 5, 10, 250);
           return { impactTimeMs: nextMs };
         },
@@ -518,6 +579,17 @@ export const impulseMomentumPlugin: SimulationPluginV2<ImpulseMomentumParams, Im
       ctx.stroke();
       ctx.setLineDash([]);
 
+      // 脉冲右界可拖动绿色高亮竖线
+      const edgePx = ox + (params.impactTimeMs / tSpanMs) * pw;
+      ctx.strokeStyle = accentGreen;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(edgePx, innerT);
+      ctx.lineTo(edgePx, oy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
       // 右上角关键指标大字号汇总
       ctx.fillStyle = accentGreen;
       ctx.font = labFont(12, viewport, 700, true);
@@ -527,21 +599,13 @@ export const impulseMomentumPlugin: SimulationPluginV2<ImpulseMomentumParams, Im
       ctx.fillStyle = accentAmber;
       ctx.fillText(`平均冲击力 F̄ = ${state.avgImpactForceN.toFixed(1)} N`, innerR - 4, innerT + 20);
 
-      // 底部拖动标尺
-      const barL = worldToScreen(0.25, -1.25, viewport);
-      const barR = worldToScreen(2.35, -1.25, viewport);
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 3.5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(barL.x, barL.y);
-      ctx.lineTo(barR.x, barR.y);
-      ctx.stroke();
+      // 底部极简直操提示（已消灭假滑槽，改为直接拖脉冲绿竖线或左侧海绵垫）
+      const tip = worldToScreen(1.38, -1.34, viewport);
       ctx.fillStyle = muted;
-      ctx.font = labFont(11, viewport, 600, false);
+      ctx.font = labFont(10.5, viewport, 600, false);
       ctx.textAlign = 'center';
-      ctx.textBaseline = 'bottom';
-      ctx.fillText('← 拖动绿点调节缓冲时间 Δt (10–250 ms) →', (barL.x + barR.x) / 2, barL.y - 10);
+      ctx.textBaseline = 'middle';
+      ctx.fillText('← 左右拖动绿色脉冲右界或上下拖海绵垫调节 Δt →', tip.x, tip.y);
       ctx.restore();
     }
   },

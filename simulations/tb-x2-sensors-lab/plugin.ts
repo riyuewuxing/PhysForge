@@ -1,9 +1,12 @@
 import {
+  screenToWorld,
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
+  type Viewport,
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
@@ -20,6 +23,26 @@ import { sensorsLabPresets } from './presets.js';
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
+}
+
+function getSensorPlotBox(viewport?: Viewport): {
+  xMin: number;
+  xMax: number;
+  yBot: number;
+  yTop: number;
+} {
+  if (!viewport) return { xMin: 0.42, xMax: 2.52, yBot: -0.9, yTop: 1.08 };
+  const pTL = worldToScreen(0.08, 1.56, viewport);
+  const pBR = worldToScreen(2.64, -1.16, viewport);
+  const fs = labFontScale(viewport);
+  const headerH = Math.round(26 * fs);
+  const ox = pTL.x + Math.round(36 * fs) + 8;
+  const oy = pBR.y - Math.round(24 * fs) - 14;
+  const pw = Math.max(80, pBR.x - 16 - ox - 6);
+  const ph = Math.max(70, oy - (pTL.y + headerH + 14) - 10);
+  const wTL = screenToWorld(ox, oy - ph, viewport);
+  const wBR = screenToWorld(ox + pw, oy, viewport);
+  return { xMin: wTL.x, xMax: wBR.x, yBot: wBR.y, yTop: wTL.y };
 }
 
 function stimulusMeta(mode: SensorsLabParams['mode']): { name: string; unit: string; actuator: string } {
@@ -116,20 +139,56 @@ export const sensorsLabPlugin: SimulationPluginV2<SensorsLabParams, SensorsLabSt
 
   engine: sensorsLabEngine,
 
-  getControlHandles(state, params): ControlHandle[] {
-    const x = -2.3 + clamp(state.effectiveStimulus / 100, 0, 1) * 2.0;
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'sensor-circuit',
+        label: `供电 ${params.supplyV}V / R_ref=${params.refKOhm}kΩ`,
+        keys: ['supplyV', 'refKOhm'],
+        position: { x: -1.36, y: -1.42 },
+        requiredLayer: 'signal-chain',
+      },
+    ];
+  },
+
+  getControlHandles(state, params, viewport): ControlHandle[] {
+    const plot = getSensorPlotBox(viewport);
     const meta = stimulusMeta(params.mode);
+    const stimFrac = clamp(state.effectiveStimulus / 100, 0, 1);
+    const curX = plot.xMin + stimFrac * (plot.xMax - plot.xMin);
+    const curY = plot.yBot + clamp(state.outputVoltageV / params.supplyV, 0, 1) * (plot.yTop - plot.yBot);
+    const thY = plot.yBot + clamp(params.thresholdV / params.supplyV, 0, 1) * (plot.yTop - plot.yBot);
+
     return [
       {
         id: 'drag-stimulus',
-        label: `${meta.name} ${state.effectiveStimulus.toFixed(0)}${meta.unit}`,
-        position: { x, y: -1.42 },
-        origin: { x: -2.3, y: -1.42 },
+        label: `左右拖扫描线调${meta.name}：${state.effectiveStimulus.toFixed(0)}${meta.unit}`,
+        position: { x: curX, y: curY },
+        hitSegment: { from: { x: curX, y: plot.yBot }, to: { x: curX, y: plot.yTop } },
+        nearestAnchorGroup: 'sensor-plot',
+        showLabelWhenIdle: false,
+        requiredLayer: 'transfer-plot',
         handleKind: 'point',
         color: '#fbbf24',
         onDrag(worldPos) {
-          const f = clamp((worldPos.x + 2.3) / 2.0, 0, 1);
+          const f = clamp((worldPos.x - plot.xMin) / Math.max(0.2, plot.xMax - plot.xMin), 0, 1);
           return { autoCycle: false, stimulus: Math.round(f * 100) };
+        },
+      },
+      {
+        id: 'drag-threshold',
+        label: `上下拖红虚线调阈值 U_th = ${params.thresholdV.toFixed(2)} V`,
+        position: { x: plot.xMin + (plot.xMax - plot.xMin) * 0.25, y: thY },
+        hitSegment: { from: { x: plot.xMin, y: thY }, to: { x: plot.xMax, y: thY } },
+        nearestAnchorGroup: 'sensor-plot',
+        showWhenIdle: false,
+        requiredLayer: 'transfer-plot',
+        handleKind: 'point',
+        color: '#fb7185',
+        onDrag(worldPos) {
+          const f = clamp((worldPos.y - plot.yBot) / Math.max(0.2, plot.yTop - plot.yBot), 0, 1);
+          const nextV = clamp(Math.round((f * params.supplyV) * 4) / 4, 1.5, Math.min(5.5, params.supplyV));
+          return { thresholdV: nextV };
         },
       },
     ];
@@ -573,22 +632,14 @@ export const sensorsLabPlugin: SimulationPluginV2<SensorsLabParams, SensorsLabSt
       ctx.restore();
     }
 
-    // 3. 底部非电学量拖动滑槽（与 drag-stimulus 手柄 y=-1.42 对齐）
-    const trL = worldToScreen(-2.3, -1.42, viewport);
-    const trR = worldToScreen(-0.3, -1.42, viewport);
+    // 3. 底部直操提示（已消灭假滑槽，改为直接拖右侧曲线工作点/扫描线及红色阈值线）
+    const tip = worldToScreen(1.36, -1.42, viewport);
     ctx.save();
-    ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.38)';
-    ctx.lineWidth = 5;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(trL.x, trL.y);
-    ctx.lineTo(trR.x, trR.y);
-    ctx.stroke();
     ctx.fillStyle = muted;
     ctx.font = labFont(10.5, viewport, 600, false);
-    ctx.textAlign = 'left';
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(`← 拖动调节${meta.name} →`, trR.x + 12, trR.y);
+    ctx.fillText(`左右拖曲线工作点调${meta.name} · 上下拖红虚线调阈值`, tip.x, tip.y);
     ctx.restore();
   },
 };

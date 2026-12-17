@@ -1,14 +1,18 @@
 import {
+  screenToWorld,
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
+  type Viewport,
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   drawInstrumentPanel,
   labFont,
+  labFontScale,
 } from '../textbookVisualKit.js';
 import {
   inductorCapacitorAcEngine,
@@ -19,6 +23,26 @@ import { inductorCapacitorAcPresets } from './presets.js';
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
+}
+
+function getAcPlotBox(viewport?: Viewport): {
+  xMin: number;
+  xMax: number;
+  yBot: number;
+  yTop: number;
+} {
+  if (!viewport) return { xMin: 0.42, xMax: 2.52, yBot: -0.9, yTop: 1.02 };
+  const pTL = worldToScreen(0.08, 1.58, viewport);
+  const pBR = worldToScreen(2.64, -1.16, viewport);
+  const fs = labFontScale(viewport);
+  const headerH = Math.round(26 * fs);
+  const ox = pTL.x + Math.round(36 * fs) + 8;
+  const oy = pBR.y - Math.round(24 * fs) - 14;
+  const pw = Math.max(80, pBR.x - 16 - ox - 6);
+  const ph = Math.max(70, oy - (pTL.y + headerH + 14) - 18);
+  const wTL = screenToWorld(ox, oy - ph, viewport);
+  const wBR = screenToWorld(ox + pw, oy, viewport);
+  return { xMin: wTL.x, xMax: wBR.x, yBot: wBR.y, yTop: wTL.y };
 }
 
 function drawLabBulb(
@@ -186,20 +210,43 @@ export const inductorCapacitorAcPlugin: SimulationPluginV2<
 
   engine: inductorCapacitorAcEngine,
 
-  getControlHandles(_state, params): ControlHandle[] {
-    const frac = clamp((params.freqHz - 10) / 390, 0, 1);
-    const x = 0.25 + frac * 2.15;
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'ac-source-params',
+        label: `${params.sourceType === 'dc' ? 'DC' : 'AC'} ${params.voltageV}V`,
+        keys: ['sourceType', 'voltageV'],
+        position: { x: -2.36, y: -1.36 },
+        requiredLayer: 'branches',
+      },
+      {
+        id: 'ac-lc-params',
+        label: `L=${params.inductanceMh}mH / C=${params.capacitanceUf}μF`,
+        keys: ['inductanceMh', 'capacitanceUf', 'bulbROhm'],
+        position: { x: -0.9, y: -1.36 },
+        requiredLayer: 'branches',
+      },
+    ];
+  },
+
+  getControlHandles(_state, params, viewport): ControlHandle[] {
+    const plot = getAcPlotBox(viewport);
+    const frac = clamp(params.freqHz / 400, 0.025, 1);
+    const fx = plot.xMin + frac * (plot.xMax - plot.xMin);
+    const fy = (plot.yTop + plot.yBot) * 0.5;
     return [
       {
         id: 'drag-frequency',
-        label: `频率 f=${params.freqHz}Hz`,
-        position: { x, y: -1.42 },
-        origin: { x: 0.25, y: -1.42 },
+        label: `左右拖扫描线调频 f = ${params.freqHz} Hz`,
+        position: { x: fx, y: fy },
+        hitSegment: { from: { x: fx, y: plot.yBot }, to: { x: fx, y: plot.yTop } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'freq-plot',
         handleKind: 'point',
         color: '#fbbf24',
         onDrag(worldPos) {
-          const f = clamp((worldPos.x - 0.25) / 2.15, 0, 1);
-          const nextHz = clamp(Math.round((10 + f * 390) / 5) * 5, 10, 400);
+          const f = clamp((worldPos.x - plot.xMin) / Math.max(0.2, plot.xMax - plot.xMin), 0, 1);
+          const nextHz = clamp(Math.round((f * 400) / 5) * 5, 10, 400);
           return { sourceType: 'ac', freqHz: nextHz };
         },
       },
@@ -625,22 +672,14 @@ export const inductorCapacitorAcPlugin: SimulationPluginV2<
       ctx.restore();
     }
 
-    // 3. 底部频率拖动刻度滑槽（与 drag-frequency 手柄 y=-1.42 精准契合）
-    const trL = worldToScreen(0.25, -1.42, viewport);
-    const trR = worldToScreen(2.4, -1.42, viewport);
+    // 3. 底部直操提示（已消灭假滑槽，改为直接左右拖频响扫描线）
+    const tip = worldToScreen(1.36, -1.42, viewport);
     ctx.save();
-    ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.38)';
-    ctx.lineWidth = 5;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(trL.x, trL.y);
-    ctx.lineTo(trR.x, trR.y);
-    ctx.stroke();
     ctx.fillStyle = muted;
-    ctx.font = labFont(10.5, viewport, 600, true);
-    ctx.textAlign = 'right';
+    ctx.font = labFont(10.5, viewport, 600, false);
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('拖曳调频 f', trL.x - 10, trL.y);
+    ctx.fillText('← 直接拖动上方黄色频率扫描线实时调节 f →', tip.x, tip.y);
     ctx.restore();
   },
 };

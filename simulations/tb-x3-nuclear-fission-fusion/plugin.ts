@@ -1,9 +1,12 @@
 import {
+  screenToWorld,
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
+  type Viewport,
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
@@ -21,6 +24,30 @@ import { nuclearFissionFusionPresets } from './presets.js';
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
+}
+
+function getBindingPlotBox(viewport?: Viewport): {
+  xMin: number;
+  xMax: number;
+  yBot: number;
+  yTop: number;
+} {
+  if (!viewport) return { xMin: -2.2, xMax: 2.48, yBot: -0.96, yTop: 1.16 };
+  const boxTL = worldToScreen(-2.72, 1.6, viewport);
+  const boxBR = worldToScreen(2.72, -1.54, viewport);
+  const fs = labFontScale(viewport);
+  const headerH = Math.round(26 * fs);
+  const ox = boxTL.x + Math.round(36 * fs) + 14;
+  const barY = worldToScreen(-2.2, -1.32, viewport).y;
+  const innerB = boxBR.y - Math.round(24 * fs);
+  const oy = Math.min(innerB - 24, barY - 38);
+  const innerR = boxBR.x - 16;
+  const innerT = boxTL.y + headerH + 14;
+  const pw = Math.max(120, innerR - ox - 10);
+  const ph = Math.max(90, oy - innerT - 10);
+  const pTL = screenToWorld(ox, oy - ph, viewport);
+  const pBR = screenToWorld(ox + pw, oy, viewport);
+  return { xMin: pTL.x, xMax: pBR.x, yBot: pBR.y, yTop: pTL.y };
 }
 
 function drawNucleonCluster(
@@ -171,37 +198,69 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
 
   engine: nuclearFissionFusionEngine,
 
-  getControlHandles(state, params): ControlHandle[] {
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
     if (params.mode === 'binding-curve') {
-      const fracA = clamp((params.probeMassA - 2) / 236, 0, 1);
+      return [
+        {
+          id: 'nuclear-binding-select',
+          label: `模式 / 质量数 A=${params.probeMassA}`,
+          keys: ['mode', 'probeMassA'],
+          position: { x: -2.05, y: -1.36 },
+          requiredLayer: 'main-stage',
+        },
+      ];
+    }
+    return [
+      {
+        id: 'nuclear-reaction-select',
+        label: `${params.mode === 'fission' ? '重核裂变' : '轻核聚变'} · 自动循环`,
+        keys: ['mode', 'autoPlayReaction'],
+        position: { x: -2.05, y: -1.36 },
+        requiredLayer: 'conservation-ledger',
+      },
+    ];
+  },
+
+  getControlHandles(state, params, viewport): ControlHandle[] {
+    if (params.mode === 'binding-curve') {
+      // 彻底消灭底部假滑槽：直接左右拖动比结合能曲线上的红色垂直定位游标线
+      const plot = getBindingPlotBox(viewport);
+      const curX = plot.xMin + clamp(state.probeMassA / 245, 2 / 245, 238 / 245) * (plot.xMax - plot.xMin);
+      const curY = plot.yBot + clamp(state.probeBindingPerNucleonMev / 9.8, 0, 1) * (plot.yTop - plot.yBot);
       return [
         {
           id: 'drag-mass-a',
-          label: `质量数 A = ${state.probeMassA} (EB/A=${state.probeBindingPerNucleonMev.toFixed(2)} MeV)`,
-          position: { x: -2.2 + fracA * 4.4, y: -1.32 },
-          origin: { x: -2.2, y: -1.32 },
+          label: `左右拖游标线定位 A = ${state.probeMassA} (EB/A=${state.probeBindingPerNucleonMev.toFixed(2)} MeV)`,
+          position: { x: curX, y: curY },
+          hitSegment: { from: { x: curX, y: plot.yBot }, to: { x: curX, y: plot.yTop } },
+          showLabelWhenIdle: false,
+          requiredLayer: 'main-stage',
           handleKind: 'point',
-          color: '#38bdf8',
+          color: '#fb7185',
           onDrag(worldPos) {
-            const f = clamp((worldPos.x + 2.2) / 4.4, 0, 1);
-            const nextA = clamp(Math.round(2 + f * 236), 2, 238);
+            const f = clamp((worldPos.x - plot.xMin) / Math.max(0.2, plot.xMax - plot.xMin), 0, 1);
+            const nextA = clamp(Math.round(f * 245), 2, 238);
             return { probeMassA: nextA };
           },
         },
       ];
     }
 
+    // 裂变/聚变模式：直接在反应腔中轴线（y = 0.52）手推粒子推进反应进度
     const fracP = clamp(state.liveProgressPct / 100, 0, 1);
+    const stageX = -2.05 + fracP * 4.1;
     return [
       {
         id: 'drag-reaction-progress',
-        label: `反应进度 ${state.liveProgressPct.toFixed(0)}%`,
-        position: { x: -2.2 + fracP * 4.4, y: -1.32 },
-        origin: { x: -2.2, y: -1.32 },
+        label: `在反应腔内左右拖动控制进度 (${state.liveProgressPct.toFixed(0)}%)`,
+        position: { x: stageX, y: 0.52 },
+        hitSegment: { from: { x: -2.05, y: 0.52 }, to: { x: 2.05, y: 0.52 } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'main-stage',
         handleKind: 'point',
         color: '#fbbf24',
         onDrag(worldPos) {
-          const f = clamp((worldPos.x + 2.2) / 4.4, 0, 1);
+          const f = clamp((worldPos.x + 2.05) / 4.1, 0, 1);
           const nextP = clamp(Math.round((f * 100) / 2) * 2, 0, 100);
           return { autoPlayReaction: false, reactionProgress: nextP };
         },
@@ -451,24 +510,16 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
         ctx.textAlign = 'right';
         ctx.fillText('质量数 A', ox + pw, oy + 17);
 
-        // 底部拉丝滑槽
-        const barL = worldToScreen(-2.2, -1.32, viewport);
-        const barR = worldToScreen(2.2, -1.32, viewport);
-        ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.38)';
-        ctx.lineWidth = 5;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(barL.x, barL.y);
-        ctx.lineTo(barR.x, barR.y);
-        ctx.stroke();
+        // 底部直操提示（已消灭假滑槽，改为直接左右拖动红色游标竖线）
+        const tip = worldToScreen(0.55, -1.36, viewport);
         ctx.fillStyle = muted;
         ctx.font = labFont(10.5, viewport, 600, true);
         ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
+        ctx.textBaseline = 'middle';
         ctx.fillText(
-          `← 拖动蓝点定位质量数 A = ${state.probeMassA} · EB/A = ${state.probeBindingPerNucleonMev.toFixed(2)} MeV →`,
-          (barL.x + barR.x) * 0.5,
-          barL.y - 10
+          `← 直接左右拖动曲线红色游标线定位 A = ${state.probeMassA} (EB/A = ${state.probeBindingPerNucleonMev.toFixed(2)} MeV) →`,
+          tip.x,
+          tip.y
         );
         ctx.restore();
       }
@@ -652,21 +703,13 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
         ctx.fillText(c.label, boxTL.x + 12 + (w * (i + 0.5)) / 3, midY);
       });
 
-      // 底部手动控进滑槽
-      const barL = worldToScreen(-2.2, -1.32, viewport);
-      const barR = worldToScreen(2.2, -1.32, viewport);
-      ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.38)';
-      ctx.lineWidth = 5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(barL.x, barL.y);
-      ctx.lineTo(barR.x, barR.y);
-      ctx.stroke();
+      // 底部直操提示（已消灭假滑槽，改为直接在反应腔内手推反应进度）
+      const tip = worldToScreen(0.65, -1.36, viewport);
       ctx.fillStyle = muted;
       ctx.font = labFont(10, viewport, 600, false);
       ctx.textAlign = 'center';
-      ctx.textBaseline = 'bottom';
-      ctx.fillText(`← 拖动黄点手动控制反应进度 (${state.liveProgressPct.toFixed(0)}%) →`, (barL.x + barR.x) * 0.5, barL.y - 8);
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`← 直接在上方真空反应腔内左右拖动手动推进反应 (${state.liveProgressPct.toFixed(0)}%) →`, tip.x, tip.y);
       ctx.restore();
     }
   },

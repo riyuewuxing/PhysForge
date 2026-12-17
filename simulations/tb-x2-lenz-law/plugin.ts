@@ -2,6 +2,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -141,18 +142,44 @@ export const lenzLawPlugin: SimulationPluginV2<LenzLawParams, LenzLawState> = {
 
   engine: lenzLawEngine,
 
-  getControlHandles(_state, params): ControlHandle[] {
-    const y = clamp(-params.motionSpeedMps * 0.42, -1.05, 1.05);
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'lenz-magnet',
+        label: `磁极 ${params.polarity === 'N-down' ? 'N朝下' : 'S朝下'} · B×${params.magnetStrength.toFixed(1)}`,
+        keys: ['polarity', 'magnetStrength'],
+        position: { x: 1.55, y: 1.48 },
+        requiredLayer: 'fields',
+      },
+      {
+        id: 'lenz-coil',
+        label: `线圈 N=${params.coilTurns} / R=${params.coilROhm}Ω`,
+        keys: ['coilTurns', 'coilROhm'],
+        position: { x: 1.55, y: -1.36 },
+        requiredLayer: 'galvo',
+      },
+    ];
+  },
+
+  getControlHandles(state, params): ControlHandle[] {
+    // 彻底消灭左侧假滑槽：直接上下拖动条形磁铁本体（coilCx = -0.68）控制插拔方向与速度
+    const coilCx = -0.68;
+    const magBottomY = -0.15 + state.magnetDistM;
+    const magTopY = magBottomY + 0.92;
+    const magMidY = (magBottomY + magTopY) * 0.5;
+    const handleY = clamp(magMidY - params.motionSpeedMps * 0.22, -0.3, 1.55);
     return [
       {
         id: 'drag-motion-speed',
-        label: `插拔速度 ${params.motionSpeedMps >= 0 ? '靠近' : '远离'} ${Math.abs(params.motionSpeedMps).toFixed(1)} m/s`,
-        position: { x: -1.95, y },
-        origin: { x: -1.95, y: 0 },
+        label: `上下拖磁铁调速度：${params.motionSpeedMps >= 0 ? '靠近' : '远离'} ${Math.abs(params.motionSpeedMps).toFixed(1)} m/s`,
+        position: { x: coilCx, y: handleY },
+        origin: { x: coilCx, y: magMidY },
+        hitSegment: { from: { x: coilCx, y: magBottomY }, to: { x: coilCx, y: magTopY } },
+        showLabelWhenIdle: false,
         handleKind: 'vector',
         color: '#fbbf24',
         onDrag(worldPos) {
-          const nextV = clamp(Math.round((-worldPos.y / 0.42) * 5) / 5, -2.5, 2.5);
+          const nextV = clamp(Math.round(((magMidY - worldPos.y) / 0.25) * 5) / 5, -2.5, 2.5);
           return { autoOscillate: false, motionSpeedMps: nextV };
         },
       },

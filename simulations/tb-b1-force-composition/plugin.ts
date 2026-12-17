@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -214,7 +215,27 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
 
   engine: forceCompositionEngine,
 
-  getControlHandles(_state, params): ControlHandle[] {
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    if (params.mode !== 'incline-decompose') return [];
+    const rad = (params.inclineDeg * Math.PI) / 180;
+    const topX = INC_BASE_RIGHT.x - INC_LEN * Math.cos(rad);
+    const topY = INC_BASE_RIGHT.y + INC_LEN * Math.sin(rad);
+    const midWX = (INC_BASE_RIGHT.x + topX) * 0.5;
+    const midWY = (INC_BASE_RIGHT.y + topY) * 0.5;
+    const nx = Math.sin(rad);
+    const ny = Math.cos(rad);
+    return [
+      {
+        id: 'incline-block-mass',
+        label: `滑块 m=${params.massKg.toFixed(1)}kg`,
+        keys: ['massKg'],
+        position: { x: midWX + 0.15, y: topY + 0.42 },
+        requiredLayer: 'parallelogram',
+      },
+    ];
+  },
+
+  getControlHandles(_state, params, viewport): ControlHandle[] {
     if (params.mode === 'incline-decompose') {
       const rad = (params.inclineDeg * Math.PI) / 180;
       const topX = INC_BASE_RIGHT.x - INC_LEN * Math.cos(rad);
@@ -222,10 +243,12 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
       return [
         {
           id: 'incline-angle-handle',
-          label: `斜面倾角 θ = ${params.inclineDeg.toFixed(0)}°`,
+          label: `拖动斜面板调倾角 θ = ${params.inclineDeg.toFixed(0)}°`,
           position: { x: topX, y: topY },
           origin: INC_BASE_RIGHT,
+          hitSegment: { from: INC_BASE_RIGHT, to: { x: topX, y: topY } },
           handleKind: 'angle',
+          showLabelWhenIdle: false,
           color: '#fbbf24',
           onDrag(worldPos) {
             const dx = Math.max(0.2, INC_BASE_RIGHT.x - worldPos.x);
@@ -238,12 +261,26 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
     }
 
     const thetaRad = (params.angleDeg * Math.PI) / 180;
+    const ppm = viewport ? Math.max(40, getPixelsPerMeter(viewport)) : 140;
+    // 将命中段从结点 O 延伸至实体测力计尾端金属拉环，按住箭杆/圆筒/拉环任意位置均可一把拖起
+    const scaleExtW = 62 / ppm;
+    const f1Tip = { x: COMP_ORIGIN.x + params.f1N * F_SCALE, y: COMP_ORIGIN.y };
+    const f2Tip = {
+      x: COMP_ORIGIN.x + params.f2N * Math.cos(thetaRad) * F_SCALE,
+      y: COMP_ORIGIN.y + params.f2N * Math.sin(thetaRad) * F_SCALE,
+    };
     return [
       {
         id: 'f1-tip',
-        label: `F₁ = ${params.f1N.toFixed(1)} N`,
-        position: { x: COMP_ORIGIN.x + params.f1N * F_SCALE, y: COMP_ORIGIN.y },
+        label: `拖测力计调 F₁ = ${params.f1N.toFixed(1)} N`,
+        position: f1Tip,
         origin: COMP_ORIGIN,
+        hitSegment: {
+          from: COMP_ORIGIN,
+          to: { x: f1Tip.x + scaleExtW, y: f1Tip.y },
+        },
+        nearestAnchorGroup: 'force-tips',
+        showLabelWhenIdle: false,
         handleKind: 'vector',
         color: '#38bdf8',
         onDrag(worldPos) {
@@ -253,12 +290,18 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
       },
       {
         id: 'f2-tip',
-        label: `F₂ = ${params.f2N.toFixed(1)} N (θ=${params.angleDeg.toFixed(0)}°)`,
-        position: {
-          x: COMP_ORIGIN.x + params.f2N * Math.cos(thetaRad) * F_SCALE,
-          y: COMP_ORIGIN.y + params.f2N * Math.sin(thetaRad) * F_SCALE,
-        },
+        label: `拖测力计调 F₂ = ${params.f2N.toFixed(1)} N (θ=${params.angleDeg.toFixed(0)}°)`,
+        position: f2Tip,
         origin: COMP_ORIGIN,
+        hitSegment: {
+          from: COMP_ORIGIN,
+          to: {
+            x: f2Tip.x + Math.cos(thetaRad) * scaleExtW,
+            y: f2Tip.y + Math.sin(thetaRad) * scaleExtW,
+          },
+        },
+        nearestAnchorGroup: 'force-tips',
+        showLabelWhenIdle: false,
         handleKind: 'vector',
         color: '#4ade80',
         onDrag(worldPos) {
@@ -760,12 +803,12 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
       ctx.fill();
     }
 
-    // 实验板左上标尺提示
+    // 实验板左上标尺与直拖引导提示
     ctx.fillStyle = muted;
     ctx.font = labFont(11, viewport, 600, false);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.fillText('木板方格纸（1 格 = 5 N）· 橡皮筋结点 O', sheetX + 22, sheetY + 8);
+    ctx.fillText('木板方格纸（1 格 = 5 N）· 直接拖动 F₁/F₂ 箭杆或测力计拉环', sheetX + 22, sheetY + 8);
 
     // 2. 固定钉 A 与拉伸橡皮筋（沿合力反方向固定在钉 A 上）
     const resMag = Math.max(0.1, state.resultantN);
@@ -918,8 +961,8 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
     ctx.fillText(`当前合力: ${state.resultantN.toFixed(2)} N`, cx, cy);
     cy += stepY;
     ctx.fillStyle = accentAmber;
-    ctx.font = labFont(11.5, viewport, 600, true);
-    ctx.fillText(`与F₁偏角 α: ${state.resultantAngleDeg.toFixed(1)}°`, cx, cy);
+    ctx.font = labFont(11.5, viewport, 600, false);
+    ctx.fillText(`合力偏角 α: ${state.resultantAngleDeg.toFixed(1)}°`, cx, cy);
     cy += stepY + 6;
 
     // 合力在区间内的可视化滑动指示槽

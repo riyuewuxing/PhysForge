@@ -1,9 +1,12 @@
 import {
+  screenToWorld,
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
+  type Viewport,
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
@@ -22,6 +25,30 @@ import { blackbodyDebrogliePresets } from './presets.js';
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
+}
+
+function getBlackbodyPlotBox(viewport?: Viewport): {
+  xMin: number;
+  xMax: number;
+  yBot: number;
+  yTop: number;
+} {
+  if (!viewport) return { xMin: -2.2, xMax: 2.48, yBot: -0.96, yTop: 1.24 };
+  const boxTL = worldToScreen(-2.72, 1.72, viewport);
+  const boxBR = worldToScreen(2.72, -1.54, viewport);
+  const fs = labFontScale(viewport);
+  const headerH = Math.round(26 * fs);
+  const ox = boxTL.x + Math.round(36 * fs) + 16;
+  const barTopY = worldToScreen(-2.2, -1.32, viewport).y;
+  const innerB = boxBR.y - Math.round(24 * fs);
+  const oy = Math.min(innerB - 24, barTopY - 38);
+  const innerR = boxBR.x - 16;
+  const innerT = boxTL.y + headerH + 14;
+  const pw = Math.max(120, innerR - ox - 10);
+  const ph = Math.max(90, oy - innerT - 12);
+  const pTL = screenToWorld(ox, oy - ph, viewport);
+  const pBR = screenToWorld(ox + pw, oy, viewport);
+  return { xMin: pTL.x, xMax: pBR.x, yBot: pBR.y, yTop: pTL.y };
 }
 
 function blackbodyRgb(tempK: number): string {
@@ -122,38 +149,92 @@ export const blackbodyDebrogliePlugin: SimulationPluginV2<BlackbodyDebrogliePara
 
   engine: blackbodyDebroglieEngine,
 
-  getControlHandles(_state, params): ControlHandle[] {
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
     if (params.mode === 'blackbody') {
-      const frac = clamp((params.tempK - 2500) / 5000, 0, 1);
+      return [
+        {
+          id: 'blackbody-params',
+          label: `黑体 T=${params.tempK}K / 紫外灾难线`,
+          keys: ['tempK', 'showClassicalRayleigh'],
+          position: { x: -2.05, y: -1.36 },
+          requiredLayer: 'main-plot',
+        },
+      ];
+    }
+    return [
+      {
+        id: 'debroglie-params',
+        label: `粒子 ${params.particle === 'electron' ? '电子' : params.particle === 'proton' ? '质子' : '篮球'} · Ek=${params.kineticEv}eV`,
+        keys: ['particle', 'kineticEv'],
+        position: { x: -2.05, y: -1.36 },
+        requiredLayer: 'main-plot',
+      },
+    ];
+  },
+
+  getControlHandles(state, params, viewport): ControlHandle[] {
+    if (params.mode === 'blackbody') {
+      // 彻底消灭底部假滑槽：直接左右拖动普朗克光谱仪中的蓝色维恩峰值线 λ_max 反推黑体温度 T
+      const plot = getBlackbodyPlotBox(viewport);
+      const minLam = 150;
+      const maxLam = 2000;
+      const lamFrac = clamp((state.wienPeakNm - minLam) / (maxLam - minLam), 0, 1);
+      const peakX = plot.xMin + lamFrac * (plot.xMax - plot.xMin);
+      const refMax = planckSpectralRadiance(2.897772e6 / 7500, 7500);
+      const peakVal = clamp(planckSpectralRadiance(state.wienPeakNm, params.tempK) / refMax, 0, 1.02);
+      const peakY = plot.yBot + peakVal * (plot.yTop - plot.yBot);
       return [
         {
           id: 'drag-blackbody-temp',
-          label: `黑体温度 T = ${params.tempK.toFixed(0)} K`,
-          position: { x: -2.2 + frac * 4.4, y: -1.32 },
-          origin: { x: -2.2, y: -1.32 },
+          label: `左右拖维恩峰线调温 T = ${params.tempK.toFixed(0)} K (λ_max=${state.wienPeakNm.toFixed(0)}nm)`,
+          position: { x: peakX, y: peakY },
+          hitSegment: { from: { x: peakX, y: plot.yBot }, to: { x: peakX, y: plot.yTop } },
+          showLabelWhenIdle: false,
+          requiredLayer: 'main-plot',
           handleKind: 'point',
-          color: '#fbbf24',
+          color: '#38bdf8',
           onDrag(worldPos) {
-            const f = clamp((worldPos.x + 2.2) / 4.4, 0, 1);
-            const nextT = clamp(Math.round((2500 + f * 5000) / 100) * 100, 2500, 7500);
+            const f = clamp((worldPos.x - plot.xMin) / Math.max(0.2, plot.xMax - plot.xMin), 0, 1);
+            const targetLam = clamp(minLam + f * (maxLam - minLam), 385, 1160);
+            const rawT = 2.897772e6 / targetLam;
+            const nextT = clamp(Math.round(rawT / 100) * 100, 2500, 7500);
             return { tempK: nextT };
           },
         },
       ];
     }
 
-    const fracE = clamp((params.kineticEv - 1) / 499, 0, 1);
+    // 物质波模式：直接左右拖动金属对数标尺与波包区调节动能 Ek
+    const curX = -2.35 + clamp((state.deBroglieLog10M + 35) / 27, 0, 1) * 4.7;
+    const waveX = -2.2 + clamp((params.kineticEv - 1) / 499, 0, 1) * 4.4;
     return [
       {
         id: 'drag-kinetic-ev',
-        label: `动能 Ek = ${params.kineticEv.toFixed(0)} eV`,
-        position: { x: -2.2 + fracE * 4.4, y: -1.32 },
-        origin: { x: -2.2, y: -1.32 },
+        label: `左右拖波包示波屏调动能 Ek = ${params.kineticEv.toFixed(0)} eV`,
+        position: { x: waveX, y: 0.62 },
+        hitSegment: { from: { x: -2.3, y: 0.62 }, to: { x: 2.3, y: 0.62 } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'main-plot',
         handleKind: 'point',
         color: '#38bdf8',
         onDrag(worldPos) {
           const f = clamp((worldPos.x + 2.2) / 4.4, 0, 1);
           const nextEv = clamp(Math.round((1 + f * 499) / 5) * 5 || 1, 1, 500);
+          return { kineticEv: nextEv };
+        },
+      },
+      {
+        id: 'drag-log-scale',
+        label: `当前物质波 λ = ${state.deBroglieLambdaM.toExponential(2)} m`,
+        position: { x: curX, y: -0.45 },
+        hitSegment: { from: { x: -2.35, y: -0.45 }, to: { x: 2.35, y: -0.45 } },
+        showWhenIdle: false,
+        requiredLayer: 'comparison',
+        handleKind: 'point',
+        color: '#fbbf24',
+        onDrag(worldPos) {
+          const f = clamp((worldPos.x + 2.35) / 4.7, 0, 1);
+          const nextEv = clamp(Math.round((500 - f * 499) / 5) * 5 || 1, 1, 500);
           return { kineticEv: nextEv };
         },
       },
@@ -437,21 +518,13 @@ export const blackbodyDebrogliePlugin: SimulationPluginV2<BlackbodyDebrogliePara
         ctx.textAlign = 'right';
         ctx.fillText('波长 λ (nm)', ox + pw, oy + 17);
 
-        // 底部拉丝调温滑槽（与 drag-blackbody-temp 手柄 y=-1.32 对齐）
-        const barL = worldToScreen(-2.2, -1.32, viewport);
-        const barR = worldToScreen(2.2, -1.32, viewport);
-        ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.38)';
-        ctx.lineWidth = 5;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(barL.x, barL.y);
-        ctx.lineTo(barR.x, barR.y);
-        ctx.stroke();
+        // 底部直操提示（已消灭假滑槽，改为直接左右拖动蓝色维恩峰值线）
+        const tip = worldToScreen(0.55, -1.36, viewport);
         ctx.fillStyle = muted;
         ctx.font = labFont(10.5, viewport, 600, false);
         ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.fillText('← 拖动调节温度 T (2500–7500 K)：温度升高，峰值左移、全波段能量飙升 →', (barL.x + barR.x) * 0.5, barL.y - 10);
+        ctx.textBaseline = 'middle';
+        ctx.fillText('← 直接左右拖动蓝色维恩峰值标尺调温（左拖升温、右拖降温）→', tip.x, tip.y);
         ctx.restore();
       }
       return;
@@ -652,21 +725,13 @@ export const blackbodyDebrogliePlugin: SimulationPluginV2<BlackbodyDebrogliePara
         ctx.fillText(badgeText, bx, scaleL.y - 25);
       }
 
-      // 底部拉丝调能滑槽（与 drag-kinetic-ev 手柄 y=-1.32 对齐）
-      const barL = worldToScreen(-2.2, -1.32, viewport);
-      const barR = worldToScreen(2.2, -1.32, viewport);
-      ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.38)';
-      ctx.lineWidth = 5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(barL.x, barL.y);
-      ctx.lineTo(barR.x, barR.y);
-      ctx.stroke();
+      // 底部直操提示（已消灭假滑槽，改为直接拖动波包或对数标尺游标）
+      const tip = worldToScreen(0.65, -1.36, viewport);
       ctx.fillStyle = muted;
       ctx.font = labFont(10.5, viewport, 600, false);
       ctx.textAlign = 'center';
-      ctx.textBaseline = 'bottom';
-      ctx.fillText('← 拖动蓝点调节粒子动能 Ek (1–500 eV)：动能越大，动量越大，波长越短 →', (barL.x + barR.x) * 0.5, barL.y - 10);
+      ctx.textBaseline = 'middle';
+      ctx.fillText('← 直接左右拖动上方波包示波屏或标尺游标调节动能 Ek →', tip.x, tip.y);
       ctx.restore();
     }
   },

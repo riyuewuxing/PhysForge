@@ -1,9 +1,12 @@
 import {
+  screenToWorld,
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
+  type Viewport,
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
@@ -21,6 +24,26 @@ import { oilFilmMolecularPresets } from './presets.js';
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
+}
+
+function getMolCurvePlotBox(viewport?: Viewport): {
+  xMin: number;
+  xMax: number;
+  yBot: number;
+  yTop: number;
+} {
+  if (!viewport) return { xMin: 0.42, xMax: 2.58, yBot: -1.32, yTop: 1.15 };
+  const pTL = worldToScreen(0.08, 1.6, viewport);
+  const pBR = worldToScreen(2.72, -1.54, viewport);
+  const fs = labFontScale(viewport);
+  const headerH = Math.round(26 * fs);
+  const ox = pTL.x + Math.round(36 * fs) + 8;
+  const innerT = pTL.y + headerH + 14;
+  const innerR = pBR.x - 16 - 6;
+  const innerB = pBR.y - Math.round(24 * fs);
+  const wTL = screenToWorld(ox, innerT + 10, viewport);
+  const wBR = screenToWorld(innerR, innerB - 4, viewport);
+  return { xMin: wTL.x, xMax: wBR.x, yBot: wBR.y, yTop: wTL.y };
 }
 
 function ljForce(r: number): number {
@@ -113,21 +136,52 @@ export const oilFilmMolecularPlugin: SimulationPluginV2<OilFilmMolecularParams, 
 
   engine: oilFilmMolecularEngine,
 
-  getControlHandles(_state, params): ControlHandle[] {
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
     if (params.mode === 'oil-film') {
-      const frac = clamp((params.gridCount - 60) / 160, 0, 1);
-      const hx = -2.25 + frac * 1.9;
+      return [
+        {
+          id: 'oil-solution-params',
+          label: `浓度 ${params.concentrationPct.toFixed(2)}% / ${params.dropsPerMl}滴/mL`,
+          keys: ['concentrationPct', 'dropsPerMl'],
+          position: { x: 1.4, y: -1.38 },
+          requiredLayer: 'curves',
+        },
+      ];
+    }
+    return [
+      {
+        id: 'mol-ratio-input',
+        label: `间距 r/r₀=${params.moleculeRatioR.toFixed(2)}`,
+        keys: ['moleculeRatioR'],
+        position: { x: -1.4, y: 1.12 },
+        requiredLayer: 'apparatus',
+      },
+    ];
+  },
+
+  getControlHandles(_state, params, viewport): ControlHandle[] {
+    if (params.mode === 'oil-film') {
+      // 彻底消灭左下假滑槽：直接拖拉浅盘水面上单分子油膜的金色边界改变面积格数 n
+      const cx = (-2.36 + -0.42) * 0.5;
+      const cy = (1.12 + -0.82) * 0.5;
+      const cellW = (1.94 / 16);
+      const radiusW = Math.sqrt(params.gridCount / Math.PI) * cellW * 0.96;
+      const edgePt = { x: cx + radiusW, y: cy };
       return [
         {
           id: 'drag-grid-count',
-          label: `油膜方格数 n = ${Math.round(params.gridCount)} 格`,
-          position: { x: hx, y: -1.25 },
-          origin: { x: -2.25, y: -1.25 },
-          handleKind: 'point',
-          color: '#38bdf8',
+          label: `拖拉油膜外缘调面积 n = ${Math.round(params.gridCount)} 格`,
+          position: edgePt,
+          origin: { x: cx, y: cy },
+          hitSegment: { from: { x: cx, y: cy }, to: edgePt },
+          showLabelWhenIdle: false,
+          requiredLayer: 'apparatus',
+          handleKind: 'radius',
+          color: '#fbbf24',
           onDrag(worldPos) {
-            const f = clamp((worldPos.x + 2.25) / 1.9, 0, 1);
-            const nextN = clamp(Math.round((60 + f * 160) / 5) * 5, 60, 220);
+            const dist = Math.hypot(worldPos.x - cx, worldPos.y - cy);
+            const rawN = Math.PI * (dist / (cellW * 0.96)) ** 2;
+            const nextN = clamp(Math.round(rawN / 5) * 5, 60, 220);
             return { gridCount: nextN };
           },
         },
@@ -136,16 +190,36 @@ export const oilFilmMolecularPlugin: SimulationPluginV2<OilFilmMolecularParams, 
 
     const fracR = clamp((params.moleculeRatioR - 0.85) / 1.95, 0, 1);
     const rx = -2.1 + fracR * 1.65;
+    const plot = getMolCurvePlotBox(viewport);
+    const scanX = plot.xMin + fracR * (plot.xMax - plot.xMin);
     return [
       {
         id: 'drag-molecule-distance',
-        label: `分子间距 r/r₀ = ${params.moleculeRatioR.toFixed(2)}`,
+        label: `左右拖分子 B 调间距 r/r₀ = ${params.moleculeRatioR.toFixed(2)}`,
         position: { x: rx, y: 0.25 },
         origin: { x: -2.25, y: 0.25 },
+        hitSegment: { from: { x: -2.1, y: 0.25 }, to: { x: rx + 0.16, y: 0.25 } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'apparatus',
         handleKind: 'point',
         color: '#fbbf24',
         onDrag(worldPos) {
           const f = clamp((worldPos.x + 2.1) / 1.65, 0, 1);
+          const nextR = clamp(Math.round((0.85 + f * 1.95) * 20) / 20, 0.85, 2.8);
+          return { moleculeRatioR: nextR };
+        },
+      },
+      {
+        id: 'drag-mol-curve-scan',
+        label: `左右拖双曲线扫描线 r/r₀ = ${params.moleculeRatioR.toFixed(2)}`,
+        position: { x: scanX, y: (plot.yTop + plot.yBot) * 0.5 },
+        hitSegment: { from: { x: scanX, y: plot.yBot }, to: { x: scanX, y: plot.yTop } },
+        showWhenIdle: false,
+        requiredLayer: 'curves',
+        handleKind: 'point',
+        color: '#fbbf24',
+        onDrag(worldPos) {
+          const f = clamp((worldPos.x - plot.xMin) / Math.max(0.2, plot.xMax - plot.xMin), 0, 1);
           const nextR = clamp(Math.round((0.85 + f * 1.95) * 20) / 20, 0.85, 2.8);
           return { moleculeRatioR: nextR };
         },
@@ -348,21 +422,13 @@ export const oilFilmMolecularPlugin: SimulationPluginV2<OilFilmMolecularParams, 
         ctx.textBaseline = 'middle';
         ctx.fillText(`约 ${params.gridCount} 格 (${counted})`, cx, cy);
 
-        // 底部拖动滑槽（与 drag-grid-count 手柄 y=-1.25 对齐）
-        const barL = worldToScreen(-2.25, -1.25, viewport);
-        const barR = worldToScreen(-0.35, -1.25, viewport);
-        ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.38)';
-        ctx.lineWidth = 5;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(barL.x, barL.y);
-        ctx.lineTo(barR.x, barR.y);
-        ctx.stroke();
+        // 底部直操提示（已消灭假滑槽，改为直接拖拉油膜金色边缘改变面积）
+        const tip = worldToScreen(-1.39, -1.28, viewport);
         ctx.fillStyle = muted;
         ctx.font = labFont(10.5, viewport, 600, false);
         ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.fillText(`拖动蓝点调整方格数 n = ${params.gridCount} 格`, (barL.x + barR.x) * 0.5, barL.y - 10);
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`直接拖拉油膜金色边界调整方格数（当前 n = ${params.gridCount} 格）`, tip.x, tip.y);
         ctx.restore();
       }
 

@@ -1,14 +1,18 @@
 import {
+  screenToWorld,
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
+  type Viewport,
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   drawInstrumentPanel,
   labFont,
+  labFontScale,
 } from '../textbookVisualKit.js';
 import {
   selfInductanceEngine,
@@ -19,6 +23,26 @@ import { selfInductancePresets } from './presets.js';
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
+}
+
+function getSelfWavePlotBox(viewport?: Viewport): {
+  xMin: number;
+  xMax: number;
+  yBot: number;
+  yTop: number;
+} {
+  if (!viewport) return { xMin: 0.36, xMax: 2.52, yBot: -0.96, yTop: 1.1 };
+  const wTL = worldToScreen(0.08, 1.52, viewport);
+  const wBR = worldToScreen(2.64, -1.18, viewport);
+  const fs = labFontScale(viewport);
+  const headerH = Math.round(26 * fs);
+  const ox = wTL.x + Math.round(36 * fs) + 4;
+  const innerT = wTL.y + headerH + 14;
+  const innerR = wBR.x - 16;
+  const innerB = wBR.y - Math.round(24 * fs);
+  const pTL = screenToWorld(ox, innerT, viewport);
+  const pBR = screenToWorld(innerR, innerB, viewport);
+  return { xMin: pTL.x, xMax: pBR.x, yBot: pBR.y, yTop: pTL.y };
 }
 
 export const selfInductancePlugin: SimulationPluginV2<SelfInductanceParams, SelfInductanceState> = {
@@ -112,22 +136,59 @@ export const selfInductancePlugin: SimulationPluginV2<SelfInductanceParams, Self
 
   engine: selfInductanceEngine,
 
-  getControlHandles(_state, params): ControlHandle[] {
-    const x = -2.3 + clamp((params.coilROhm - 2) / 28, 0, 1) * 1.9;
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
     return [
       {
+        id: 'self-circuit-params',
+        label: `E=${params.emfV}V / L=${params.inductanceH}H / R_L=${params.coilROhm}Ω`,
+        keys: ['emfV', 'inductanceH', 'coilROhm', 'bulbROhm'],
+        position: { x: -1.38, y: -1.42 },
+        requiredLayer: 'circuit',
+      },
+    ];
+  },
+
+  getControlHandles(_state, params, viewport): ControlHandle[] {
+    // 彻底消灭左下假滑槽：直接左右拖动左侧 3D 铁芯自感线圈本体改内阻 R_L；断电模式额外支持左右拖右侧红色断电竖线 t_off
+    const lCx = params.mode === 'power-on' ? -0.92 : -1.38;
+    const lCy = params.mode === 'power-on' ? 0.88 : 0.16;
+    const handles: ControlHandle[] = [
+      {
         id: 'drag-coil-r',
-        label: `线圈内阻 R_L=${params.coilROhm}Ω`,
-        position: { x, y: -1.42 },
-        origin: { x: -2.3, y: -1.42 },
+        label: `左右拖线圈调内阻 R_L = ${params.coilROhm} Ω`,
+        position: { x: lCx + (clamp((params.coilROhm - 2) / 28, 0, 1) - 0.5) * 0.64, y: lCy },
+        hitSegment: { from: { x: lCx - 0.36, y: lCy }, to: { x: lCx + 0.36, y: lCy } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'circuit',
         handleKind: 'point',
         color: '#38bdf8',
         onDrag(worldPos) {
-          const f = clamp((worldPos.x + 2.3) / 1.9, 0, 1);
+          const f = clamp((worldPos.x - (lCx - 0.36)) / 0.72, 0, 1);
           return { coilROhm: clamp(Math.round(2 + f * 28), 2, 30) };
         },
       },
     ];
+
+    if (params.mode === 'power-off') {
+      const plot = getSelfWavePlotBox(viewport);
+      const swX = plot.xMin + clamp(params.switchOffTimeS / 4.5, 0.08, 0.5) * (plot.xMax - plot.xMin);
+      handles.push({
+        id: 'drag-switch-off',
+        label: `左右拖红虚线调断电时刻 t_off = ${params.switchOffTimeS.toFixed(1)} s`,
+        position: { x: swX, y: (plot.yTop + plot.yBot) * 0.5 },
+        hitSegment: { from: { x: swX, y: plot.yBot }, to: { x: swX, y: plot.yTop } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'waveform',
+        handleKind: 'point',
+        color: '#fb7185',
+        onDrag(worldPos) {
+          const f = clamp((worldPos.x - plot.xMin) / Math.max(0.2, plot.xMax - plot.xMin), 0, 1);
+          const nextT = clamp(Math.round((f * 4.5) * 5) / 5, 0.4, 2.0);
+          return { switchOffTimeS: nextT };
+        },
+      });
+    }
+    return handles;
   },
 
   formatFormulas(state, params): FormulaDisplayItem[] {

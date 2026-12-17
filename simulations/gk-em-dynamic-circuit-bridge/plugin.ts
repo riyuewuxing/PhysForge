@@ -1,14 +1,18 @@
 import {
+  screenToWorld,
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
+  type Viewport,
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   drawInstrumentPanel,
   labFont,
+  labFontScale,
 } from '../textbookVisualKit.js';
 import {
   dynamicCircuitBridgeEngine,
@@ -19,6 +23,26 @@ import { dynamicCircuitBridgePresets } from './presets.js';
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
+}
+
+function getBridgeCurvePlotBox(viewport?: Viewport): {
+  xMin: number;
+  xMax: number;
+  yBot: number;
+  yTop: number;
+} {
+  if (!viewport) return { xMin: 0.36, xMax: 2.5, yBot: -1.04, yTop: 1.18 };
+  const pTL = worldToScreen(0.08, 1.56, viewport);
+  const pBR = worldToScreen(2.62, -1.24, viewport);
+  const fs = labFontScale(viewport);
+  const headerH = Math.round(26 * fs);
+  const innerL = pTL.x + Math.round(36 * fs) + 8;
+  const innerR = pBR.x - 16 - 6;
+  const innerT = pTL.y + headerH + 14 + 6;
+  const innerB = pBR.y - Math.round(24 * fs) - 10;
+  const wTL = screenToWorld(innerL, innerT, viewport);
+  const wBR = screenToWorld(innerR, innerB, viewport);
+  return { xMin: wTL.x, xMax: wBR.x, yBot: wBR.y, yTop: wTL.y };
 }
 
 function drawArmResistor(
@@ -147,18 +171,76 @@ export const dynamicCircuitBridgePlugin: SimulationPluginV2<
 
   engine: dynamicCircuitBridgeEngine,
 
-  getControlHandles(_state, params): ControlHandle[] {
-    const x = 0.25 + clamp((params.r4Ohm - 5) / 55, 0, 1) * 2.15;
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'bridge-source',
+        label: `电源 ${params.emfV}V / r=${params.internalROhm}Ω`,
+        keys: ['emfV', 'internalROhm'],
+        position: { x: -1.35, y: 1.24 },
+        requiredLayer: 'bridge',
+      },
+      {
+        id: 'bridge-arms',
+        label: '桥臂 R₁/R₂/R₃',
+        keys: ['r1Ohm', 'r2Ohm', 'r3Ohm'],
+        position: { x: -2.28, y: -0.78 },
+        requiredLayer: 'bridge',
+      },
+      ...(params.mode === 'rc-bridge'
+        ? [
+            {
+              id: 'bridge-cap',
+              label: `电容 ${params.capUf}μF`,
+              keys: ['capUf'],
+              position: { x: -2.28, y: 1.08 },
+              requiredLayer: 'bridge',
+            },
+          ]
+        : []),
+    ];
+  },
+
+  getControlHandles(state, params, viewport): ControlHandle[] {
+    const plot = getBridgeCurvePlotBox(viewport);
+    const frac = clamp((params.r4Ohm - 5) / 55, 0, 1);
+    const uMax = Math.max(4, params.emfV * 0.72);
+    const curX = plot.xMin + frac * (plot.xMax - plot.xMin);
+    const midY = (plot.yTop + plot.yBot) * 0.5;
+    const halfH = (plot.yTop - plot.yBot) * 0.46;
+    const curY = midY + clamp(state.uBridgeV / uMax, -1, 1) * halfH;
+
+    // 1. 直接拖动右侧特性曲线的当前工作点/竖直扫描线；2. 直接拖动左侧菱形电桥 R₄ 绿色可调滑臂电阻
+    const rightNode = { x: -0.48, y: 0.16 };
+    const botNode = { x: -1.35, y: -0.72 };
+    const r4Mid = { x: (rightNode.x + botNode.x) * 0.5, y: (rightNode.y + botNode.y) * 0.5 };
+
     return [
       {
         id: 'drag-r4',
-        label: `调 R₄=${params.r4Ohm}Ω`,
-        position: { x, y: -1.42 },
-        origin: { x: 0.25, y: -1.42 },
+        label: `拖动扫描线调 R₄ = ${params.r4Ohm} Ω`,
+        position: { x: curX, y: curY },
+        hitSegment: { from: { x: curX, y: plot.yBot }, to: { x: curX, y: plot.yTop } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'curve',
         handleKind: 'point',
         color: '#4ade80',
         onDrag(worldPos) {
-          const f = clamp((worldPos.x - 0.25) / 2.15, 0, 1);
+          const f = clamp((worldPos.x - plot.xMin) / Math.max(0.2, plot.xMax - plot.xMin), 0, 1);
+          return { r4Ohm: clamp(Math.round(5 + f * 55), 5, 60) };
+        },
+      },
+      {
+        id: 'drag-r4-arm',
+        label: `上下拖滑臂调 R₄ = ${params.r4Ohm} Ω`,
+        position: r4Mid,
+        hitSegment: { from: rightNode, to: botNode },
+        showWhenIdle: false,
+        requiredLayer: 'bridge',
+        handleKind: 'point',
+        color: '#4ade80',
+        onDrag(worldPos) {
+          const f = clamp((worldPos.y - botNode.y) / Math.max(0.2, rightNode.y - botNode.y), 0, 1);
           return { r4Ohm: clamp(Math.round(5 + f * 55), 5, 60) };
         },
       },
@@ -505,22 +587,14 @@ export const dynamicCircuitBridgePlugin: SimulationPluginV2<
       ctx.restore();
     }
 
-    // 3. 底部可调电阻 R₄ 拉丝滑槽（与 drag-r4 手柄 y=-1.42 对齐）
-    const trL = worldToScreen(0.25, -1.42, viewport);
-    const trR = worldToScreen(2.4, -1.42, viewport);
+    // 底部极简直操提示（已消灭假滑槽，改为直接拖曲线扫描线或 R₄ 滑臂电阻）
+    const tip = worldToScreen(0.0, -1.46, viewport);
     ctx.save();
-    ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.38)';
-    ctx.lineWidth = 5;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(trL.x, trL.y);
-    ctx.lineTo(trR.x, trR.y);
-    ctx.stroke();
     ctx.fillStyle = muted;
-    ctx.font = labFont(10.5, viewport, 600, true);
-    ctx.textAlign = 'right';
+    ctx.font = labFont(10.5, viewport, 600, false);
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('拖曳调 R₄', trL.x - 10, trL.y);
+    ctx.fillText('直接拖动右侧扫描线或左侧绿色 R₄ 滑臂电阻调阻观察极性翻转', tip.x, tip.y);
     ctx.restore();
   },
 };
