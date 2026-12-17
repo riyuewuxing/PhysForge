@@ -353,10 +353,32 @@ export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, Gali
       drawLabTrack(ctx, gL.x, gL.y, gR.x, railH, isPaper, true);
       const railTopY = gL.y - railH * 0.5;
 
-      const xA = clamp(state.cartAX * 0.45 - 0.85, -2.05, -0.55);
-      const xB = clamp(state.cartBX * 0.45 + 0.85, 0.55, 2.05);
+      // 动态对称标尺（彻底消除两车卡死在 ±2.05 但车轮原地空转，一眼看清 m_A|x_A| = m_B|x_B|）
+      const maxAbsM = Math.max(2.0, Math.ceil(Math.max(Math.abs(state.cartAX), Math.abs(state.cartBX)) * 1.18));
+      const scaleM = 1.45 / maxAbsM;
+      const xA = -0.55 + state.cartAX * scaleM;
+      const xB = 0.55 + state.cartBX * scaleM;
       const pA = worldToScreen(xA, groundY, viewport);
       const pB = worldToScreen(xB, groundY, viewport);
+
+      // 静止中心 0m 对称刻度标尺
+      const tickStep = maxAbsM <= 3 ? 1 : maxAbsM <= 8 ? 2 : Math.ceil(maxAbsM / 3);
+      ctx.font = labFont(9.5, viewport, 600, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (let m = -Math.floor(maxAbsM / tickStep) * tickStep; m <= maxAbsM; m += tickStep) {
+        const wx = m * scaleM;
+        if (Math.abs(wx) > 2.38) continue;
+        const pt = worldToScreen(wx, groundY, viewport);
+        ctx.strokeStyle = m === 0 ? accentAmber : borderCol;
+        ctx.lineWidth = m === 0 ? 2 : 1.2;
+        ctx.beginPath();
+        ctx.moveTo(pt.x, gL.y + railH * 0.5);
+        ctx.lineTo(pt.x, gL.y + railH * 0.5 + (m === 0 ? 8 : 6));
+        ctx.stroke();
+        ctx.fillStyle = m === 0 ? accentAmber : muted;
+        ctx.fillText(m === 0 ? '0m(质心)' : `${m > 0 ? '+' : ''}${m}m`, pt.x, gL.y + railH * 0.5 + 8);
+      }
 
       const aW = Math.max(82, ppm * 0.84);
       const aH = Math.max(42, ppm * 0.42);
@@ -512,11 +534,29 @@ export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, Gali
     ctx.fillText('35°', pBend.x - 42, pBend.y - 8);
     ctx.fillText(`β=${params.rightAngleDeg.toFixed(0)}°`, pBend.x + 14, pBend.y - 8);
 
-    // 若 β = 0 且滚动远出轨道，平直轨道上用周期性滚动刻度线表示无限平直延伸
-    const visX =
-      params.rightAngleDeg === 0 && state.x * VIS_SCALE > trackLen
-        ? trackLen * 0.65
-        : clamp(state.x * VIS_SCALE, -trackLen, trackLen);
+    // 水平外推 (β = 0) 时采用自适应水平距离标尺，消除小球滑过 5.4m 后被钉死在 65% 的违和感
+    let visX: number;
+    if (params.rightAngleDeg === 0 && state.x > 0) {
+      const horizSpanM = Math.max(5.4, Math.ceil((state.x * 1.16) / 2) * 2);
+      visX = (state.x / horizSpanM) * trackLen;
+      const stepM = horizSpanM <= 8 ? 2 : horizSpanM <= 24 ? 5 : 10;
+      ctx.font = labFont(9.5, viewport, 600, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (let m = 0; m <= horizSpanM; m += stepM) {
+        const pt = worldToScreen((m / horizSpanM) * trackLen, baseY, viewport);
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pBend.y);
+        ctx.lineTo(pt.x, pBend.y + 6);
+        ctx.stroke();
+        ctx.fillStyle = muted;
+        ctx.fillText(`${m}m`, pt.x, pBend.y + 8);
+      }
+    } else {
+      visX = clamp(state.x * VIS_SCALE, -trackLen, trackLen);
+    }
     const visY = baseY + state.y * VIS_SCALE;
     const ballP = worldToScreen(visX, visY + 0.085, viewport);
     const rBall = Math.max(8, ppm * 0.085);

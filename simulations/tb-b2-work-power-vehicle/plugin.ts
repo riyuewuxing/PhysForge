@@ -264,18 +264,58 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
     const accentAmber = isPaper ? '#b45309' : '#fbbf24';
 
     ctx.save();
-    // 1. 沥青实验跑道与滚动车道虚线 + 路桩标尺（高速行驶质感）
+    // 1. 无限延伸渐变沥青公路与滚动车道虚线 + 路桩标尺 + 车载跟拍视角标识
     const roadL = worldToScreen(-2.65, ROAD_Y, viewport);
     const roadR = worldToScreen(0.48, ROAD_Y, viewport);
     const roadH = Math.max(16, ppm * 0.14);
-    ctx.fillStyle = isPaper ? '#cbd5e1' : '#1e293b';
+    const roadGrad = ctx.createLinearGradient(roadL.x, 0, roadR.x, 0);
+    const roadMid = isPaper ? '#cbd5e1' : '#1e293b';
+    const roadFade = isPaper ? 'rgba(203,213,225,0)' : 'rgba(30,41,59,0)';
+    roadGrad.addColorStop(0, roadFade);
+    roadGrad.addColorStop(0.1, roadMid);
+    roadGrad.addColorStop(0.9, roadMid);
+    roadGrad.addColorStop(1, roadFade);
+    ctx.fillStyle = roadGrad;
     ctx.fillRect(roadL.x, roadL.y, roadR.x - roadL.x, roadH);
-    ctx.strokeStyle = isPaper ? '#475569' : '#64748b';
+    const edgeGrad = ctx.createLinearGradient(roadL.x, 0, roadR.x, 0);
+    const edgeMid = isPaper ? '#475569' : '#64748b';
+    const edgeFade = isPaper ? 'rgba(71,85,105,0)' : 'rgba(100,116,139,0)';
+    edgeGrad.addColorStop(0, edgeFade);
+    edgeGrad.addColorStop(0.1, edgeMid);
+    edgeGrad.addColorStop(0.9, edgeMid);
+    edgeGrad.addColorStop(1, edgeFade);
+    ctx.strokeStyle = edgeGrad;
     ctx.lineWidth = 2.4;
     ctx.beginPath();
     ctx.moveTo(roadL.x, roadL.y);
     ctx.lineTo(roadR.x, roadR.y);
     ctx.stroke();
+
+    // 高速后掠气流速度线（随真实车速 state.v 增强）
+    if (state.v > 1.2) {
+      const windAlpha = clamp(state.v / 55, 0.12, 0.45);
+      const windLen = clamp(state.v * 1.3, 18, 64);
+      ctx.strokeStyle = isPaper ? `rgba(3,105,161,${windAlpha})` : `rgba(125,211,252,${windAlpha})`;
+      ctx.lineWidth = 1.3;
+      const roadW = roadR.x - roadL.x;
+      for (let i = 0; i < 4; i++) {
+        const phase = ((state.x * 16 + i * 97) % Math.max(80, roadW - 40));
+        const wx = roadR.x - 20 - phase;
+        const wy = roadL.y - 26 - i * 16;
+        ctx.beginPath();
+        ctx.moveTo(wx, wy);
+        ctx.lineTo(wx - windLen, wy);
+        ctx.stroke();
+      }
+    }
+
+    // 左上「车载跟拍视角」说明角标
+    const camTip = worldToScreen(-1.12, 0.72, viewport);
+    ctx.fillStyle = muted;
+    ctx.font = labFont(10.5, viewport, 600, false);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('车载跟拍视角 · 公路路桩随真实位移后掠', camTip.x, camTip.y);
 
     const span = 30;
     const minM = Math.floor(state.x - span * 0.5);

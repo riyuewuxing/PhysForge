@@ -374,32 +374,62 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
         ctx.lineTo(pR.x, pR.y);
         ctx.stroke();
         ctx.setLineDash([]);
+        // 井道两侧随楼层滚动的导轨锚栓（强化随轿厢跟拍运动感）
+        ctx.fillStyle = isPaper ? '#64748b' : '#475569';
+        ctx.fillRect(pL.x + 2, pL.y - 3, 5, 6);
+        ctx.fillRect(pR.x - 7, pR.y - 3, 5, 6);
+        ctx.fillStyle = muted;
         ctx.fillText(`${f >= 0 ? f + 1 : f}F`, pL.x - 8, pL.y);
       }
+
+      // 顶部明确标注「随轿厢跟拍视角」，杜绝井道静止错觉
+      ctx.fillStyle = muted;
+      ctx.font = labFont(10, viewport, 600, false);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('随轿厢跟拍视角 · 井道楼层真实掠过', (sTopL.x + sBotR.x) * 0.5, sTopL.y - 4);
       ctx.restore();
     }
 
-    // 2. 钢缆（完全失重模式下显示断裂缺口）
+    // 2. 钢缆（完全失重剪断后：上截固定残缆按真实下坠位移向上飞离井道顶框，轿厢顶仅剩短截随坠残缆）
     {
-      const cableTop = worldToScreen(cabinCenterX, 2.25, viewport);
+      const cableTop = worldToScreen(cabinCenterX, 2.2, viewport);
       const cableCar = worldToScreen(cabinCenterX, cabinTop, viewport);
       ctx.save();
       ctx.strokeStyle = params.mode === 'free-fall' ? '#ef4444' : muted;
       ctx.lineWidth = 3;
       if (params.mode === 'free-fall') {
-        const midY = (cableTop.y + cableCar.y) / 2;
-        ctx.setLineDash([5, 4]);
+        // 下坠时 state.y < 0，固定断裂点相对轿厢向上远离
+        const dropWorld = Math.max(0, -state.y) * 0.48;
+        const lowerStubTopY = cabinTop + 0.24;
+        const upperBrokenEndY = lowerStubTopY + 0.14 + dropWorld;
+        const stubTop = worldToScreen(cabinCenterX, lowerStubTopY, viewport);
+
+        // 随轿厢一同自由下坠的下截残缆
         ctx.beginPath();
-        ctx.moveTo(cableTop.x, cableTop.y);
-        ctx.lineTo(cableTop.x, midY - 8);
-        ctx.moveTo(cableCar.x, midY + 8);
-        ctx.lineTo(cableCar.x, cableCar.y);
+        ctx.moveTo(cableCar.x, cableCar.y);
+        ctx.lineTo(stubTop.x, stubTop.y);
         ctx.stroke();
-        ctx.setLineDash([]);
+
+        // 若尚未完全飞出顶框，绘制固定在井道上方的上截断缆（随下坠迅速向上远离消失）
+        if (upperBrokenEndY < 2.18) {
+          const upperEnd = worldToScreen(cabinCenterX, upperBrokenEndY, viewport);
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(cableTop.x, cableTop.y);
+          ctx.lineTo(upperEnd.x, upperEnd.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
         ctx.fillStyle = '#ef4444';
-        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.font = labFont(11, viewport, 700, false);
         ctx.textAlign = 'left';
-        ctx.fillText('缆绳已断 (a = -g)', cableTop.x + 8, midY + 3);
+        ctx.textBaseline = 'middle';
+        ctx.fillText(
+          dropWorld > 1.8 ? '自由落体中 (a = −g · 已远离断口)' : '缆绳已断 (a = −g)',
+          stubTop.x + 8,
+          stubTop.y
+        );
       } else {
         ctx.beginPath();
         ctx.moveTo(cableTop.x, cableTop.y);

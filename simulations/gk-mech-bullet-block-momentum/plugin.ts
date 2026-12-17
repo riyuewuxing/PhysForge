@@ -26,6 +26,18 @@ function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
 }
 
+const BB_TRACK_L = -2.36;
+const BB_TRACK_R = 2.34;
+
+function getBulletTrackSpanM(state: BulletBlockState, params: BulletBlockParams): number {
+  const maxPos = Math.max(params.blockLengthM, state.xBlock + params.blockLengthM, state.xBullet);
+  return Math.max(5.5, Math.ceil((maxPos + 0.85) / 2) * 2);
+}
+
+function mapBulletMeterToWorldX(mVal: number, spanM: number): number {
+  return BB_TRACK_L + 0.16 + (mVal / spanM) * (BB_TRACK_R - BB_TRACK_L - 0.36);
+}
+
 export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBlockState> = {
   meta: {
     id: 'gk-mech-bullet-block-momentum',
@@ -121,21 +133,23 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
     ];
   },
 
-  getControlHandles(_state, params): ControlHandle[] {
-    const vHandleX = -2.1 + clamp(params.v0Mps / 20, 0.1, 1) * 1.4;
-    const lenHandleX = -1.2 + clamp(params.blockLengthM * 0.45, 0.25, 2.3);
+  getControlHandles(state, params): ControlHandle[] {
+    const spanM = getBulletTrackSpanM(state, params);
+    const blockStartX = mapBulletMeterToWorldX(state.xBlock, spanM);
+    const lenHandleX = mapBulletMeterToWorldX(state.xBlock + params.blockLengthM, spanM);
+    const vHandleX = blockStartX + clamp(params.v0Mps / 20, 0.12, 1) * 1.45;
     return [
       {
         id: 'drag-v0',
         label: `左右拖初速度矢量调 v₀ = ${params.v0Mps.toFixed(0)} m/s`,
         position: { x: vHandleX, y: 0.92 },
-        origin: { x: -2.1, y: 0.92 },
-        hitSegment: { from: { x: -2.1, y: 0.92 }, to: { x: vHandleX, y: 0.92 } },
+        origin: { x: blockStartX, y: 0.92 },
+        hitSegment: { from: { x: blockStartX, y: 0.92 }, to: { x: vHandleX, y: 0.92 } },
         showLabelWhenIdle: false,
         handleKind: 'vector',
         color: '#fb7185',
         onDrag(worldPos) {
-          const f = clamp((worldPos.x + 2.1) / 1.4, 0.1, 1);
+          const f = clamp((worldPos.x - blockStartX) / 1.45, 0.1, 1);
           return { v0Mps: clamp(Math.round(f * 20), 2, 20) };
         },
       },
@@ -143,13 +157,15 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
         id: 'drag-length',
         label: `左右拖长木板右端调板长 L = ${params.blockLengthM.toFixed(1)} m`,
         position: { x: lenHandleX, y: -0.05 },
-        origin: { x: -1.2, y: -0.05 },
-        hitSegment: { from: { x: -1.2, y: -0.05 }, to: { x: lenHandleX, y: -0.05 } },
+        origin: { x: blockStartX, y: -0.05 },
+        hitSegment: { from: { x: blockStartX, y: -0.05 }, to: { x: lenHandleX, y: -0.05 } },
         showLabelWhenIdle: false,
         handleKind: 'point',
         color: '#38bdf8',
         onDrag(worldPos) {
-          const nextL = clamp(Math.round(((worldPos.x + 1.2) / 0.45) * 10) / 10, 0.6, 5.0);
+          const spanUsable = BB_TRACK_R - BB_TRACK_L - 0.36;
+          const mAtPtr = ((worldPos.x - (BB_TRACK_L + 0.16)) / spanUsable) * spanM;
+          const nextL = clamp(Math.round((mAtPtr - state.xBlock) * 10) / 10, 0.6, 5.0);
           return { blockLengthM: nextL };
         },
       },
@@ -225,13 +241,14 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
     const accentGreen = isPaper ? '#15803d' : '#4ade80';
     const accentOrange = isPaper ? '#c2410c' : '#f97316';
 
-    const worldScale = 0.45;
-    const camShift = Math.max(0, state.xBlock * worldScale - 0.8);
-    const blockL = -1.2 + state.xBlock * worldScale - camShift;
-    const blockW = clamp(params.blockLengthM * worldScale, 0.28, 2.4);
-    const bulletX = -1.2 + state.xBullet * worldScale - camShift;
+    // 固定地面系 + 动态自适应缩放标尺（彻底消除中途悄悄 camShift 导致木板假停的错觉）
+    const spanM = getBulletTrackSpanM(state, params);
+    const toWX = (mVal: number) => mapBulletMeterToWorldX(mVal, spanM);
+    const blockL = toWX(state.xBlock);
+    const blockR = toWX(state.xBlock + params.blockLengthM);
+    const bulletX = toWX(state.xBullet);
 
-    // 1. 光滑气垫导轨 + 实木纹理长木板 + 临界板长标尺 + 发光摩擦划痕 + 金属冲撞滑块
+    // 1. 光滑气垫导轨（带静止地面米尺）+ 实木纹理长木板 + 临界板长标尺 + 发光摩擦划痕 + 金属冲撞滑块
     if (activeLayers.has('track')) {
       const gL = worldToScreen(-2.5, -0.25, viewport);
       const gR = worldToScreen(2.5, -0.25, viewport);
@@ -239,9 +256,26 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
       drawLabTrack(ctx, gL.x, gL.y, gR.x, 10, isPaper, true);
       const railTopY = gL.y - 5;
 
+      // 静止地面标尺刻度（0m 琥珀基准固定在左端，随位移外扩自动调整刻度步长）
+      const tickStep = spanM <= 8 ? 1 : spanM <= 18 ? 2 : spanM <= 40 ? 5 : 10;
+      ctx.font = labFont(9.5, viewport, 600, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (let m = 0; m <= spanM; m += tickStep) {
+        const pt = worldToScreen(toWX(m), -0.25, viewport);
+        ctx.strokeStyle = m === 0 ? accentAmber : isPaper ? '#64748b' : 'rgba(148,163,184,0.45)';
+        ctx.lineWidth = m === 0 ? 2 : 1.2;
+        ctx.beginPath();
+        ctx.moveTo(pt.x, gL.y + 5);
+        ctx.lineTo(pt.x, gL.y + (m === 0 ? 12 : 10));
+        ctx.stroke();
+        ctx.fillStyle = m === 0 ? accentAmber : muted;
+        ctx.fillText(`${m}m`, pt.x, gL.y + 11);
+      }
+
       // 实木长木板 M（渐变木色 + 水平木纹 + 顶部倒角）
       const bTL = worldToScreen(blockL, 0.16, viewport);
-      const bBR = worldToScreen(blockL + blockW, -0.25, viewport);
+      const bBR = worldToScreen(blockR, -0.25, viewport);
       const bw = Math.max(24, bBR.x - bTL.x);
       const bh = Math.max(22, railTopY - bTL.y);
       const plankGrad = ctx.createLinearGradient(0, bTL.y, 0, railTopY);
@@ -274,7 +308,7 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
       }
 
       if (state.minLengthM <= params.blockLengthM + 0.01) {
-        const minXpx = worldToScreen(blockL + state.minLengthM * worldScale, 0.16, viewport).x;
+        const minXpx = worldToScreen(toWX(state.xBlock + state.minLengthM), 0.16, viewport).x;
         ctx.strokeStyle = accentGreen;
         ctx.setLineDash([4, 3]);
         ctx.lineWidth = 1.8;
@@ -291,7 +325,7 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
       }
 
       // 灼热发光摩擦划痕（相对位移 d_rel）
-      const scratchEnd = worldToScreen(blockL + state.relDispM * worldScale, 0.16, viewport);
+      const scratchEnd = worldToScreen(toWX(state.xBlock + state.relDispM), 0.16, viewport);
       if (scratchEnd.x > bTL.x + 2) {
         ctx.strokeStyle = 'rgba(249,115,22,0.42)';
         ctx.lineWidth = 8;

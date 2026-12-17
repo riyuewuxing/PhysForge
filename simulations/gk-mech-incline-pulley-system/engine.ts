@@ -26,6 +26,8 @@ export interface InclinePulleyState {
   speedMps: number;
   /** 系统当前位移 s (m) */
   dispM: number;
+  /** 是否已到达行程限位挡板并停驻 */
+  hitEndStop: boolean;
   /** 整体法理论内力比值 m_B / (m_A + m_B) */
   massRatioB: number;
 }
@@ -67,37 +69,50 @@ function solveDynamics(params: InclinePulleyParams): { a: number; internalF: num
   return { a, internalF: tension };
 }
 
-function makeState(t: number, dispM: number, speedMps: number, params: InclinePulleyParams): InclinePulleyState {
+function makeState(
+  t: number,
+  dispM: number,
+  speedMps: number,
+  params: InclinePulleyParams,
+  hitEndStop = false
+): InclinePulleyState {
   const { a, internalF } = solveDynamics(params);
   return {
     t,
-    accelMps2: a,
+    accelMps2: hitEndStop ? 0 : a,
     internalForceN: internalF,
-    speedMps,
+    speedMps: hitEndStop ? 0 : speedMps,
     dispM,
+    hitEndStop,
     massRatioB: params.massBKg / (params.massAKg + params.massBKg),
   };
 }
 
 export const inclinePulleyEngine: SimulationEngine<InclinePulleyParams, InclinePulleyState> = {
   createInitialState(params) {
-    return makeState(0, 0, 0, params);
+    return makeState(0, 0, 0, params, false);
   },
 
   step(state, params, dt): StepResult<InclinePulleyState> {
     if (dt <= 0) return { nextState: state, events: [] };
+    if (state.hitEndStop) {
+      return { nextState: makeState(state.t + dt, state.dispM, 0, params, true), events: [] };
+    }
     const { a } = solveDynamics(params);
     let s = state.dispM + state.speedMps * dt + 0.5 * a * dt * dt;
     let v = state.speedMps + a * dt;
-    if (s > 1.2) {
+    let hitEndStop = false;
+    if (s >= 1.2) {
       s = 1.2;
       v = 0;
-    } else if (s < -1.2) {
+      hitEndStop = true;
+    } else if (s <= -1.2) {
       s = -1.2;
       v = 0;
+      hitEndStop = true;
     }
     return {
-      nextState: makeState(state.t + dt, s, v, params),
+      nextState: makeState(state.t + dt, s, v, params, hitEndStop),
       events: [],
     };
   },
@@ -113,6 +128,18 @@ export const inclinePulleyEngine: SimulationEngine<InclinePulleyParams, InclineP
   },
 
   checkInvariants(state, _initial, params): InvariantReport[] {
+    if (state.hitEndStop) {
+      const err = Math.abs(state.speedMps) + Math.abs(state.accelMps2);
+      return [
+        {
+          name: '连接体行程限位缓冲止挡（v = 0, a = 0）',
+          measuredError: err,
+          tolerance: 1e-4,
+          passed: err < 1e-4,
+          unit: 'm/s',
+        },
+      ];
+    }
     if (params.mode === 'two-blocks-push' && state.accelMps2 > 1e-4) {
       // 高考经典结论：N_AB = (m_B / (m_A + m_B)) * F_外，与摩擦因数 μ 无关！
       const expected = state.massRatioB * params.externalForceN;

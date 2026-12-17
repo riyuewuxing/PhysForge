@@ -34,13 +34,16 @@ export interface MotionCompositionState {
   trail: readonly TrailPt[];
 }
 
-const MAX_TRAIL = 80;
+const MAX_TRAIL = 400;
 
 function appendTrail(trail: readonly TrailPt[], x: number, y: number): readonly TrailPt[] {
   const last = trail[trail.length - 1];
   if (last && Math.hypot(x - last.x, y - last.y) < 0.08) return trail;
-  const next = [...trail, { x, y }];
-  return next.length > MAX_TRAIL ? next.slice(next.length - MAX_TRAIL) : next;
+  if (trail.length >= MAX_TRAIL) {
+    // 永不裁切起点 (0,0)，刷新末点
+    return [...trail.slice(0, MAX_TRAIL - 1), { x, y }];
+  }
+  return [...trail, { x, y }];
 }
 
 function advanceContinuous(

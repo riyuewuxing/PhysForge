@@ -292,7 +292,7 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
         panelTL.y,
         panelBR.x - panelTL.x,
         panelBR.y - panelTL.y,
-        `斜面滑轮连接体（θ=${params.inclineDeg}° · a=${state.accelMps2.toFixed(2)} m/s² · 绳张力 T=${state.internalForceN.toFixed(1)} N）`,
+        `斜面滑轮连接体（θ=${params.inclineDeg}° · a=${state.accelMps2.toFixed(2)} m/s² · 绳张力 T=${state.internalForceN.toFixed(1)} N${state.hitEndStop ? ' · 已抵终点' : ''}）`,
         isPaper,
         viewport
       );
@@ -360,8 +360,9 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
       ctx.lineTo(pulley.x, pulley.y);
       ctx.stroke();
 
-      // A 在斜面上的贴合中心与 B 悬挂中心
-      const fracA = clamp(0.45 + state.dispM * 0.22, 0.18, 0.78);
+      // A 在斜面上的贴合中心与 B 悬挂中心按 dispM ∈ [-1.2, +1.2] 严格 1:1 线性同步，绝不出现一方先卡死另一方仍动
+      const normS = clamp(state.dispM / 1.2, -1, 1);
+      const fracA = 0.48 + normS * 0.28;
       const baseAx = pL.x + sDx * fracA;
       const baseAy = pL.y + sDy * fracA;
       const sLenPx = Math.hypot(sDx, sDy) || 1;
@@ -374,7 +375,9 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
       const pA = { x: baseAx + nx * (bhA * 0.5 + 2), y: baseAy + ny * (bhA * 0.5 + 2) };
 
       const bx = apexX + 0.12;
-      const by = clamp(apexY - 0.85 - state.dispM * 0.35, -0.92, apexY - 0.36);
+      const bHighY = apexY - 0.36;
+      const bLowY = baseY + 0.28;
+      const by = (bHighY + bLowY) * 0.5 - normS * ((bHighY - bLowY) * 0.46);
       const pB = worldToScreen(bx, by, viewport);
       pB.x = pulley.x + pr;
 
@@ -479,7 +482,7 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
         panelTL.y,
         panelBR.x - panelTL.x,
         panelBR.y - panelTL.y,
-        `双物块整体法/隔离法（μ=${params.frictionMu.toFixed(2)} · a=${state.accelMps2.toFixed(2)} m/s² · 内力 N_AB=${state.internalForceN.toFixed(1)} N）`,
+        `双物块整体法/隔离法（μ=${params.frictionMu.toFixed(2)} · a=${state.accelMps2.toFixed(2)} m/s² · 内力 N_AB=${state.internalForceN.toFixed(1)} N${state.hitEndStop ? ' · 已抵挡板' : ''}）`,
         isPaper,
         viewport
       );
@@ -490,7 +493,18 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
       drawLabTrack(ctx, gL.x, gL.y, gR.x, 10, isPaper, true);
       const railTopY = gL.y - 5;
 
-      const shift = clamp(state.dispM * 0.45, -0.6, 0.9);
+      // 导轨右端红色橡胶缓冲挡板（与 dispM = 1.2 m 物理止挡严丝合缝）
+      const stopPt = worldToScreen(1.88, -0.58, viewport);
+      ctx.fillStyle = isPaper ? '#be123c' : '#e11d48';
+      ctx.strokeStyle = '#fda4af';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(stopPt.x, railTopY - 22, 10, 22, [3, 3, 0, 0]);
+      ctx.fill();
+      ctx.stroke();
+
+      const normPush = clamp(state.dispM / 1.2, 0, 1);
+      const shift = normPush * 0.92;
       const aTL = worldToScreen(-0.92 + shift, 0.28, viewport);
       const aBR = worldToScreen(-0.08 + shift, -0.58, viewport);
       const bTL = worldToScreen(-0.08 + shift, 0.28, viewport);

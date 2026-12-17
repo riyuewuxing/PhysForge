@@ -492,7 +492,7 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
       return;
     }
 
-    // 蜡块合成模式（仪器实验台 + 弧面反光玻璃水柱管 + 立体红蜡块 + 双轴投影 + 发光轨迹）
+    // 蜡块合成模式（仪器实验台 + 动态自适应量程网格 + 玻璃水柱管 + 立体红蜡块 + 双轴投影 + 完整轨迹，彻底消除右上角硬 clamp 卡死）
     const panelTL = worldToScreen(-2.35, 1.56, viewport);
     const panelBR = worldToScreen(2.52, -1.36, viewport);
     drawInstrumentPanel(
@@ -502,23 +502,29 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
       panelBR.x - panelTL.x,
       panelBR.y - panelTL.y,
       params.ax > 0.01
-        ? `红蜡块运动合成（匀速 y + 匀加速 x · a_x=${params.ax.toFixed(1)} m/s² → 抛物线）`
-        : '红蜡块运动合成（双轴匀速直线 → 斜直线合运动）',
+        ? `红蜡块运动合成（匀速 y + 匀加速 x · a_x=${params.ax.toFixed(1)} m/s² · x=${state.x.toFixed(1)}m, y=${state.y.toFixed(1)}m）`
+        : `红蜡块运动合成（双轴匀速直线 · x=${state.x.toFixed(1)}m, y=${state.y.toFixed(1)}m）`,
       isPaper,
       viewport
     );
 
-    const visScale = 0.22;
-    const visX = clamp(WAX_ORIGIN.x + state.x * visScale, WAX_ORIGIN.x, 2.25);
-    const visY = clamp(WAX_ORIGIN.y + state.y * visScale, WAX_ORIGIN.y, 1.2);
+    const plotSpanWX = 2.25 - WAX_ORIGIN.x;
+    const plotSpanWY = 1.2 - WAX_ORIGIN.y;
+    const maxXM = Math.max(10, Math.ceil((state.x * 1.16) / 2) * 2);
+    const maxYM = Math.max(8, Math.ceil((state.y * 1.16) / 2) * 2);
+    const mapWaxX = (xm: number) => WAX_ORIGIN.x + (xm / maxXM) * plotSpanWX;
+    const mapWaxY = (ym: number) => WAX_ORIGIN.y + (ym / maxYM) * plotSpanWY;
+    const visX = mapWaxX(state.x);
+    const visY = mapWaxY(state.y);
 
     ctx.save();
-    // 坐标网格底板
+    // 坐标网格底板 + 动态米刻度标注
     const axO = worldToScreen(WAX_ORIGIN.x, WAX_ORIGIN.y, viewport);
     const axX = worldToScreen(2.3, WAX_ORIGIN.y, viewport);
     const axY = worldToScreen(WAX_ORIGIN.x, 1.24, viewport);
     ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.14)';
     ctx.lineWidth = 1;
+    ctx.font = labFont(9.5, viewport, 600, true);
     for (let k = 1; k <= 4; k++) {
       const gx = axO.x + ((axX.x - axO.x) * k) / 4;
       const gy = axO.y + ((axY.y - axO.y) * k) / 4;
@@ -528,6 +534,13 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
       ctx.moveTo(axO.x, gy);
       ctx.lineTo(axX.x, gy);
       ctx.stroke();
+      ctx.fillStyle = muted;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(`${((maxXM * k) / 4).toFixed(0)}m`, gx, axO.y + 4);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${((maxYM * k) / 4).toFixed(0)}m`, axO.x - 6, gy);
     }
 
     // 弧面反光玻璃水柱管（随 x 水平移动）
@@ -552,16 +565,14 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
     ctx.textBaseline = 'top';
     ctx.fillText('x', axX.x - 4, axO.y + 6);
 
-    // 发光合运动轨迹
+    // 发光合运动轨迹（完整自适应量程，永不硬裁切）
     if (state.trail.length >= 2) {
       ctx.strokeStyle = 'rgba(251,113,133,0.32)';
       ctx.lineWidth = 6.5;
       ctx.lineCap = 'round';
       ctx.beginPath();
       state.trail.forEach((pt, idx) => {
-        const px = clamp(WAX_ORIGIN.x + pt.x * visScale, WAX_ORIGIN.x, 2.25);
-        const py = clamp(WAX_ORIGIN.y + pt.y * visScale, WAX_ORIGIN.y, 1.2);
-        const sp = worldToScreen(px, py, viewport);
+        const sp = worldToScreen(mapWaxX(pt.x), mapWaxY(pt.y), viewport);
         if (idx === 0) ctx.moveTo(sp.x, sp.y);
         else ctx.lineTo(sp.x, sp.y);
       });
