@@ -1,0 +1,146 @@
+{
+  "id": "pack-gk-mech-bullet-block-momentum",
+  "title": "子弹打木块与滑块-木板动量守恒及生热临界",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修一",
+    "chapter": "第一章 动量守恒定律",
+    "section": "专题：子弹打木块、滑块-木板模型与相对生热临界",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "理解光滑地面上子弹-木块（滑块-木板）系统水平方向合外力为零，全过程动量严格守恒",
+      "掌握摩擦生热通用公式 Q = f·d_相，并推导刚好不滑落/不穿出的最小板长 L_min = m M v₀² / [2 f (m + M)]",
+      "会利用 v-t 图像阴影三角形面积直观求解相对位移 d_相，区分“共速嵌入”与“穿出滑落”两类动力学结局"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-gk-bb-critical-length",
+      "title": "临界板长 L_min 刚好不滑落与穿出木块对比 POE 探究",
+      "modelId": "gk-mech-bullet-block-momentum",
+      "presetId": "critical-just-not-pierce",
+      "predictPrompt": "质量 m = 1.0 kg 的滑块以 v₀ = 10 m/s 滑上置于光滑水平面的 M = 3.0 kg 长木板，两者间滑动摩擦力 f = 15 N。要使滑块刚好不从木板右端滑落，木板至少需要多长 L_min？若板长缩短为 L = 1.4 m，最终总动量和摩擦生热各发生什么变化？",
+      "observeSteps": [
+        "先在 POE 预测阶段分别利用动量守恒求出共速 v_共，再用功能关系计算最大生热 Q_max 与 L_min",
+        "运行“临界板长刚好不滑落（L = 2.5 m）”预设至 t = 1.0 s，观察滑块到达木板最右端时恰与木板达到共速 2.5 m/s",
+        "切换至“子弹穿出木块（L = 1.4 m）”预设，对比总动量 totalMomentum 与摩擦生热 heatQJ 的变化"
+      ],
+      "dataTableHeaders": ["木板长度 L (m)", "动力学结局", "滑块末速 v₁ (m/s)", "木板末速 v₂ (m/s)", "相对位移 d_相 (m)", "摩擦生热 Q (J)"],
+      "explainPrompt": "为什么当木板缩短至 L = 1.4 m 滑块穿出后，系统摩擦生热从 37.5 J 减小到 21.0 J，但系统总动量却依然严格等于 10.0 kg·m/s？",
+      "conclusionSummary": "系统水平外力始终为零，故无论是否穿出，任意时刻系统总动量均守恒（10.0 kg·m/s）；生热 Q = f·d_相 由相对位移决定，未穿出时 d_相 = L_min = 2.5 m 生热 37.5 J，穿出时 d_相 = L = 1.4 m 仅生热 21.0 J。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-gk-bb-mother",
+      "tier": "母题",
+      "stem": "光滑水平面上静止放着质量 M = 3.0 kg、长度 L = 3.2 m 的长木板，质量 m = 1.0 kg 的小滑块以 v₀ = 10 m/s 的初速度从左端滑上木板，已知两者间恒定滑动摩擦力 f = 15 N。求 t = 1.0 s 时两者的共同速度 v_共、相对滑动距离 d_相、摩擦生热 Q 以及滑块不滑落所需的最小板长 L_min。",
+      "options": [
+        "v_共 = 2.5 m/s, d_相 = 2.5 m, Q = 37.5 J, L_min = 2.5 m",
+        "v_共 = 2.5 m/s, d_相 = 3.2 m, Q = 48.0 J, L_min = 3.2 m",
+        "v_共 = 3.33 m/s, d_相 = 2.5 m, Q = 37.5 J, L_min = 1.8 m",
+        "v_共 = 2.5 m/s, d_相 = 1.25 m, Q = 18.75 J, L_min = 1.25 m"
+      ],
+      "answer": "A",
+      "analysis": "由动量守恒 m v₀ = (m+M)v_共 得 v_共 = 10/4 = 2.5 m/s；相对加速度 a_相 = −f/m − f/M = −20 m/s²，共速用时 t_共 = 10/20 = 0.5 s < 1.0 s。生热 Q = 0.5 m v₀² − 0.5(m+M)v_共² = 50 − 12.5 = 37.5 J，故 L_min = d_相 = Q/f = 37.5/15 = 2.5 m < 3.2 m，滑块停在木板上共同匀速运动。",
+      "modelId": "gk-mech-bullet-block-momentum",
+      "presetId": "embed-common-speed",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "vBullet": 2.5,
+          "vBlock": 2.5,
+          "relDispM": 2.5,
+          "heatQJ": 37.5,
+          "totalEkJ": 12.5,
+          "totalMomentum": 10.0,
+          "minLengthM": 2.5
+        }
+      }
+    },
+    {
+      "id": "q-gk-bb-basic",
+      "tier": "基础",
+      "stem": "将上题中质量 m = 0.5 kg 的子弹以 v₀ = 12 m/s 水平射入光滑地面上静止的 M = 10.0 kg 重型木块（阻尼恒力 f = 20 N，木块长度 L = 2.4 m）。求子弹嵌入木块共速后（t = 1.0 s）系统的共同速度、总动能以及摩擦生热 Q。",
+      "options": [
+        "v_共 ≈ 0.571 m/s, E_k总 ≈ 1.714 J, Q ≈ 34.286 J",
+        "v_共 ≈ 0.600 m/s, E_k总 = 1.800 J, Q = 34.200 J",
+        "v_共 ≈ 0.571 m/s, E_k总 ≈ 34.286 J, Q ≈ 1.714 J",
+        "v_共 ≈ 1.143 m/s, E_k总 ≈ 6.857 J, Q ≈ 29.143 J"
+      ],
+      "answer": "A",
+      "analysis": "初动量 p = 0.5×12 = 6.0 kg·m/s，初动能 E_k0 = 0.5×0.5×12² = 36 J；共速 v_共 = 6.0 / 10.5 = 4/7 ≈ 0.5714 m/s；末总动能 E_k总 = 0.5×10.5×(4/7)² = 12/7 ≈ 1.7143 J；生热 Q = 36 − 12/7 = 240/7 ≈ 34.2857 J（占初动能 95.24%），所需最小长度 L_min = Q/20 ≈ 1.7143 m < 2.4 m。",
+      "modelId": "gk-mech-bullet-block-momentum",
+      "presetId": "heavy-block-high-heat",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "vBullet": 0.571429,
+          "vBlock": 0.571429,
+          "relDispM": 1.714286,
+          "heatQJ": 34.285714,
+          "totalEkJ": 1.714286,
+          "totalMomentum": 6.0,
+          "minLengthM": 1.714286
+        }
+      }
+    },
+    {
+      "id": "q-gk-bb-advanced",
+      "tier": "进阶",
+      "stem": "若光滑地面上长木块（M = 3.0 kg）长度缩短为 L = 1.4 m，质量 m = 1.0 kg 的子弹仍以 v₀ = 10 m/s 射入，恒定阻力 f = 15 N。求穿出后（t = 0.5 s）子弹速度 v₁、木块速度 v₂、系统总动能 E_k总 及摩擦生热 Q。",
+      "options": [
+        "v₁ ≈ 7.475 m/s, v₂ ≈ 0.842 m/s, E_k总 = 29.0 J, Q = 21.0 J",
+        "v₁ = 2.500 m/s, v₂ = 2.500 m/s, E_k总 = 12.5 J, Q = 37.5 J",
+        "v₁ ≈ 6.837 m/s, v₂ ≈ 1.054 m/s, E_k总 = 29.0 J, Q = 21.0 J",
+        "v₁ ≈ 7.475 m/s, v₂ ≈ 0.842 m/s, E_k总 = 50.0 J, Q = 0 J"
+      ],
+      "answer": "A",
+      "analysis": "因 L = 1.4 m < L_min = 2.5 m，子弹穿出木块。由相对位移 v₀ t − 0.5(f/m + f/M)t² = 1.4 得 10t − 10t² = 1.4，解得穿出时刻 t* = (10 − √44)/20 ≈ 0.16834 s。此时 v₁ = 10 − 15t* ≈ 7.4749 m/s，v₂ = 5t* ≈ 0.8417 m/s，摩擦生热 Q = f·L = 15×1.4 = 21.0 J，总动能 E_k总 = 50 − 21 = 29.0 J，总动量 m v₁ + M v₂ = 10.0 kg·m/s。",
+      "modelId": "gk-mech-bullet-block-momentum",
+      "presetId": "pierce-through",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "vBullet": 7.474937,
+          "vBlock": 0.841688,
+          "relDispM": 1.4,
+          "heatQJ": 21.0,
+          "totalEkJ": 29.0,
+          "totalMomentum": 10.0,
+          "minLengthM": 2.5
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-gk-bb-abs-disp",
+      "title": "用子弹绝对对地位移代替相对位移计算摩擦生热 Q",
+      "misconception": "学生套用 W = fs 时将阻力 f 乘以子弹对地移动的距离 x₁（或木块位移 x₂），得出总热量大于初动能的违背能量守恒结论。",
+      "scientificConcept": "一对滑动摩擦力做功代数和 W_f = −f x₁ + f x₂ = −f(x₁ − x₂) = −f·d_相，系统机械能损失（生热 Q）严格等于摩擦力与相对位移的乘积。",
+      "counterExampleModelId": "gk-mech-bullet-block-momentum",
+      "counterExamplePresetId": "critical-just-not-pierce",
+      "diagnosticQuestion": "观察临界板长 L = 2.5 m 预设中右下角 v-t 图像阴影三角形面积（relDispM = 2.5 m）与左侧能量账本 heatQJ = 37.5 J 的对应关系。"
+    },
+    {
+      "id": "mis-gk-bb-pierce-momentum",
+      "title": "误以为子弹穿出木块后“系统动量不再守恒”",
+      "misconception": "看到滑块滑落或子弹穿出后两者速度不相等，便误以为只有在共速嵌入的完全非弹性碰撞中动量才守恒。",
+      "scientificConcept": "动量守恒取决于系统合外力是否为零：在光滑地面上，无论穿出与否，水平方向始终无外力，任意时刻 m v₁ + M v₂ = m v₀ 恒成立。",
+      "counterExampleModelId": "gk-mech-bullet-block-momentum",
+      "counterExamplePresetId": "pierce-through",
+      "diagnosticQuestion": "在“子弹穿出木块”预设下对比穿出前后遥测通道 totalMomentum（始终 10.0 kg·m/s），说明为何总动量不受穿出影响。"
+    }
+  ]
+}

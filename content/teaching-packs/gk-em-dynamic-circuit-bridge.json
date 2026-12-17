@@ -1,0 +1,143 @@
+{
+  "id": "pack-gk-em-dynamic-circuit-bridge",
+  "title": "含容直流桥式电路与惠斯通电桥平衡专题",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第三册",
+    "chapter": "第十二章 电能 能量守恒定律",
+    "section": "专题：含容直流电路、等势电桥平衡与极性翻转",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握含容直流电路稳态处理原则：电容器支路视为断路，其两极板电压等于所跨接两节点间的电势差 U_AB = φ_A − φ_B",
+      "理解惠斯通电桥平衡判据 R₁R₄ = R₂R₃（等价于 R₁/R₂ = R₃/R₄）及此时桥臂电流和电容带电量为零的物理图景",
+      "能定量求解桥臂电阻调节引发电容极性翻转时流过桥路的电荷量 ΔQ = |Q₁ − Q₂| = |Q₁| + |Q₂|，以及大内阻电源对左右两臂的耦合影响"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-gk-dcb-polarity-flip",
+      "title": "含容电桥调节 R₄ 引发电容器极性翻转电荷量 POE 探究",
+      "modelId": "gk-em-dynamic-circuit-bridge",
+      "presetId": "rc-bridge-positive",
+      "predictPrompt": "如图所示桥式电路（E = 12 V, r = 1 Ω, R₁ = 10 Ω, R₂ = 20 Ω, R₃ = 15 Ω, C = 50 μF）。当右下电阻 R₄ 从 10 Ω 调大到 50 Ω 达到新稳态的过程中，A、B 两点电势高低如何变化？流过电容器极板的电荷量是 |Q₁ − Q₂| 还是 |Q₁| + |Q₂|？",
+      "observeSteps": [
+        "先在 POE 遮罩下分别计算 R₄ = 10 Ω 与 R₄ = 50 Ω 时的路端电压 U_外 与桥压 U_AB = φ_A − φ_B",
+        "依次切换“含容桥式正向带电（R₄=10Ω）”、“惠斯通电桥精确平衡（R₄=30Ω）”和“极性翻转（R₄=50Ω）”预设",
+        "观察右侧 U_AB(R₄) 特性曲线过零点时极板电势符号与电容电荷量 capChargeUc 的反号过程"
+      ],
+      "dataTableHeaders": ["可调电阻 R₄ (Ω)", "路端电压 U_外 (V)", "A 点电势 φ_A (V)", "B 点电势 φ_B (V)", "桥压 U_AB (V)", "电容电荷 Q (μC)"],
+      "explainPrompt": "为什么 R₄ 从 10 Ω 增大到 50 Ω 时，不仅 B 点电势 φ_B 升高反超 φ_A，左支路 A 点电势 φ_A 本身也会跟着略微升高？",
+      "conclusionSummary": "R₄ 增大使外电路总电阻增大、路端电压 U_外 从 11.18 V 升至 11.44 V，故左臂分压 φ_A = (2/3)U_外 随之小幅升高；同时 φ_B 从 0.4 U_外 升至 0.769 U_外 并反超 φ_A，电容先中和原有 +149.1 μC 再反向充电至 −58.7 μC，流过桥路总电荷量 ΔQ = |Q₁| + |Q₂| ≈ 207.75 μC。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-gk-dcb-mother",
+      "tier": "母题",
+      "stem": "直流电桥电路中，电源电动势 E = 12 V、内阻 r = 1.0 Ω，桥臂电阻 R₁ = 10 Ω、R₂ = 20 Ω、R₃ = 15 Ω、R₄ = 30 Ω，中间跨接电容 C = 50 μF（检流计模式）。求电路的路端电压 U_外、左支路电流 I_左、右支路电流 I_右 及桥压 U_AB。",
+      "options": [
+        "U_外 ≈ 11.37 V, I_左 ≈ 0.379 A, I_右 ≈ 0.253 A, U_AB = 0 V",
+        "U_外 = 12.00 V, I_左 = 0.400 A, I_右 = 0.267 A, U_AB = 0 V",
+        "U_外 ≈ 11.37 V, I_左 ≈ 0.253 A, I_右 ≈ 0.379 A, U_AB = 1.50 V",
+        "U_外 ≈ 11.37 V, I_左 ≈ 0.379 A, I_右 ≈ 0.253 A, U_AB = 3.79 V"
+      ],
+      "answer": "A",
+      "analysis": "稳态中间支路断路，R_左 = 30 Ω 与 R_右 = 45 Ω 并联得 R_并 = 30×45/(30+45) = 18 Ω。路端电压 U_外 = 12×18/(18+1) = 216/19 ≈ 11.3684 V；I_左 = U_外/30 ≈ 0.3789 A，I_右 = U_外/45 ≈ 0.2526 A；因 R₁R₄ = 10×30 = 300 = R₂R₃，电桥严格平衡，U_AB = 0，电容电荷 Q = 0。",
+      "modelId": "gk-em-dynamic-circuit-bridge",
+      "presetId": "bridge-exact-balance",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "terminalV": 11.368421,
+          "uBridgeV": 0.0,
+          "capChargeUc": 0.0,
+          "iLeftA": 0.378947,
+          "iRightA": 0.252632,
+          "balanceDelta": 0.0
+        }
+      }
+    },
+    {
+      "id": "q-gk-dcb-basic",
+      "tier": "基础",
+      "stem": "保持电源（E = 12 V, r = 1.0 Ω）及 R₁ = 10 Ω、R₂ = 20 Ω、R₃ = 15 Ω、C = 50 μF 不变，将 R₄ 减小为 10 Ω。求稳态时的路端电压 U_外、桥压 U_AB = φ_A − φ_B 及电容器带电量 Q。",
+      "options": [
+        "U_外 ≈ 11.18 V, U_AB ≈ +2.98 V, Q ≈ +149.1 μC",
+        "U_外 ≈ 11.18 V, U_AB ≈ −2.98 V, Q ≈ −149.1 μC",
+        "U_外 = 12.00 V, U_AB = +3.20 V, Q = +160.0 μC",
+        "U_外 ≈ 11.18 V, U_AB ≈ +1.49 V, Q ≈ +74.5 μC"
+      ],
+      "answer": "A",
+      "analysis": "R_左 = 30 Ω、R_右 = 25 Ω 并联得 R_并 = 150/11 Ω，故 U_外 = 12×(150/11)/(150/11 + 1) = 1800/161 ≈ 11.1801 V。设电源负极为零电势，φ_A = (20/30)U_外，φ_B = (10/25)U_外，故 U_AB = (2/3 − 2/5)U_外 = (4/15)×(1800/161) = 480/161 ≈ +2.9814 V，电容带电量 Q = 50×2.9814 ≈ +149.068 μC。",
+      "modelId": "gk-em-dynamic-circuit-bridge",
+      "presetId": "rc-bridge-positive",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "terminalV": 11.180124,
+          "uBridgeV": 2.981366,
+          "capChargeUc": 149.068323,
+          "iLeftA": 0.372671,
+          "iRightA": 0.447205,
+          "balanceDelta": -200.0
+        }
+      }
+    },
+    {
+      "id": "q-gk-dcb-advanced",
+      "tier": "进阶",
+      "stem": "若换用大内阻非理想电源（E = 12 V, r = 5.0 Ω），桥臂取 R₁ = 10 Ω、R₂ = 20 Ω、R₃ = 15 Ω、R₄ = 45 Ω，跨接电容 C = 80 μF。求稳态路端电压 U_外、左右支路电流及电容器带电量 Q（以 φ_A − φ_B 定正负）。",
+      "options": [
+        "U_外 = 9.6 V, I_左 = 0.32 A, I_右 = 0.16 A, U_AB = −0.8 V, Q = −64.0 μC",
+        "U_外 = 12.0 V, I_左 = 0.40 A, I_右 = 0.20 A, U_AB = −1.0 V, Q = −80.0 μC",
+        "U_外 = 9.6 V, I_左 = 0.32 A, I_右 = 0.16 A, U_AB = +0.8 V, Q = +64.0 μC",
+        "U_外 = 8.0 V, I_左 = 0.27 A, I_右 = 0.13 A, U_AB = −0.67 V, Q = −53.3 μC"
+      ],
+      "answer": "A",
+      "analysis": "R_左 = 30 Ω、R_右 = 60 Ω 并联得 R_并 = 20 Ω；干路电流 I_总 = 12/(20 + 5) = 0.48 A，路端电压 U_外 = 0.48×20 = 9.6 V。I_左 = 9.6/30 = 0.32 A，I_右 = 9.6/60 = 0.16 A；φ_A = 0.32×20 = 6.4 V，φ_B = 0.16×45 = 7.2 V，故 U_AB = −0.8 V，电容极板带电量 Q = 80×(−0.8) = −64.0 μC。",
+      "modelId": "gk-em-dynamic-circuit-bridge",
+      "presetId": "high-internal-r-coupling",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "terminalV": 9.6,
+          "uBridgeV": -0.8,
+          "capChargeUc": -64.0,
+          "iLeftA": 0.32,
+          "iRightA": 0.16,
+          "balanceDelta": 150.0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-gk-dcb-charge-diff",
+      "title": "电容极性翻转时误用 |Q₁ − Q₂| 漏算中和电荷量",
+      "misconception": "学生求电阻调节前后流过电桥的电荷量时，只用两次电荷量大小相减 ||Q₂| − |Q₁||，而忽略极板正负电荷发生反转。",
+      "scientificConcept": "电容正负极性翻转时，原有电荷必须先完全中和归零再反向充至新电荷量，因此流过某极板的电荷量 ΔQ = |Q_末 − Q_初| = |Q₁| + |Q₂|（代数值相减）。",
+      "counterExampleModelId": "gk-em-dynamic-circuit-bridge",
+      "counterExamplePresetId": "rc-bridge-polarity-flip",
+      "diagnosticQuestion": "比较 R₄ = 10 Ω（Q₁ = +149.1 μC）与 R₄ = 50 Ω（Q₂ = −58.7 μC）的带电量符号，计算极性翻转全过程流过桥路的总电荷量 ΔQ。"
+    },
+    {
+      "id": "mis-gk-dcb-left-invariant",
+      "title": "电源内阻不可忽略时误认为左臂节点电势 φ_A 固定不变",
+      "misconception": "调节右臂 R₄ 时，误把路端电压等同于电源电动势 E，以为左臂电阻不变所以 φ_A 绝对不变。",
+      "scientificConcept": "只要电源内阻 r > 0，改变右臂 R₄ 会改变外电路总并联电阻 R_并 与总电流，从而联动改变路端电压 U_外 与左臂节点电势 φ_A = [R₂/(R₁+R₂)]·U_外。",
+      "counterExampleModelId": "gk-em-dynamic-circuit-bridge",
+      "counterExamplePresetId": "high-internal-r-coupling",
+      "diagnosticQuestion": "观察大内阻电源（r = 5 Ω）下路端电压 terminalV = 9.6 V 为何明显低于电动势 12 V，且随 R₄ 调节同步变化？"
+    }
+  ]
+}

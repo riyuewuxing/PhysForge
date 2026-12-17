@@ -1,0 +1,143 @@
+{
+  "id": "pack-gk-thermo-pv-cycle-work",
+  "title": "理想气体 P-V / P-T 三图互译与循环做功吸放热专题",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修三",
+    "chapter": "第三章 热力学定律",
+    "section": "专题：热力学第一定律、P-V 循环净功与 P-T 图像互译",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "能熟练完成 P-V 与 P-T 图像的等价互译：识别等容线在 P-T 图中为过原点的倾斜直线且斜率 k = nR/V 越大体积越小",
+      "掌握闭合循环热力学第一定律对账技巧：整循环 ΔU = 0 ⇒ 净吸热 Q_净 = 净对外做功 W_净 = ∮ P dV（顺时针为正、逆时针为负）",
+      "破除 P-V 图中连接高 P 低 V 与低 P 高 V 斜线过程温度单调变化的直觉错觉，利用等温线 PV = const 判定斜线中点附近温度先升后降的极大值"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-gk-tpv-diagonal-temp",
+      "title": "P-V 三角形斜线过程温度“先升后降”及净功面积 POE 探究",
+      "modelId": "gk-thermo-pv-cycle-work",
+      "presetId": "triangle-diagonal-max-t",
+      "predictPrompt": "1.0 mol 单原子理想气体沿 P-V 图中斜直线从 A（P = 3.0×10⁵ Pa, V = 2.0 L）直线变化到 B（P = 1.0×10⁵ Pa, V = 6.0 L）。A、B 两状态温度相等吗？在 A→B 过程中气体的温度和内能是一直不变、一直增大，还是先升高后降低？",
+      "observeSteps": [
+        "开启 POE 遮罩，让学生计算状态 A、状态 B 与斜线中点（P = 2.0×10⁵ Pa, V = 4.0 L）的乘积 PV 与温度 T",
+        "运行“三角形斜线循环”预设至 t = 1.0 s（恰好位于斜线 A→B 中点），记录压强 pAtm、体积 vL、温度 tempK 与内能 internalEnergyJ",
+        "对照右图同步映射的 P-T 图像轨迹，观察斜线在 P-T 图中向右凸出形成极值温度峰的曲线特征"
+      ],
+      "dataTableHeaders": ["状态点", "压强 P (×10⁵ Pa)", "体积 V (L)", "乘积 PV (J)", "热力学温度 T (K)", "气体内能 U (J)"],
+      "explainPrompt": "既然状态 A 与状态 B 的 PV 乘积同为 600 J（温度同为 72.17 K），为何气体沿斜直线从 A 到 B 并不沿等温线，而是在中点达到 96.22 K 峰值？",
+      "conclusionSummary": "等温线在 P-V 图中是下凹的双曲线 PV = const，而连接等温线上两点的斜直线必向双曲线右上方凸出，中点处 P = 2.0×10⁵ Pa, V = 4.0 L 乘积达 800 J（T_max ≈ 96.22 K），故沿斜线 A→B 温度和内能先升高后降低。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-gk-tpv-mother",
+      "tier": "母题",
+      "stem": "1.0 mol 单原子理想气体完成矩形顺时针循环 A→B→C→D→A，其中基准压强 P₁ = 1.0×10⁵ Pa、体积 V₁ = 2.0 L，最高压强倍率 2.5（P₂ = 2.5×10⁵ Pa），最大体积倍率 2.5（V₂ = 5.0 L，R = 8.314 J/(mol·K)）。求气体演化至状态 B（t = 1.5 s，P₂ = 2.5×10⁵ Pa, V₂ = 5.0 L）时的温度 T_B、内能 U_B，以及整个闭合循环净对外做的功 W_净 与净吸热量 Q_净。",
+      "options": [
+        "T_B ≈ 150.35 K, U_B = 1875 J, W_净 = +450 J, Q_净 = +450 J",
+        "T_B ≈ 60.14 K, U_B = 750 J, W_净 = +450 J, Q_净 = +450 J",
+        "T_B ≈ 150.35 K, U_B = 1875 J, W_净 = −450 J, Q_净 = −450 J",
+        "T_B ≈ 150.35 K, U_B = 1250 J, W_净 = +1250 J, Q_净 = +1250 J"
+      ],
+      "answer": "A",
+      "analysis": "状态 B 处 PV = 2.5×10⁵ × 5.0×10⁻³ = 1250 J，故 T_B = PV/(nR) = 1250/8.314 ≈ 150.3488 K；单原子理想气体内能 U_B = 1.5 PV = 1875 J。矩形面积 W_净 = (P₂ − P₁)(V₂ − V₁) = (2.5−1.0)×10⁵ × (5.0−2.0)×10⁻³ = 450 J（顺时针为正）；整循环 ΔU = 0，由热力学第一定律得 Q_净 = W_净 = +450 J（净吸热）。",
+      "modelId": "gk-thermo-pv-cycle-work",
+      "presetId": "rect-cw-heat-engine",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.5,
+        "expectedMetrics": {
+          "pAtm": 2.5,
+          "vL": 5.0,
+          "tempK": 150.348809,
+          "internalEnergyJ": 1875.0,
+          "netWorkCycleJ": 450.0,
+          "netHeatCycleJ": 450.0
+        }
+      }
+    },
+    {
+      "id": "q-gk-tpv-basic",
+      "tier": "基础",
+      "stem": "保持上题四个状态顶点（P ∈ [1.0, 2.5]×10⁵ Pa，V ∈ [2.0, 5.0] L，n = 1.0 mol）不变，仅将矩形循环方向反转为逆时针作制冷循环。求状态 D（t = 1.5 s，P = 1.0×10⁵ Pa, V = 2.0 L）的温度 T_D、内能 U_D 以及整循环气体对外做的净功 W_净 和净吸热量 Q_净。",
+      "options": [
+        "T_D ≈ 24.06 K, U_D = 300 J, W_净 = −450 J, Q_净 = −450 J",
+        "T_D ≈ 24.06 K, U_D = 300 J, W_净 = +450 J, Q_净 = −450 J",
+        "T_D ≈ 60.14 K, U_D = 750 J, W_净 = −450 J, Q_净 = +450 J",
+        "T_D ≈ 24.06 K, U_D = 200 J, W_净 = −450 J, Q_净 = 0 J"
+      ],
+      "answer": "A",
+      "analysis": "状态 D 处 PV = 1.0×2.0×100 = 200 J，故 T_D = 200/8.314 ≈ 24.0558 K，U_D = 1.5×200 = 300 J。逆时针循环时低压压缩做功小于高压膨胀外界对气体做功，故气体对外净功 W_净 = −450 J（外界对气体做正功 450 J）；整循环 ΔU = 0 ⇒ Q_净 = W_净 = −450 J（整循环向外界净放热 450 J）。",
+      "modelId": "gk-thermo-pv-cycle-work",
+      "presetId": "rect-ccw-refrigerator",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.5,
+        "expectedMetrics": {
+          "pAtm": 1.0,
+          "vL": 2.0,
+          "tempK": 24.055809,
+          "internalEnergyJ": 300.0,
+          "netWorkCycleJ": -450.0,
+          "netHeatCycleJ": -450.0
+        }
+      }
+    },
+    {
+      "id": "q-gk-tpv-advanced",
+      "tier": "进阶",
+      "stem": "1.0 mol 单原子理想气体在 P-V 图中经历顺时针三角形循环 A(3.0×10⁵ Pa, 2.0 L) → B(1.0×10⁵ Pa, 6.0 L) → C(1.0×10⁵ Pa, 2.0 L) → A。求斜线 A→B 中点时刻（t = 1.0 s）的压强 P、体积 V、温度 T 与内能 U，以及整循环净功 W_净。",
+      "options": [
+        "P = 2.0×10⁵ Pa, V = 4.0 L, T ≈ 96.22 K, U = 1200 J, W_净 = +400 J",
+        "P = 2.0×10⁵ Pa, V = 4.0 L, T ≈ 72.17 K, U = 900 J, W_净 = +400 J",
+        "P = 2.0×10⁵ Pa, V = 4.0 L, T ≈ 96.22 K, U = 1200 J, W_净 = +800 J",
+        "P = 1.5×10⁵ Pa, V = 4.0 L, T ≈ 72.17 K, U = 900 J, W_净 = +400 J"
+      ],
+      "answer": "A",
+      "analysis": "A→B 斜线中点坐标 P = (3.0+1.0)/2 = 2.0×10⁵ Pa，V = (2.0+6.0)/2 = 4.0 L，此处 PV = 800 J（高于两端的 600 J），故 T = 800/8.314 ≈ 96.2232 K，内能 U = 1.5×800 = 1200 J；三角形闭合面积 W_净 = 0.5×(3.0−1.0)×10⁵ × (6.0−2.0)×10⁻³ = +400 J，净吸热 Q_净 = +400 J。",
+      "modelId": "gk-thermo-pv-cycle-work",
+      "presetId": "triangle-diagonal-max-t",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "pAtm": 2.0,
+          "vL": 4.0,
+          "tempK": 96.223238,
+          "internalEnergyJ": 1200.0,
+          "netWorkCycleJ": 400.0,
+          "netHeatCycleJ": 400.0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-gk-tpv-diagonal-isothermal",
+      "title": "误以为 P-V 图中连接两等温点的斜直线过程温度保持不变或单调变化",
+      "misconception": "看到 A、B 两端乘积 P_A V_A = P_B V_B，便误以为沿直线 A→B 变化时温度始终不变，或因压强降低而温度单调下降。",
+      "scientificConcept": "等温线在 P-V 图中是凸向原点的双曲线，连接双曲线上两点的直线段必位于双曲线外侧（更高 PV 乘积区），中点处 PV 乘积达极大值，因此温度先升高后降低。",
+      "counterExampleModelId": "gk-thermo-pv-cycle-work",
+      "counterExamplePresetId": "triangle-diagonal-max-t",
+      "diagnosticQuestion": "运行“三角形斜线循环”预设至 t = 1.0 s，比较端点 A（72.17 K）与斜线中点（96.22 K）的温度读数及右图 P-T 曲线的弓形凸起。"
+    },
+    {
+      "id": "mis-gk-tpv-ccw-sign",
+      "title": "混淆 P-V 循环顺/逆时针方向的做功与净吸放热正负号",
+      "misconception": "只记住“净功等于闭合图形面积”，而忽视逆时针循环表示压缩阶段高压/膨胀阶段低压，误把逆时针也当成对外做正功和吸热。",
+      "scientificConcept": "顺时针循环（高 P 膨胀、低 P 压缩）气体对外做净正功（W_净 > 0），整循环 ΔU = 0 故净吸热；逆时针循环（低 P 膨胀、高 P 压缩）外界对气体做正功（W_净 < 0），故气体整循环净放热。",
+      "counterExampleModelId": "gk-thermo-pv-cycle-work",
+      "counterExamplePresetId": "rect-ccw-refrigerator",
+      "diagnosticQuestion": "对比“矩形顺时针热机”与“矩形逆时针制冷”两预设的 netWorkCycleJ（+450 J vs −450 J）和 netHeatCycleJ 符号差异。"
+    }
+  ]
+}

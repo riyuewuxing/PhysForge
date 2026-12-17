@@ -1,0 +1,140 @@
+{
+  "id": "pack-gk-mech-incline-pulley-system",
+  "title": "连接体动力学（斜面滑轮与整体法/隔离法内力分配）",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第一册",
+    "chapter": "第四章 运动和力的关系",
+    "section": "专题：连接体整体法、隔离法与内力分配规律",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "熟练运用“先整体求加速度、再隔离求内力”策略求解斜面滑轮连接体与水平接触连接体问题",
+      "掌握水平同摩擦因数双物块推动模型的内力分配公式 N_AB = [m_B/(m_A + m_B)]·F 及其与动摩擦因数 μ 无关的物理本质",
+      "会判断斜面连接体在静摩擦力作用下的自锁平衡条件 |m_B g − m_A g sinθ| ≤ μ m_A g cosθ"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-gk-ip-rough-invariant",
+      "title": "同摩擦因数水平双物块内力与 μ 无关性 POE 探究",
+      "modelId": "gk-mech-incline-pulley-system",
+      "presetId": "push-blocks-rough-invariant",
+      "predictPrompt": "质量 m_A = 2 kg、m_B = 6 kg 的两紧靠物块置于水平面上，用水平推力 F = 40 N 推 A 带动 B。若接触面由绝对光滑（μ = 0）变为粗糙（μ = 0.3，g = 9.8 m/s²），两物块间的挤压弹力 N_AB 会变大、变小还是保持不变？",
+      "observeSteps": [
+        "先运行“整体法+隔离法内力分配（光滑面）”预设至 t = 0.5 s，记录系统加速度 a 与接触面弹力 N_AB",
+        "切换至“易错杀招：加粗糙摩擦 μ=0.3”预设运行至 t = 0.5 s，观察加速度 a 明显下降但内力矢量 N_AB 的数值变化",
+        "写出整体法表达式 a = F/(m_A+m_B) − μg 与隔离 B 表达式 N_AB = m_B(a + μg)，消元验证为何 μ 恰好抵消"
+      ],
+      "dataTableHeaders": ["接触面工况", "动摩擦因数 μ", "公共加速度 a (m/s²)", "0.5 s 末速度 v (m/s)", "物块间弹力 N_AB (N)"],
+      "explainPrompt": "为什么加入动摩擦因数 μ = 0.3 后系统整体加速度从 5.00 m/s² 骤降至 2.06 m/s²，而 A、B 间相互作用力 N_AB 却严格保持 30.0 N 纹丝不动？",
+      "conclusionSummary": "只要两物块与接触面动摩擦因数相同且能推动（F > μ(m_A+m_B)g），B 所受滑动摩擦力增量 μ m_B g 恰好与加速度减小量 m_B·(μg) 完全抵消，故内力严格满足 N_AB = [m_B/(m_A+m_B)]·F，与 μ 及 g 均无关。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-gk-ip-mother",
+      "tier": "母题",
+      "stem": "倾角 θ = 30° 的固定粗糙斜面顶端装有轻质光滑定滑轮，质量 m_A = 2.0 kg 的物块 A 放在斜面上（与斜面动摩擦因数 μ = 0.20），通过轻绳跨过定滑轮悬挂质量 m_B = 3.0 kg 的物块 B（g = 9.8 m/s²）。由静止释放后，求 t = 0.5 s 时系统的加速度大小 a、速度 v 与轻绳张力 T。",
+      "options": [
+        "a ≈ 3.24 m/s², v ≈ 1.62 m/s, T ≈ 19.68 N",
+        "a ≈ 3.92 m/s², v ≈ 1.96 m/s, T ≈ 17.64 N",
+        "a ≈ 3.24 m/s², v ≈ 1.62 m/s, T = 29.40 N",
+        "a ≈ 5.40 m/s², v ≈ 2.70 m/s, T ≈ 13.20 N"
+      ],
+      "answer": "A",
+      "analysis": "A 沿斜面向下的重力分力 m_A g sin30° = 9.8 N，最大滑动摩擦力 f = μ m_A g cos30° ≈ 3.3948 N，B 重力 m_B g = 29.4 N。由整体法得 a = (29.4 − 9.8 − 3.3948)/(2 + 3) ≈ 3.2410 m/s²；t = 0.5 s 时 v = at ≈ 1.6205 m/s，位移 s = 0.5at² ≈ 0.4051 m；隔离 B 得 T = m_B(g − a) = 3×(9.8 − 3.2410) ≈ 19.6769 N。",
+      "modelId": "gk-mech-incline-pulley-system",
+      "presetId": "incline-pulley-up",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "accelMps2": 3.241036,
+          "internalForceN": 19.676892,
+          "speedMps": 1.620518,
+          "dispM": 0.40513,
+          "massRatioB": 0.6
+        }
+      }
+    },
+    {
+      "id": "q-gk-ip-basic",
+      "tier": "基础",
+      "stem": "光滑水平面上紧靠放置质量 m_A = 2.0 kg 与 m_B = 6.0 kg 的两物块，现用水平向右恒力 F = 40 N 推物块 A 使其共同加速运动。求系统的公共加速度 a、A 与 B 间的相互作用弹力 N_AB 以及 t = 0.5 s 时系统位移 s。",
+      "options": [
+        "a = 5.0 m/s², N_AB = 30.0 N, s = 0.625 m",
+        "a = 5.0 m/s², N_AB = 10.0 N, s = 0.625 m",
+        "a = 6.67 m/s², N_AB = 40.0 N, s = 0.833 m",
+        "a = 5.0 m/s², N_AB = 20.0 N, s = 1.250 m"
+      ],
+      "answer": "A",
+      "analysis": "整体法：a = F/(m_A + m_B) = 40/(2 + 6) = 5.0 m/s²；隔离物块 B：N_AB = m_B a = 6.0 × 5.0 = 30.0 N（占外推力比 m_B/(m_A+m_B) = 0.75）；t = 0.5 s 时速度 v = 2.5 m/s，位移 s = 0.5×5.0×0.5² = 0.625 m。",
+      "modelId": "gk-mech-incline-pulley-system",
+      "presetId": "push-blocks-smooth",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "accelMps2": 5.0,
+          "internalForceN": 30.0,
+          "speedMps": 2.5,
+          "dispM": 0.625,
+          "massRatioB": 0.75
+        }
+      }
+    },
+    {
+      "id": "q-gk-ip-advanced",
+      "tier": "进阶",
+      "stem": "将上题中的光滑水平面改为动摩擦因数 μ = 0.30 的粗糙水平面（两物块与地面动摩擦因数相同，g = 9.8 m/s²），仍用 F = 40 N 的水平恒力推 m_A = 2.0 kg 带动 m_B = 6.0 kg。求 t = 0.5 s 时系统的加速度 a、速度 v 与 A、B 间弹力 N_AB。",
+      "options": [
+        "a = 2.06 m/s², v = 1.03 m/s, N_AB = 30.0 N",
+        "a = 2.06 m/s², v = 1.03 m/s, N_AB = 12.36 N",
+        "a = 2.06 m/s², v = 1.03 m/s, N_AB = 47.64 N",
+        "a = 5.00 m/s², v = 2.50 m/s, N_AB = 30.0 N"
+      ],
+      "answer": "A",
+      "analysis": "整体最大滑动摩擦力 f_总 = μ(m_A+m_B)g = 0.30×8×9.8 = 23.52 N < 40 N，故系统加速前进：a = (40 − 23.52)/8 = 2.06 m/s²；t = 0.5 s 时 v = 1.03 m/s，位移 s = 0.2575 m；隔离 B 得 N_AB = m_B(a + μg) = 6×(2.06 + 2.94) = 30.0 N，与光滑情况完全一致。",
+      "modelId": "gk-mech-incline-pulley-system",
+      "presetId": "push-blocks-rough-invariant",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "accelMps2": 2.06,
+          "internalForceN": 30.0,
+          "speedMps": 1.03,
+          "dispM": 0.2575,
+          "massRatioB": 0.75
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-gk-ip-friction-internal",
+      "title": "误以为加了滑动摩擦后两物块间内力 N_AB 会随之减小",
+      "misconception": "看到粗糙面上系统加速度变小，直接用 N_AB = m_B a 算出内力变小，忘记隔离 B 时 B 自身也受到地面向后的摩擦力 μ m_B g。",
+      "scientificConcept": "隔离物块 B 列牛顿第二定律应为 N_AB − μ m_B g = m_B a，代入整体加速度 a = F/(m_A+m_B) − μg 后 μg 项精确抵消，仍得 N_AB = [m_B/(m_A+m_B)]·F。",
+      "counterExampleModelId": "gk-mech-incline-pulley-system",
+      "counterExamplePresetId": "push-blocks-rough-invariant",
+      "diagnosticQuestion": "对比“光滑面”与“粗糙面 μ=0.3”两个预设的遥测读数，accelMps2 从 5.00 降到 2.06，而 internalForceN 为何仍保持 30.0 N？"
+    },
+    {
+      "id": "mis-gk-ip-tension-weight",
+      "title": "误以为斜面滑轮连接体无论是否加速绳张力 T 恒等于 m_B g",
+      "misconception": "忽视悬挂物块 B 的竖直加速度，在 B 加速下降时仍直接令绳子拉力 T = m_B g，导致整体法列式错误。",
+      "scientificConcept": "仅当系统静止或匀速（a = 0，如静摩擦自锁平衡）时 T = m_B g；一旦 B 加速下降（a > 0），B 处于失重状态，必有 T = m_B(g − a) < m_B g。",
+      "counterExampleModelId": "gk-mech-incline-pulley-system",
+      "counterExamplePresetId": "incline-pulley-static",
+      "diagnosticQuestion": "切换“静摩擦自锁平衡”与“B 牵引 A 加速上滑”两预设，观察 m_B = 3 kg 时绳张力 T (19.68 N) 为何显著小于 m_B g (29.4 N)？"
+    }
+  ]
+}
