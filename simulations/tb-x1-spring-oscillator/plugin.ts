@@ -8,6 +8,14 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  drawHorizontalHelicalSpring,
+  drawInstrumentPanel,
+  drawLabTrack,
+  labFont,
+  labFontScale,
+} from '../textbookVisualKit.js';
+import {
   springOscillatorEngine,
   type SpringOscillatorParams,
   type SpringOscillatorState,
@@ -228,10 +236,15 @@ export const springOscillatorPlugin: SimulationPluginV2<SpringOscillatorParams, 
 
   renderCanvas(ctx, state, params, viewport, activeLayers) {
     const isPaper = viewport.theme === 'projector';
+    const fScale = labFontScale(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.74)';
     const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentPurple = isPaper ? '#6d28d9' : '#a78bfa';
 
     const eqX = -1.35;
     const scaleX = 0.72;
@@ -239,33 +252,36 @@ export const springOscillatorPlugin: SimulationPluginV2<SpringOscillatorParams, 
     const wallX = -2.52;
     const bx = eqX + state.xM * scaleX;
 
-    // 1. 水平弹簧振子 + 参考圆投影
+    // 1. 精密气垫导轨弹簧振子 + 荧光参考圆投影 + Ek/Ep 能量柱
     if (activeLayers.has('oscillator')) {
       const boxTL = worldToScreen(-2.68, 1.56, viewport);
       const boxBR = worldToScreen(-0.08, -1.52, viewport);
+      drawInstrumentPanel(
+        ctx,
+        boxTL.x,
+        boxTL.y,
+        boxBR.x - boxTL.x,
+        boxBR.y - boxTL.y,
+        `水平弹簧振子（周期 T = ${state.periodS.toFixed(3)} s · 与振幅 A 无关）`,
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(boxTL.x, boxTL.y, boxBR.x - boxTL.x, boxBR.y - boxTL.y, 12);
-      ctx.fill();
-      ctx.stroke();
-
-      // 导轨与墙面
-      const wallTop = worldToScreen(wallX, trackY + 0.55, viewport);
+      // 刚性金属固定锚壁（含斜线剖面）+ 铝合金气垫导轨
+      const wallTop = worldToScreen(wallX, trackY + 0.48, viewport);
       const wallBot = worldToScreen(wallX, trackY - 0.14, viewport);
-      const trackR = worldToScreen(-0.22, trackY - 0.14, viewport);
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.moveTo(wallTop.x, wallTop.y);
-      ctx.lineTo(wallBot.x, wallBot.y);
-      ctx.lineTo(trackR.x, trackR.y);
-      ctx.stroke();
+      const trackR = worldToScreen(-0.2, trackY - 0.14, viewport);
+      drawLabTrack(ctx, wallBot.x, wallBot.y, trackR.x, 10, isPaper, false);
 
-      // 平衡位置 O 与左右端点 -A, +A
-      const oTop = worldToScreen(eqX, trackY + 0.48, viewport);
+      ctx.fillStyle = isPaper ? '#cbd5e1' : '#334155';
+      ctx.strokeStyle = isPaper ? '#475569' : '#94a3b8';
+      ctx.lineWidth = 1.6;
+      ctx.fillRect(wallTop.x - 10, wallTop.y, 10, wallBot.y - wallTop.y + 5);
+      ctx.strokeRect(wallTop.x - 10, wallTop.y, 10, wallBot.y - wallTop.y + 5);
+
+      // 平衡位置 O 与左右最大振幅标尺 -A / +A
+      const oTop = worldToScreen(eqX, trackY + 0.44, viewport);
       const oBot = worldToScreen(eqX, trackY - 0.25, viewport);
       ctx.strokeStyle = muted;
       ctx.setLineDash([4, 4]);
@@ -275,182 +291,220 @@ export const springOscillatorPlugin: SimulationPluginV2<SpringOscillatorParams, 
       ctx.lineTo(oBot.x, oBot.y);
       ctx.stroke();
 
-      const leftA = worldToScreen(eqX - params.amplitudeM * scaleX, trackY - 0.24, viewport);
-      const rightA = worldToScreen(eqX + params.amplitudeM * scaleX, trackY - 0.24, viewport);
+      const leftA = worldToScreen(eqX - params.amplitudeM * scaleX, trackY - 0.22, viewport);
+      const rightA = worldToScreen(eqX + params.amplitudeM * scaleX, trackY - 0.22, viewport);
       ctx.beginPath();
-      ctx.moveTo(leftA.x, leftA.y + 18);
-      ctx.lineTo(leftA.x, leftA.y - 10);
-      ctx.moveTo(rightA.x, rightA.y + 18);
-      ctx.lineTo(rightA.x, rightA.y - 10);
+      ctx.moveTo(leftA.x, leftA.y + 14);
+      ctx.lineTo(leftA.x, leftA.y - 12);
+      ctx.moveTo(rightA.x, rightA.y + 14);
+      ctx.lineTo(rightA.x, rightA.y - 12);
       ctx.stroke();
       ctx.setLineDash([]);
 
       ctx.fillStyle = muted;
-      ctx.font = '700 11px ui-monospace, monospace';
+      ctx.font = labFont(11, viewport, 700, true);
       ctx.textAlign = 'center';
-      ctx.fillText('O', oBot.x, oBot.y + 12);
-      ctx.fillText('−A', leftA.x, leftA.y + 28);
-      ctx.fillText('+A', rightA.x, rightA.y + 28);
+      ctx.textBaseline = 'top';
+      ctx.fillText('O', oBot.x, oBot.y + 4);
+      ctx.fillText('−A', leftA.x, leftA.y + 15);
+      ctx.fillText('+A', rightA.x, rightA.y + 15);
 
-      // 弹簧
+      // 水平 3D 金属高光螺旋弹簧
       const spL = worldToScreen(wallX, trackY + 0.14, viewport);
-      const spR = worldToScreen(bx - 0.18, trackY + 0.14, viewport);
-      ctx.strokeStyle = isPaper ? '#0369a1' : '#38bdf8';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      const coils = 10;
-      ctx.moveTo(spL.x, spL.y);
-      for (let i = 1; i <= coils; i++) {
-        const cx = spL.x + ((spR.x - spL.x) * i) / (coils + 1);
-        const cy = spL.y + (i % 2 === 0 ? -10 : 10);
-        ctx.lineTo(cx, cy);
-      }
-      ctx.lineTo(spR.x, spR.y);
-      ctx.stroke();
+      const spR = worldToScreen(bx - 0.2, trackY + 0.14, viewport);
+      drawHorizontalHelicalSpring(ctx, spL.x, spR.x, spL.y, 11, 11, isPaper, accentBlue);
 
-      // 振子滑块
-      const bTL = worldToScreen(bx - 0.18, trackY + 0.36, viewport);
-      const bBR = worldToScreen(bx + 0.18, trackY - 0.12, viewport);
-      ctx.fillStyle = isPaper ? '#dbeafe' : 'rgba(56,189,248,0.28)';
-      ctx.strokeStyle = isPaper ? '#1d4ed8' : '#7dd3fc';
+      // 精密铝合金振子滑块（渐变倒角 + 居中刻线 + OLED 质量读数）
+      const bTL = worldToScreen(bx - 0.2, trackY + 0.36, viewport);
+      const bBR = worldToScreen(bx + 0.2, trackY - 0.14, viewport);
+      const bw = bBR.x - bTL.x;
+      const bh = bBR.y - bTL.y;
+      const bGrad = ctx.createLinearGradient(0, bTL.y, 0, bBR.y);
+      if (isPaper) {
+        bGrad.addColorStop(0, '#e0f2fe');
+        bGrad.addColorStop(0.5, '#38bdf8');
+        bGrad.addColorStop(1, '#075985');
+      } else {
+        bGrad.addColorStop(0, '#38bdf8');
+        bGrad.addColorStop(0.45, '#1e3a5f');
+        bGrad.addColorStop(1, '#0b1829');
+      }
+      ctx.fillStyle = bGrad;
+      ctx.strokeStyle = accentBlue;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y, 6);
+      ctx.roundRect(bTL.x, bTL.y, bw, bh, 6);
       ctx.fill();
       ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.42)';
+      ctx.fillRect(bTL.x + 4, bTL.y + 2, bw - 8, 2.5);
 
-      ctx.fillStyle = ink;
-      ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillStyle = '#07101e';
+      ctx.beginPath();
+      ctx.roundRect(bTL.x + 4, bTL.y + bh * 0.28, bw - 8, Math.max(14, bh * 0.48), 3);
+      ctx.fill();
+      ctx.fillStyle = '#e0f2fe';
+      ctx.font = labFont(10.5, viewport, 700, true);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`${params.massKg.toFixed(1)}kg`, (bTL.x + bBR.x) / 2, (bTL.y + bBR.y) / 2);
+      ctx.fillText(`${params.massKg.toFixed(1)}kg`, bTL.x + bw * 0.5, bTL.y + bh * 0.54);
 
-      // 参考圆投影（可选）
+      // 荧光参考圆投影（圆周运动投影 ⇔ 简谐运动）
       if (params.showPhaseCircle) {
         const circleCenter = worldToScreen(eqX, -0.58, viewport);
         const radiusPx = Math.abs(worldToScreen(eqX + params.amplitudeM * scaleX, -0.58, viewport).x - circleCenter.x);
-        ctx.strokeStyle = borderCol;
-        ctx.lineWidth = 1.6;
+        ctx.fillStyle = isPaper ? 'rgba(109,40,217,0.06)' : 'rgba(167,139,250,0.08)';
+        ctx.strokeStyle = isPaper ? 'rgba(109,40,217,0.45)' : 'rgba(167,139,250,0.5)';
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.arc(circleCenter.x, circleCenter.y, radiusPx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // 十字参考轴
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(circleCenter.x - radiusPx, circleCenter.y);
+        ctx.lineTo(circleCenter.x + radiusPx, circleCenter.y);
+        ctx.moveTo(circleCenter.x, circleCenter.y - radiusPx);
+        ctx.lineTo(circleCenter.x, circleCenter.y + radiusPx);
         ctx.stroke();
 
         const dotX = circleCenter.x + Math.cos(state.phaseRad) * radiusPx;
         const dotY = circleCenter.y - Math.sin(state.phaseRad) * radiusPx;
-        ctx.strokeStyle = '#a78bfa';
-        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = accentPurple;
+        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(circleCenter.x, circleCenter.y);
         ctx.lineTo(dotX, dotY);
-        ctx.lineTo(dotX, (bTL.y + bBR.y) / 2);
+        ctx.stroke();
+
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(dotX, dotY);
+        ctx.lineTo(dotX, bBR.y);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        ctx.fillStyle = '#a78bfa';
+        ctx.fillStyle = accentPurple;
         ctx.beginPath();
-        ctx.arc(dotX, dotY, 5, 0, Math.PI * 2);
+        ctx.arc(dotX, dotY, 6, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
 
         ctx.fillStyle = muted;
-        ctx.font = '600 10px system-ui, sans-serif';
+        ctx.font = labFont(11, viewport, 600, false);
         ctx.textAlign = 'center';
-        ctx.fillText(`参考圆投影 (T = ${state.periodS.toFixed(3)} s)`, circleCenter.x, circleCenter.y + radiusPx + 14);
+        ctx.textBaseline = 'top';
+        ctx.fillText(`参考圆投影 ω=${state.omegaRadS.toFixed(1)} rad/s`, circleCenter.x, circleCenter.y + radiusPx + 8);
       }
 
-      // 动能 Ek / 弹性势能 Ep 能量柱
-      const barBase = worldToScreen(-2.35, -1.32, viewport);
-      const barMaxH = 72;
+      // 左侧动能 Ek / 弹性势能 Ep 发光能量柱（带底槽）
+      const barBase = worldToScreen(-2.45, -1.3, viewport);
+      const barMaxH = Math.round(76 * fScale);
       const eTotal = Math.max(1e-5, state.totalEnergyJ);
       const ekH = (state.kineticEnergyJ / eTotal) * barMaxH;
       const epH = (state.potentialEnergyJ / eTotal) * barMaxH;
-      ctx.fillStyle = '#fbbf24';
-      ctx.fillRect(barBase.x, barBase.y - ekH, 16, ekH);
-      ctx.fillStyle = '#a78bfa';
-      ctx.fillRect(barBase.x + 24, barBase.y - epH, 16, epH);
+      const bwBar = Math.round(18 * fScale);
+
+      ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.22)' : 'rgba(51,65,85,0.55)';
+      ctx.fillRect(barBase.x, barBase.y - barMaxH, bwBar, barMaxH);
+      ctx.fillRect(barBase.x + bwBar + 10, barBase.y - barMaxH, bwBar, barMaxH);
+
+      ctx.fillStyle = accentAmber;
+      ctx.fillRect(barBase.x, barBase.y - ekH, bwBar, ekH);
+      ctx.fillStyle = accentPurple;
+      ctx.fillRect(barBase.x + bwBar + 10, barBase.y - epH, bwBar, epH);
+
       ctx.fillStyle = ink;
-      ctx.font = '600 10px ui-monospace, monospace';
+      ctx.font = labFont(10.5, viewport, 700, true);
       ctx.textAlign = 'center';
-      ctx.fillText('Ek', barBase.x + 8, barBase.y + 11);
-      ctx.fillText('Ep', barBase.x + 32, barBase.y + 11);
+      ctx.textBaseline = 'top';
+      ctx.fillText('Ek', barBase.x + bwBar * 0.5, barBase.y + 4);
+      ctx.fillText('Ep', barBase.x + bwBar * 1.5 + 10, barBase.y + 4);
       ctx.restore();
     }
 
-    // 2. 矢量箭头（速度 v 与 回复力 F）
+    // 2. 带清晰胶囊读数的速度 v 与回复力 F 矢量
     if (activeLayers.has('vectors')) {
       const bCenter = worldToScreen(bx, trackY + 0.14, viewport);
       const maxV = Math.max(0.1, params.amplitudeM * state.omegaRadS);
       const maxF = Math.max(0.1, params.springK * params.amplitudeM);
-      const vPx = (state.vMs / maxV) * 58;
-      const fPx = (state.forceN / maxF) * 58;
-      if (Math.abs(vPx) > 4) {
-        drawArrow(ctx, bCenter.x, bCenter.y - 24, bCenter.x + vPx, bCenter.y - 24, isPaper ? '#15803d' : '#4ade80', 2.4);
+      const vPx = (state.vMs / maxV) * 62;
+      const fPx = (state.forceN / maxF) * 62;
+      if (Math.abs(vPx) > 6) {
+        drawCrispVector(ctx, bCenter.x, bCenter.y - 28, bCenter.x + vPx, bCenter.y - 28, accentGreen, `v=${state.vMs.toFixed(1)}`, isPaper, viewport, -14);
       }
-      if (Math.abs(fPx) > 4) {
-        drawArrow(ctx, bCenter.x, bCenter.y + 24, bCenter.x + fPx, bCenter.y + 24, isPaper ? '#be123c' : '#fb7185', 2.4);
+      if (Math.abs(fPx) > 6) {
+        drawCrispVector(ctx, bCenter.x, bCenter.y + 28, bCenter.x + fPx, bCenter.y + 28, accentRose, `F=${state.forceN.toFixed(1)}N`, isPaper, viewport, 14);
       }
     }
 
-    // 3. 右侧 x-t / v-t / a-t 三同步相位波形图
+    // 3. 右侧仪器级 x-t / v-t / a-t 三同步相位波形面板
     if (activeLayers.has('phase-plots')) {
       const pTL = worldToScreen(0.08, 1.56, viewport);
       const pBR = worldToScreen(2.74, -1.52, viewport);
-      ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 12);
-      ctx.fill();
-      ctx.stroke();
+      const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+        ctx,
+        pTL.x,
+        pTL.y,
+        pBR.x - pTL.x,
+        pBR.y - pTL.y,
+        'x(t) / v(t) / a(t) 实时同步相位演化',
+        isPaper,
+        viewport
+      );
 
+      ctx.save();
       const curves = [
-        {
-          title: `位移 x(t) = ${state.xM.toFixed(2)} m`,
-          color: isPaper ? '#0369a1' : '#38bdf8',
-          evalFn: (ph: number) => Math.cos(ph),
-        },
-        {
-          title: `速度 v(t) = ${state.vMs.toFixed(2)} m/s`,
-          color: isPaper ? '#15803d' : '#4ade80',
-          evalFn: (ph: number) => -Math.sin(ph),
-        },
-        {
-          title: `加速度 a(t) = ${state.aMs2.toFixed(2)} m/s²`,
-          color: isPaper ? '#be123c' : '#fb7185',
-          evalFn: (ph: number) => -Math.cos(ph),
-        },
+        { title: `位移 x(t) = ${state.xM.toFixed(2)} m`, color: accentBlue, evalFn: (ph: number) => Math.cos(ph) },
+        { title: `速度 v(t) = ${state.vMs.toFixed(2)} m/s`, color: accentGreen, evalFn: (ph: number) => -Math.sin(ph) },
+        { title: `加速度 a(t) = ${state.aMs2.toFixed(2)} m/s²`, color: accentRose, evalFn: (ph: number) => -Math.cos(ph) },
       ];
 
-      const panelW = pBR.x - pTL.x;
-      const panelH = pBR.y - pTL.y;
-      const slotH = (panelH - 28) / 3;
-      const ox = pTL.x + 22;
-      const pw = panelW - 40;
+      const ox = innerL - Math.round(14 * fScale);
+      const pw = Math.max(40, innerR - ox);
+      const totalH = Math.max(60, innerB - innerT + 10);
+      const slotH = totalH / 3;
       const windowT = Math.max(state.periodS * 1.6, 2.5);
       const tStart = Math.max(0, state.t - windowT * 0.72);
       const phi0 = (params.phaseDeg * Math.PI) / 180;
 
-      curves.forEach((curve, idx) => {
-        const cy = pTL.y + 20 + slotH * (idx + 0.56);
-        const ampPx = slotH * 0.3;
+      // 竖向时间网格线
+      ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.14)';
+      ctx.lineWidth = 1;
+      for (let g = 1; g <= 3; g++) {
+        const gx = ox + (pw * g) / 4;
+        ctx.beginPath();
+        ctx.moveTo(gx, innerT);
+        ctx.lineTo(gx, innerB + 6);
+        ctx.stroke();
+      }
 
-        // 零线
+      curves.forEach((curve, idx) => {
+        const slotTop = innerT + idx * slotH;
+        const cy = slotTop + slotH * 0.58;
+        const ampPx = slotH * 0.28;
+
         ctx.strokeStyle = borderCol;
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.moveTo(ox, cy);
         ctx.lineTo(ox + pw, cy);
         ctx.stroke();
 
-        // 标题
         ctx.fillStyle = curve.color;
-        ctx.font = '700 11px ui-monospace, monospace';
+        ctx.font = labFont(11.5, viewport, 700, true);
         ctx.textAlign = 'left';
-        ctx.fillText(curve.title, ox, pTL.y + 18 + idx * slotH);
+        ctx.textBaseline = 'top';
+        ctx.fillText(curve.title, ox, slotTop + 2);
 
-        // 波形
         ctx.strokeStyle = curve.color;
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = 2.6;
         ctx.beginPath();
         for (let i = 0; i <= 72; i++) {
           const frac = i / 72;
@@ -464,14 +518,16 @@ export const springOscillatorPlugin: SimulationPluginV2<SpringOscillatorParams, 
         }
         ctx.stroke();
 
-        // 当前时刻同步点
         const curFrac = (state.t - tStart) / windowT;
         const curX = ox + clamp(curFrac, 0, 1) * pw;
         const curY = cy - curve.evalFn(state.phaseRad) * ampPx;
         ctx.fillStyle = curve.color;
         ctx.beginPath();
-        ctx.arc(curX, curY, 4.5, 0, Math.PI * 2);
+        ctx.arc(curX, curY, 5.5, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
       });
 
       ctx.restore();

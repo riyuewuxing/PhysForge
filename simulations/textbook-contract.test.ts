@@ -19,15 +19,24 @@ interface CanvasPoint {
 
 function makeRecordingContext(): { ctx: CanvasRenderingContext2D; points: CanvasPoint[] } {
   const points: CanvasPoint[] = [];
+  let tx = 0;
+  let ty = 0;
+  const stack: Array<[number, number]> = [];
   const push = (x: unknown, y: unknown) => {
     if (typeof x === 'number' && typeof y === 'number' && Number.isFinite(x) && Number.isFinite(y)) {
-      points.push({ x, y });
+      points.push({ x: x + tx, y: y + ty });
     }
   };
   const noop = () => {};
   const ctx = {
-    save: noop,
-    restore: noop,
+    save: () => stack.push([tx, ty]),
+    restore: () => {
+      const prev = stack.pop();
+      if (prev) {
+        tx = prev[0];
+        ty = prev[1];
+      }
+    },
     beginPath: noop,
     closePath: noop,
     stroke: noop,
@@ -35,7 +44,12 @@ function makeRecordingContext(): { ctx: CanvasRenderingContext2D; points: Canvas
     clip: noop,
     setLineDash: noop,
     setTransform: noop,
-    translate: noop,
+    translate: (dx: number, dy: number) => {
+      if (Number.isFinite(dx) && Number.isFinite(dy)) {
+        tx += dx;
+        ty += dy;
+      }
+    },
     rotate: noop,
     scale: noop,
     clearRect: noop,
@@ -44,6 +58,9 @@ function makeRecordingContext(): { ctx: CanvasRenderingContext2D; points: Canvas
     createRadialGradient: () => ({ addColorStop: noop }),
     moveTo: (x: number, y: number) => push(x, y),
     lineTo: (x: number, y: number) => push(x, y),
+    quadraticCurveTo: (_cx: number, _cy: number, x: number, y: number) => push(x, y),
+    bezierCurveTo: (_c1x: number, _c1y: number, _c2x: number, _c2y: number, x: number, y: number) => push(x, y),
+    arcTo: (_x1: number, _y1: number, x2: number, y2: number) => push(x2, y2),
     arc: (x: number, y: number) => push(x, y),
     ellipse: (x: number, y: number) => push(x, y),
     rect: (x: number, y: number) => push(x, y),

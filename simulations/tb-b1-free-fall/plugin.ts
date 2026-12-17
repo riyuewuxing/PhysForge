@@ -8,6 +8,13 @@ import {
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
+import {
+  drawChromeBall,
+  drawDetailedFeather,
+  drawGlassVacuumTube,
+  drawInstrumentPanel,
+  labFont,
+} from '../textbookVisualKit.js';
 import { freeFallEngine, type FreeFallParams, type FreeFallState } from './engine.js';
 import { freeFallPresets } from './presets.js';
 
@@ -266,49 +273,39 @@ export const freeFallPlugin: SimulationPluginV2<FreeFallParams, FreeFallState> =
     const tubeR = 0.35;
     const tubeTopY = TUBE_BOTTOM_Y + TUBE_HEIGHT_WORLD + 0.14;
 
-    // 1. 玻璃牛顿管与地面
+    // 1. 精密玻璃牛顿管（弧面高光 + 橡胶密封塞 + 黄铜抽气阀 + 刻度尺）
     if (activeLayers.has('tube')) {
       const pTL = worldToScreen(tubeL, tubeTopY, viewport);
       const pBR = worldToScreen(tubeR, TUBE_BOTTOM_Y, viewport);
 
       ctx.save();
-      ctx.fillStyle = params.vacuumMode
-        ? isPaper
-          ? 'rgba(224,242,254,0.55)'
-          : 'rgba(14,165,233,0.08)'
-        : isPaper
-          ? 'rgba(254,243,199,0.55)'
-          : 'rgba(251,191,36,0.12)';
-      ctx.strokeStyle = isPaper ? '#0284c7' : 'rgba(125,211,252,0.5)';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 12);
-      ctx.fill();
-      ctx.stroke();
+      drawGlassVacuumTube(ctx, pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, params.vacuumMode, isPaper);
 
-      // 管口标注
+      // 管口状态徽标
       ctx.fillStyle = params.vacuumMode ? accentBlue : accentAmber;
-      ctx.font = 'bold 12px system-ui, sans-serif';
+      ctx.font = labFont(12.5, viewport, 700, false);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'bottom';
       ctx.fillText(
         params.mode === 'vertical-throw'
-          ? `竖直上抛 (${params.vacuumMode ? '真空' : '有空气阻力'})`
+          ? `竖直上抛实验 (${params.vacuumMode ? '真空' : '有空气阻力'})`
           : params.vacuumMode
-            ? '牛顿管：已抽真空'
-            : '牛顿管：充满空气',
+            ? '牛顿管：已抽真空（无空气阻力）'
+            : '牛顿管：充满空气（阻力显著）',
         (pTL.x + pBR.x) / 2,
-        pTL.y - 8
+        pTL.y - 10
       );
 
-      // 地面线
+      // 金属底座与水平地面
       const gL = worldToScreen(-1.55, TUBE_BOTTOM_Y, viewport);
       const gR = worldToScreen(0.95, TUBE_BOTTOM_Y, viewport);
+      ctx.fillStyle = isPaper ? '#cbd5e1' : '#1e293b';
+      ctx.fillRect(gL.x, gL.y + 4, gR.x - gL.x, 8);
       ctx.strokeStyle = ink;
       ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.moveTo(gL.x, gL.y);
-      ctx.lineTo(gR.x, gR.y);
+      ctx.moveTo(gL.x, gL.y + 4);
+      ctx.lineTo(gR.x, gR.y + 4);
       ctx.stroke();
 
       // 释放高度虚线 / 理论最高点虚线
@@ -318,17 +315,17 @@ export const freeFallPlugin: SimulationPluginV2<FreeFallParams, FreeFallState> =
       const tR = worldToScreen(tubeR + 0.15, targetWY, viewport);
       ctx.strokeStyle = accentAmber;
       ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(tL.x, tL.y);
       ctx.lineTo(tR.x, tR.y);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = accentAmber;
-      ctx.font = '600 10px ui-monospace, monospace';
+      ctx.font = labFont(11, viewport, 700, true);
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`${params.mode === 'vertical-throw' ? 'H_max' : 'H'}=${targetH.toFixed(1)}m`, tL.x - 4, tL.y);
+      ctx.fillText(`${params.mode === 'vertical-throw' ? 'H_max' : 'H'}=${targetH.toFixed(1)}m`, tL.x - 6, tL.y);
       ctx.restore();
     }
 
@@ -338,112 +335,89 @@ export const freeFallPlugin: SimulationPluginV2<FreeFallParams, FreeFallState> =
       for (const snap of state.strobes) {
         const syB = mapHeightToWorldY(snap.yBall, maxScaleM);
         const pB = worldToScreen(-0.58, syB, viewport);
-        ctx.fillStyle = isPaper ? 'rgba(2,132,199,0.28)' : 'rgba(56,189,248,0.32)';
+        ctx.fillStyle = isPaper ? 'rgba(2,132,199,0.34)' : 'rgba(56,189,248,0.38)';
         ctx.beginPath();
-        ctx.arc(pB.x, pB.y, Math.max(3, ppm * 0.035), 0, Math.PI * 2);
+        ctx.arc(pB.x, pB.y, Math.max(3.5, ppm * 0.038), 0, Math.PI * 2);
         ctx.fill();
 
         if (params.mode === 'newton-tube') {
           const syF = mapHeightToWorldY(snap.yFeather, maxScaleM);
           const pF = worldToScreen(-0.02, syF, viewport);
-          ctx.fillStyle = isPaper ? 'rgba(190,24,93,0.25)' : 'rgba(244,114,182,0.28)';
+          ctx.fillStyle = isPaper ? 'rgba(190,24,93,0.3)' : 'rgba(244,114,182,0.34)';
           ctx.beginPath();
-          ctx.arc(pF.x, pF.y, Math.max(2.5, ppm * 0.028), 0, Math.PI * 2);
+          ctx.arc(pF.x, pF.y, Math.max(3, ppm * 0.03), 0, Math.PI * 2);
           ctx.fill();
         }
       }
       ctx.restore();
     }
 
-    // 3. 铁球与羽毛实体
+    // 3. 镜面高光钢球与真实羽轴羽丝羽毛实体
     {
       const ballY = mapHeightToWorldY(state.yBall, maxScaleM);
       const ballP = worldToScreen(params.mode === 'vertical-throw' ? -0.3 : -0.58, ballY, viewport);
-      const rBall = Math.max(8, ppm * 0.095);
+      const rBall = Math.max(10, ppm * 0.11);
 
       ctx.save();
-      // 铁球（金属质感渐变）
-      const grad = ctx.createRadialGradient(ballP.x - rBall * 0.3, ballP.y - rBall * 0.3, 1, ballP.x, ballP.y, rBall);
-      grad.addColorStop(0, '#e0f2fe');
-      grad.addColorStop(0.5, accentBlue);
-      grad.addColorStop(1, isPaper ? '#075985' : '#0c4a6e');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(ballP.x, ballP.y, rBall, 0, Math.PI * 2);
-      ctx.fill();
+      drawChromeBall(ctx, ballP.x, ballP.y, rBall, accentBlue, isPaper);
 
       ctx.fillStyle = ink;
-      ctx.font = 'bold 11px system-ui, sans-serif';
+      ctx.font = labFont(11.5, viewport, 700, false);
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-      ctx.fillText(params.mode === 'vertical-throw' ? '抛体' : '铁球', ballP.x - rBall - 6, ballP.y);
+      ctx.fillText(params.mode === 'vertical-throw' ? '抛体' : '钢球', ballP.x - rBall - 6, ballP.y);
 
-      // 羽毛（牛顿管模式）
       if (params.mode === 'newton-tube') {
         const featherY = mapHeightToWorldY(state.yFeather, maxScaleM);
         const fP = worldToScreen(-0.02, featherY, viewport);
-        ctx.save();
-        ctx.translate(fP.x, fP.y);
-        ctx.rotate(-0.35);
-        ctx.scale(1.15, 0.45);
-        ctx.strokeStyle = accentPink;
-        ctx.fillStyle = isPaper ? 'rgba(244,114,182,0.35)' : 'rgba(244,114,182,0.45)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(0, 0, rBall, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
+        const sway = !params.vacuumMode && !state.featherLanded ? Math.sin(state.t * 7) * 0.25 : 0;
+        drawDetailedFeather(ctx, fP.x, fP.y, Math.max(32, rBall * 2.8), -0.32 + sway, isPaper);
 
         ctx.fillStyle = accentPink;
         ctx.textAlign = 'left';
-        ctx.fillText('羽毛', fP.x + rBall * 1.3 + 4, fP.y);
+        ctx.fillText('羽毛', fP.x + Math.max(18, rBall * 1.6), fP.y);
       }
       ctx.restore();
     }
 
-    // 4. 右侧数据对照面板（严格经 worldToScreen 定位）
+    // 4. 右侧仪器级实时对比读数面板
     {
-      const cardTL = worldToScreen(0.68, 1.35, viewport);
-      const cardBR = worldToScreen(2.55, -0.85, viewport);
+      const cardTL = worldToScreen(0.68, 1.38, viewport);
+      const cardBR = worldToScreen(2.6, -0.88, viewport);
+      const { innerL, innerT, innerB } = drawInstrumentPanel(
+        ctx,
+        cardTL.x,
+        cardTL.y,
+        cardBR.x - cardTL.x,
+        cardBR.y - cardTL.y,
+        `实时测量数据 (g = ${g.toFixed(1)} m/s²)`,
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(cardTL.x, cardTL.y, cardBR.x - cardTL.x, cardBR.y - cardTL.y, 10);
-      ctx.fill();
-      ctx.stroke();
+      const lx = innerL - 18;
+      let ly = innerT + 6;
+      const lh = Math.max(24, (innerB - innerT) / 5.2);
 
-      const lx = cardTL.x + 14;
-      let ly = cardTL.y + 18;
-      const lh = Math.max(20, (cardBR.y - cardTL.y - 36) / 7);
-
-      ctx.font = 'bold 12px system-ui, sans-serif';
-      ctx.fillStyle = ink;
+      ctx.font = labFont(11.5, viewport, 700, true);
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
-      ctx.fillText(`实时对比面板 (g = ${g.toFixed(1)} m/s²)`, lx, ly);
-      ly += lh * 1.15;
-
-      ctx.font = '600 11px ui-monospace, monospace';
       ctx.fillStyle = accentBlue;
-      ctx.fillText(`铁球 y₁ = ${state.yBall.toFixed(2)} m | v₁ = ${state.vBall.toFixed(2)} m/s`, lx, ly);
+      ctx.fillText(`钢球 y₁=${state.yBall.toFixed(2)}m | v₁=${state.vBall.toFixed(2)}m/s`, lx, ly);
       ly += lh;
 
       if (params.mode === 'newton-tube') {
         ctx.fillStyle = accentPink;
-        ctx.fillText(`羽毛 y₂ = ${state.yFeather.toFixed(2)} m | v₂ = ${state.vFeather.toFixed(2)} m/s`, lx, ly);
+        ctx.fillText(`羽毛 y₂=${state.yFeather.toFixed(2)}m | v₂=${state.vFeather.toFixed(2)}m/s`, lx, ly);
         ly += lh;
-        ctx.fillStyle = muted;
+        ctx.fillStyle = ink;
         ctx.fillText(`高度差 Δy = ${Math.abs(state.yBall - state.yFeather).toFixed(2)} m`, lx, ly);
         ly += lh;
         ctx.fillStyle = accentAmber;
-        ctx.fillText(
-          `落地: 铁球 ${state.ballLanded ? `${state.ballLandTime.toFixed(2)}s` : '下落中'} | 羽毛 ${state.featherLanded ? `${state.featherLandTime.toFixed(2)}s` : '下落中'}`,
-          lx,
-          ly
-        );
+        ctx.fillText(`钢球落地: ${state.ballLanded ? `${state.ballLandTime.toFixed(2)} s` : '下落中'}`, lx, ly);
+        ly += lh;
+        ctx.fillText(`羽毛落地: ${state.featherLanded ? `${state.featherLandTime.toFixed(2)} s` : '下落中'}`, lx, ly);
       } else {
         const hMax = (params.v0 * params.v0) / (2 * g);
         ctx.fillStyle = accentAmber;
@@ -452,8 +426,11 @@ export const freeFallPlugin: SimulationPluginV2<FreeFallParams, FreeFallState> =
         ctx.fillStyle = accentPink;
         ctx.fillText(`实测最高点 = ${state.maxHeightReached.toFixed(2)} m`, lx, ly);
         ly += lh;
+        ctx.fillStyle = ink;
+        ctx.fillText(`上升时间 t_上 = ${state.apexTime > 0 ? `${state.apexTime.toFixed(2)}s` : '待到达'}`, lx, ly);
+        ly += lh;
         ctx.fillStyle = muted;
-        ctx.fillText(`上升时间 t_上 = ${state.apexTime > 0 ? `${state.apexTime.toFixed(2)}s` : '待到达'} | 全程 ${state.ballLanded ? `${state.ballLandTime.toFixed(2)}s` : '飞行中'}`, lx, ly);
+        ctx.fillText(`全程用时 = ${state.ballLanded ? `${state.ballLandTime.toFixed(2)}s` : '飞行中'}`, lx, ly);
       }
       ctx.restore();
     }

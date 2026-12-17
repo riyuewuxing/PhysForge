@@ -747,3 +747,267 @@ export function drawCrispVector(
   }
   ctx.restore();
 }
+
+/**
+ * 绘制水平 3D 金属高光螺旋弹簧（明暗交替钢丝线圈 + 左右端直段）
+ */
+export function drawHorizontalHelicalSpring(
+  ctx: CanvasRenderingContext2D,
+  xLeft: number,
+  xRight: number,
+  cy: number,
+  coils: number,
+  radiusPx: number,
+  isPaper: boolean,
+  accentTint = '#38bdf8'
+): void {
+  const span = xRight - xLeft;
+  if (span < 16) return;
+  const endLen = Math.min(14, span * 0.12);
+  const coilL = xLeft + endLen;
+  const coilR = xRight - endLen;
+  const step = (coilR - coilL) / coils;
+  const r = Math.max(6, radiusPx);
+
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // 左右端挂钩连接直段
+  ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.moveTo(xLeft, cy);
+  ctx.lineTo(coilL, cy);
+  ctx.moveTo(coilR, cy);
+  ctx.lineTo(xRight, cy);
+  ctx.stroke();
+
+  // 后半圈（暗部阴影丝）
+  ctx.strokeStyle = isPaper ? '#475569' : '#334155';
+  ctx.lineWidth = 2.6;
+  for (let i = 0; i < coils; i++) {
+    const x0 = coilL + i * step;
+    const xMid = x0 + step * 0.5;
+    ctx.beginPath();
+    ctx.moveTo(xMid, cy + r);
+    ctx.lineTo(x0 + step, cy - r);
+    ctx.stroke();
+  }
+
+  // 前半圈（金属高光主丝）
+  for (let i = 0; i < coils; i++) {
+    const x0 = coilL + i * step;
+    const xMid = x0 + step * 0.5;
+    const grad = ctx.createLinearGradient(x0, cy - r, xMid, cy + r);
+    grad.addColorStop(0, isPaper ? '#1e293b' : '#64748b');
+    grad.addColorStop(0.42, isPaper ? '#e2e8f0' : '#f8fafc');
+    grad.addColorStop(0.76, accentTint);
+    grad.addColorStop(1, isPaper ? '#334155' : '#475569');
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(x0, cy - r);
+    ctx.lineTo(xMid, cy + r);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/**
+ * 绘制精密镜面高光钢球（带次级环境反射和锐利高光点）
+ */
+export function drawChromeBall(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  radius: number,
+  tintHex: string,
+  isPaper: boolean,
+  label?: string,
+  viewport?: Pick<Viewport, 'width' | 'height'>
+): void {
+  const r = Math.max(7, radius);
+  ctx.save();
+  const grad = ctx.createRadialGradient(cx - r * 0.34, cy - r * 0.36, r * 0.08, cx, cy, r);
+  grad.addColorStop(0, '#ffffff');
+  grad.addColorStop(0.28, tintHex);
+  grad.addColorStop(0.76, isPaper ? '#1e3a5f' : '#0f2744');
+  grad.addColorStop(1, '#020617');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = isPaper ? 'rgba(15,23,42,0.45)' : 'rgba(226,232,240,0.45)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  // 顶部锐利镜面高光点
+  ctx.fillStyle = 'rgba(255,255,255,0.82)';
+  ctx.beginPath();
+  ctx.ellipse(cx - r * 0.32, cy - r * 0.34, r * 0.22, r * 0.13, -0.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (label && viewport) {
+    ctx.fillStyle = '#ffffff';
+    ctx.font = labFont(10, viewport, 700, true);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, cx, cy + 1);
+  }
+  ctx.restore();
+}
+
+/**
+ * 绘制真实羽轴与羽丝纹理的实验羽毛（牛顿管专用，告别单薄椭圆）
+ */
+export function drawDetailedFeather(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  lenPx: number,
+  tiltRad: number,
+  isPaper: boolean
+): void {
+  const half = Math.max(12, lenPx * 0.5);
+  const w = half * 0.42;
+  const cos = Math.cos(tiltRad);
+  const sin = Math.sin(tiltRad);
+  const pt = (lx: number, ly: number): [number, number] => [cx + lx * cos - ly * sin, cy + lx * sin + ly * cos];
+
+  ctx.save();
+
+  // 羽毛软质叶片半透渐变
+  const [g1x, g1y] = pt(-half, 0);
+  const [g2x, g2y] = pt(half, 0);
+  const leafGrad = ctx.createLinearGradient(g1x, g1y, g2x, g2y);
+  if (isPaper) {
+    leafGrad.addColorStop(0, 'rgba(244,114,182,0.22)');
+    leafGrad.addColorStop(0.55, 'rgba(236,72,153,0.48)');
+    leafGrad.addColorStop(1, 'rgba(190,24,93,0.32)');
+  } else {
+    leafGrad.addColorStop(0, 'rgba(251,207,232,0.28)');
+    leafGrad.addColorStop(0.55, 'rgba(244,114,182,0.58)');
+    leafGrad.addColorStop(1, 'rgba(249,168,212,0.35)');
+  }
+  ctx.fillStyle = leafGrad;
+  ctx.strokeStyle = isPaper ? '#be185d' : '#f9a8d4';
+  ctx.lineWidth = 1.4;
+  const [pStartX, pStartY] = pt(-half * 0.65, 0);
+  const [pTopX, pTopY] = pt(0, -w * 1.2);
+  const [pTipX, pTipY] = pt(half, 0);
+  const [pBotX, pBotY] = pt(0, w * 1.1);
+  ctx.beginPath();
+  ctx.moveTo(pStartX, pStartY);
+  ctx.quadraticCurveTo(pTopX, pTopY, pTipX, pTipY);
+  ctx.quadraticCurveTo(pBotX, pBotY, pStartX, pStartY);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // 羽轴主干
+  const [stem0X, stem0Y] = pt(-half, 2);
+  const [stemMidX, stemMidY] = pt(0, -1);
+  const [stem1X, stem1Y] = pt(half * 0.96, 0);
+  ctx.strokeStyle = isPaper ? '#9d174d' : '#fdf2f8';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(stem0X, stem0Y);
+  ctx.quadraticCurveTo(stemMidX, stemMidY, stem1X, stem1Y);
+  ctx.stroke();
+
+  // 细密斜向羽丝纹路
+  ctx.strokeStyle = isPaper ? 'rgba(157,23,77,0.45)' : 'rgba(253,242,248,0.5)';
+  ctx.lineWidth = 0.9;
+  for (let i = -3; i <= 4; i++) {
+    const bx = (half * i) / 5.5;
+    const span = w * (1 - Math.abs(i) / 6.5) * 0.85;
+    const [b0x, b0y] = pt(bx, 0);
+    const [b1x, b1y] = pt(bx + 4, -span);
+    const [b2x, b2y] = pt(bx + 4, span);
+    ctx.beginPath();
+    ctx.moveTo(b0x, b0y);
+    ctx.lineTo(b1x, b1y);
+    ctx.moveTo(b0x, b0y);
+    ctx.lineTo(b2x, b2y);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/**
+ * 绘制高质感玻璃牛顿管（弧面镜面高光 + 上下橡胶密封塞 + 底部黄铜抽气阀 + 真空度标识）
+ */
+export function drawGlassVacuumTube(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  vacuumMode: boolean,
+  isPaper: boolean
+): void {
+  ctx.save();
+  // 管内气体介质色调
+  const glassGrad = ctx.createLinearGradient(x, 0, x + w, 0);
+  if (vacuumMode) {
+    glassGrad.addColorStop(0, isPaper ? 'rgba(186,230,253,0.45)' : 'rgba(56,189,248,0.16)');
+    glassGrad.addColorStop(0.18, isPaper ? 'rgba(255,255,255,0.68)' : 'rgba(224,242,254,0.14)');
+    glassGrad.addColorStop(0.55, isPaper ? 'rgba(224,242,254,0.22)' : 'rgba(14,165,233,0.04)');
+    glassGrad.addColorStop(0.88, isPaper ? 'rgba(255,255,255,0.45)' : 'rgba(186,230,253,0.12)');
+    glassGrad.addColorStop(1, isPaper ? 'rgba(125,211,252,0.45)' : 'rgba(56,189,248,0.2)');
+  } else {
+    glassGrad.addColorStop(0, isPaper ? 'rgba(253,230,138,0.52)' : 'rgba(251,191,36,0.22)');
+    glassGrad.addColorStop(0.2, isPaper ? 'rgba(255,251,235,0.72)' : 'rgba(254,243,199,0.16)');
+    glassGrad.addColorStop(0.55, isPaper ? 'rgba(254,243,199,0.34)' : 'rgba(245,158,11,0.08)');
+    glassGrad.addColorStop(1, isPaper ? 'rgba(251,191,36,0.42)' : 'rgba(245,158,11,0.22)');
+  }
+  ctx.fillStyle = glassGrad;
+  ctx.strokeStyle = vacuumMode
+    ? (isPaper ? '#0284c7' : 'rgba(125,211,252,0.68)')
+    : (isPaper ? '#d97706' : 'rgba(251,191,36,0.62)');
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 10);
+  ctx.fill();
+  ctx.stroke();
+
+  // 左侧竖向镜面玻璃反光高光带
+  ctx.fillStyle = isPaper ? 'rgba(255,255,255,0.62)' : 'rgba(255,255,255,0.18)';
+  ctx.fillRect(x + 7, y + 14, Math.max(4, w * 0.065), h - 28);
+  ctx.fillStyle = isPaper ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.1)';
+  ctx.fillRect(x + w - 10, y + 18, 3, h - 36);
+
+  // 上下工业橡胶密封塞（带斜切倒角）
+  const capH = 12;
+  const capGrad = ctx.createLinearGradient(x, 0, x + w, 0);
+  capGrad.addColorStop(0, '#1e293b');
+  capGrad.addColorStop(0.45, '#475569');
+  capGrad.addColorStop(1, '#0f172a');
+  ctx.fillStyle = capGrad;
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.roundRect(x - 3, y - 5, w + 6, capH, 4);
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.roundRect(x - 3, y + h - capH + 5, w + 6, capH, 4);
+  ctx.fill();
+  ctx.stroke();
+
+  // 右下角黄铜抽气阀门
+  const vx = x + w + 3;
+  const vy = y + h - 10;
+  ctx.fillStyle = '#d97706';
+  ctx.strokeStyle = '#fde68a';
+  ctx.lineWidth = 1.1;
+  ctx.fillRect(vx, vy - 4, 14, 8);
+  ctx.strokeRect(vx, vy - 4, 14, 8);
+  ctx.fillStyle = vacuumMode ? '#22c55e' : '#ef4444';
+  ctx.beginPath();
+  ctx.roundRect(vx + 4, vy - 10, 6, 6, 2);
+  ctx.fill();
+  ctx.restore();
+}
