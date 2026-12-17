@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Activity, BookOpen, Bot, Layers, Maximize2, Menu, Search, Settings, SlidersHorizontal, SunMoon } from 'lucide-react';
 import type { CurriculumTag, DifficultyLevel } from '@physforge/sim-sdk';
+import type { CurriculumTrack } from '@physforge/simulations/model-tracks';
 import type { ClassroomTheme } from '../store/useClassroomStore.js';
 
 interface LeftCatalogSidebarProps {
@@ -43,6 +44,7 @@ export const LeftCatalogSidebar: React.FC<LeftCatalogSidebarProps> = ({
   onToggleBigScreen
 }) => {
   const [search, setSearch] = useState('');
+  const [trackFilter, setTrackFilter] = useState<'all' | CurriculumTrack>('all');
   const [textbookFilter, setTextbookFilter] = useState<string>('全部教材');
   const [tagFilter, setTagFilter] = useState<'全部素养' | CurriculumTag>('全部素养');
   const [diffFilter, setDiffFilter] = useState<'全部难度' | DifficultyLevel>('全部难度');
@@ -133,7 +135,8 @@ export const LeftCatalogSidebar: React.FC<LeftCatalogSidebarProps> = ({
       {isOpen && (
         <React.Suspense fallback={<button type="button" className="pf-floating-glass fixed left-14 top-16 z-40 rounded-lg p-3" onClick={onClose}>正在打开目录 · 取消</button>}>
           <CatalogPage selectedPluginId={selectedPluginId} onSelectPlugin={onSelectPlugin} onClose={onClose}
-            search={search} setSearch={setSearch} textbookFilter={textbookFilter} setTextbookFilter={setTextbookFilter}
+            search={search} setSearch={setSearch} trackFilter={trackFilter} setTrackFilter={setTrackFilter}
+            textbookFilter={textbookFilter} setTextbookFilter={setTextbookFilter}
             tagFilter={tagFilter} setTagFilter={setTagFilter} diffFilter={diffFilter} setDiffFilter={setDiffFilter} />
         </React.Suspense>
       )}

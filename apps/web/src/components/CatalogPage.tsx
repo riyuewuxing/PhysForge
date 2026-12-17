@@ -2,7 +2,25 @@ import { matchLesson } from './classroomIndex.js';
 import { useMemo } from 'react';
 import { X } from 'lucide-react';
 import { simulationCatalog, type SimulationCatalogEntry } from '@physforge/simulations/catalog';
+import {
+  TRACK_LABELS,
+  getModelTrackInfo,
+  type CurriculumTrack,
+} from '@physforge/simulations/model-tracks';
 import type { CurriculumTag, DifficultyLevel } from '@physforge/sim-sdk';
+
+const TRACK_TABS: readonly { value: 'all' | CurriculumTrack; label: string }[] = [
+  { value: 'all', label: '全部' },
+  { value: 'textbook', label: '同步新课' },
+  { value: 'gaokao', label: '高考专题' },
+  { value: 'university', label: '大学/强基' },
+];
+
+const TRACK_RANK: Readonly<Record<CurriculumTrack, number>> = {
+  textbook: 0,
+  gaokao: 1,
+  university: 2,
+};
 
 const TEXTBOOKS = [
   '全部教材',
@@ -34,6 +52,8 @@ interface CatalogPageProps {
   onClose():void;
   search:string;
   setSearch(value:string):void;
+  trackFilter:'all'|CurriculumTrack;
+  setTrackFilter(value:'all'|CurriculumTrack):void;
   textbookFilter:string;
   setTextbookFilter(value:string):void;
   tagFilter:'全部素养'|CurriculumTag;
@@ -44,20 +64,37 @@ interface CatalogPageProps {
 
 export default function CatalogPage({
   selectedPluginId,onSelectPlugin,onClose,search,setSearch,
-  textbookFilter,setTextbookFilter,tagFilter,setTagFilter,diffFilter,setDiffFilter
+  trackFilter,setTrackFilter,textbookFilter,setTextbookFilter,tagFilter,setTagFilter,diffFilter,setDiffFilter
 }:CatalogPageProps){
+  const trackCounts = useMemo(() => {
+    const counts = { all: simulationCatalog.length, textbook: 0, gaokao: 0, university: 0 };
+    for (const entry of simulationCatalog) {
+      counts[getModelTrackInfo(entry.meta).track] += 1;
+    }
+    return counts;
+  }, []);
+
   const filtered = useMemo(() => {
-    const rows: {plugin: SimulationCatalogEntry; preset?:string; title?:string}[]=[];
+    const rows: {plugin: SimulationCatalogEntry; preset?:string; title?:string; trackInfo: ReturnType<typeof getModelTrackInfo>}[]=[];
     for (const plugin of simulationCatalog) {
       const m=plugin.meta;
+      const trackInfo = getModelTrackInfo(m);
+      if (trackFilter !== 'all' && trackInfo.track !== trackFilter) continue;
       if (textbookFilter !== '全部教材' && !m.textbookRef.includes(textbookFilter)) continue;
       if (tagFilter !== '全部素养' && !m.curriculumTags.includes(tagFilter)) continue;
       if (diffFilter !== '全部难度' && m.difficulty !== diffFilter) continue;
-      const result=matchLesson(m.id,[m.title,m.id,m.textbookRef,m.difficulty,...m.curriculumTags].join(' '),search);
-      if (result.match) rows.push({plugin,...result});
+      const result=matchLesson(m.id,[m.title,m.id,m.textbookRef,m.difficulty,TRACK_LABELS[trackInfo.track],...m.curriculumTags].join(' '),search);
+      if (result.match) rows.push({plugin,...result,trackInfo});
+    }
+    if (trackFilter !== 'all' || textbookFilter !== '全部教材') {
+      rows.sort((a, b) =>
+        TRACK_RANK[a.trackInfo.track] - TRACK_RANK[b.trackInfo.track]
+        || a.trackInfo.bookOrder - b.trackInfo.bookOrder
+        || a.trackInfo.chapterOrder - b.trackInfo.chapterOrder
+      );
     }
     return rows;
-  }, [search, textbookFilter, tagFilter, diffFilter]);
+  }, [search, trackFilter, textbookFilter, tagFilter, diffFilter]);
 
 
   return (
@@ -89,6 +126,28 @@ export default function CatalogPage({
         </div>
 
         <div className="space-y-2 border-b border-white/10 p-3">
+          <div data-testid="catalog-track-tabs" className="grid grid-cols-4 gap-1" role="tablist" aria-label="按教学阶段分轨筛选">
+            {TRACK_TABS.map((tab) => {
+              const active = trackFilter === tab.value;
+              return (
+                <button
+                  key={tab.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  data-testid={`catalog-track-${tab.value}`}
+                  onClick={() => setTrackFilter(tab.value)}
+                  className={`rounded-lg border px-1 py-1 text-[11px] font-medium transition cursor-pointer ${
+                    active
+                      ? 'border-sky-400/70 bg-sky-400/20 text-sky-200'
+                      : 'border-white/10 bg-slate-950/35 text-slate-300 hover:border-white/20 hover:bg-white/10'
+                  }`}
+                >
+                  {tab.label}({trackCounts[tab.value]})
+                </button>
+              );
+            })}
+          </div>
           <input
             type="search"
             aria-label="搜索物理模型"
@@ -111,8 +170,14 @@ export default function CatalogPage({
         </div>
 
         <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-2.5">
-          {filtered.map(({plugin,preset,title}) => {
+          {filtered.map(({plugin,preset,title,trackInfo}) => {
             const active = plugin.meta.id === selectedPluginId;
+            const trackBadgeCls =
+              trackInfo.track === 'textbook'
+                ? 'bg-emerald-500/20 text-emerald-300'
+                : trackInfo.track === 'university'
+                  ? 'bg-amber-400/20 text-amber-200'
+                  : 'bg-sky-400/15 text-sky-200';
             return (
               <button
                 key={plugin.meta.id}
@@ -126,6 +191,7 @@ export default function CatalogPage({
                 {title&&<div className="mb-2 text-xs leading-relaxed" data-testid="matched-lesson">直接打开：{title}</div>}
                 <div className="mb-2 text-[10px] text-slate-500">{plugin.meta.textbookRef}</div>
                 <div className="flex flex-wrap gap-1">
+                  <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${trackBadgeCls}`}>{TRACK_LABELS[trackInfo.track]}</span>
                   <span className="rounded bg-sky-400/10 px-1.5 py-0.5 text-[10px] text-sky-200">{plugin.meta.difficulty}</span>
                   {plugin.meta.curriculumTags.map((tag) => (
                     <span key={tag} className="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400">{tag}</span>
@@ -137,7 +203,7 @@ export default function CatalogPage({
           {filtered.length === 0 && <div className="p-4 text-center text-sm">
             <p role="status">当前筛选条件下暂无匹配模型</p>
             <button type="button" style={{minHeight:44}} className="mt-3 rounded-xl border px-5 font-medium" onClick={()=>{
-              setSearch('');setTagFilter('全部素养');setTextbookFilter('全部教材');setDiffFilter('全部难度');
+              setSearch('');setTrackFilter('all');setTagFilter('全部素养');setTextbookFilter('全部教材');setDiffFilter('全部难度');
             }}>清除筛选</button>
           </div>}
         </div>

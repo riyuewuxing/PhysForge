@@ -12,6 +12,14 @@
       "types": "./registry.ts",
       "default": "./registry.ts"
     },
+    "./model-tracks": {
+      "types": "./modelTracks.ts",
+      "default": "./modelTracks.ts"
+    },
+    "./textbook-catalog": {
+      "types": "./textbookCatalog.ts",
+      "default": "./textbookCatalog.ts"
+    },
     "./em-bounded-magnetic-field": {
       "types": "./em-bounded-magnetic-field/plugin.ts",
       "default": "./em-bounded-magnetic-field/plugin.ts"
@@ -207,6 +215,10 @@
     "./comp-relativity-quantum-tunneling": {
       "types": "./comp-relativity-quantum-tunneling/plugin.ts",
       "default": "./comp-relativity-quantum-tunneling/plugin.ts"
+    },
+    "./tb-b1-apparent-weight": {
+      "types": "./tb-b1-apparent-weight/plugin.ts",
+      "default": "./tb-b1-apparent-weight/plugin.ts"
     }
   },
   "dependencies": {

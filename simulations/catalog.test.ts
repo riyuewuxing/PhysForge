@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { loadSimulationById, resolveCanonicalModelId, simulationCatalog } from './catalog.js';
 import { simulationPlugins } from './registry.js';
 
-describe('@physforge/simulations catalog vs registry parity & 43-unit contract', () => {
+describe('@physforge/simulations catalog vs registry parity & full-unit contract', () => {
   it('keeps lightweight catalog metadata 1:1 synced with full plugin registry and dynamic loaders', async () => {
-    expect(simulationCatalog.length).toBe(43);
+    expect(simulationCatalog.length).toBeGreaterThanOrEqual(43);
     expect(simulationCatalog.length).toBe(simulationPlugins.length);
 
     for (const plugin of simulationPlugins) {

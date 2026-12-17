@@ -1,3 +1,5 @@
+import { TEXTBOOK_MODEL_GUIDES } from './modelGuides.textbook.js';
+
 export interface ModelGuideEntry {
   /** 建了什么模：物理对象、系统组成与理想化假设 */
   readonly what: string;
@@ -268,6 +270,7 @@ export const MODEL_GUIDES: Readonly<Record<string, ModelGuideEntry>> = {
     observe: '在时空图中观察改变参考系速度 v/c 时坐标轴剪刀式合拢与等时线倾斜（类空间隔事件时序可反转）；在量子隧穿中观察波包撞击势垒后同时分裂为反射波与透射波。',
     interact: '切换闵可夫斯基时空图与量子隧穿预设，拖动相对速度 β = v/c 或调节势垒高度/宽度，观察透射概率与时空坐标变换的实时读数。',
   },
+  ...TEXTBOOK_MODEL_GUIDES,
 };
 
 export function getModelGuide(modelId: string): ModelGuideEntry | undefined {
