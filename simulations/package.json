@@ -311,6 +311,22 @@
     "./tb-x2-sensors-lab": {
       "types": "./tb-x2-sensors-lab/plugin.ts",
       "default": "./tb-x2-sensors-lab/plugin.ts"
+    },
+    "./tb-x1-impulse-momentum": {
+      "types": "./tb-x1-impulse-momentum/plugin.ts",
+      "default": "./tb-x1-impulse-momentum/plugin.ts"
+    },
+    "./tb-x1-spring-oscillator": {
+      "types": "./tb-x1-spring-oscillator/plugin.ts",
+      "default": "./tb-x1-spring-oscillator/plugin.ts"
+    },
+    "./tb-x1-wave-formation": {
+      "types": "./tb-x1-wave-formation/plugin.ts",
+      "default": "./tb-x1-wave-formation/plugin.ts"
+    },
+    "./tb-x1-polarization-fiber": {
+      "types": "./tb-x1-polarization-fiber/plugin.ts",
+      "default": "./tb-x1-polarization-fiber/plugin.ts"
     }
   },
   "dependencies": {

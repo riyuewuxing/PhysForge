@@ -1,5 +1,6 @@
 import type { ParamRecord, SimulationMeta, SimulationPlugin } from '@physforge/sim-sdk';
 import { BATCH2_MODEL_LOADERS, batch2CatalogEntries } from './textbookCatalog.batch2.js';
+import { BATCH3_MODEL_LOADERS, batch3CatalogEntries } from './textbookCatalog.batch3.js';
 
 export interface TextbookCatalogEntry {
   readonly meta: SimulationMeta;
@@ -164,6 +165,7 @@ export const textbookCatalogEntries: readonly TextbookCatalogEntry[] = [
   // [GEMINI-BATCH2-CATALOG-SLOT] Batch 2 电磁学同步新课（必修三 + 选必二）
   ...batch2CatalogEntries,
   // [BATCH3-CATALOG-SLOT] 选必一 + 选必三 槽位
+  ...batch3CatalogEntries,
 ];
 
 export const TEXTBOOK_MODEL_LOADERS: Readonly<Record<string, () => Promise<AnyPlugin>>> = {
@@ -199,4 +201,5 @@ export const TEXTBOOK_MODEL_LOADERS: Readonly<Record<string, () => Promise<AnyPl
   // [GEMINI-BATCH2-LOADER-SLOT] Batch 2 电磁学动态 import 懒加载器
   ...BATCH2_MODEL_LOADERS,
   // [BATCH3-LOADER-SLOT] 选必一 + 选必三 槽位
+  ...BATCH3_MODEL_LOADERS,
 };

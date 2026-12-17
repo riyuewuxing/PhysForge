@@ -14,6 +14,7 @@ import { keplerSatellitesPlugin } from './tb-b2-kepler-satellites/plugin.js';
 import { workPowerVehiclePlugin } from './tb-b2-work-power-vehicle/plugin.js';
 import { energyConservationPlugin } from './tb-b2-energy-conservation/plugin.js';
 import { batch2Plugins } from './textbookRegistry.batch2.js';
+import { batch3Plugins } from './textbookRegistry.batch3.js';
 
 type AnyPlugin = SimulationPlugin<ParamRecord, unknown>;
 
@@ -45,4 +46,5 @@ export const textbookPlugins: readonly AnyPlugin[] = [
   // [GEMINI-BATCH2-REGISTRY-SLOT] Batch 2 电磁学同步新课
   ...batch2Plugins,
   // [BATCH3-REGISTRY-SLOT] 选必一 + 选必三 槽位
+  ...batch3Plugins,
 ];
