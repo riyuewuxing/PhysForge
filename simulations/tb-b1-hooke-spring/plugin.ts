@@ -9,6 +9,11 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawHelicalSpring,
+  drawInstrumentPanel,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   computeEffectiveK,
   hookeSpringEngine,
   type HookeSpringParams,
@@ -252,43 +257,68 @@ export const hookeSpringPlugin: SimulationPluginV2<HookeSpringParams, HookeSprin
     const curEndY = natEndY - visExt;
     const springX = -1.05;
 
-    // 1. 铁架台与刻度尺
+    // 1. 精密金属铁架台（重型铸铁底座 + 不锈钢立柱 + 十字夹头 + 钢直尺刻度）
     if (activeLayers.has('apparatus')) {
       const standPostX = -1.78;
-      const pTop = worldToScreen(standPostX, TOP_ANCHOR_Y + 0.08, viewport);
+      const pTop = worldToScreen(standPostX, TOP_ANCHOR_Y + 0.1, viewport);
       const pBot = worldToScreen(standPostX, -1.45, viewport);
-      const armR = worldToScreen(-0.45, TOP_ANCHOR_Y, viewport);
+      const armR = worldToScreen(-0.48, TOP_ANCHOR_Y, viewport);
       const armL = worldToScreen(standPostX, TOP_ANCHOR_Y, viewport);
-      const baseL = worldToScreen(-2.1, -1.45, viewport);
-      const baseR = worldToScreen(-0.35, -1.45, viewport);
+      const baseL = worldToScreen(-2.12, -1.45, viewport);
+      const baseR = worldToScreen(-0.32, -1.45, viewport);
 
       ctx.save();
-      ctx.strokeStyle = isPaper ? '#334155' : '#64748b';
-      ctx.lineWidth = 4;
+      // 铸铁重型底座
+      const baseGrad = ctx.createLinearGradient(0, baseL.y - 6, 0, baseL.y + 8);
+      baseGrad.addColorStop(0, isPaper ? '#64748b' : '#475569');
+      baseGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = baseGrad;
       ctx.beginPath();
-      ctx.moveTo(pTop.x, pTop.y);
-      ctx.lineTo(pBot.x, pBot.y);
-      ctx.moveTo(armL.x, armL.y);
-      ctx.lineTo(armR.x, armR.y);
-      ctx.moveTo(baseL.x, baseL.y);
-      ctx.lineTo(baseR.x, baseR.y);
+      ctx.roundRect(baseL.x, baseL.y - 6, baseR.x - baseL.x, 14, 3);
+      ctx.fill();
+
+      // 拉丝立柱与顶部横杆
+      const rodGrad = ctx.createLinearGradient(pTop.x - 4, 0, pTop.x + 4, 0);
+      rodGrad.addColorStop(0, '#475569');
+      rodGrad.addColorStop(0.45, '#e2e8f0');
+      rodGrad.addColorStop(1, '#334155');
+      ctx.fillStyle = rodGrad;
+      ctx.fillRect(pTop.x - 4, pTop.y, 8, pBot.y - pTop.y);
+      ctx.fillRect(armL.x, armL.y - 3.5, armR.x - armL.x, 7);
+
+      // 十字锁紧夹头
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(armL.x - 8, armL.y - 8, 16, 16, 3);
+      ctx.fill();
       ctx.stroke();
 
-      // 竖直刻度尺（标注原长 l₀ 与当前 Δx）
-      const rulerX = -0.52;
-      const rTop = worldToScreen(rulerX, natEndY, viewport);
-      const rBot = worldToScreen(rulerX, -1.35, viewport);
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(rTop.x, rTop.y);
-      ctx.lineTo(rBot.x, rBot.y);
-      ctx.stroke();
+      // 精密钢直尺（带清晰厘米刻度条）
+      const rulerX = -0.5;
+      const rTop = worldToScreen(rulerX, natEndY + 0.08, viewport);
+      const rBot = worldToScreen(rulerX, -1.36, viewport);
+      ctx.fillStyle = isPaper ? '#f1f5f9' : 'rgba(30,41,59,0.88)';
+      ctx.strokeStyle = isPaper ? '#64748b' : '#94a3b8';
+      ctx.lineWidth = 1.3;
+      ctx.fillRect(rTop.x - 6, rTop.y, 16, rBot.y - rTop.y);
+      ctx.strokeRect(rTop.x - 6, rTop.y, 16, rBot.y - rTop.y);
+      ctx.strokeStyle = isPaper ? '#334155' : '#cbd5e1';
+      ctx.lineWidth = 1.1;
+      for (let ty = rTop.y + 6; ty < rBot.y - 4; ty += 9) {
+        const major = Math.round((ty - rTop.y) / 9) % 5 === 0;
+        ctx.beginPath();
+        ctx.moveTo(rTop.x - 6, ty);
+        ctx.lineTo(rTop.x - 6 + (major ? 10 : 5), ty);
+        ctx.stroke();
+      }
 
-      // 原长基准虚线
+      // 原长基准虚线与大字号标注
       const l0L = worldToScreen(-1.55, natEndY, viewport);
-      const l0R = worldToScreen(rulerX + 0.12, natEndY, viewport);
+      const l0R = worldToScreen(rulerX + 0.14, natEndY, viewport);
       ctx.strokeStyle = muted;
+      ctx.lineWidth = 1.5;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
       ctx.moveTo(l0L.x, l0L.y);
@@ -296,15 +326,16 @@ export const hookeSpringPlugin: SimulationPluginV2<HookeSpringParams, HookeSprin
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = muted;
-      ctx.font = '600 10px ui-monospace, monospace';
+      ctx.font = labFont(11, viewport, 700, true);
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText('原长 l₀ (Δx=0)', l0R.x + 4, l0R.y);
+      ctx.fillText('原长 l₀', l0R.x + 6, l0R.y);
 
-      // 当前伸长位置虚线
+      // 当前伸长位置虚线与大字号读数
       const curL = worldToScreen(springX + 0.18, curEndY, viewport);
-      const curR = worldToScreen(rulerX + 0.12, curEndY, viewport);
+      const curR = worldToScreen(rulerX + 0.14, curEndY, viewport);
       ctx.strokeStyle = accentBlue;
+      ctx.lineWidth = 1.8;
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
       ctx.moveTo(curL.x, curL.y);
@@ -312,44 +343,45 @@ export const hookeSpringPlugin: SimulationPluginV2<HookeSpringParams, HookeSprin
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = accentBlue;
-      ctx.fillText(`Δx=${state.x.toFixed(3)}m`, curR.x + 4, curR.y + (Math.abs(curR.y - l0R.y) < 16 ? 14 : 0));
+      ctx.fillText(`Δx=${state.x.toFixed(3)}m`, curR.x + 6, curR.y + (Math.abs(curR.y - l0R.y) < 18 ? 16 : 0));
       ctx.restore();
     }
 
-    // 2. 弹簧本体（单 / 串联 / 并联真实拓扑）
+    // 2. 3D 金属高光螺旋弹簧（单 / 串联 / 并联真实拓扑）与金属钩码组
     {
       const pTop = worldToScreen(springX, TOP_ANCHOR_Y, viewport);
       const pBot = worldToScreen(springX, curEndY, viewport);
-      const ampPx = Math.max(7, ppm * 0.085);
+      const ampPx = Math.max(9, ppm * 0.105);
 
       if (params.config === 'single') {
-        drawZigzagSpring(ctx, pTop.x, pTop.y, pBot.y, 10, ampPx, accentBlue);
+        drawHelicalSpring(ctx, pTop.x, pTop.y, pBot.y, 11, ampPx, isPaper, accentBlue);
       } else if (params.config === 'series') {
-        // 串联两段，形变量按 1/k₁ : 1/k₂ 分配
         const inv1 = 1 / Math.max(1, params.k1);
         const inv2 = 1 / Math.max(1, params.k2);
         const frac1 = inv1 / (inv1 + inv2);
         const midY = pTop.y + (pBot.y - pTop.y) * frac1;
-        drawZigzagSpring(ctx, pTop.x, pTop.y, midY, 6, ampPx, accentBlue);
-        drawZigzagSpring(ctx, pTop.x, midY, pBot.y, 6, ampPx, accentGreen);
+        drawHelicalSpring(ctx, pTop.x, pTop.y, midY, 6, ampPx, isPaper, accentBlue);
+        drawHelicalSpring(ctx, pTop.x, midY, pBot.y, 6, ampPx, isPaper, accentGreen);
 
         ctx.save();
-        ctx.fillStyle = ink;
+        ctx.fillStyle = '#fbbf24';
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.arc(pTop.x, midY, 4, 0, Math.PI * 2);
+        ctx.arc(pTop.x, midY, 5, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
         ctx.restore();
       } else {
-        // 并联左右两根弹簧 + 下横梁
-        const leftTop = worldToScreen(springX - 0.16, TOP_ANCHOR_Y, viewport);
-        const rightTop = worldToScreen(springX + 0.16, TOP_ANCHOR_Y, viewport);
-        const barL = worldToScreen(springX - 0.22, curEndY, viewport);
-        const barR = worldToScreen(springX + 0.22, curEndY, viewport);
-        drawZigzagSpring(ctx, leftTop.x, leftTop.y, pBot.y, 9, ampPx * 0.8, accentBlue);
-        drawZigzagSpring(ctx, rightTop.x, rightTop.y, pBot.y, 9, ampPx * 0.8, accentGreen);
+        const leftTop = worldToScreen(springX - 0.17, TOP_ANCHOR_Y, viewport);
+        const rightTop = worldToScreen(springX + 0.17, TOP_ANCHOR_Y, viewport);
+        const barL = worldToScreen(springX - 0.24, curEndY, viewport);
+        const barR = worldToScreen(springX + 0.24, curEndY, viewport);
+        drawHelicalSpring(ctx, leftTop.x, leftTop.y, pBot.y, 10, ampPx * 0.82, isPaper, accentBlue);
+        drawHelicalSpring(ctx, rightTop.x, rightTop.y, pBot.y, 10, ampPx * 0.82, isPaper, accentGreen);
         ctx.save();
         ctx.strokeStyle = ink;
-        ctx.lineWidth = 3;
+        ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.moveTo(barL.x, barL.y);
         ctx.lineTo(barR.x, barR.y);
@@ -357,104 +389,120 @@ export const hookeSpringPlugin: SimulationPluginV2<HookeSpringParams, HookeSprin
         ctx.restore();
       }
 
-      // 钩码堆叠绘制
+      // 立体金属黄铜钩码组
       const count = Math.max(0, Math.round(params.hookCount));
       ctx.save();
       if (count === 0) {
-        ctx.fillStyle = muted;
+        ctx.strokeStyle = muted;
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.arc(pBot.x, pBot.y + 6, 5, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.arc(pBot.x, pBot.y + 7, 5, 0, Math.PI * 1.5);
+        ctx.stroke();
       } else {
-        const slotH = 0.085;
+        const slotH = 0.092;
         for (let i = 0; i < count; i++) {
-          const wTop = curEndY - 0.05 - i * (slotH + 0.015);
-          const mTL = worldToScreen(springX - 0.16, wTop, viewport);
-          const mBR = worldToScreen(springX + 0.16, wTop - slotH, viewport);
-          ctx.fillStyle = isPaper ? '#fde68a' : 'rgba(251,191,36,0.28)';
-          ctx.strokeStyle = accentAmber;
-          ctx.lineWidth = 1.6;
+          const wTop = curEndY - 0.05 - i * (slotH + 0.016);
+          const mTL = worldToScreen(springX - 0.18, wTop, viewport);
+          const mBR = worldToScreen(springX + 0.18, wTop - slotH, viewport);
+          const wg = ctx.createLinearGradient(mTL.x, mTL.y, mBR.x, mTL.y);
+          wg.addColorStop(0, '#92400e');
+          wg.addColorStop(0.32, '#fde68a');
+          wg.addColorStop(0.68, '#f59e0b');
+          wg.addColorStop(1, '#78350f');
+          ctx.fillStyle = wg;
+          ctx.strokeStyle = isPaper ? '#78350f' : '#fef3c7';
+          ctx.lineWidth = 1.4;
           ctx.beginPath();
           ctx.roundRect(mTL.x, mTL.y, mBR.x - mTL.x, mBR.y - mTL.y, 3);
           ctx.fill();
           ctx.stroke();
         }
         ctx.fillStyle = accentAmber;
-        ctx.font = 'bold 11px ui-monospace, monospace';
+        ctx.font = labFont(12, viewport, 700, true);
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
-        const labelPt = worldToScreen(springX - 0.22, curEndY - 0.16, viewport);
+        const labelPt = worldToScreen(springX - 0.24, curEndY - 0.16, viewport);
         ctx.fillText(`m=${(count * 0.5).toFixed(1)}kg`, labelPt.x, labelPt.y);
       }
       ctx.restore();
     }
 
-    // 3. 右侧 F-Δx 线性关系与采样点图像
+    // 3. 右侧仪器级 F-Δx 线性关系与采样点图像
     if (activeLayers.has('fx-plot')) {
-      const boxL = 0.55;
-      const boxR = 2.65;
-      const boxT = 1.45;
-      const boxB = -0.95;
+      const boxL = 0.52;
+      const boxR = 2.68;
+      const boxT = 1.48;
+      const boxB = -0.98;
       const pTL = worldToScreen(boxL, boxT, viewport);
       const pBR = worldToScreen(boxR, boxB, viewport);
 
+      const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+        ctx,
+        pTL.x,
+        pTL.y,
+        pBR.x - pTL.x,
+        pBR.y - pTL.y,
+        `F - Δx 线性验证（斜率 k_eff = ${state.kEff.toFixed(1)} N/m）`,
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 10);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = ink;
-      ctx.font = 'bold 12px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'top';
-      ctx.fillText(`F-Δx 图线（斜率 k_eff = ${state.kEff.toFixed(1)} N/m）`, pTL.x + 12, pTL.y + 10);
-
-      const gL = boxL + 0.26;
-      const gR = boxR - 0.16;
-      const gT = boxT - 0.36;
-      const gB = boxB + 0.26;
-      const ptO = worldToScreen(gL, gB, viewport);
-      const ptX = worldToScreen(gR, gB, viewport);
-      const ptY = worldToScreen(gL, gT, viewport);
-
-      ctx.strokeStyle = muted;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(ptO.x, ptY.y);
-      ctx.lineTo(ptO.x, ptO.y);
-      ctx.lineTo(ptX.x, ptO.y);
-      ctx.stroke();
-
-      ctx.font = '10px ui-monospace, monospace';
-      ctx.fillStyle = muted;
-      ctx.textAlign = 'right';
-      ctx.fillText('F(N)', ptO.x - 4, ptY.y + 6);
-      ctx.textAlign = 'left';
-      ctx.fillText('Δx(m)', ptX.x - 28, ptO.y + 12);
-
+      const pw = Math.max(20, innerR - innerL);
+      const ph = Math.max(20, innerB - innerT);
       const maxExtAxis = 2.0;
       const maxFAxis = 36;
-      const mapPt = (xx: number, ff: number) => {
-        const wx = gL + clamp(xx / maxExtAxis, 0, 1) * (gR - gL);
-        const wy = gB + clamp(ff / maxFAxis, 0, 1) * (gT - gB);
-        return worldToScreen(wx, wy, viewport);
-      };
+      const mapPt = (xx: number, ff: number) => ({
+        x: innerL + clamp(xx / maxExtAxis, 0, 1) * pw,
+        y: innerB - clamp(ff / maxFAxis, 0, 1) * ph,
+      });
+
+      // 网格与刻度
+      ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.32)' : 'rgba(148,163,184,0.16)';
+      ctx.lineWidth = 1;
+      ctx.font = labFont(10.5, viewport, 600, true);
+      ctx.fillStyle = muted;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (const fv of [0, 12, 24, 36]) {
+        const gy = innerB - (fv / maxFAxis) * ph;
+        ctx.beginPath();
+        ctx.moveTo(innerL, gy);
+        ctx.lineTo(innerR, gy);
+        ctx.stroke();
+        ctx.fillText(`${fv}`, innerL - 6, gy);
+      }
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (const xv of [0, 0.5, 1.0, 1.5, 2.0]) {
+        const gx = innerL + (xv / maxExtAxis) * pw;
+        ctx.beginPath();
+        ctx.moveTo(gx, innerT);
+        ctx.lineTo(gx, innerB);
+        ctx.stroke();
+        ctx.fillText(`${xv.toFixed(1)}`, gx, innerB + 4);
+      }
+
+      ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(innerL, innerT - 4);
+      ctx.lineTo(innerL, innerB);
+      ctx.lineTo(innerR + 4, innerB);
+      ctx.stroke();
 
       // 理论胡克直线 F = k_eff * x
       const maxLineX = Math.min(maxExtAxis, maxFAxis / state.kEff);
+      const pO = mapPt(0, 0);
       const lineEnd = mapPt(maxLineX, state.kEff * maxLineX);
       ctx.strokeStyle = accentGreen;
-      ctx.lineWidth = 2.4;
+      ctx.lineWidth = 2.8;
       ctx.beginPath();
-      ctx.moveTo(ptO.x, ptO.y);
+      ctx.moveTo(pO.x, pO.y);
       ctx.lineTo(lineEnd.x, lineEnd.y);
       ctx.stroke();
 
-      // 0..6 个钩码平衡采样点
+      // 1..6 个钩码平衡采样点
       for (let n = 1; n <= 6; n++) {
         const f = n * 0.5 * 9.8;
         const dx = f / state.kEff;
@@ -462,16 +510,16 @@ export const hookeSpringPlugin: SimulationPluginV2<HookeSpringParams, HookeSprin
         const sp = mapPt(dx, f);
         ctx.fillStyle = n === Math.round(params.hookCount) ? accentAmber : accentBlue;
         ctx.beginPath();
-        ctx.arc(sp.x, sp.y, n === Math.round(params.hookCount) ? 5 : 3.5, 0, Math.PI * 2);
+        ctx.arc(sp.x, sp.y, n === Math.round(params.hookCount) ? 6 : 4, 0, Math.PI * 2);
         ctx.fill();
       }
 
       // 实时动态工作点
       const curP = mapPt(Math.max(0, state.x), Math.max(0, state.springForceN));
       ctx.strokeStyle = accentAmber;
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.arc(curP.x, curP.y, 7, 0, Math.PI * 2);
+      ctx.arc(curP.x, curP.y, 8, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }

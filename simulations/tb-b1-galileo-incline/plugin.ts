@@ -9,6 +9,12 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  drawLabCart,
+  drawLabTrack,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   galileoInclineEngine,
   type GalileoInclineParams,
   type GalileoInclineState,
@@ -291,91 +297,95 @@ export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, Gali
     const accentAmber = isPaper ? '#b45309' : '#fbbf24';
 
     if (params.mode === 'action-reaction') {
-      const groundY = -0.45;
+      const groundY = -0.5;
       const gL = worldToScreen(-2.6, groundY, viewport);
       const gR = worldToScreen(2.6, groundY, viewport);
+      const railH = Math.max(10, ppm * 0.085);
 
       ctx.save();
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 2.4;
+      drawLabTrack(ctx, gL.x, gL.y, gR.x, railH, isPaper, true);
+      const railTopY = gL.y - railH * 0.5;
+
+      const xA = clamp(state.cartAX * 0.45 - 0.85, -2.05, -0.55);
+      const xB = clamp(state.cartBX * 0.45 + 0.85, 0.55, 2.05);
+      const pA = worldToScreen(xA, groundY, viewport);
+      const pB = worldToScreen(xB, groundY, viewport);
+
+      const aW = Math.max(82, ppm * 0.84);
+      const aH = Math.max(42, ppm * 0.42);
+      const bScale = clamp(0.95 + params.massRatio * 0.14, 0.95, 1.38);
+      const bW = aW * bScale;
+      const bH = aH * clamp(0.92 + params.massRatio * 0.08, 0.92, 1.24);
+
+      drawLabCart(ctx, pA.x, railTopY, aW, aH, {
+        wheelPhaseRad: state.cartAX * 5,
+        readoutText: 'A · 2.0kg',
+        accentColor: accentBlue,
+        showWeights: false,
+        showTapeClamp: false,
+        isPaper,
+        viewport,
+      });
+
+      drawLabCart(ctx, pB.x, railTopY, bW, bH, {
+        wheelPhaseRad: state.cartBX * 5,
+        readoutText: `B · ${(2 * params.massRatio).toFixed(1)}kg`,
+        accentColor: accentRose,
+        showWeights: params.massRatio > 1.2,
+        showTapeClamp: false,
+        isPaper,
+        viewport,
+      });
+
+      // 中间双向数字力传感器耦合模块
+      const sensorY = railTopY - aH * 0.52;
+      const sL = pA.x + aW * 0.5 + 8;
+      const sR = pB.x - bW * 0.5 - 8;
+      const midX = (sL + sR) * 0.5;
+      ctx.strokeStyle = accentAmber;
+      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(gL.x, gL.y);
-      ctx.lineTo(gR.x, gR.y);
+      ctx.moveTo(sL, sensorY);
+      ctx.lineTo(sR, sensorY);
       ctx.stroke();
 
-      const xA = clamp(state.cartAX * 0.45 - 0.55, -2.1, -0.35);
-      const xB = clamp(state.cartBX * 0.45 + 0.55, 0.35, 2.1);
-
-      // 小车 A
-      const aTL = worldToScreen(xA - 0.34, groundY + 0.48, viewport);
-      const aBR = worldToScreen(xA + 0.34, groundY + 0.05, viewport);
-      ctx.fillStyle = isPaper ? '#dbeafe' : 'rgba(56,189,248,0.24)';
-      ctx.strokeStyle = accentBlue;
-      ctx.lineWidth = 2.2;
+      ctx.fillStyle = isPaper ? '#0f172a' : '#0b1220';
+      ctx.strokeStyle = accentAmber;
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.roundRect(aTL.x, aTL.y, aBR.x - aTL.x, aBR.y - aTL.y, 7);
+      ctx.roundRect(midX - 34, sensorY - 12, 68, 24, 5);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = ink;
-      ctx.font = 'bold 11px system-ui, sans-serif';
+      ctx.fillStyle = '#fde68a';
+      ctx.font = labFont(10.5, viewport, 700, true);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('A (2.0 kg)', (aTL.x + aBR.x) / 2, (aTL.y + aBR.y) / 2);
+      ctx.fillText('力传感器', midX, sensorY);
 
-      // 小车 B
-      const bScale = clamp(0.85 + params.massRatio * 0.14, 0.85, 1.45);
-      const bTL = worldToScreen(xB - 0.34 * bScale, groundY + 0.48 * bScale, viewport);
-      const bBR = worldToScreen(xB + 0.34 * bScale, groundY + 0.05, viewport);
-      ctx.fillStyle = isPaper ? '#fce7f3' : 'rgba(251,113,133,0.22)';
-      ctx.strokeStyle = accentRose;
-      ctx.beginPath();
-      ctx.roundRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y, 7);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = ink;
-      ctx.fillText(`B (${(2 * params.massRatio).toFixed(1)} kg)`, (bTL.x + bBR.x) / 2, (bTL.y + bBR.y) / 2);
-
-      // 力传感器连接线
-      const sL = worldToScreen(xA + 0.34, groundY + 0.25, viewport);
-      const sR = worldToScreen(xB - 0.34 * bScale, groundY + 0.25, viewport);
-      ctx.strokeStyle = accentAmber;
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.moveTo(sL.x, sL.y);
-      ctx.lineTo(sR.x, sR.y);
-      ctx.stroke();
-
-      // 相互作用力箭头
+      // 相互作用力发光矢量（等大反向，清晰胶囊读数）
       if (activeLayers.has('vectors') && Math.abs(state.forceAB) > 0.2) {
-        const lenW = clamp(state.forceAB * 0.045, -0.7, 0.7);
-        const fAS = worldToScreen(xA, groundY + 0.68, viewport);
-        const fAE = worldToScreen(xA - lenW, groundY + 0.68, viewport);
-        const fBS = worldToScreen(xB, groundY + 0.68, viewport);
-        const fBE = worldToScreen(xB + lenW, groundY + 0.68, viewport);
-        drawArrow(ctx, fAS.x, fAS.y, fAE.x, fAE.y, accentRose, 2.8);
-        drawArrow(ctx, fBS.x, fBS.y, fBE.x, fBE.y, accentGreen, 2.8);
-        ctx.font = 'bold 11px ui-monospace, monospace';
-        ctx.fillStyle = accentRose;
-        ctx.fillText(`F_BA=${state.forceBA.toFixed(1)}N`, fAS.x, fAS.y - 14);
-        ctx.fillStyle = accentGreen;
-        ctx.fillText(`F_AB=${state.forceAB.toFixed(1)}N`, fBS.x, fBS.y - 14);
+        const lenPx = clamp(state.forceAB * ppm * 0.045, -ppm * 0.85, ppm * 0.85);
+        const fY = railTopY - Math.max(aH, bH) - 24;
+        drawCrispVector(ctx, pA.x, fY, pA.x - lenPx, fY, accentRose, `F_BA = ${state.forceBA.toFixed(1)} N`, isPaper, viewport, -15);
+        drawCrispVector(ctx, pB.x, fY, pB.x + lenPx, fY, accentGreen, `F_AB = ${state.forceAB.toFixed(1)} N`, isPaper, viewport, -15);
       }
 
-      // 顶部实时对照卡片
-      const cardTL = worldToScreen(-1.5, 1.35, viewport);
-      const cardBR = worldToScreen(1.5, 0.72, viewport);
+      // 顶部实时牛三定量对照卡片
+      const cardTL = worldToScreen(-1.75, 1.38, viewport);
+      const cardBR = worldToScreen(1.75, 0.78, viewport);
       ctx.fillStyle = panelFill;
       ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.roundRect(cardTL.x, cardTL.y, cardBR.x - cardTL.x, cardBR.y - cardTL.y, 9);
+      ctx.roundRect(cardTL.x, cardTL.y, cardBR.x - cardTL.x, cardBR.y - cardTL.y, 10);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = ink;
-      ctx.font = 'bold 12px ui-monospace, monospace';
+      ctx.font = labFont(12.5, viewport, 700, true);
       ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       ctx.fillText(
-        `F_AB = ${state.forceAB.toFixed(2)} N   |   F_BA = ${state.forceBA.toFixed(2)} N   |   合力 = ${(state.forceAB + state.forceBA).toFixed(4)} N`,
+        `F_AB = ${state.forceAB.toFixed(2)} N   |   F_BA = ${state.forceBA.toFixed(2)} N   |   F_AB + F_BA = ${(state.forceAB + state.forceBA).toFixed(4)} N`,
         (cardTL.x + cardBR.x) / 2,
         (cardTL.y + cardBR.y) / 2
       );

@@ -9,6 +9,15 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  drawInstrumentPanel,
+  drawLabCart,
+  drawLabTrack,
+  drawTickerTimer,
+  labFont,
+  labFontScale,
+} from '../textbookVisualKit.js';
+import {
   kinematicsGraphsEngine,
   type KinematicsGraphsParams,
   type KinematicsGraphsState,
@@ -260,15 +269,16 @@ export const kinematicsGraphsPlugin: SimulationPluginV2<KinematicsGraphsParams, 
   renderCanvas(ctx, state, params, viewport, activeLayers) {
     const isPaper = viewport.theme === 'projector';
     const ppm = getPixelsPerMeter(viewport);
+    const fScale = labFontScale(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.78)';
     const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
     const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
     const accentAmber = isPaper ? '#b45309' : '#fbbf24';
     const accentPink = isPaper ? '#be185d' : '#f472b6';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
 
-    // 1. 顶部直操基线标尺（v₀ 与 a 拖拽基线）
+    // 1. 顶部直操基线标尺（v₀ 与 a 拖拽基线，大号清晰胶囊标识）
     {
       const vBase = worldToScreen(V0_ORIGIN.x, V0_ORIGIN.y, viewport);
       const vMinS = worldToScreen(V0_ORIGIN.x - 10 * V0_SCALE, V0_ORIGIN.y, viewport);
@@ -277,9 +287,9 @@ export const kinematicsGraphsPlugin: SimulationPluginV2<KinematicsGraphsParams, 
       const aMinS = worldToScreen(ACCEL_ORIGIN.x - 6 * ACCEL_SCALE, ACCEL_ORIGIN.y, viewport);
       const aMaxS = worldToScreen(ACCEL_ORIGIN.x + 6 * ACCEL_SCALE, ACCEL_ORIGIN.y, viewport);
       ctx.save();
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.5)' : 'rgba(148,163,184,0.42)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
       ctx.beginPath();
       ctx.moveTo(vMinS.x, vBase.y);
       ctx.lineTo(vMaxS.x, vBase.y);
@@ -287,221 +297,348 @@ export const kinematicsGraphsPlugin: SimulationPluginV2<KinematicsGraphsParams, 
       ctx.lineTo(aMaxS.x, aBase.y);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.font = '600 11px system-ui, sans-serif';
+      // 零点刻度短竖线
+      ctx.strokeStyle = muted;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(vBase.x, vBase.y - 6);
+      ctx.lineTo(vBase.x, vBase.y + 6);
+      ctx.moveTo(aBase.x, aBase.y - 6);
+      ctx.lineTo(aBase.x, aBase.y + 6);
+      ctx.stroke();
+
+      ctx.font = labFont(12, viewport, 700, false);
       ctx.fillStyle = accentAmber;
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-      ctx.fillText('v₀ 手柄', vMinS.x - 8, vBase.y);
+      ctx.fillText('初速 v₀', vMinS.x - 10, vBase.y);
       ctx.fillStyle = accentPink;
-      ctx.fillText('a 手柄', aMinS.x - 8, aBase.y);
+      ctx.fillText('加速度 a', aMinS.x - 10, aBase.y);
       ctx.restore();
     }
 
-    // 2. 小车导轨（物理坐标滚动刻度 + 小车主体）
+    // 2. 精密铝合金实验导轨 + 实体打点计时器 + 高精工小车主体（车轮真实滚转 + 纸带直连车尾）
     if (activeLayers.has('track')) {
-      const trackL = -2.65;
-      const trackR = 0.25;
-      const trackY = 0.25;
+      const trackL = -2.68;
+      const trackR = 0.28;
+      const trackY = 0.14;
       const pL = worldToScreen(trackL, trackY, viewport);
       const pR = worldToScreen(trackR, trackY, viewport);
+      const railH = Math.max(10, ppm * 0.085);
 
-      drawTrackRail(ctx, pL.x, pL.y, pR.x, Math.max(6, ppm * 0.06));
+      drawLabTrack(ctx, pL.x, pL.y, pR.x, railH, isPaper, true);
 
-      // 滚动刻度线，体现真实位移变化
+      // 滚动厘米/米标尺，清晰体现运动速度与方向
       ctx.save();
-      const meterSpan = 16; // 导轨窗口跨度
+      const meterSpan = 14;
       const centerMeter = state.x;
       const minTickM = Math.floor(centerMeter - meterSpan * 0.5);
       const maxTickM = Math.ceil(centerMeter + meterSpan * 0.5);
-      ctx.font = '600 10px ui-monospace, monospace';
+      ctx.font = labFont(11, viewport, 600, true);
       ctx.fillStyle = muted;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       for (let m = minTickM; m <= maxTickM; m += 2) {
-        const wx = -1.2 + (m - centerMeter) * 0.16;
-        if (wx < trackL + 0.08 || wx > trackR - 0.08) continue;
+        const wx = -1.05 + (m - centerMeter) * 0.17;
+        if (wx < trackL + 0.42 || wx > trackR - 0.12) continue;
         const pt = worldToScreen(wx, trackY, viewport);
-        ctx.strokeStyle = borderCol;
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = isPaper ? '#64748b' : 'rgba(148,163,184,0.5)';
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.moveTo(pt.x, pt.y + 4);
-        ctx.lineTo(pt.x, pt.y + 11);
+        ctx.moveTo(pt.x, pt.y + railH * 0.5);
+        ctx.lineTo(pt.x, pt.y + railH * 0.5 + 7);
         ctx.stroke();
-        ctx.fillText(`${m}m`, pt.x, pt.y + 13);
+        ctx.fillText(`${m}m`, pt.x, pt.y + railH * 0.5 + 9);
       }
 
-      // 小车本体（位于导轨中心，背景刻度反向滚动，永远不飞出视口）
-      const cartCenterX = -1.2;
-      const cartW = 0.64;
-      const cartH = 0.34;
-      const cTL = worldToScreen(cartCenterX - cartW / 2, trackY + 0.06 + cartH, viewport);
-      const cBR = worldToScreen(cartCenterX + cartW / 2, trackY + 0.06, viewport);
-      ctx.fillStyle = isPaper ? '#dbeafe' : 'rgba(56,189,248,0.24)';
-      ctx.strokeStyle = state.stopped ? '#ef4444' : accentBlue;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.roundRect(cTL.x, cTL.y, cBR.x - cTL.x, cBR.y - cTL.y, 7);
-      ctx.fill();
-      ctx.stroke();
+      // 铝合金精工小车（轮毂辐条按 state.x 真实滚转）
+      const cartCenterX = -1.02;
+      const cartWpx = Math.max(82, ppm * 0.88);
+      const cartHpx = Math.max(44, ppm * 0.44);
+      const cartScreen = worldToScreen(cartCenterX, trackY, viewport);
+      const railTopY = cartScreen.y - railH * 0.5;
+      const wheelPhaseRad = state.x * 5.2;
 
-      // 车轮
-      const wheelR = Math.max(4, ppm * 0.045);
-      const w1 = worldToScreen(cartCenterX - 0.18, trackY + 0.04, viewport);
-      const w2 = worldToScreen(cartCenterX + 0.18, trackY + 0.04, viewport);
-      ctx.fillStyle = ink;
-      ctx.beginPath();
-      ctx.arc(w1.x, w1.y, wheelR, 0, Math.PI * 2);
-      ctx.arc(w2.x, w2.y, wheelR, 0, Math.PI * 2);
-      ctx.fill();
+      const cartAnchors = drawLabCart(ctx, cartScreen.x, railTopY, cartWpx, cartHpx, {
+        wheelPhaseRad,
+        readoutText: state.stopped ? '已刹停 0.0' : `v=${state.v.toFixed(1)} m/s`,
+        brakeAlert: state.stopped,
+        showWeights: true,
+        showTapeClamp: true,
+        isPaper,
+        viewport,
+      });
 
-      ctx.fillStyle = ink;
-      ctx.font = 'bold 11px ui-monospace, monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(
-        state.stopped ? '已刹停 v=0' : `v=${state.v.toFixed(1)} m/s`,
-        (cTL.x + cBR.x) / 2,
-        (cTL.y + cBR.y) / 2
+      // 导轨左端螺栓固定的电火花打点计时器，纸带从限位孔笔直连到小车尾部黄铜夹
+      const timerPos = worldToScreen(trackL + 0.28, trackY, viewport);
+      const timerW = Math.max(50, ppm * 0.46);
+      const timerH = Math.max(40, ppm * 0.36);
+      const timerCy = railTopY - timerH * 0.5;
+
+      // 真实连线纸带（从计时器右侧限位孔牵引至小车尾部夹具）
+      if (activeLayers.has('tape')) {
+        ctx.save();
+        ctx.strokeStyle = isPaper ? '#b45309' : '#fef3c7';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(timerPos.x + timerW * 0.45, cartAnchors.clampY);
+        ctx.lineTo(cartAnchors.clampX + 2, cartAnchors.clampY);
+        ctx.stroke();
+        ctx.strokeStyle = isPaper ? '#78350f' : '#cbd5e1';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(
+          timerPos.x + timerW * 0.45,
+          cartAnchors.clampY - 2.5,
+          Math.max(4, cartAnchors.clampX - (timerPos.x + timerW * 0.45) + 2),
+          5
+        );
+        ctx.restore();
+      }
+
+      drawTickerTimer(
+        ctx,
+        timerPos.x,
+        timerCy,
+        timerW,
+        timerH,
+        state.t,
+        !state.stopped && Math.abs(state.v) > 0.05,
+        isPaper,
+        viewport
       );
 
-      // 瞬时速度箭头
+      // 瞬时速度发光矢量与胶囊读数
       if (Math.abs(state.v) > 0.08) {
-        const vStart = worldToScreen(cartCenterX, trackY + 0.52, viewport);
-        const vTip = worldToScreen(cartCenterX + clamp(state.v * 0.08, -0.9, 0.9), trackY + 0.52, viewport);
-        drawArrow(ctx, vStart.x, vStart.y, vTip.x, vTip.y, accentAmber, 2.6);
+        const vY = cartAnchors.topCenterY - 12;
+        const vLenPx = clamp(state.v * ppm * 0.085, -ppm * 0.95, ppm * 0.95);
+        drawCrispVector(
+          ctx,
+          cartScreen.x,
+          vY,
+          cartScreen.x + vLenPx,
+          vY,
+          accentAmber,
+          `v = ${state.v.toFixed(1)} m/s`,
+          isPaper,
+          viewport,
+          -15
+        );
       }
       ctx.restore();
     }
 
-    // 3. 同步打点纸带（世界坐标映射）
+    // 3. 下方放大打点纸带测量特写窗（真实米白纸带 + 智能防重叠点迹 + 逐差测量大括号）
     if (activeLayers.has('tape')) {
-      const tapeL = -2.65;
-      const tapeR = 0.25;
-      const tapeTop = -0.35;
-      const tapeBot = -0.92;
+      const tapeL = -2.68;
+      const tapeR = 0.28;
+      const tapeTop = -0.34;
+      const tapeBot = -0.96;
       const pTL = worldToScreen(tapeL, tapeTop, viewport);
       const pBR = worldToScreen(tapeR, tapeBot, viewport);
-      const timerPos = worldToScreen(tapeR - 0.18, (tapeTop + tapeBot) / 2, viewport);
+      const tw = pBR.x - pTL.x;
+      const th = pBR.y - pTL.y;
 
       ctx.save();
-      ctx.fillStyle = isPaper ? '#fffbeb' : 'rgba(254,243,199,0.12)';
-      ctx.strokeStyle = isPaper ? '#d97706' : 'rgba(251,191,36,0.45)';
-      ctx.lineWidth = 1.6;
+      // 纸带托盘暗底槽
+      ctx.fillStyle = isPaper ? 'rgba(226,232,240,0.7)' : 'rgba(15,23,42,0.72)';
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 4);
+      ctx.roundRect(pTL.x, pTL.y, tw, th, 8);
       ctx.fill();
       ctx.stroke();
 
-      // 打点计时器头
-      ctx.fillStyle = isPaper ? '#334155' : '#475569';
-      ctx.fillRect(timerPos.x - 10, pTL.y - 6, 20, pBR.y - pTL.y + 12);
-
-      // 纸带点迹：以当前位置 state.x 为打点计时器头 x_head，历史点相对偏移映射
-      const dotScale = 0.16; // 世界米 / 物理米
-      const headX = tapeR - 0.22;
-      const dotY = (tapeTop + tapeBot) / 2;
-
+      // 内部真实暖米色纸带条（居中悬浮在托盘槽内）
+      const stripPadY = Math.max(12, th * 0.24);
+      const stripY = pTL.y + stripPadY;
+      const stripH = Math.max(20, th - stripPadY * 2);
+      const stripGrad = ctx.createLinearGradient(0, stripY, 0, stripY + stripH);
+      if (isPaper) {
+        stripGrad.addColorStop(0, '#fffdf5');
+        stripGrad.addColorStop(0.5, '#fef9e7');
+        stripGrad.addColorStop(1, '#f3e8c8');
+      } else {
+        stripGrad.addColorStop(0, '#f5eedc');
+        stripGrad.addColorStop(0.5, '#ebe1c5');
+        stripGrad.addColorStop(1, '#d8cba8');
+      }
+      ctx.fillStyle = stripGrad;
+      ctx.strokeStyle = isPaper ? '#d97706' : '#a89978';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.rect(pTL.x + 4, pTL.y, pBR.x - pTL.x - 8, pBR.y - pTL.y);
+      ctx.roundRect(pTL.x + 8, stripY, tw - 26, stripH, 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 右端打点压片头（金属蓝灰）
+      const headXpx = pBR.x - 22;
+      ctx.fillStyle = isPaper ? '#334155' : '#475569';
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(headXpx - 7, pTL.y + 4, 14, th - 8, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      // 裁剪区绘制清晰计数点（自动按像素最小间距抽稀，绝不糊成一团！）
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(pTL.x + 10, pTL.y + 2, tw - 30, th - 4);
       ctx.clip();
 
-      for (let i = 0; i < state.dots.length; i++) {
-        const dot = state.dots[i]!;
-        const wx = headX - (state.x - dot.x) * dotScale;
-        if (wx < tapeL + 0.04 || wx > tapeR - 0.04) continue;
-        const pt = worldToScreen(wx, dotY, viewport);
-        ctx.fillStyle = accentBlue;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, Math.max(3, ppm * 0.028), 0, Math.PI * 2);
-        ctx.fill();
+      const dotScale = 0.22; // 拉大放大倍率使点距清晰舒展
+      const headWorldX = tapeR - 0.24;
+      const dotCenterY = stripY + stripH * 0.5;
+      const visibleDots: Array<{ x: number; index: number; physX: number }> = [];
+      let lastDrawnX = Infinity;
+      const minGapPx = Math.round(24 * fScale);
 
-        if (i % 2 === 0) {
-          ctx.fillStyle = muted;
-          ctx.font = '10px ui-monospace, monospace';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'bottom';
-          ctx.fillText(`#${dot.index}`, pt.x, pt.y - 7);
-        }
+      // 从最新点（右侧）向左倒序筛选，优先保留清晰不重叠的点迹
+      for (let i = state.dots.length - 1; i >= 0; i--) {
+        const dot = state.dots[i]!;
+        const wx = headWorldX - (state.x - dot.x) * dotScale;
+        if (wx < tapeL + 0.1 || wx > tapeR - 0.12) continue;
+        const px = worldToScreen(wx, 0, viewport).x;
+        if (Math.abs(lastDrawnX - px) < minGapPx && i !== state.dots.length - 1) continue;
+        lastDrawnX = px;
+        visibleDots.push({ x: px, index: dot.index, physX: dot.x });
+      }
+      visibleDots.reverse();
+
+      for (const d of visibleDots) {
+        // 靛蓝碳粉点 + 细微反光外圈
+        ctx.fillStyle = '#1e1b4b';
+        ctx.beginPath();
+        ctx.arc(d.x, dotCenterY, Math.max(3.6, 3.8 * fScale), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+
+        // 计数点编号标注在纸带上方清晰区
+        ctx.fillStyle = isPaper ? '#0f172a' : '#e2e8f0';
+        ctx.font = labFont(10.5, viewport, 700, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`P${d.index}`, d.x, stripY - 3);
+      }
+
+      // 展示最新相邻两点间的实测间距大括号标注
+      if (visibleDots.length >= 2) {
+        const dPrev = visibleDots[visibleDots.length - 2]!;
+        const dLast = visibleDots[visibleDots.length - 1]!;
+        const segGap = Math.abs(dLast.physX - dPrev.physX);
+        const by = stripY + stripH + 4;
+        ctx.strokeStyle = accentAmber;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(dPrev.x, by);
+        ctx.lineTo(dPrev.x, by + 5);
+        ctx.lineTo(dLast.x, by + 5);
+        ctx.lineTo(dLast.x, by);
+        ctx.stroke();
+        ctx.fillStyle = accentAmber;
+        ctx.font = labFont(10.5, viewport, 700, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(`Δs=${segGap.toFixed(2)}m`, (dPrev.x + dLast.x) * 0.5, by + 6);
       }
       ctx.restore();
 
-      // 纸带下方总结信息条（不与纸带内部重叠）
+      // 纸带下方大字号统计卡片（高对比胶囊条）
       const infoPos = worldToScreen(-1.2, tapeBot - 0.18, viewport);
-      ctx.save();
-      ctx.font = '600 11px ui-monospace, monospace';
+      const summaryText = `T=${params.tickIntervalS.toFixed(2)}s  |  Δx=aT²=${(state.a * params.tickIntervalS * params.tickIntervalS).toFixed(3)}m  |  位移 x=${state.x.toFixed(2)}m  |  路程 s=${state.totalDistance.toFixed(2)}m`;
+      ctx.font = labFont(11.5, viewport, 700, true);
+      const sw = ctx.measureText(summaryText).width + 20;
+      const sh = Math.round(22 * fScale);
+      ctx.fillStyle = isPaper ? 'rgba(241,245,249,0.94)' : 'rgba(15,23,42,0.84)';
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(infoPos.x - sw * 0.5, infoPos.y, sw, sh, 6);
+      ctx.fill();
+      ctx.stroke();
       ctx.fillStyle = ink;
       ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      ctx.fillText(
-        `T=${params.tickIntervalS.toFixed(2)}s | Δx_理论=aT²=${(state.a * params.tickIntervalS * params.tickIntervalS).toFixed(3)}m | 位移 x=${state.x.toFixed(2)}m | 路程 s=${state.totalDistance.toFixed(2)}m`,
-        infoPos.x,
-        infoPos.y
-      );
+      ctx.textBaseline = 'middle';
+      ctx.fillText(summaryText, infoPos.x, infoPos.y + sh * 0.52);
       ctx.restore();
     }
 
-    // 4. 右侧嵌入式 v-t 阴影面积图（纯 worldToScreen 映射）
+    // 4. 右侧仪器级 v-t 阴影面积图（网格 + 刻度 + 正负面积区分 + 发光折线）
     if (activeLayers.has('vt-preview')) {
-      const boxL = 0.55;
-      const boxR = 2.65;
-      const boxT = 1.45;
-      const boxB = -0.95;
+      const boxL = 0.52;
+      const boxR = 2.68;
+      const boxT = 1.48;
+      const boxB = -1.02;
       const pTL = worldToScreen(boxL, boxT, viewport);
       const pBR = worldToScreen(boxR, boxB, viewport);
 
+      const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+        ctx,
+        pTL.x,
+        pTL.y,
+        pBR.x - pTL.x,
+        pBR.y - pTL.y,
+        'v - t 实时图像（阴影面积 = 位移 x）',
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
+      const midY = (innerT + innerB) * 0.5;
+      const tMax = Math.max(6, Math.ceil(state.t + 1));
+      const vMax = 12;
+      const pw = Math.max(20, innerR - innerL);
+      const halfH = Math.max(20, (innerB - innerT) * 0.46);
+
+      // 细网格线与纵轴速度刻度
+      ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.32)' : 'rgba(148,163,184,0.16)';
+      ctx.lineWidth = 1;
+      ctx.font = labFont(10.5, viewport, 600, true);
+      ctx.fillStyle = muted;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (const vv of [-10, -5, 0, 5, 10]) {
+        const gy = midY - (vv / vMax) * halfH;
+        ctx.beginPath();
+        ctx.moveTo(innerL, gy);
+        ctx.lineTo(innerR, gy);
+        ctx.stroke();
+        ctx.fillText(`${vv}`, innerL - 6, gy);
+      }
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (let k = 1; k <= 3; k++) {
+        const tv = (tMax * k) / 3;
+        const gx = innerL + (k / 3) * pw;
+        ctx.beginPath();
+        ctx.moveTo(gx, innerT);
+        ctx.lineTo(gx, innerB);
+        ctx.stroke();
+        ctx.fillText(`${tv.toFixed(0)}s`, gx, innerB + 4);
+      }
+
+      // 主坐标轴（带箭头）
+      ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 10);
-      ctx.fill();
+      ctx.moveTo(innerL, innerB);
+      ctx.lineTo(innerL, innerT - 4);
+      ctx.moveTo(innerL, midY);
+      ctx.lineTo(innerR + 4, midY);
       ctx.stroke();
 
       ctx.fillStyle = ink;
-      ctx.font = 'bold 12px system-ui, sans-serif';
+      ctx.font = labFont(11, viewport, 700, true);
       ctx.textAlign = 'left';
-      ctx.textBaseline = 'top';
-      ctx.fillText('v-t 图像（阴影面积 = 位移 x）', pTL.x + 12, pTL.y + 10);
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('v(m/s)', innerL + 6, innerT + 4);
 
-      // 图表内部坐标系映射到世界坐标矩形内
-      const gL = boxL + 0.24;
-      const gR = boxR - 0.14;
-      const gT = boxT - 0.34;
-      const gB = boxB + 0.24;
-      const gMidY = (gT + gB) / 2;
-      const tMax = Math.max(6, Math.ceil(state.t + 1));
-      const vMax = 14;
-
-      const ptOrigin = worldToScreen(gL, gMidY, viewport);
-      const ptEndT = worldToScreen(gR, gMidY, viewport);
-      const ptTopV = worldToScreen(gL, gT, viewport);
-      const ptBotV = worldToScreen(gL, gB, viewport);
-
-      // 坐标轴
-      ctx.strokeStyle = muted;
-      ctx.lineWidth = 1.3;
-      ctx.beginPath();
-      ctx.moveTo(ptOrigin.x, ptTopV.y);
-      ctx.lineTo(ptOrigin.x, ptBotV.y);
-      ctx.moveTo(ptOrigin.x, ptOrigin.y);
-      ctx.lineTo(ptEndT.x, ptOrigin.y);
-      ctx.stroke();
-
-      ctx.font = '10px ui-monospace, monospace';
-      ctx.fillStyle = muted;
-      ctx.textAlign = 'right';
-      ctx.fillText('v', ptOrigin.x - 5, ptTopV.y + 4);
-      ctx.textAlign = 'left';
-      ctx.fillText('t', ptEndT.x - 6, ptOrigin.y + 12);
-
-      // 采样 0..state.t 曲线并填充面积
-      const samples = 40;
-      const mapPt = (tt: number, vv: number) => {
-        const wx = gL + (clamp(tt, 0, tMax) / tMax) * (gR - gL);
-        const wy = gMidY + (clamp(vv, -vMax, vMax) / vMax) * ((gT - gB) * 0.48);
-        return worldToScreen(wx, wy, viewport);
-      };
+      const mapPt = (tt: number, vv: number) => ({
+        x: innerL + (clamp(tt, 0, tMax) / tMax) * pw,
+        y: midY - (clamp(vv, -vMax, vMax) / vMax) * halfH,
+      });
 
       const vAt = (tt: number): number => {
         if (params.brakeStop && params.v0 * params.accelA < 0 && Math.abs(params.accelA) > 1e-6) {
@@ -511,23 +648,29 @@ export const kinematicsGraphsPlugin: SimulationPluginV2<KinematicsGraphsParams, 
         return params.v0 + params.accelA * tt;
       };
 
-      // 阴影填充
-      ctx.fillStyle = isPaper ? 'rgba(2,132,199,0.22)' : 'rgba(56,189,248,0.24)';
+      // 正/负面积渐变填充
+      const samples = 48;
+      const areaGrad = ctx.createLinearGradient(0, innerT, 0, innerB);
+      areaGrad.addColorStop(0, isPaper ? 'rgba(2,132,199,0.34)' : 'rgba(56,189,248,0.36)');
+      areaGrad.addColorStop(0.5, isPaper ? 'rgba(2,132,199,0.08)' : 'rgba(56,189,248,0.08)');
+      areaGrad.addColorStop(1, isPaper ? 'rgba(225,29,72,0.34)' : 'rgba(251,113,133,0.36)');
+
+      ctx.fillStyle = areaGrad;
       ctx.beginPath();
-      ctx.moveTo(ptOrigin.x, ptOrigin.y);
+      ctx.moveTo(innerL, midY);
       for (let i = 0; i <= samples; i++) {
         const tt = (state.t * i) / samples;
         const p = mapPt(tt, vAt(tt));
         ctx.lineTo(p.x, p.y);
       }
       const pEndBase = mapPt(state.t, 0);
-      ctx.lineTo(pEndBase.x, ptOrigin.y);
+      ctx.lineTo(pEndBase.x, midY);
       ctx.closePath();
       ctx.fill();
 
-      // 折线本体
+      // 发光 v-t 曲线
       ctx.strokeStyle = accentAmber;
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 3;
       ctx.beginPath();
       for (let i = 0; i <= samples; i++) {
         const tt = (state.t * i) / samples;
@@ -537,12 +680,21 @@ export const kinematicsGraphsPlugin: SimulationPluginV2<KinematicsGraphsParams, 
       }
       ctx.stroke();
 
-      // 当前时刻点
+      // 当前时刻脉冲高亮圆点 + 面积读数角标
       const curP = mapPt(state.t, state.v);
       ctx.fillStyle = accentPink;
       ctx.beginPath();
-      ctx.arc(curP.x, curP.y, 4.5, 0, Math.PI * 2);
+      ctx.arc(curP.x, curP.y, 5.5, 0, Math.PI * 2);
       ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      ctx.fillStyle = state.x >= 0 ? accentGreen : accentPink;
+      ctx.font = labFont(12, viewport, 700, true);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillText(`面积 x = ${state.x.toFixed(2)} m`, innerR - 4, innerT + 2);
       ctx.restore();
     }
   },

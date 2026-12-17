@@ -9,6 +9,12 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  drawInstrumentPanel,
+  labFont,
+  labFontScale,
+} from '../textbookVisualKit.js';
+import {
   workPowerVehicleEngine,
   type WorkPowerVehicleParams,
   type WorkPowerVehicleState,
@@ -228,9 +234,9 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
   renderCanvas(ctx, state, params, viewport, activeLayers) {
     const isPaper = viewport.theme === 'projector';
     const ppm = getPixelsPerMeter(viewport);
+    const fScale = labFontScale(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.78)';
     const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
     const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
     const accentGreen = isPaper ? '#15803d' : '#4ade80';
@@ -238,11 +244,14 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
     const accentAmber = isPaper ? '#b45309' : '#fbbf24';
 
     ctx.save();
-    // 1. 公路路面与滚动路标（体现高速飞驰）
+    // 1. 沥青实验跑道与滚动车道虚线 + 路桩标尺（高速行驶质感）
     const roadL = worldToScreen(-2.65, ROAD_Y, viewport);
-    const roadR = worldToScreen(0.45, ROAD_Y, viewport);
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 2.6;
+    const roadR = worldToScreen(0.48, ROAD_Y, viewport);
+    const roadH = Math.max(16, ppm * 0.14);
+    ctx.fillStyle = isPaper ? '#cbd5e1' : '#1e293b';
+    ctx.fillRect(roadL.x, roadL.y, roadR.x - roadL.x, roadH);
+    ctx.strokeStyle = isPaper ? '#475569' : '#64748b';
+    ctx.lineWidth = 2.4;
     ctx.beginPath();
     ctx.moveTo(roadL.x, roadL.y);
     ctx.lineTo(roadR.x, roadR.y);
@@ -251,128 +260,248 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
     const span = 30;
     const minM = Math.floor(state.x - span * 0.5);
     const maxM = Math.ceil(state.x + span * 0.5);
-    ctx.font = '10px ui-monospace, monospace';
+    ctx.font = labFont(11, viewport, 600, true);
     ctx.fillStyle = muted;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     for (let m = minM; m <= maxM; m += 5) {
       const wx = CAR_X + (m - state.x) * 0.1;
-      if (wx < -2.55 || wx > 0.35) continue;
+      if (wx < -2.55 || wx > 0.38) continue;
       const pt = worldToScreen(wx, ROAD_Y, viewport);
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(pt.x, pt.y + 2);
-      ctx.lineTo(pt.x, pt.y + 9);
-      ctx.stroke();
-      ctx.fillText(`${m}m`, pt.x, pt.y + 11);
+      // 沥青白色滚动虚线
+      ctx.fillStyle = isPaper ? '#ffffff' : 'rgba(226,232,240,0.45)';
+      ctx.fillRect(pt.x - 10, pt.y + roadH * 0.42, 20, 3);
+      ctx.fillStyle = muted;
+      ctx.fillText(`${m}m`, pt.x, pt.y + roadH + 4);
     }
 
-    // 2. 机车车身
-    const cTL = worldToScreen(CAR_X - 0.45, ROAD_Y + 0.5, viewport);
-    const cBR = worldToScreen(CAR_X + 0.45, ROAD_Y + 0.08, viewport);
-    ctx.fillStyle = isPaper ? '#dbeafe' : 'rgba(56,189,248,0.22)';
-    ctx.strokeStyle = state.phase === 1 ? accentAmber : accentBlue;
-    ctx.lineWidth = 2.2;
+    // 2. 流线型高速测试机车（斜挡风玻璃 + 金属烤漆车身 + 前大灯光束 + 实转铝合金辐条轮毂）
+    const carPt = worldToScreen(CAR_X, ROAD_Y, viewport);
+    const carW = Math.max(118, ppm * 1.12);
+    const carH = Math.max(46, ppm * 0.44);
+    const wheelR = clamp(carH * 0.31, 10, 18);
+    const wheelY = carPt.y - wheelR;
+    const chassisBot = wheelY - wheelR * 0.08;
+    const leftX = carPt.x - carW * 0.5;
+    const rightX = carPt.x + carW * 0.5;
+    const bodyTop = chassisBot - carH * 0.58;
+    const roofTop = chassisBot - carH;
+    const phaseAccent = state.phase === 1 ? accentAmber : accentBlue;
+
+    // 车底阴影
+    ctx.fillStyle = isPaper ? 'rgba(15,23,42,0.22)' : 'rgba(2,6,23,0.62)';
     ctx.beginPath();
-    ctx.roundRect(cTL.x, cTL.y, cBR.x - cTL.x, cBR.y - cTL.y, 8);
+    ctx.ellipse(carPt.x, carPt.y + 1, carW * 0.46, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 前大灯微光锥（功率越大越亮）
+    if (state.powerWatts > 1000) {
+      const beamLen = 36 + clamp(state.v * 1.4, 0, 48);
+      const beamGrad = ctx.createLinearGradient(rightX, bodyTop + 10, rightX + beamLen, bodyTop + 10);
+      beamGrad.addColorStop(0, 'rgba(250, 204, 21, 0.42)');
+      beamGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+      ctx.fillStyle = beamGrad;
+      ctx.beginPath();
+      ctx.moveTo(rightX - 2, bodyTop + 6);
+      ctx.lineTo(rightX + beamLen, bodyTop - 6);
+      ctx.lineTo(rightX + beamLen, chassisBot + 4);
+      ctx.lineTo(rightX - 2, chassisBot - 4);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 上部流线型座舱与斜挡风玻璃
+    const cabGrad = ctx.createLinearGradient(0, roofTop, 0, bodyTop);
+    cabGrad.addColorStop(0, isPaper ? '#bae6fd' : '#38bdf8');
+    cabGrad.addColorStop(1, isPaper ? '#0369a1' : '#0f2744');
+    ctx.fillStyle = cabGrad;
+    ctx.strokeStyle = phaseAccent;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(leftX + carW * 0.16, bodyTop + 2);
+    ctx.lineTo(leftX + carW * 0.28, roofTop);
+    ctx.lineTo(leftX + carW * 0.64, roofTop);
+    ctx.lineTo(leftX + carW * 0.82, bodyTop + 2);
+    ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    const wR = Math.max(5, ppm * 0.06);
-    const w1 = worldToScreen(CAR_X - 0.25, ROAD_Y + 0.06, viewport);
-    const w2 = worldToScreen(CAR_X + 0.25, ROAD_Y + 0.06, viewport);
-    ctx.fillStyle = ink;
+    // 挡风玻璃高光反射窗
+    ctx.fillStyle = isPaper ? 'rgba(255,255,255,0.68)' : 'rgba(186,230,253,0.34)';
     ctx.beginPath();
-    ctx.arc(w1.x, w1.y, wR, 0, Math.PI * 2);
-    ctx.arc(w2.x, w2.y, wR, 0, Math.PI * 2);
+    ctx.moveTo(leftX + carW * 0.52, roofTop + 3);
+    ctx.lineTo(leftX + carW * 0.63, roofTop + 3);
+    ctx.lineTo(leftX + carW * 0.77, bodyTop);
+    ctx.lineTo(leftX + carW * 0.52, bodyTop);
+    ctx.closePath();
     ctx.fill();
 
-    ctx.fillStyle = ink;
-    ctx.font = 'bold 11px system-ui, sans-serif';
+    // 下部金属烤漆主车身
+    const hullGrad = ctx.createLinearGradient(0, bodyTop, 0, chassisBot);
+    if (isPaper) {
+      hullGrad.addColorStop(0, '#e0f2fe');
+      hullGrad.addColorStop(0.45, '#38bdf8');
+      hullGrad.addColorStop(1, '#075985');
+    } else {
+      hullGrad.addColorStop(0, '#38bdf8');
+      hullGrad.addColorStop(0.4, '#1e3a5f');
+      hullGrad.addColorStop(1, '#0b1829');
+    }
+    ctx.fillStyle = hullGrad;
+    ctx.strokeStyle = phaseAccent;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(leftX, bodyTop, carW, chassisBot - bodyTop, [6, 12, 4, 4]);
+    ctx.fill();
+    ctx.stroke();
+
+    // 侧腰高亮饰条 + 尾红灯/前黄灯
+    ctx.fillStyle = 'rgba(255,255,255,0.4)';
+    ctx.fillRect(leftX + 8, bodyTop + 4, carW - 18, 2);
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(leftX, bodyTop + 5, 4, 8);
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(rightX - 5, bodyTop + 6, 5, 7);
+
+    // 车身中央质量与实时速率 OLED 读数
+    ctx.fillStyle = '#07101e';
+    ctx.beginPath();
+    ctx.roundRect(carPt.x - carW * 0.28, bodyTop + 6, carW * 0.56, Math.max(15, (chassisBot - bodyTop) * 0.62), 4);
+    ctx.fill();
+    ctx.fillStyle = '#e0f2fe';
+    ctx.font = labFont(11, viewport, 700, true);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(`${params.massKg.toFixed(0)} kg`, (cTL.x + cBR.x) / 2, (cTL.y + cBR.y) / 2);
+    ctx.fillText(`${params.massKg.toFixed(0)}kg · ${state.v.toFixed(1)}m/s`, carPt.x, bodyTop + 6 + Math.max(15, (chassisBot - bodyTop) * 0.62) * 0.52);
 
-    // 3. 牵引力与阻力矢量
-    if (activeLayers.has('forces')) {
-      const fScale = 0.0001;
-      const pFStart = worldToScreen(CAR_X + 0.45, ROAD_Y + 0.3, viewport);
-      const pFTip = worldToScreen(CAR_X + 0.45 + clamp(state.tractionForceN * fScale, 0.12, 1.05), ROAD_Y + 0.3, viewport);
-      const pDStart = worldToScreen(CAR_X - 0.45, ROAD_Y + 0.18, viewport);
-      const pDTip = worldToScreen(CAR_X - 0.45 - clamp(params.dragForceN * fScale, 0.12, 0.9), ROAD_Y + 0.18, viewport);
-      drawArrow(ctx, pFStart.x, pFStart.y, pFTip.x, pFTip.y, accentGreen, 2.8);
-      drawArrow(ctx, pDStart.x, pDStart.y, pDTip.x, pDTip.y, accentRose, 2.8);
-      ctx.font = 'bold 11px ui-monospace, monospace';
-      ctx.fillStyle = accentGreen;
-      ctx.textAlign = 'left';
-      ctx.fillText(`F=${(state.tractionForceN / 1000).toFixed(2)}kN`, pFTip.x + 6, pFStart.y);
-      ctx.fillStyle = accentRose;
-      ctx.textAlign = 'right';
-      ctx.fillText(`f=${(params.dragForceN / 1000).toFixed(2)}kN`, pDTip.x - 6, pDStart.y - 12);
-    }
-
-    // 4. 右侧仪表盘（速度进展、额定功率进度条、阶段标注）
-    if (activeLayers.has('dashboard')) {
-      const cardTL = worldToScreen(0.65, 1.38, viewport);
-      const cardBR = worldToScreen(2.72, -0.92, viewport);
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
+    // 双轴承高速旋转铝合金辐条轮毂
+    const wheelAngle = state.x * 2.8;
+    for (const dx of [-carW * 0.3, carW * 0.3]) {
+      const wx = carPt.x + dx;
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.roundRect(cardTL.x, cardTL.y, cardBR.x - cardTL.x, cardBR.y - cardTL.y, 10);
+      ctx.arc(wx, wheelY, wheelR, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      const lx = cardTL.x + 14;
-      const bw = cardBR.x - cardTL.x - 28;
-      ctx.fillStyle = ink;
-      ctx.font = 'bold 12px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'top';
-      ctx.fillText(
+      const rimGrad = ctx.createRadialGradient(wx - 2, wheelY - 2, 1, wx, wheelY, wheelR * 0.72);
+      rimGrad.addColorStop(0, '#f8fafc');
+      rimGrad.addColorStop(0.65, '#94a3b8');
+      rimGrad.addColorStop(1, '#334155');
+      ctx.fillStyle = rimGrad;
+      ctx.beginPath();
+      ctx.arc(wx, wheelY, wheelR * 0.68, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1.6;
+      for (let s = 0; s < 3; s++) {
+        const ang = wheelAngle + (s * Math.PI) / 3;
+        const rx = Math.cos(ang) * wheelR * 0.62;
+        const ry = Math.sin(ang) * wheelR * 0.62;
+        ctx.beginPath();
+        ctx.moveTo(wx - rx, wheelY - ry);
+        ctx.lineTo(wx + rx, wheelY + ry);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(wx, wheelY, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 3. 带清晰胶囊标签的牵引力与阻力矢量
+    if (activeLayers.has('forces')) {
+      const fScale = 0.0001;
+      const pFStart = worldToScreen(CAR_X + 0.56, ROAD_Y + 0.32, viewport);
+      const pFTip = worldToScreen(CAR_X + 0.56 + clamp(state.tractionForceN * fScale, 0.2, 1.05), ROAD_Y + 0.32, viewport);
+      const pDStart = worldToScreen(CAR_X - 0.56, ROAD_Y + 0.22, viewport);
+      const pDTip = worldToScreen(CAR_X - 0.56 - clamp(params.dragForceN * fScale, 0.2, 0.9), ROAD_Y + 0.22, viewport);
+      drawCrispVector(ctx, pFStart.x, pFStart.y, pFTip.x, pFTip.y, accentGreen, `F=${(state.tractionForceN / 1000).toFixed(2)}kN`, isPaper, viewport, -16);
+      drawCrispVector(ctx, pDStart.x, pDStart.y, pDTip.x, pDTip.y, accentRose, `f=${(params.dragForceN / 1000).toFixed(2)}kN`, isPaper, viewport, -16);
+    }
+
+    // 4. 右侧仪器级驾驶舱仪表盘（功率条、速度条含 v₁/v_m 转折标尺、大字号清晰读数）
+    if (activeLayers.has('dashboard')) {
+      const cardTL = worldToScreen(0.62, 1.42, viewport);
+      const cardBR = worldToScreen(2.74, -0.96, viewport);
+      const title =
         params.mode === 'const-accel'
           ? state.phase === 1
             ? '阶段 ①：恒定加速度启动'
-            : '阶段 ②：已达额定功率，变加速'
-          : '恒定功率启动（a 渐减小至 0）',
-        lx,
-        cardTL.y + 14
+            : '阶段 ②：已达额功，变加速至 v_m'
+          : '恒定功率启动（a 渐减小至 0）';
+      const { innerL, innerT, innerR } = drawInstrumentPanel(
+        ctx,
+        cardTL.x,
+        cardTL.y,
+        cardBR.x - cardTL.x,
+        cardBR.y - cardTL.y,
+        title,
+        isPaper,
+        viewport
       );
+
+      const lx = innerL - Math.round(20 * fScale);
+      const bw = Math.max(40, innerR - lx);
+      let cy = innerT + 4;
+      const barH = Math.round(13 * fScale);
 
       // 功率进度条
       const pRatio = clamp(state.powerWatts / Math.max(1, state.ratedPowerWatts), 0, 1);
-      ctx.font = '600 11px ui-monospace, monospace';
+      ctx.font = labFont(12, viewport, 700, true);
       ctx.fillStyle = accentAmber;
-      ctx.fillText(`功率 P: ${(state.powerWatts / 1000).toFixed(1)} / ${params.ratedPowerKw.toFixed(0)} kW`, lx, cardTL.y + 46);
-      ctx.fillStyle = borderCol;
-      ctx.fillRect(lx, cardTL.y + 66, bw, 10);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(`瞬时功率 P: ${(state.powerWatts / 1000).toFixed(1)} / ${params.ratedPowerKw.toFixed(0)} kW`, lx, cy);
+      cy += Math.round(20 * fScale);
+      ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.3)' : 'rgba(51,65,85,0.85)';
+      ctx.beginPath();
+      ctx.roundRect(lx, cy, bw, barH, 6);
+      ctx.fill();
       ctx.fillStyle = accentAmber;
-      ctx.fillRect(lx, cardTL.y + 66, bw * pRatio, 10);
+      ctx.beginPath();
+      ctx.roundRect(lx, cy, Math.max(4, bw * pRatio), barH, 6);
+      ctx.fill();
+      cy += barH + Math.round(18 * fScale);
 
-      // 速度进度条（标出 v₁ 与 v_m）
+      // 速度进度条（标出 v₁ 转折红线与极速 v_m）
       const vRatio = clamp(state.v / Math.max(1, state.maxSpeedMps), 0, 1);
       ctx.fillStyle = accentBlue;
-      ctx.fillText(`速度 v: ${state.v.toFixed(1)} / v_m=${state.maxSpeedMps.toFixed(1)} m/s`, lx, cardTL.y + 92);
-      ctx.fillStyle = borderCol;
-      ctx.fillRect(lx, cardTL.y + 112, bw, 10);
+      ctx.fillText(`实时车速 v: ${state.v.toFixed(1)} / v_m=${state.maxSpeedMps.toFixed(1)} m/s`, lx, cy);
+      cy += Math.round(20 * fScale);
+      ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.3)' : 'rgba(51,65,85,0.85)';
+      ctx.beginPath();
+      ctx.roundRect(lx, cy, bw, barH, 6);
+      ctx.fill();
       ctx.fillStyle = accentBlue;
-      ctx.fillRect(lx, cardTL.y + 112, bw * vRatio, 10);
+      ctx.beginPath();
+      ctx.roundRect(lx, cy, Math.max(4, bw * vRatio), barH, 6);
+      ctx.fill();
 
       if (params.mode === 'const-accel') {
         const v1Frac = clamp(state.phase1EndSpeedMps / Math.max(1, state.maxSpeedMps), 0, 1);
         const mx = lx + bw * v1Frac;
         ctx.strokeStyle = accentRose;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.moveTo(mx, cardTL.y + 109);
-        ctx.lineTo(mx, cardTL.y + 125);
+        ctx.moveTo(mx, cy - 4);
+        ctx.lineTo(mx, cy + barH + 4);
         ctx.stroke();
+        cy += barH + Math.round(10 * fScale);
         ctx.fillStyle = accentRose;
-        ctx.fillText(`v₁=${state.phase1EndSpeedMps.toFixed(1)}m/s`, lx, cardTL.y + 132);
+        ctx.font = labFont(11.5, viewport, 700, true);
+        ctx.fillText(`▲ 达额功转折速度 v₁ = ${state.phase1EndSpeedMps.toFixed(1)} m/s (< v_m)`, lx, cy);
+        cy += Math.round(20 * fScale);
+      } else {
+        cy += barH + Math.round(16 * fScale);
       }
-      ctx.fillStyle = muted;
-      ctx.fillText(`加速度 a = ${state.a.toFixed(2)} m/s²`, lx, cardTL.y + 156);
+
+      ctx.fillStyle = ink;
+      ctx.font = labFont(12, viewport, 700, true);
+      ctx.fillText(`瞬时加速度 a = ${state.a.toFixed(2)} m/s²`, lx, cy);
     }
     ctx.restore();
   },

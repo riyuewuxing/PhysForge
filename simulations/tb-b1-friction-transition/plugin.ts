@@ -9,6 +9,14 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  drawHorizontalDynamometer,
+  drawInstrumentPanel,
+  drawLabTrack,
+  drawLabWoodBlock,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   frictionTransitionEngine,
   type FrictionTransitionParams,
   type FrictionTransitionState,
@@ -268,182 +276,200 @@ export const frictionTransitionPlugin: SimulationPluginV2<FrictionTransitionPara
   renderCanvas(ctx, state, params, viewport, activeLayers) {
     const isPaper = viewport.theme === 'projector';
     const ppm = getPixelsPerMeter(viewport);
-    const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.78)';
     const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
     const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
     const accentRose = isPaper ? '#be123c' : '#fb7185';
     const accentAmber = isPaper ? '#b45309' : '#fbbf24';
 
-    // 1. 长木板、滚动纹理、木块、弹簧测力计
+    // 1. 实验木板台面 + 实木纹理滑块（含叠放砝码）+ 透明刻度管弹簧测力计
     if (activeLayers.has('apparatus')) {
       const boardL = -2.6;
       const boardR = 0.55;
       const pBL = worldToScreen(boardL, TABLE_Y, viewport);
       const pBR = worldToScreen(boardR, TABLE_Y, viewport);
-      drawBoardRail(ctx, pBL.x, pBL.y, pBR.x, Math.max(8, ppm * 0.07));
+      const railH = Math.max(10, ppm * 0.085);
+      drawLabTrack(ctx, pBL.x, pBL.y, pBR.x, railH, isPaper, true);
 
-      // 滚动表面标记，直观显示木块滑动起来了
       ctx.save();
+      // 滚动表面粗糙刻度，木块滑动时清晰可见相对运动
       const span = 12;
       const minM = Math.floor(state.x - span * 0.5);
       const maxM = Math.ceil(state.x + span * 0.5);
-      ctx.font = '600 10px ui-monospace, monospace';
+      ctx.font = labFont(11, viewport, 600, true);
       ctx.fillStyle = muted;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       for (let m = minM; m <= maxM; m += 2) {
         const wx = BLOCK_VIS_X + (m - state.x) * 0.2;
-        if (wx < boardL + 0.1 || wx > boardR - 0.1) continue;
-        const pt = worldToScreen(wx, TABLE_Y - 0.05, viewport);
+        if (wx < boardL + 0.14 || wx > boardR - 0.14) continue;
+        const pt = worldToScreen(wx, TABLE_Y, viewport);
         ctx.strokeStyle = borderCol;
         ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.moveTo(pt.x, pt.y);
-        ctx.lineTo(pt.x - 5, pt.y + 8);
+        ctx.moveTo(pt.x, pt.y + railH * 0.5);
+        ctx.lineTo(pt.x - 4, pt.y + railH * 0.5 + 7);
         ctx.stroke();
-        ctx.fillText(`${m}m`, pt.x, pt.y + 10);
+        ctx.fillText(`${m}m`, pt.x, pt.y + railH * 0.5 + 9);
       }
 
-      // 木块主体
-      const bTL = worldToScreen(BLOCK_VIS_X - 0.36, TABLE_Y + 0.52, viewport);
-      const bBR = worldToScreen(BLOCK_VIS_X + 0.36, TABLE_Y + 0.04, viewport);
-      ctx.fillStyle = isPaper ? '#fed7aa' : 'rgba(251,146,60,0.22)';
-      ctx.strokeStyle = state.isSliding ? accentRose : accentAmber;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.roundRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y, 7);
-      ctx.fill();
-      ctx.stroke();
+      // 实木纹理物理木块（带质量叠放砝码片与黄铜拉环）
+      const bTL = worldToScreen(BLOCK_VIS_X - 0.42, TABLE_Y + 0.58, viewport);
+      const bBR = worldToScreen(BLOCK_VIS_X + 0.42, TABLE_Y + 0.04, viewport);
+      const { hookX, hookY } = drawLabWoodBlock(
+        ctx,
+        bTL.x,
+        bTL.y,
+        bBR.x - bTL.x,
+        bBR.y - bTL.y,
+        params.massKg,
+        isPaper,
+        viewport,
+        state.isSliding ? '滑动中' : '静止平衡'
+      );
 
-      ctx.fillStyle = ink;
-      ctx.font = 'bold 12px system-ui, sans-serif';
+      // 透明有机玻璃弹簧测力计（指针随 F_拉 线性滑动）
+      drawHorizontalDynamometer(
+        ctx,
+        hookX,
+        hookY,
+        Math.max(84, ppm * 0.85),
+        state.fPull,
+        40,
+        isPaper,
+        viewport
+      );
+
+      // 顶部状态胶囊提示
+      const badgeP = worldToScreen(BLOCK_VIS_X, TABLE_Y + 1.05, viewport);
+      const badgeCol = state.isSliding ? accentRose : accentBlue;
+      ctx.fillStyle = badgeCol;
+      ctx.font = labFont(12.5, viewport, 700, false);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`${params.massKg.toFixed(1)} kg`, (bTL.x + bBR.x) / 2, (bTL.y + bBR.y) / 2);
-
-      // 状态徽标（木块正上方）
-      const badgeP = worldToScreen(BLOCK_VIS_X, TABLE_Y + 0.72, viewport);
-      ctx.fillStyle = state.isSliding ? accentRose : accentBlue;
-      ctx.font = 'bold 12px system-ui, sans-serif';
-      ctx.fillText(state.isSliding ? '滑动中 (f = f_k 恒定)' : '静止平衡 (f = F_拉)', badgeP.x, badgeP.y);
-
-      // 右侧弹簧测力计拉杆
-      const attachP = worldToScreen(BLOCK_VIS_X + 0.36, TABLE_Y + 0.25, viewport);
-      const pullEndP = worldToScreen(BLOCK_VIS_X + 0.45 + clamp(state.fPull, 0, 40) * PULL_SCALE, TABLE_Y + 0.25, viewport);
-      ctx.strokeStyle = accentBlue;
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.moveTo(attachP.x, attachP.y);
-      ctx.lineTo(pullEndP.x, pullEndP.y);
-      ctx.stroke();
+      ctx.fillText(
+        state.isSliding
+          ? `● 已突破最大静摩擦：滑动摩擦力恒为 f_k = ${state.kineticN.toFixed(1)} N`
+          : `● 静止自适应平衡：静摩擦力 f = F_拉 = ${state.frictionN.toFixed(1)} N`,
+        badgeP.x + 36,
+        badgeP.y
+      );
       ctx.restore();
     }
 
-    // 2. 水平拉力与摩擦力矢量（直观对比等长/失衡）
+    // 2. 清晰带胶囊标签的水平拉力与摩擦力矢量对照
     if (activeLayers.has('forces')) {
-      const fOriginL = worldToScreen(BLOCK_VIS_X - 0.36, TABLE_Y + 0.14, viewport);
-      const fTipL = worldToScreen(BLOCK_VIS_X - 0.36 - clamp(state.frictionN * 0.032, 0, 1.15), TABLE_Y + 0.14, viewport);
-      const pOriginR = worldToScreen(BLOCK_VIS_X + 0.36, TABLE_Y + 0.36, viewport);
-      const pTipR = worldToScreen(BLOCK_VIS_X + 0.36 + clamp(state.fPull * 0.032, 0, 1.15), TABLE_Y + 0.36, viewport);
+      const fOriginL = worldToScreen(BLOCK_VIS_X - 0.42, TABLE_Y + 0.16, viewport);
+      const fTipL = worldToScreen(BLOCK_VIS_X - 0.42 - clamp(state.frictionN * 0.032, 0, 1.15), TABLE_Y + 0.16, viewport);
+      const pOriginR = worldToScreen(BLOCK_VIS_X + 0.42, TABLE_Y + 0.58, viewport);
+      const pTipR = worldToScreen(BLOCK_VIS_X + 0.42 + clamp(state.fPull * 0.032, 0, 1.15), TABLE_Y + 0.58, viewport);
 
-      ctx.save();
       if (state.frictionN > 0.1) {
-        drawArrow(ctx, fOriginL.x, fOriginL.y, fTipL.x, fTipL.y, accentRose, 2.8);
-        ctx.fillStyle = accentRose;
-        ctx.font = 'bold 11px ui-monospace, monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(`f=${state.frictionN.toFixed(1)}N`, (fOriginL.x + fTipL.x) / 2, fOriginL.y - 12);
+        drawCrispVector(ctx, fOriginL.x, fOriginL.y, fTipL.x, fTipL.y, accentRose, `f = ${state.frictionN.toFixed(1)} N`, isPaper, viewport, -16);
       }
       if (state.fPull > 0.1) {
-        drawArrow(ctx, pOriginR.x, pOriginR.y, pTipR.x, pTipR.y, accentBlue, 2.8);
-        ctx.fillStyle = accentBlue;
-        ctx.font = 'bold 11px ui-monospace, monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(`F_拉=${state.fPull.toFixed(1)}N`, (pOriginR.x + pTipR.x) / 2, pOriginR.y - 12);
+        drawCrispVector(ctx, pOriginR.x, pOriginR.y, pTipR.x, pTipR.y, accentBlue, `F_拉 = ${state.fPull.toFixed(1)} N`, isPaper, viewport, -16);
       }
-      ctx.restore();
     }
 
-    // 3. 右侧 f-F_拉 特征曲线（直观呈现先 45° 斜线到 f_max 后骤降为水平 f_k）
+    // 3. 右侧仪器级 f-F_拉 突变特征曲线（带网格、刻度、突变峰高亮与清晰标注）
     if (activeLayers.has('curve')) {
-      const boxL = 0.65;
-      const boxR = 2.65;
-      const boxT = 1.45;
-      const boxB = -0.95;
+      const boxL = 0.62;
+      const boxR = 2.68;
+      const boxT = 1.48;
+      const boxB = -0.98;
       const pTL = worldToScreen(boxL, boxT, viewport);
       const pBR = worldToScreen(boxR, boxB, viewport);
 
+      const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+        ctx,
+        pTL.x,
+        pTL.y,
+        pBR.x - pTL.x,
+        pBR.y - pTL.y,
+        'f - F_拉 静/滑动摩擦突变曲线',
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
+      const pw = Math.max(20, innerR - innerL);
+      const ph = Math.max(20, innerB - innerT);
+      const maxF = 40;
+      const maxFric = Math.max(25, Math.ceil((state.maxStaticN * 1.25) / 5) * 5);
+
+      const mapPt = (fp: number, ff: number) => ({
+        x: innerL + clamp(fp / maxF, 0, 1) * pw,
+        y: innerB - clamp(ff / maxFric, 0, 1) * ph,
+      });
+
+      // 网格线与刻度
+      ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.32)' : 'rgba(148,163,184,0.16)';
+      ctx.lineWidth = 1;
+      ctx.font = labFont(10.5, viewport, 600, true);
+      ctx.fillStyle = muted;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let k = 0; k <= 4; k++) {
+        const fv = (maxFric * k) / 4;
+        const gy = innerB - (k / 4) * ph;
+        ctx.beginPath();
+        ctx.moveTo(innerL, gy);
+        ctx.lineTo(innerR, gy);
+        ctx.stroke();
+        ctx.fillText(`${fv.toFixed(0)}`, innerL - 6, gy);
+      }
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (const xTick of [0, 10, 20, 30, 40]) {
+        const gx = innerL + (xTick / maxF) * pw;
+        ctx.beginPath();
+        ctx.moveTo(gx, innerT);
+        ctx.lineTo(gx, innerB);
+        ctx.stroke();
+        ctx.fillText(`${xTick}N`, gx, innerB + 4);
+      }
+
+      // 主轴
+      ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(innerL, innerT - 4);
+      ctx.lineTo(innerL, innerB);
+      ctx.lineTo(innerR + 4, innerB);
+      ctx.stroke();
+
+      // 理论突变轮廓底虚线（45°斜升 → 垂直突降 → 水平 f_k）
+      const p0 = mapPt(0, 0);
+      const pPeak = mapPt(state.maxStaticN, state.maxStaticN);
+      const pDrop = mapPt(state.maxStaticN, state.kineticN);
+      const pEnd = mapPt(maxF, state.kineticN);
+      ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.5)' : 'rgba(148,163,184,0.45)';
+      ctx.setLineDash([4, 4]);
       ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 10);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = ink;
-      ctx.font = 'bold 12px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'top';
-      ctx.fillText('f - F_拉 摩擦力突变曲线', pTL.x + 12, pTL.y + 10);
-
-      const gL = boxL + 0.25;
-      const gR = boxR - 0.15;
-      const gT = boxT - 0.36;
-      const gB = boxB + 0.28;
-      const ptO = worldToScreen(gL, gB, viewport);
-      const ptX = worldToScreen(gR, gB, viewport);
-      const ptY = worldToScreen(gL, gT, viewport);
-
-      ctx.strokeStyle = muted;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(ptO.x, ptY.y);
-      ctx.lineTo(ptO.x, ptO.y);
-      ctx.lineTo(ptX.x, ptO.y);
-      ctx.stroke();
-
-      const maxF = 40;
-      const maxFric = Math.max(25, state.maxStaticN * 1.25);
-      const mapPt = (fp: number, ff: number) => {
-        const wx = gL + clamp(fp / maxF, 0, 1) * (gR - gL);
-        const wy = gB + clamp(ff / maxFric, 0, 1) * (gT - gB);
-        return worldToScreen(wx, wy, viewport);
-      };
-
-      // f_max 与 f_k 参考虚线
-      const pMax = mapPt(state.maxStaticN, state.maxStaticN);
-      const pMaxLeft = mapPt(0, state.maxStaticN);
-      const pKLeft = mapPt(0, state.kineticN);
-      const pKRight = mapPt(maxF, state.kineticN);
-      ctx.setLineDash([3, 3]);
-      ctx.strokeStyle = accentAmber;
-      ctx.beginPath();
-      ctx.moveTo(pMaxLeft.x, pMaxLeft.y);
-      ctx.lineTo(pMax.x, pMax.y);
-      ctx.stroke();
-
-      ctx.strokeStyle = accentRose;
-      ctx.beginPath();
-      ctx.moveTo(pKLeft.x, pKLeft.y);
-      ctx.lineTo(pKRight.x, pKRight.y);
+      ctx.moveTo(p0.x, p0.y);
+      ctx.lineTo(pPeak.x, pPeak.y);
+      ctx.lineTo(pDrop.x, pDrop.y);
+      ctx.lineTo(pEnd.x, pEnd.y);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.font = '10px ui-monospace, monospace';
+      // 关键特征值标注
+      ctx.font = labFont(11, viewport, 700, true);
       ctx.fillStyle = accentAmber;
       ctx.textAlign = 'left';
-      ctx.fillText(`f_max=${state.maxStaticN.toFixed(1)}`, pMaxLeft.x + 4, pMaxLeft.y - 11);
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`f_max=${state.maxStaticN.toFixed(1)}N`, Math.min(innerR - 72, pPeak.x + 5), pPeak.y - 3);
       ctx.fillStyle = accentRose;
-      ctx.fillText(`f_k=${state.kineticN.toFixed(1)}`, pKRight.x - 52, pKRight.y + 11);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillText(`f_k=${state.kineticN.toFixed(1)}N`, innerR - 4, pEnd.y + 5);
 
       // 实时采样折线
       if (state.samples.length >= 2) {
         ctx.strokeStyle = accentBlue;
-        ctx.lineWidth = 2.4;
+        ctx.lineWidth = 3;
         ctx.beginPath();
         state.samples.forEach((s, idx) => {
           const pt = mapPt(s.fPull, s.fFric);
@@ -456,8 +482,11 @@ export const frictionTransitionPlugin: SimulationPluginV2<FrictionTransitionPara
       const curP = mapPt(state.fPull, state.frictionN);
       ctx.fillStyle = accentRose;
       ctx.beginPath();
-      ctx.arc(curP.x, curP.y, 4.5, 0, Math.PI * 2);
+      ctx.arc(curP.x, curP.y, 5.5, 0, Math.PI * 2);
       ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
       ctx.restore();
     }
   },
