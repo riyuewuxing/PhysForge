@@ -7,6 +7,11 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawInstrumentPanel,
+  labFont,
+  labFontScale,
+} from '../textbookVisualKit.js';
+import {
   boyleGasEngine,
   type BoyleGasParams,
   type BoyleGasState,
@@ -148,113 +153,196 @@ export const boyleGasPlugin: SimulationPluginV2<BoyleGasParams, BoyleGasState> =
 
   renderCanvas(ctx, state, params, viewport, activeLayers) {
     const isPaper = viewport.theme === 'projector';
+    const fScale = labFontScale(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.74)';
-    const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
 
-    // 1. 左侧：注射器与压力表装置
+    // 1. 左侧：精密玻璃注射器与压力表装置
     if (activeLayers.has('syringe')) {
       const boxTL = worldToScreen(-2.68, 1.56, viewport);
       const boxBR = worldToScreen(-0.08, -1.52, viewport);
+      drawInstrumentPanel(
+        ctx,
+        boxTL.x,
+        boxTL.y,
+        boxBR.x - boxTL.x,
+        boxBR.y - boxTL.y,
+        `等温注射器与气压表（T = ${params.temperatureK.toFixed(0)} K 恒温）`,
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(boxTL.x, boxTL.y, boxBR.x - boxTL.x, boxBR.y - boxTL.y, 12);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = ink;
-      ctx.font = '700 12px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(`注射器等温实验 (T=${params.temperatureK.toFixed(0)} K)`, boxTL.x + 14, boxTL.y + 18);
-
-      // 注射器针筒
-      const barrelLeft = -2.25;
-      const barrelRight = -0.35;
+      const barrelLeft = -2.28;
+      const barrelRight = -0.45;
       const frac = clamp((params.gasVolumeMl - 10) / 50, 0, 1);
       const pistonX = -2.2 + 0.25 + frac * 1.45;
       const bTL = worldToScreen(barrelLeft, 1.02, viewport);
-      const bBR = worldToScreen(barrelRight, 0.28, viewport);
-      const pPos = worldToScreen(pistonX, 0.65, viewport);
+      const bBR = worldToScreen(barrelRight, 0.26, viewport);
+      const pPos = worldToScreen(pistonX, 0.64, viewport);
+      const bh = bBR.y - bTL.y;
+      const bw = bBR.x - bTL.x;
+      const dialC = worldToScreen(-1.38, -0.68, viewport);
+      const dialR = Math.round(56 * fScale);
 
-      // 气体体积阴影
-      ctx.fillStyle = isPaper ? 'rgba(56,189,248,0.18)' : 'rgba(56,189,248,0.22)';
-      ctx.fillRect(bTL.x, bTL.y, pPos.x - bTL.x, bBR.y - bTL.y);
+      // 左侧不锈钢气嘴与导压橡胶管（直连下方气压表顶部接头）
+      ctx.fillStyle = isPaper ? '#64748b' : '#94a3b8';
+      ctx.fillRect(bTL.x - 14, pPos.y - 5, 14, 10);
+      ctx.strokeStyle = isPaper ? '#475569' : '#64748b';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(bTL.x - 14, pPos.y);
+      ctx.lineTo(bTL.x - 24, pPos.y);
+      ctx.lineTo(bTL.x - 24, dialC.y - dialR - 14);
+      ctx.lineTo(dialC.x, dialC.y - dialR - 14);
+      ctx.lineTo(dialC.x, dialC.y - dialR);
+      ctx.stroke();
 
-      // 确定性热运动示意微粒（禁止 Math.random）
-      ctx.fillStyle = '#38bdf8';
-      const gasWidthPx = Math.max(12, pPos.x - bTL.x - 10);
-      const gasHeightPx = Math.max(12, bBR.y - bTL.y - 10);
-      for (let i = 0; i < 14; i++) {
+      // 封闭气体腔室（颜色深度随压强线性加深，体现分子数密度增大）
+      const densityAlpha = clamp(0.14 + (state.pressureKpa / 600) * 0.42, 0.14, 0.56);
+      const gasGrad = ctx.createLinearGradient(0, bTL.y, 0, bBR.y);
+      gasGrad.addColorStop(0, `rgba(56,189,248,${(densityAlpha * 0.85).toFixed(2)})`);
+      gasGrad.addColorStop(0.5, `rgba(14,165,233,${densityAlpha.toFixed(2)})`);
+      gasGrad.addColorStop(1, `rgba(3,105,161,${(densityAlpha * 1.1).toFixed(2)})`);
+      ctx.fillStyle = gasGrad;
+      ctx.fillRect(bTL.x + 2, bTL.y + 2, Math.max(4, pPos.x - bTL.x - 4), bh - 4);
+
+      // 确定性热运动气体分子（无 Math.random）
+      ctx.fillStyle = isPaper ? '#0369a1' : '#e0f2fe';
+      const gasWidthPx = Math.max(12, pPos.x - bTL.x - 12);
+      const gasHeightPx = Math.max(12, bh - 12);
+      for (let i = 0; i < 16; i++) {
         const u = 0.5 + 0.44 * Math.sin(state.t * 2.4 * state.thermalSpeedScale + i * 1.73);
         const v = 0.5 + 0.44 * Math.cos(state.t * 2.9 * state.thermalSpeedScale + i * 2.31);
         ctx.beginPath();
-        ctx.arc(bTL.x + 5 + u * gasWidthPx, bTL.y + 5 + v * gasHeightPx, 2.4, 0, Math.PI * 2);
+        ctx.arc(bTL.x + 6 + u * gasWidthPx, bTL.y + 6 + v * gasHeightPx, 2.5, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 针筒壁与刻度
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y);
-      ctx.font = '600 9px ui-monospace, monospace';
-      ctx.fillStyle = muted;
-      ctx.textAlign = 'center';
-      for (const tickV of [10, 20, 30, 40, 50, 60]) {
-        const tf = (tickV - 10) / 50;
-        const tx = worldToScreen(-2.2 + 0.25 + tf * 1.45, 0.28, viewport).x;
-        ctx.beginPath();
-        ctx.moveTo(tx, bBR.y - 6);
-        ctx.lineTo(tx, bBR.y);
-        ctx.stroke();
-        ctx.fillText(`${tickV}`, tx, bBR.y + 11);
-      }
-
-      // 活塞芯与推杆
-      ctx.fillStyle = '#4ade80';
-      ctx.fillRect(pPos.x - 6, bTL.y + 2, 12, bBR.y - bTL.y - 4);
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 3;
+      // 透明玻璃针筒壁 + 上部镜面高光条 + 清晰 mL 刻度
+      ctx.fillStyle = isPaper ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.16)';
+      ctx.fillRect(bTL.x + 4, bTL.y + 5, bw - 8, Math.max(4, bh * 0.14));
+      ctx.strokeStyle = isPaper ? '#334155' : '#cbd5e1';
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.moveTo(pPos.x + 6, pPos.y);
-      ctx.lineTo(bBR.x + 18, pPos.y);
+      ctx.roundRect(bTL.x, bTL.y, bw, bh, 4);
       ctx.stroke();
 
-      // 下方压力表表盘
-      const dialC = worldToScreen(-1.35, -0.68, viewport);
-      const dialR = 54;
-      ctx.fillStyle = isPaper ? '#ffffff' : 'rgba(15,23,42,0.92)';
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2.2;
+      // 针筒右端挡耳法兰
+      ctx.fillStyle = isPaper ? '#64748b' : '#475569';
+      ctx.fillRect(bBR.x - 2, bTL.y - 8, 6, bh + 16);
+
+      ctx.font = labFont(10, viewport, 700, true);
+      ctx.fillStyle = muted;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (const tickV of [10, 20, 30, 40, 50, 60]) {
+        const tf = (tickV - 10) / 50;
+        const tx = worldToScreen(-2.2 + 0.25 + tf * 1.45, 0.26, viewport).x;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(tx, bBR.y - 8);
+        ctx.lineTo(tx, bBR.y);
+        ctx.stroke();
+        ctx.fillText(`${tickV}`, tx, bBR.y + 4);
+      }
+
+      // 双密封橡胶活塞头 + 镀铬推杆 + T 型金属手柄
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = accentGreen;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(pPos.x - 8, bTL.y + 2, 16, bh - 4, 3);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = accentGreen;
+      ctx.fillRect(pPos.x - 5, bTL.y + 4, 3, bh - 8);
+      ctx.fillRect(pPos.x + 2, bTL.y + 4, 3, bh - 8);
+
+      const handleX = bBR.x + 22;
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(pPos.x + 8, pPos.y - 4, Math.max(10, handleX - pPos.x - 8), 8);
+      ctx.fillStyle = isPaper ? '#334155' : '#cbd5e1';
+      ctx.beginPath();
+      ctx.roundRect(handleX - 3, pPos.y - 16, 7, 32, 3);
+      ctx.fill();
+
+      // 下方工业级高精度指针气压表
+      const bezelGrad = ctx.createRadialGradient(dialC.x - 12, dialC.y - 12, 6, dialC.x, dialC.y, dialR + 5);
+      bezelGrad.addColorStop(0, '#94a3b8');
+      bezelGrad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = bezelGrad;
+      ctx.beginPath();
+      ctx.arc(dialC.x, dialC.y, dialR + 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = isPaper ? '#ffffff' : '#09111f';
+      ctx.strokeStyle = accentBlue;
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.arc(dialC.x, dialC.y, dialR, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      const maxDialKpa = 600;
-      const pFrac = clamp(state.pressureKpa / maxDialKpa, 0, 1);
-      const ang = Math.PI * 0.78 + pFrac * Math.PI * 1.44;
-      ctx.strokeStyle = '#fb7185';
-      ctx.lineWidth = 2.8;
+      // 表盘刻度弧（0–600 kPa，>400 kPa 高压警示红弧）
+      const startA = Math.PI * 0.78;
+      const sweepA = Math.PI * 1.44;
+      ctx.strokeStyle = isPaper ? '#cbd5e1' : '#334155';
+      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(dialC.x, dialC.y);
-      ctx.lineTo(dialC.x + Math.cos(ang) * (dialR - 10), dialC.y + Math.sin(ang) * (dialR - 10));
+      ctx.arc(dialC.x, dialC.y, dialR - 8, startA, startA + sweepA * 0.67);
+      ctx.stroke();
+      ctx.strokeStyle = accentRose;
+      ctx.beginPath();
+      ctx.arc(dialC.x, dialC.y, dialR - 8, startA + sweepA * 0.67, startA + sweepA);
       ctx.stroke();
 
+      for (let k = 0; k <= 12; k++) {
+        const a = startA + (k / 12) * sweepA;
+        const major = k % 2 === 0;
+        ctx.strokeStyle = k >= 8 ? accentRose : ink;
+        ctx.lineWidth = major ? 1.8 : 1;
+        ctx.beginPath();
+        ctx.moveTo(dialC.x + Math.cos(a) * (dialR - (major ? 14 : 11)), dialC.y + Math.sin(a) * (dialR - (major ? 14 : 11)));
+        ctx.lineTo(dialC.x + Math.cos(a) * (dialR - 5), dialC.y + Math.sin(a) * (dialR - 5));
+        ctx.stroke();
+      }
+
+      const maxDialKpa = 600;
+      const pFrac = clamp(state.pressureKpa / maxDialKpa, 0, 1);
+      const ang = startA + pFrac * sweepA;
+      ctx.strokeStyle = accentRose;
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(dialC.x, dialC.y);
+      ctx.lineTo(dialC.x + Math.cos(ang) * (dialR - 12), dialC.y + Math.sin(ang) * (dialR - 12));
+      ctx.stroke();
+      ctx.fillStyle = accentAmber;
+      ctx.beginPath();
+      ctx.arc(dialC.x, dialC.y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
       ctx.fillStyle = ink;
-      ctx.font = '700 12px ui-monospace, monospace';
+      ctx.font = labFont(11.5, viewport, 700, true);
       ctx.textAlign = 'center';
-      ctx.fillText(`${state.pressureKpa.toFixed(1)} kPa`, dialC.x, dialC.y + 26);
-      ctx.fillStyle = muted;
-      ctx.font = '600 10px system-ui, sans-serif';
-      ctx.fillText(`气压表 (P·V = ${state.pvConstantKpaMl.toFixed(0)} kPa·mL)`, dialC.x, dialC.y + dialR + 15);
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${state.pressureKpa.toFixed(1)} kPa`, dialC.x, dialC.y + dialR * 0.45);
+      ctx.fillStyle = accentBlue;
+      ctx.font = labFont(11, viewport, 700, true);
+      ctx.textBaseline = 'top';
+      ctx.fillText(`P·V = ${state.pvConstantKpaMl.toFixed(0)} kPa·mL`, dialC.x, dialC.y + dialR + 9);
       ctx.restore();
     }
 
-    // 2. 右侧：右上 P-V 等温双曲线 & 右下 P-1/V 过原点直线
+    // 2. 右侧：仪器级 P-V 等温双曲线 & P-1/V 过原点直线
     if (activeLayers.has('pv-plots')) {
       const maxP = Math.max(state.hotPressureKpa * 1.15, 550);
       const nMol = params.molesMilli * 1e-3;
@@ -265,31 +353,49 @@ export const boyleGasPlugin: SimulationPluginV2<BoyleGasParams, BoyleGasState> =
       {
         const pTL = worldToScreen(0.08, 1.56, viewport);
         const pBR = worldToScreen(2.68, 0.06, viewport);
+        const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+          ctx,
+          pTL.x,
+          pTL.y,
+          pBR.x - pTL.x,
+          pBR.y - pTL.y,
+          'P - V 等温双曲线（温度越高曲线越远离原点）',
+          isPaper,
+          viewport
+        );
+
         ctx.save();
-        ctx.fillStyle = panelFill;
-        ctx.strokeStyle = borderCol;
+        const ox = innerL + 4;
+        const oy = innerB;
+        const pw = Math.max(40, innerR - ox);
+        const ph = Math.max(36, oy - innerT);
+
+        // 网格与刻度
+        ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.16)';
+        ctx.lineWidth = 1;
+        ctx.font = labFont(10, viewport, 600, true);
+        ctx.fillStyle = muted;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (const f of [0, 0.5, 1]) {
+          const gy = oy - f * ph;
+          ctx.beginPath();
+          ctx.moveTo(ox, gy);
+          ctx.lineTo(ox + pw, gy);
+          ctx.stroke();
+          ctx.fillText(`${(maxP * f).toFixed(0)}`, ox - 5, gy);
+        }
+
+        ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
         ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 10);
-        ctx.fill();
-        ctx.stroke();
-
-        const ox = pTL.x + 40;
-        const oy = pBR.y - 24;
-        const pw = pBR.x - pTL.x - 56;
-        const ph = pBR.y - pTL.y - 50;
-
-        ctx.strokeStyle = muted;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(ox, oy - ph);
+        ctx.moveTo(ox, innerT - 3);
         ctx.lineTo(ox, oy);
-        ctx.lineTo(ox + pw, oy);
+        ctx.lineTo(ox + pw + 3, oy);
         ctx.stroke();
 
-        // 高温对照线
         if (params.compareHotCurve) {
-          ctx.strokeStyle = '#fb7185';
+          ctx.strokeStyle = accentRose;
           ctx.setLineDash([4, 4]);
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -305,9 +411,8 @@ export const boyleGasPlugin: SimulationPluginV2<BoyleGasParams, BoyleGasState> =
           ctx.setLineDash([]);
         }
 
-        // 当前等温线
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = accentBlue;
+        ctx.lineWidth = 2.8;
         ctx.beginPath();
         for (let i = 0; i <= 60; i++) {
           const v = 10 + (i / 60) * 55;
@@ -320,28 +425,25 @@ export const boyleGasPlugin: SimulationPluginV2<BoyleGasParams, BoyleGasState> =
         ctx.stroke();
 
         if (params.showSamplePoints) {
-          ctx.fillStyle = '#4ade80';
+          ctx.fillStyle = accentGreen;
           for (const s of state.samples) {
             const sx = ox + (s.volumeMl / 65) * pw;
             const sy = oy - (Math.min(maxP, s.pressureKpa) / maxP) * ph;
             ctx.beginPath();
-            ctx.arc(sx, sy, 3.8, 0, Math.PI * 2);
+            ctx.arc(sx, sy, 4, 0, Math.PI * 2);
             ctx.fill();
           }
         }
 
-        // 当前点
         const curX = ox + (params.gasVolumeMl / 65) * pw;
         const curY = oy - (Math.min(maxP, state.pressureKpa) / maxP) * ph;
-        ctx.fillStyle = '#fbbf24';
+        ctx.fillStyle = accentAmber;
         ctx.beginPath();
         ctx.arc(curX, curY, 5.5, 0, Math.PI * 2);
         ctx.fill();
-
-        ctx.fillStyle = ink;
-        ctx.font = '700 11px system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText('P-V 等温双曲线（温度越高离原点越远）', pTL.x + 12, pTL.y + 16);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
         ctx.restore();
       }
 
@@ -349,32 +451,50 @@ export const boyleGasPlugin: SimulationPluginV2<BoyleGasParams, BoyleGasState> =
       {
         const pTL = worldToScreen(0.08, -0.06, viewport);
         const pBR = worldToScreen(2.68, -1.52, viewport);
+        const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+          ctx,
+          pTL.x,
+          pTL.y,
+          pBR.x - pTL.x,
+          pBR.y - pTL.y,
+          'P − 1/V 化曲为直验证（过原点直线 · 斜率=nRT）',
+          isPaper,
+          viewport
+        );
+
         ctx.save();
-        ctx.fillStyle = panelFill;
-        ctx.strokeStyle = borderCol;
+        const ox = innerL + 4;
+        const oy = innerB;
+        const pw = Math.max(40, innerR - ox);
+        const ph = Math.max(36, oy - innerT);
+        const maxInvV = 105;
+
+        ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.16)';
+        ctx.lineWidth = 1;
+        ctx.font = labFont(10, viewport, 600, true);
+        ctx.fillStyle = muted;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (const f of [0, 0.5, 1]) {
+          const gy = oy - f * ph;
+          ctx.beginPath();
+          ctx.moveTo(ox, gy);
+          ctx.lineTo(ox + pw, gy);
+          ctx.stroke();
+          ctx.fillText(`${(maxP * f).toFixed(0)}`, ox - 5, gy);
+        }
+
+        ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
         ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 10);
-        ctx.fill();
-        ctx.stroke();
-
-        const ox = pTL.x + 40;
-        const oy = pBR.y - 24;
-        const pw = pBR.x - pTL.x - 56;
-        const ph = pBR.y - pTL.y - 50;
-        const maxInvV = 105; // 1/L (10 mL -> 100 L^-1)
-
-        ctx.strokeStyle = muted;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(ox, oy - ph);
+        ctx.moveTo(ox, innerT - 3);
         ctx.lineTo(ox, oy);
-        ctx.lineTo(ox + pw, oy);
+        ctx.lineTo(ox + pw + 3, oy);
         ctx.stroke();
 
         if (params.compareHotCurve) {
           const endHotP = Math.min(maxP, (cHot / 1000) * maxInvV);
-          ctx.strokeStyle = '#fb7185';
+          ctx.strokeStyle = accentRose;
           ctx.setLineDash([4, 4]);
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -385,35 +505,33 @@ export const boyleGasPlugin: SimulationPluginV2<BoyleGasParams, BoyleGasState> =
         }
 
         const endCurP = Math.min(maxP, (cCur / 1000) * maxInvV);
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = accentBlue;
+        ctx.lineWidth = 2.8;
         ctx.beginPath();
         ctx.moveTo(ox, oy);
         ctx.lineTo(ox + pw, oy - (endCurP / maxP) * ph);
         ctx.stroke();
 
         if (params.showSamplePoints) {
-          ctx.fillStyle = '#4ade80';
+          ctx.fillStyle = accentGreen;
           for (const s of state.samples) {
             const sx = ox + (s.invVolumePerL / maxInvV) * pw;
             const sy = oy - (Math.min(maxP, s.pressureKpa) / maxP) * ph;
             ctx.beginPath();
-            ctx.arc(sx, sy, 3.8, 0, Math.PI * 2);
+            ctx.arc(sx, sy, 4, 0, Math.PI * 2);
             ctx.fill();
           }
         }
 
         const curX = ox + (state.invVolumePerL / maxInvV) * pw;
         const curY = oy - (Math.min(maxP, state.pressureKpa) / maxP) * ph;
-        ctx.fillStyle = '#fbbf24';
+        ctx.fillStyle = accentAmber;
         ctx.beginPath();
         ctx.arc(curX, curY, 5.5, 0, Math.PI * 2);
         ctx.fill();
-
-        ctx.fillStyle = ink;
-        ctx.font = '700 11px system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText('P − 1/V 验证图（过原点直线，斜率 = nRT）', pTL.x + 12, pTL.y + 16);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
         ctx.restore();
       }
     }

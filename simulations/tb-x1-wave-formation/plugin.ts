@@ -7,6 +7,12 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  drawInstrumentPanel,
+  labFont,
+  labFontScale,
+} from '../textbookVisualKit.js';
+import {
   WAVE_PARTICLE_COUNT,
   WAVE_SPACING_M,
   WAVE_SPAN_M,
@@ -225,68 +231,78 @@ export const waveFormationPlugin: SimulationPluginV2<WaveFormationParams, WaveFo
 
   renderCanvas(ctx, state, params, viewport, activeLayers) {
     const isPaper = viewport.theme === 'projector';
+    const fScale = labFontScale(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.74)';
     const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
 
-    // 1. 上半部：波绳与 25 质点带动链
+    // 1. 上半部：仪器级弹性波绳与 25 珠链带动装置
     if (activeLayers.has('rope')) {
       const boxTL = worldToScreen(-2.68, 1.56, viewport);
       const boxBR = worldToScreen(2.68, 0.16, viewport);
-      ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(boxTL.x, boxTL.y, boxBR.x - boxTL.x, boxBR.y - boxTL.y, 12);
-      ctx.fill();
-      ctx.stroke();
+      drawInstrumentPanel(
+        ctx,
+        boxTL.x,
+        boxTL.y,
+        boxBR.x - boxTL.x,
+        boxBR.y - boxTL.y,
+        `横波传播：${params.direction === 'right' ? '向右 (+x) →' : '← 向左 (−x)'}   v = λ/T = ${state.waveSpeedMs.toFixed(2)} m/s   （质点只在导槽内上下振动、绝不随波迁移）`,
+        isPaper,
+        viewport
+      );
 
-      // 平衡位置水平虚线
+      ctx.save();
+      // 平衡位置水平基准虚线与左右固定立柱
       const eqL = worldToScreen(ROPE_LEFT_X, ROPE_CENTER_Y, viewport);
       const eqR = worldToScreen(ROPE_LEFT_X + ROPE_SPAN_WORLD, ROPE_CENTER_Y, viewport);
-      ctx.strokeStyle = muted;
-      ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.45)' : 'rgba(148,163,184,0.36)';
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.moveTo(eqL.x, eqL.y);
       ctx.lineTo(eqR.x, eqR.y);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // 追踪质点垂直导槽虚线（证明只上下振动不随波迁移）
-      const probeColTop = worldToScreen(ropeWorldX(state.probeXM), ROPE_CENTER_Y + 0.62, viewport);
-      const probeColBot = worldToScreen(ropeWorldX(state.probeXM), ROPE_CENTER_Y - 0.62, viewport);
-      ctx.strokeStyle = 'rgba(251,113,133,0.45)';
-      ctx.setLineDash([3, 3]);
+      // 追踪质点金属竖向导槽（强调“上下振动不迁移”）
+      const probeColTop = worldToScreen(ropeWorldX(state.probeXM), ROPE_CENTER_Y + 0.54, viewport);
+      const probeColBot = worldToScreen(ropeWorldX(state.probeXM), ROPE_CENTER_Y - 0.54, viewport);
+      ctx.fillStyle = isPaper ? 'rgba(225,29,72,0.1)' : 'rgba(251,113,133,0.14)';
+      ctx.strokeStyle = isPaper ? 'rgba(190,18,60,0.45)' : 'rgba(251,113,133,0.5)';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.moveTo(probeColTop.x, probeColTop.y);
-      ctx.lineTo(probeColBot.x, probeColBot.y);
+      ctx.roundRect(probeColTop.x - 5, probeColTop.y, 10, probeColBot.y - probeColTop.y, 5);
+      ctx.fill();
       ctx.stroke();
-      ctx.setLineDash([]);
 
-      // 波前垂直虚线（仅因果模式且波前在绳内时突出标记）
+      // 因果起振波前扫描线
       if (params.causalStartup && state.wavefrontDistM < WAVE_SPAN_M) {
-        const wfTop = worldToScreen(ropeWorldX(state.wavefrontXM), ROPE_CENTER_Y + 0.58, viewport);
-        const wfBot = worldToScreen(ropeWorldX(state.wavefrontXM), ROPE_CENTER_Y - 0.58, viewport);
-        ctx.strokeStyle = '#fbbf24';
+        const wfTop = worldToScreen(ropeWorldX(state.wavefrontXM), ROPE_CENTER_Y + 0.5, viewport);
+        const wfBot = worldToScreen(ropeWorldX(state.wavefrontXM), ROPE_CENTER_Y - 0.5, viewport);
+        ctx.strokeStyle = accentAmber;
         ctx.setLineDash([5, 4]);
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(wfTop.x, wfTop.y);
         ctx.lineTo(wfBot.x, wfBot.y);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = isPaper ? '#b45309' : '#fbbf24';
-        ctx.font = '700 10px system-ui, sans-serif';
+        ctx.fillStyle = accentAmber;
+        ctx.font = labFont(10.5, viewport, 700, false);
         ctx.textAlign = 'center';
-        ctx.fillText('波前', wfTop.x, wfTop.y - 8);
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('波前', wfTop.x, wfTop.y - 3);
       }
 
-      // 连续波绳连线
-      ctx.strokeStyle = isPaper ? '#0284c7' : '#38bdf8';
-      ctx.lineWidth = 2.4;
+      // 弹性波绳柔光外晕 + 亮芯连线
+      ctx.strokeStyle = isPaper ? 'rgba(2,132,199,0.25)' : 'rgba(56,189,248,0.28)';
+      ctx.lineWidth = 7;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.beginPath();
       state.particles.forEach((p, idx) => {
         const pt = worldToScreen(ropeWorldX(p.xM), ROPE_CENTER_Y + p.yM * AMP_SCALE, viewport);
@@ -295,46 +311,68 @@ export const waveFormationPlugin: SimulationPluginV2<WaveFormationParams, WaveFo
       });
       ctx.stroke();
 
-      // 25 个质点圆点
+      ctx.strokeStyle = accentBlue;
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+
+      // 25 个反光珠链质点
       const probeIdx = Math.max(1, Math.min(20, Math.round(params.probeIndex)));
       for (const p of state.particles) {
         const pt = worldToScreen(ropeWorldX(p.xM), ROPE_CENTER_Y + p.yM * AMP_SCALE, viewport);
         const isProbe = p.index === probeIdx;
         const isSource = (params.direction === 'right' && p.index === 0) || (params.direction === 'left' && p.index === WAVE_PARTICLE_COUNT - 1);
+        const r = isProbe ? 7.5 : isSource ? 6.5 : 4.2;
+
         ctx.fillStyle = isProbe
-          ? '#fb7185'
+          ? accentRose
           : isSource
-            ? '#fbbf24'
+            ? accentAmber
             : p.started
-              ? (isPaper ? '#0369a1' : '#7dd3fc')
+              ? accentBlue
               : muted;
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, isProbe ? 6.5 : isSource ? 5.5 : 3.6, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
         ctx.fill();
 
-        if (isProbe && p.started && Math.abs(p.vyMs) > 0.04) {
-          const arrowLen = clamp((p.vyMs / Math.max(0.1, params.amplitudeM * ((2 * Math.PI) / params.periodS))) * 34, -36, 36);
-          drawArrow(ctx, pt.x, pt.y, pt.x, pt.y - arrowLen, isPaper ? '#15803d' : '#4ade80', 2.4);
-          ctx.fillStyle = isPaper ? '#15803d' : '#4ade80';
-          ctx.font = '700 10px system-ui, sans-serif';
-          ctx.textAlign = 'left';
-          ctx.fillText(p.vyMs > 0 ? 'v_质 ↑' : 'v_质 ↓', pt.x + 9, pt.y - arrowLen * 0.55);
+        if (isProbe || isSource) {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(255,255,255,0.55)';
+          ctx.beginPath();
+          ctx.arc(pt.x - r * 0.28, pt.y - r * 0.28, r * 0.32, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (isProbe) {
+          ctx.fillStyle = accentRose;
+          ctx.font = labFont(10.5, viewport, 700, true);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(`P${probeIdx}`, pt.x, probeColBot.y + 3);
+
+          if (p.started && Math.abs(p.vyMs) > 0.04) {
+            const arrowLen = clamp((p.vyMs / Math.max(0.1, params.amplitudeM * ((2 * Math.PI) / params.periodS))) * 38, -40, 40);
+            drawCrispVector(
+              ctx,
+              pt.x,
+              pt.y,
+              pt.x,
+              pt.y - arrowLen,
+              accentGreen,
+              p.vyMs > 0 ? 'v_质 ↑' : 'v_质 ↓',
+              isPaper,
+              viewport,
+              p.vyMs > 0 ? -16 : 16
+            );
+          }
         }
       }
-
-      // 传播方向箭头与标题
-      ctx.fillStyle = ink;
-      ctx.font = '700 12px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(
-        `横波传播：${params.direction === 'right' ? '向右 (+x) →' : '← 向左 (−x)'}   v = λ/T = ${state.waveSpeedMs.toFixed(2)} m/s   （质点只上下振动、绝不迁移）`,
-        boxTL.x + 14,
-        boxTL.y + 18
-      );
       ctx.restore();
     }
 
-    // 2. 下半部：左侧波形图 y-x 与右侧振动图 y-t 并排对比
+    // 2. 下半部：左侧仪器级波形图 y-x 与右侧仪器级振动图 y-t 并排对比
     if (activeLayers.has('dual-plots')) {
       const omega = (2 * Math.PI) / Math.max(0.2, params.periodS);
       const kWave = (2 * Math.PI) / Math.max(0.2, params.wavelengthM);
@@ -344,31 +382,52 @@ export const waveFormationPlugin: SimulationPluginV2<WaveFormationParams, WaveFo
       {
         const pTL = worldToScreen(-2.68, 0.04, viewport);
         const pBR = worldToScreen(-0.08, -1.52, viewport);
+        const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+          ctx,
+          pTL.x,
+          pTL.y,
+          pBR.x - pTL.x,
+          pBR.y - pTL.y,
+          `波形图 y - x（定格 t = ${state.t.toFixed(2)}s 全空间分布）`,
+          isPaper,
+          viewport
+        );
+
         ctx.save();
-        ctx.fillStyle = panelFill;
-        ctx.strokeStyle = borderCol;
+        const ox = innerL;
+        const cy = (innerT + innerB) * 0.5;
+        const pw = Math.max(40, innerR - ox);
+        const ampPx = Math.max(24, (innerB - innerT) * 0.42);
+
+        // 网格线与振幅刻度 +A / 0 / -A
+        ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.16)';
+        ctx.lineWidth = 1;
+        ctx.font = labFont(10, viewport, 600, true);
+        ctx.fillStyle = muted;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (const [f, lbl] of [[1, '+A'], [0, '0'], [-1, '−A']] as const) {
+          const gy = cy - f * ampPx;
+          ctx.beginPath();
+          ctx.moveTo(ox, gy);
+          ctx.lineTo(ox + pw, gy);
+          ctx.stroke();
+          ctx.fillText(lbl, ox - 6, gy);
+        }
+
+        // 主坐标轴
+        ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
         ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 10);
-        ctx.fill();
-        ctx.stroke();
-
-        const ox = pTL.x + 34;
-        const cy = (pTL.y + pBR.y) / 2 + 6;
-        const pw = pBR.x - pTL.x - 50;
-        const ampPx = (pBR.y - pTL.y) * 0.28;
-
-        ctx.strokeStyle = muted;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(ox, pTL.y + 32);
-        ctx.lineTo(ox, pBR.y - 18);
+        ctx.moveTo(ox, innerT - 2);
+        ctx.lineTo(ox, innerB + 2);
         ctx.moveTo(ox, cy);
-        ctx.lineTo(ox + pw, cy);
+        ctx.lineTo(ox + pw + 3, cy);
         ctx.stroke();
 
-        ctx.strokeStyle = isPaper ? '#0284c7' : '#38bdf8';
-        ctx.lineWidth = 2.2;
+        // 波形曲线
+        ctx.strokeStyle = accentBlue;
+        ctx.lineWidth = 2.6;
         ctx.beginPath();
         for (let i = 0; i <= 80; i++) {
           const xM = (i / 80) * WAVE_SPAN_M;
@@ -390,18 +449,19 @@ export const waveFormationPlugin: SimulationPluginV2<WaveFormationParams, WaveFo
         // 标注追踪质点在 y-x 上的当前瞬时点
         const probePx = ox + (state.probeXM / WAVE_SPAN_M) * pw;
         const probePy = cy - (state.probeYM / Math.max(0.2, params.amplitudeM)) * ampPx;
-        ctx.fillStyle = '#fb7185';
+        ctx.fillStyle = accentRose;
         ctx.beginPath();
-        ctx.arc(probePx, probePy, 5, 0, Math.PI * 2);
+        ctx.arc(probePx, probePy, 5.5, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
 
-        ctx.fillStyle = ink;
-        ctx.font = '700 11px system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(`波形图 y-x（某时刻 t=${state.t.toFixed(2)}s 全空间分布）`, pTL.x + 12, pTL.y + 18);
-        ctx.fillStyle = muted;
-        ctx.font = '600 10px ui-monospace, monospace';
-        ctx.fillText(`x (0→${WAVE_SPAN_M.toFixed(0)}m)`, ox + pw - 62, cy + 14);
+        ctx.fillStyle = accentBlue;
+        ctx.font = labFont(10.5, viewport, 700, true);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillText(`λ=${params.wavelengthM.toFixed(1)}m · x(0→${WAVE_SPAN_M.toFixed(0)}m)`, ox + pw, innerB - Math.round(6 * fScale));
         ctx.restore();
       }
 
@@ -409,19 +469,22 @@ export const waveFormationPlugin: SimulationPluginV2<WaveFormationParams, WaveFo
       {
         const pTL = worldToScreen(0.08, 0.04, viewport);
         const pBR = worldToScreen(2.68, -1.52, viewport);
-        ctx.save();
-        ctx.fillStyle = panelFill;
-        ctx.strokeStyle = borderCol;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 10);
-        ctx.fill();
-        ctx.stroke();
+        const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+          ctx,
+          pTL.x,
+          pTL.y,
+          pBR.x - pTL.x,
+          pBR.y - pTL.y,
+          `振动图 y - t（质点 P${Math.round(params.probeIndex)} 在 x=${state.probeXM.toFixed(2)}m）`,
+          isPaper,
+          viewport
+        );
 
-        const ox = pTL.x + 34;
-        const cy = (pTL.y + pBR.y) / 2 + 6;
-        const pw = pBR.x - pTL.x - 50;
-        const ampPx = (pBR.y - pTL.y) * 0.28;
+        ctx.save();
+        const ox = innerL;
+        const cy = (innerT + innerB) * 0.5;
+        const pw = Math.max(40, innerR - ox);
+        const ampPx = Math.max(24, (innerB - innerT) * 0.42);
         const distFromSrc = params.direction === 'right' ? state.probeXM : WAVE_SPAN_M - state.probeXM;
         const tDelay = distFromSrc / state.waveSpeedMs;
         const tSpan = params.causalStartup
@@ -429,17 +492,32 @@ export const waveFormationPlugin: SimulationPluginV2<WaveFormationParams, WaveFo
           : Math.max(params.periodS * 2.2, 3.0);
         const tWinStart = Math.max(0, state.t - tSpan * 0.72);
 
-        ctx.strokeStyle = muted;
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.16)';
+        ctx.lineWidth = 1;
+        ctx.font = labFont(10, viewport, 600, true);
+        ctx.fillStyle = muted;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (const [f, lbl] of [[1, '+A'], [0, '0'], [-1, '−A']] as const) {
+          const gy = cy - f * ampPx;
+          ctx.beginPath();
+          ctx.moveTo(ox, gy);
+          ctx.lineTo(ox + pw, gy);
+          ctx.stroke();
+          ctx.fillText(lbl, ox - 6, gy);
+        }
+
+        ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.moveTo(ox, pTL.y + 32);
-        ctx.lineTo(ox, pBR.y - 18);
+        ctx.moveTo(ox, innerT - 2);
+        ctx.lineTo(ox, innerB + 2);
         ctx.moveTo(ox, cy);
-        ctx.lineTo(ox + pw, cy);
+        ctx.lineTo(ox + pw + 3, cy);
         ctx.stroke();
 
-        ctx.strokeStyle = '#fb7185';
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = accentRose;
+        ctx.lineWidth = 2.6;
         ctx.beginPath();
         for (let i = 0; i <= 80; i++) {
           const tt = tWinStart + (i / 80) * tSpan;
@@ -459,18 +537,19 @@ export const waveFormationPlugin: SimulationPluginV2<WaveFormationParams, WaveFo
 
         const curPx = ox + ((state.t - tWinStart) / tSpan) * pw;
         const curPy = cy - (state.probeYM / Math.max(0.2, params.amplitudeM)) * ampPx;
-        ctx.fillStyle = '#fb7185';
+        ctx.fillStyle = accentRose;
         ctx.beginPath();
-        ctx.arc(curPx, curPy, 5, 0, Math.PI * 2);
+        ctx.arc(curPx, curPy, 5.5, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
 
-        ctx.fillStyle = ink;
-        ctx.font = '700 11px system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(`振动图 y-t（质点 P${Math.round(params.probeIndex)} 在 x=${state.probeXM.toFixed(2)}m 的时间过程）`, pTL.x + 12, pTL.y + 18);
-        ctx.fillStyle = muted;
-        ctx.font = '600 10px ui-monospace, monospace';
-        ctx.fillText('t (s)', ox + pw - 34, cy + 14);
+        ctx.fillStyle = accentRose;
+        ctx.font = labFont(10.5, viewport, 700, true);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillText(`T=${params.periodS.toFixed(2)}s · t (s)`, ox + pw, innerB - Math.round(6 * fScale));
         ctx.restore();
       }
     }

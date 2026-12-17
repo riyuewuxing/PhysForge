@@ -8,6 +8,10 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawInstrumentPanel,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   meterConversionEngine,
   type MeterConversionParams,
   type MeterConversionState,
@@ -197,35 +201,55 @@ export const meterConversionPlugin: SimulationPluginV2<MeterConversionParams, Me
     const ppm = getPixelsPerMeter(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.72)';
     const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
 
-    // 1. 左侧模拟指针表盘
+    // 1. 左侧精密实验室指针表盘（双圈主/副刻度 + 镜面防视差弧 + OLED 表头示数）
     if (activeLayers.has('dial')) {
       const boxTL = worldToScreen(-2.65, 1.55, viewport);
       const boxBR = worldToScreen(-0.05, -0.95, viewport);
-      const center = worldToScreen(-1.35, -0.55, viewport);
-      const radius = Math.max(70, 1.12 * ppm);
+      const title =
+        params.mode === 'ammeter'
+          ? '改装电流表 (A · 并联分流)'
+          : params.mode === 'voltmeter'
+            ? '改装电压表 (V · 串联分压)'
+            : '欧姆表 (Ω · 左密右疏)';
+      drawInstrumentPanel(
+        ctx,
+        boxTL.x,
+        boxTL.y,
+        boxBR.x - boxTL.x,
+        boxBR.y - boxTL.y,
+        title,
+        isPaper,
+        viewport
+      );
+
+      const center = worldToScreen(-1.35, -0.45, viewport);
+      const radius = Math.max(72, 1.06 * ppm);
 
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(boxTL.x, boxTL.y, boxBR.x - boxTL.x, boxBR.y - boxTL.y, 12);
-      ctx.fill();
-      ctx.stroke();
-
       const startAng = Math.PI * 1.18;
       const endAng = Math.PI * 1.82;
-      ctx.strokeStyle = muted;
-      ctx.lineWidth = 2.2;
+
+      // 镜面防视差亮弧底带
+      ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.16)';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(center.x, center.y, radius - 14, startAng, endAng);
+      ctx.stroke();
+
+      // 主刻度弧线
+      ctx.strokeStyle = isPaper ? '#334155' : '#cbd5e1';
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
       ctx.arc(center.x, center.y, radius, startAng, endAng);
       ctx.stroke();
 
-      // 刻度线与读数
-      ctx.font = '600 10px ui-monospace, monospace';
+      ctx.font = labFont(10.5, viewport, 700, true);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       if (params.mode === 'ohmmeter') {
@@ -241,147 +265,185 @@ export const meterConversionPlugin: SimulationPluginV2<MeterConversionParams, Me
         ];
         for (const m of marks) {
           const ang = startAng + (endAng - startAng) * m.f;
-          const x1 = center.x + Math.cos(ang) * (radius - 8);
-          const y1 = center.y + Math.sin(ang) * (radius - 8);
-          const x2 = center.x + Math.cos(ang) * (radius + 4);
-          const y2 = center.y + Math.sin(ang) * (radius + 4);
-          ctx.strokeStyle = m.f === 0.5 ? '#22c55e' : ink;
-          ctx.lineWidth = m.f === 0.5 ? 2.5 : 1.5;
+          ctx.strokeStyle = m.f === 0.5 ? accentGreen : ink;
+          ctx.lineWidth = m.f === 0.5 ? 2.8 : 1.6;
           ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
+          ctx.moveTo(center.x + Math.cos(ang) * (radius - 10), center.y + Math.sin(ang) * (radius - 10));
+          ctx.lineTo(center.x + Math.cos(ang) * (radius + 4), center.y + Math.sin(ang) * (radius + 4));
           ctx.stroke();
-          ctx.fillStyle = m.f === 0.5 ? '#22c55e' : ink;
-          ctx.fillText(m.label, center.x + Math.cos(ang) * (radius + 18), center.y + Math.sin(ang) * (radius + 18));
+          ctx.fillStyle = m.f === 0.5 ? accentGreen : ink;
+          ctx.fillText(m.label, center.x + Math.cos(ang) * (radius + 20), center.y + Math.sin(ang) * (radius + 20));
         }
       } else {
         const unit = params.mode === 'ammeter' ? 'mA' : 'V';
-        for (let i = 0; i <= 5; i++) {
-          const f = i / 5;
+        for (let i = 0; i <= 25; i++) {
+          const f = i / 25;
           const ang = startAng + (endAng - startAng) * f;
-          ctx.strokeStyle = ink;
-          ctx.lineWidth = 1.6;
+          const major = i % 5 === 0;
+          ctx.strokeStyle = major ? ink : muted;
+          ctx.lineWidth = major ? 2 : 1;
           ctx.beginPath();
-          ctx.moveTo(center.x + Math.cos(ang) * (radius - 8), center.y + Math.sin(ang) * (radius - 8));
-          ctx.lineTo(center.x + Math.cos(ang) * (radius + 4), center.y + Math.sin(ang) * (radius + 4));
+          ctx.moveTo(center.x + Math.cos(ang) * (radius - (major ? 10 : 5)), center.y + Math.sin(ang) * (radius - (major ? 10 : 5)));
+          ctx.lineTo(center.x + Math.cos(ang) * (radius + (major ? 4 : 1)), center.y + Math.sin(ang) * (radius + (major ? 4 : 1)));
           ctx.stroke();
-          ctx.fillStyle = ink;
-          ctx.fillText(
-            `${(params.targetRange * f).toFixed(1)}${i === 5 ? unit : ''}`,
-            center.x + Math.cos(ang) * (radius + 18),
-            center.y + Math.sin(ang) * (radius + 18)
-          );
+          if (major) {
+            ctx.fillStyle = ink;
+            ctx.fillText(
+              `${(params.targetRange * f).toFixed(1)}${i === 25 ? unit : ''}`,
+              center.x + Math.cos(ang) * (radius + 20),
+              center.y + Math.sin(ang) * (radius + 20)
+            );
+          }
         }
       }
 
-      // 指针
+      // 灵敏金属指针 + 过载红警 + 黄铜轴帽
+      const overload = state.deflectionRatio > 1.01;
       const needleAng = startAng + (endAng - startAng) * clamp(state.deflectionRatio, 0, 1.08);
-      ctx.strokeStyle = state.deflectionRatio > 1.01 ? '#ef4444' : '#38bdf8';
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = overload ? '#ef4444' : accentBlue;
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(center.x, center.y);
-      ctx.lineTo(center.x + Math.cos(needleAng) * (radius - 6), center.y + Math.sin(needleAng) * (radius - 6));
+      ctx.lineTo(center.x + Math.cos(needleAng) * (radius - 5), center.y + Math.sin(needleAng) * (radius - 5));
       ctx.stroke();
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = accentAmber;
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.arc(center.x, center.y, 6, 0, Math.PI * 2);
+      ctx.arc(center.x, center.y, 7, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
 
-      ctx.fillStyle = ink;
-      ctx.font = '700 13px system-ui, sans-serif';
-      const title = params.mode === 'ammeter' ? '改装电流表 (A)' : params.mode === 'voltmeter' ? '改装电压表 (V)' : '欧姆表 (Ω · 左密右疏)';
-      ctx.fillText(title, center.x, boxTL.y + 20);
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = '700 12px ui-monospace, monospace';
-      ctx.fillText(`I_表头 = ${state.meterCurrentMicroA.toFixed(0)} / ${params.igMicroA} μA`, center.x, center.y + 24);
+      // 嵌入式数字 OLED 表头电流读数窗
+      ctx.fillStyle = isPaper ? '#0f172a' : '#07101e';
+      ctx.strokeStyle = overload ? accentRose : borderCol;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.roundRect(center.x - 86, center.y + 14, 172, 24, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = overload ? '#fca5a5' : '#7dd3fc';
+      ctx.font = labFont(11.5, viewport, 700, true);
+      ctx.fillText(`I_表头 = ${state.meterCurrentMicroA.toFixed(0)} / ${params.igMicroA} μA`, center.x, center.y + 26);
       ctx.restore();
     }
 
-    // 2. 右侧内部等效改装电路图
+    // 2. 右侧仪器级内部改装等效电路图（红黑接线柱 + 精密电阻框 + 规格铭牌）
     if (activeLayers.has('circuit')) {
-      const cTL = worldToScreen(0.2, 1.55, viewport);
-      const cBR = worldToScreen(2.65, -0.95, viewport);
+      const cTL = worldToScreen(0.18, 1.55, viewport);
+      const cBR = worldToScreen(2.68, -0.95, viewport);
+      drawInstrumentPanel(
+        ctx,
+        cTL.x,
+        cTL.y,
+        cBR.x - cTL.x,
+        cBR.y - cTL.y,
+        '内部改装等效电路拓扑',
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(cTL.x, cTL.y, cBR.x - cTL.x, cBR.y - cTL.y, 12);
-      ctx.fill();
-      ctx.stroke();
-
       const midX = (cTL.x + cBR.x) / 2;
-      ctx.fillStyle = ink;
-      ctx.font = '700 13px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('内部改装等效电路', midX, cTL.y + 20);
+      const leftTerm = worldToScreen(0.45, 0.42, viewport);
+      const rightTerm = worldToScreen(2.42, 0.42, viewport);
+      const gPos = worldToScreen(1.15, 0.68, viewport);
+      const rPos = worldToScreen(1.42, params.mode === 'ammeter' ? -0.02 : 0.68, viewport);
 
-      const leftTerm = worldToScreen(0.45, 0.45, viewport);
-      const rightTerm = worldToScreen(2.4, 0.45, viewport);
-      const gPos = worldToScreen(1.15, 0.72, viewport);
-      const rPos = worldToScreen(1.42, params.mode === 'ammeter' ? -0.05 : 0.72, viewport);
-
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2.4;
+      // 发光铜导线主回路
+      ctx.strokeStyle = accentBlue;
+      ctx.lineWidth = 2.8;
+      ctx.lineJoin = 'round';
       if (params.mode === 'ammeter') {
-        // 并联分支
         const topY = gPos.y;
         const botY = rPos.y;
         ctx.beginPath();
         ctx.moveTo(leftTerm.x, leftTerm.y);
-        ctx.lineTo(leftTerm.x + 20, leftTerm.y);
-        ctx.moveTo(leftTerm.x + 20, topY);
-        ctx.lineTo(leftTerm.x + 20, botY);
-        ctx.moveTo(leftTerm.x + 20, topY);
-        ctx.lineTo(rightTerm.x - 20, topY);
-        ctx.moveTo(leftTerm.x + 20, botY);
-        ctx.lineTo(rightTerm.x - 20, botY);
-        ctx.moveTo(rightTerm.x - 20, topY);
-        ctx.lineTo(rightTerm.x - 20, botY);
-        ctx.moveTo(rightTerm.x - 20, rightTerm.y);
+        ctx.lineTo(leftTerm.x + 22, leftTerm.y);
+        ctx.moveTo(leftTerm.x + 22, topY);
+        ctx.lineTo(leftTerm.x + 22, botY);
+        ctx.moveTo(leftTerm.x + 22, topY);
+        ctx.lineTo(rightTerm.x - 22, topY);
+        ctx.moveTo(leftTerm.x + 22, botY);
+        ctx.lineTo(rightTerm.x - 22, botY);
+        ctx.moveTo(rightTerm.x - 22, topY);
+        ctx.lineTo(rightTerm.x - 22, botY);
+        ctx.moveTo(rightTerm.x - 22, rightTerm.y);
         ctx.lineTo(rightTerm.x, rightTerm.y);
         ctx.stroke();
       } else {
-        // 串联主干
         ctx.beginPath();
         ctx.moveTo(leftTerm.x, gPos.y);
         ctx.lineTo(rightTerm.x, gPos.y);
         ctx.stroke();
       }
 
-      // 表头 G 圆圈
-      const gCx = params.mode === 'ammeter' ? midX : leftTerm.x + (rightTerm.x - leftTerm.x) * 0.3;
-      ctx.fillStyle = isPaper ? '#ffffff' : '#0f172a';
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 2.4;
+      // 左右红/黑精密接线柱
+      const termY = params.mode === 'ammeter' ? leftTerm.y : gPos.y;
+      for (const [tx, col, sign] of [
+        [leftTerm.x, '#ef4444', '+'],
+        [rightTerm.x, '#334155', '−'],
+      ] as const) {
+        ctx.fillStyle = col;
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(tx, termY, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = labFont(10, viewport, 700, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(sign, tx, termY + 0.5);
+      }
+
+      // 表头 G 立体圆仪
+      const gCx = params.mode === 'ammeter' ? midX : leftTerm.x + (rightTerm.x - leftTerm.x) * 0.32;
+      ctx.fillStyle = isPaper ? '#ffffff' : '#09111f';
+      ctx.strokeStyle = accentAmber;
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.arc(gCx, gPos.y, 18, 0, Math.PI * 2);
+      ctx.arc(gCx, gPos.y, 21, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = ink;
-      ctx.font = '700 13px system-ui, sans-serif';
+      ctx.fillStyle = accentAmber;
+      ctx.font = labFont(14, viewport, 700, false);
+      ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('G', gCx, gPos.y);
 
-      // 改装电阻框
-      const rCx = params.mode === 'ammeter' ? midX : leftTerm.x + (rightTerm.x - leftTerm.x) * 0.72;
+      // 立体改装电阻元件框
+      const rCx = params.mode === 'ammeter' ? midX : leftTerm.x + (rightTerm.x - leftTerm.x) * 0.7;
       const rCy = params.mode === 'ammeter' ? rPos.y : gPos.y;
-      ctx.fillStyle = isPaper ? '#dcfce7' : 'rgba(34,197,94,0.2)';
-      ctx.strokeStyle = '#22c55e';
+      ctx.fillStyle = isPaper ? '#dcfce7' : 'rgba(20,83,45,0.85)';
+      ctx.strokeStyle = accentGreen;
       ctx.lineWidth = 2;
-      ctx.fillRect(rCx - 34, rCy - 12, 68, 24);
-      ctx.strokeRect(rCx - 34, rCy - 12, 68, 24);
-      ctx.fillStyle = ink;
-      ctx.font = '600 11px ui-monospace, monospace';
-      const rTag = params.mode === 'ammeter' ? 'R_分' : params.mode === 'voltmeter' ? 'R_串' : 'R_调+E';
-      ctx.fillText(rTag, rCx, rCy);
+      ctx.beginPath();
+      ctx.roundRect(rCx - 38, rCy - 14, 76, 28, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = isPaper ? '#0f172a' : '#f0fdf4';
+      ctx.font = labFont(11.5, viewport, 700, true);
+      const rTag = params.mode === 'ammeter' ? 'R_分(并)' : params.mode === 'voltmeter' ? 'R_串(分压)' : 'R_调 + E';
+      ctx.fillText(rTag, rCx, rCy + 0.5);
 
+      // 底部改装参数规格卡片
       if (activeLayers.has('specs')) {
+        ctx.fillStyle = isPaper ? 'rgba(241,245,249,0.94)' : '#07101e';
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(cTL.x + 14, cBR.y - 62, cBR.x - cTL.x - 28, 50, 7);
+        ctx.fill();
+        ctx.stroke();
+
         ctx.fillStyle = ink;
-        ctx.font = '600 12px ui-monospace, monospace';
-        ctx.fillText(`所需电阻 = ${state.addedResistorOhm.toFixed(1)} Ω`, midX, cBR.y - 46);
-        ctx.fillStyle = '#4ade80';
-        ctx.fillText(`整表等效内阻 = ${state.equivalentROhm.toFixed(1)} Ω`, midX, cBR.y - 22);
+        ctx.font = labFont(11.5, viewport, 700, true);
+        ctx.fillText(`所需改装电阻 = ${state.addedResistorOhm.toFixed(1)} Ω`, midX, cBR.y - 46);
+        ctx.fillStyle = accentGreen;
+        ctx.fillText(`整表等效内阻 = ${state.equivalentROhm.toFixed(1)} Ω`, midX, cBR.y - 24);
       }
       ctx.restore();
     }
@@ -391,16 +453,17 @@ export const meterConversionPlugin: SimulationPluginV2<MeterConversionParams, Me
     const trR = worldToScreen(1.6, -1.48, viewport);
     ctx.save();
     ctx.strokeStyle = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.45)';
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 4.5;
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(trL.x, trL.y);
     ctx.lineTo(trR.x, trR.y);
     ctx.stroke();
     ctx.fillStyle = muted;
-    ctx.font = '600 11px system-ui, sans-serif';
+    ctx.font = labFont(11.5, viewport, 600, false);
     ctx.textAlign = 'center';
-    ctx.fillText('左右拖动蓝色手柄实时改变待测输入量，观察指针偏转', (trL.x + trR.x) / 2, trL.y + 20);
+    ctx.textBaseline = 'top';
+    ctx.fillText('← 左右拖动蓝色手柄实时改变待测输入量，观察指针偏转与满偏保护 →', (trL.x + trR.x) / 2, trL.y + 12);
     ctx.restore();
   },
 };
