@@ -8,6 +8,13 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  drawInstrumentPanel,
+  drawLabTrack,
+  labFont,
+  labFontScale,
+} from '../textbookVisualKit.js';
+import {
   bulletBlockEngine,
   type BulletBlockParams,
   type BulletBlockState,
@@ -191,146 +198,275 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
 
   renderCanvas(ctx, state, params, viewport, activeLayers) {
     const isPaper = viewport.theme === 'projector';
+    const fScale = labFontScale(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.74)';
-    const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
+    const accentOrange = isPaper ? '#c2410c' : '#f97316';
 
     const worldScale = 0.45;
-    // 跟随木板左端居中显示，防止滑出视野
     const camShift = Math.max(0, state.xBlock * worldScale - 0.8);
     const blockL = -1.2 + state.xBlock * worldScale - camShift;
     const blockW = clamp(params.blockLengthM * worldScale, 0.28, 2.4);
     const bulletX = -1.2 + state.xBullet * worldScale - camShift;
 
-    // 1. 光滑水平面与木板/滑块
+    // 1. 光滑气垫导轨 + 实木纹理长木板 + 临界板长标尺 + 发光摩擦划痕 + 金属冲撞滑块
     if (activeLayers.has('track')) {
       const gL = worldToScreen(-2.5, -0.25, viewport);
       const gR = worldToScreen(2.5, -0.25, viewport);
       ctx.save();
-      ctx.strokeStyle = muted;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(gL.x, gL.y);
-      ctx.lineTo(gR.x, gR.y);
-      ctx.stroke();
+      drawLabTrack(ctx, gL.x, gL.y, gR.x, 10, isPaper, true);
+      const railTopY = gL.y - 5;
 
-      // 长木板 M
-      const bTL = worldToScreen(blockL, 0.14, viewport);
+      // 实木长木板 M（渐变木色 + 水平木纹 + 顶部倒角）
+      const bTL = worldToScreen(blockL, 0.16, viewport);
       const bBR = worldToScreen(blockL + blockW, -0.25, viewport);
-      ctx.fillStyle = isPaper ? '#dbeafe' : 'rgba(56,189,248,0.22)';
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2.2;
-      ctx.fillRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y);
-      ctx.strokeRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y);
-
-      // 摩擦划痕（相对位移 d_rel）
-      const scratchEnd = worldToScreen(blockL + state.relDispM * worldScale, 0.14, viewport);
-      ctx.strokeStyle = '#f97316';
-      ctx.lineWidth = 4;
+      const bw = Math.max(24, bBR.x - bTL.x);
+      const bh = Math.max(22, railTopY - bTL.y);
+      const plankGrad = ctx.createLinearGradient(0, bTL.y, 0, railTopY);
+      if (isPaper) {
+        plankGrad.addColorStop(0, '#fde68a');
+        plankGrad.addColorStop(0.5, '#d97706');
+        plankGrad.addColorStop(1, '#92400e');
+      } else {
+        plankGrad.addColorStop(0, '#d97706');
+        plankGrad.addColorStop(0.45, '#92400e');
+        plankGrad.addColorStop(1, '#451a03');
+      }
+      ctx.fillStyle = plankGrad;
+      ctx.strokeStyle = isPaper ? '#78350f' : '#fbbf24';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(bTL.x, bTL.y);
-      ctx.lineTo(scratchEnd.x, bTL.y);
-      ctx.stroke();
-
-      // 滑块/子弹 m
-      const mTL = worldToScreen(bulletX - 0.16, 0.52, viewport);
-      const mBR = worldToScreen(bulletX + 0.16, 0.14, viewport);
-      ctx.fillStyle = isPaper ? '#ffe4e6' : 'rgba(251,113,133,0.28)';
-      ctx.strokeStyle = '#fb7185';
-      ctx.lineWidth = 2.2;
-      ctx.fillRect(mTL.x, mTL.y, mBR.x - mTL.x, mBR.y - mTL.y);
-      ctx.strokeRect(mTL.x, mTL.y, mBR.x - mTL.x, mBR.y - mTL.y);
-
-      ctx.fillStyle = ink;
-      ctx.font = '700 11px ui-monospace, monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(`m=${params.bulletMassKg}kg`, (mTL.x + mBR.x) / 2, (mTL.y + mBR.y) / 2);
-      ctx.fillText(`M=${params.blockMassKg}kg (L=${params.blockLengthM}m, L_min=${state.minLengthM.toFixed(2)}m)`, (bTL.x + bBR.x) / 2, (bTL.y + bBR.y) / 2);
-
-      const statusPt = worldToScreen(0, 1.48, viewport);
-      const statusText =
-        state.phase === 1
-          ? `已共速！v₁ = v₂ = ${state.vCommonMps.toFixed(2)} m/s（未穿出）`
-          : state.phase === 2
-            ? `已穿出木板！v₁=${state.vBullet.toFixed(2)} m/s > v₂=${state.vBlock.toFixed(2)} m/s`
-            : `相对滑动中：v₁=${state.vBullet.toFixed(2)} m/s ↓ | v₂=${state.vBlock.toFixed(2)} m/s ↑`;
-      ctx.fillStyle = state.phase === 2 ? '#fb7185' : state.phase === 1 ? '#4ade80' : '#fbbf24';
-      ctx.font = '700 13px system-ui, sans-serif';
-      ctx.fillText(statusText, statusPt.x, statusPt.y);
-      ctx.restore();
-    }
-
-    // 2. 左下：能量转化柱状对账（E_k1 + E_k2 + Q = E_k0）
-    if (activeLayers.has('energy-bars')) {
-      const eTL = worldToScreen(-2.45, -0.55, viewport);
-      const eBR = worldToScreen(-0.1, -1.62, viewport);
-      ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(eTL.x, eTL.y, eBR.x - eTL.x, eBR.y - eTL.y, 10);
+      ctx.roundRect(bTL.x, bTL.y, bw, bh, 4);
       ctx.fill();
       ctx.stroke();
 
-      const maxE = Math.max(1, state.initEkJ);
-      const bars = [
-        { label: 'E_k0', val: state.initEkJ, col: '#94a3b8' },
-        { label: 'E_k总', val: state.totalEkJ, col: '#38bdf8' },
-        { label: '生热Q', val: state.heatQJ, col: '#f97316' },
-      ];
-      const barBaseY = eBR.y - 24;
-      const barMaxH = eBR.y - eTL.y - 48;
-      bars.forEach((b, idx) => {
-        const bx = eTL.x + 28 + idx * ((eBR.x - eTL.x - 56) / 3);
-        const h = clamp((b.val / maxE) * barMaxH, 2, barMaxH);
-        ctx.fillStyle = b.col;
-        ctx.fillRect(bx, barBaseY - h, 36, h);
-        ctx.fillStyle = ink;
-        ctx.font = '600 10px ui-monospace, monospace';
+      // 细木纹与临界最小板长 L_min 标尺线
+      ctx.strokeStyle = isPaper ? 'rgba(120,53,15,0.22)' : 'rgba(254,243,199,0.16)';
+      ctx.lineWidth = 1.1;
+      for (let k = 1; k <= 2; k++) {
+        const wy = bTL.y + (bh * k) / 3;
+        ctx.beginPath();
+        ctx.moveTo(bTL.x + 4, wy);
+        ctx.lineTo(bTL.x + bw - 4, wy);
+        ctx.stroke();
+      }
+
+      if (state.minLengthM <= params.blockLengthM + 0.01) {
+        const minXpx = worldToScreen(blockL + state.minLengthM * worldScale, 0.16, viewport).x;
+        ctx.strokeStyle = accentGreen;
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(minXpx, bTL.y - 8);
+        ctx.lineTo(minXpx, railTopY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = accentGreen;
+        ctx.font = labFont(10, viewport, 700, true);
         ctx.textAlign = 'center';
-        ctx.fillText(b.label, bx + 18, barBaseY + 13);
-        ctx.fillText(`${b.val.toFixed(1)}J`, bx + 18, barBaseY - h - 7);
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`L_min=${state.minLengthM.toFixed(2)}m`, minXpx, bTL.y - 10);
+      }
+
+      // 灼热发光摩擦划痕（相对位移 d_rel）
+      const scratchEnd = worldToScreen(blockL + state.relDispM * worldScale, 0.16, viewport);
+      if (scratchEnd.x > bTL.x + 2) {
+        ctx.strokeStyle = 'rgba(249,115,22,0.42)';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(bTL.x + 2, bTL.y);
+        ctx.lineTo(scratchEnd.x, bTL.y);
+        ctx.stroke();
+        ctx.strokeStyle = '#fb923c';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(bTL.x + 2, bTL.y);
+        ctx.lineTo(scratchEnd.x, bTL.y);
+        ctx.stroke();
+      }
+
+      // 金属高光冲撞滑块/子弹 m
+      const mTL = worldToScreen(bulletX - 0.19, 0.56, viewport);
+      const mBR = worldToScreen(bulletX + 0.19, 0.16, viewport);
+      const mw = Math.max(36, mBR.x - mTL.x);
+      const mh = Math.max(26, bTL.y - mTL.y);
+      const mGrad = ctx.createLinearGradient(0, mTL.y, 0, bTL.y);
+      if (isPaper) {
+        mGrad.addColorStop(0, '#ffe4e6');
+        mGrad.addColorStop(0.5, '#fb7185');
+        mGrad.addColorStop(1, '#9f1239');
+      } else {
+        mGrad.addColorStop(0, '#fb7185');
+        mGrad.addColorStop(0.45, '#9f1239');
+        mGrad.addColorStop(1, '#4c0519');
+      }
+      ctx.fillStyle = mGrad;
+      ctx.strokeStyle = '#fda4af';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(mTL.x, mTL.y, mw, mh, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.42)';
+      ctx.fillRect(mTL.x + 4, mTL.y + 2, mw - 8, 2.5);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = labFont(11, viewport, 700, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`m=${params.bulletMassKg}kg`, mTL.x + mw * 0.5, mTL.y + mh * 0.52);
+
+      ctx.fillStyle = '#fefce8';
+      ctx.font = labFont(11, viewport, 700, true);
+      ctx.fillText(
+        `木板 M=${params.blockMassKg}kg · L=${params.blockLengthM.toFixed(1)}m (L_min=${state.minLengthM.toFixed(2)}m)`,
+        bTL.x + bw * 0.5,
+        bTL.y + bh * 0.54
+      );
+
+      // 相对滑动阶段绘制清晰成对摩擦内力矢量
+      if (state.phase === 0) {
+        drawCrispVector(ctx, mTL.x, mTL.y + mh * 0.5, mTL.x - 42, mTL.y + mh * 0.5, accentRose, `f=${params.frictionN}N`, isPaper, viewport, -15);
+        drawCrispVector(ctx, bTL.x + bw, bTL.y + bh * 0.5, bTL.x + bw + 42, bTL.y + bh * 0.5, accentBlue, `f'=${params.frictionN}N`, isPaper, viewport, -15);
+      }
+
+      // 顶部状态胶囊提示条
+      const statusPt = worldToScreen(0, 1.44, viewport);
+      const statusText =
+        state.phase === 1
+          ? `● 已共速嵌入：v₁ = v₂ = ${state.vCommonMps.toFixed(2)} m/s（未滑落，Q = ${state.heatQJ.toFixed(1)} J）`
+          : state.phase === 2
+            ? `● 已穿出滑落：v₁ = ${state.vBullet.toFixed(2)} m/s > v₂ = ${state.vBlock.toFixed(2)} m/s（总动量仍守恒）`
+            : `● 相对滑动生热中：v₁ = ${state.vBullet.toFixed(2)} m/s ↓  |  v₂ = ${state.vBlock.toFixed(2)} m/s ↑  |  d_相 = ${state.relDispM.toFixed(2)} m`;
+      const statusCol = state.phase === 2 ? accentRose : state.phase === 1 ? accentGreen : accentAmber;
+      ctx.font = labFont(12, viewport, 700, false);
+      const tw = ctx.measureText(statusText).width + 22;
+      const th = Math.round(24 * fScale);
+      ctx.fillStyle = isPaper ? 'rgba(248,250,252,0.94)' : 'rgba(15,23,42,0.86)';
+      ctx.strokeStyle = statusCol;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(statusPt.x - tw * 0.5, statusPt.y - th * 0.5, tw, th, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = statusCol;
+      ctx.fillText(statusText, statusPt.x, statusPt.y + 0.5);
+      ctx.restore();
+    }
+
+    // 2. 左下：仪器级能量转化柱状对账（E_k0 / E_k总 / 生热 Q）
+    if (activeLayers.has('energy-bars')) {
+      const eTL = worldToScreen(-2.5, -0.52, viewport);
+      const eBR = worldToScreen(-0.08, -1.66, viewport);
+      const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+        ctx,
+        eTL.x,
+        eTL.y,
+        eBR.x - eTL.x,
+        eBR.y - eTL.y,
+        '系统能量转化对账（E_k总 + Q = E_k0）',
+        isPaper,
+        viewport
+      );
+
+      ctx.save();
+      const maxE = Math.max(1, state.initEkJ * 1.12);
+      const bars = [
+        { label: '初动能 Ek0', val: state.initEkJ, col: muted },
+        { label: '现动能 Ek', val: state.totalEkJ, col: accentBlue },
+        { label: '摩擦生热 Q', val: state.heatQJ, col: accentOrange },
+      ];
+      const baseY = innerB - 2;
+      const maxH = Math.max(36, baseY - innerT - 6);
+      const areaL = innerL - Math.round(14 * fScale);
+      const step = (innerR - areaL) / 3;
+      const bwBar = Math.max(24, step * 0.52);
+
+      bars.forEach((b, idx) => {
+        const cx = areaL + step * (idx + 0.5);
+        const h = clamp((b.val / maxE) * maxH, 3, maxH);
+        ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.18)' : 'rgba(51,65,85,0.42)';
+        ctx.beginPath();
+        ctx.roundRect(cx - bwBar * 0.5, baseY - maxH, bwBar, maxH, 4);
+        ctx.fill();
+
+        ctx.fillStyle = b.col;
+        ctx.beginPath();
+        ctx.roundRect(cx - bwBar * 0.5, baseY - h, bwBar, h, 4);
+        ctx.fill();
+
+        ctx.fillStyle = ink;
+        ctx.font = labFont(10.5, viewport, 700, false);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(b.label, cx, baseY + 4);
+        ctx.fillStyle = b.col;
+        ctx.font = labFont(10.5, viewport, 700, true);
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`${b.val.toFixed(1)}J`, cx, baseY - h - 2);
       });
       ctx.restore();
     }
 
-    // 3. 右下：v-t 图像（阴影三角形面积 = 相对位移 d_相）
+    // 3. 右下：仪器级 v-t 图像（阴影三角形面积 = 相对位移 d_相）
     if (activeLayers.has('vt-mini')) {
-      const vTL = worldToScreen(0.15, -0.55, viewport);
-      const vBR = worldToScreen(2.45, -1.62, viewport);
-      ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(vTL.x, vTL.y, vBR.x - vTL.x, vBR.y - vTL.y, 10);
-      ctx.fill();
-      ctx.stroke();
+      const vTL = worldToScreen(0.12, -0.52, viewport);
+      const vBR = worldToScreen(2.52, -1.66, viewport);
+      const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+        ctx,
+        vTL.x,
+        vTL.y,
+        vBR.x - vTL.x,
+        vBR.y - vTL.y,
+        `v - t 图像（阴影面积 = d_相 = ${state.relDispM.toFixed(2)} m）`,
+        isPaper,
+        viewport
+      );
 
-      const ox = vTL.x + 28;
-      const oy = vBR.y - 22;
-      const pw = vBR.x - vTL.x - 44;
-      const ph = vBR.y - vTL.y - 44;
-      ctx.strokeStyle = muted;
-      ctx.lineWidth = 1.3;
-      ctx.beginPath();
-      ctx.moveTo(ox, oy - ph);
-      ctx.lineTo(ox, oy);
-      ctx.lineTo(ox + pw, oy);
-      ctx.stroke();
+      ctx.save();
+      const ox = innerL;
+      const oy = innerB - 2;
+      const pw = Math.max(40, innerR - ox);
+      const ph = Math.max(36, oy - innerT);
 
       const tCom = (params.v0Mps - state.vCommonMps) / (params.frictionN / params.bulletMassKg);
       const tAxis = Math.max(0.5, tCom * 1.35);
-      const vAxis = Math.max(2, params.v0Mps * 1.1);
+      const vAxis = Math.max(2, params.v0Mps * 1.15);
+
+      // 网格与速度刻度
+      ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.16)';
+      ctx.lineWidth = 1;
+      ctx.font = labFont(10, viewport, 600, true);
+      ctx.fillStyle = muted;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (const frac of [0, 0.5, 1]) {
+        const gy = oy - frac * ph;
+        ctx.beginPath();
+        ctx.moveTo(ox, gy);
+        ctx.lineTo(ox + pw, gy);
+        ctx.stroke();
+        ctx.fillText(`${(vAxis * frac).toFixed(0)}`, ox - 5, gy);
+      }
+
+      ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(ox, innerT - 3);
+      ctx.lineTo(ox, oy);
+      ctx.lineTo(ox + pw + 3, oy);
+      ctx.stroke();
+
       const xCom = ox + (tCom / tAxis) * pw;
       const yV0 = oy - (params.v0Mps / vAxis) * ph;
       const yCom = oy - (state.vCommonMps / vAxis) * ph;
 
-      // 阴影三角形 = 最大相对位移 L_min
-      ctx.fillStyle = isPaper ? 'rgba(249,115,22,0.18)' : 'rgba(249,115,22,0.22)';
+      // 相对位移阴影三角形
+      ctx.fillStyle = isPaper ? 'rgba(249,115,22,0.22)' : 'rgba(249,115,22,0.28)';
       ctx.beginPath();
       ctx.moveTo(ox, yV0);
       ctx.lineTo(xCom, yCom);
@@ -338,25 +474,41 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
       ctx.closePath();
       ctx.fill();
 
-      ctx.strokeStyle = '#fb7185';
-      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = accentRose;
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
       ctx.moveTo(ox, yV0);
       ctx.lineTo(xCom, yCom);
       ctx.lineTo(ox + pw, yCom);
       ctx.stroke();
 
-      ctx.strokeStyle = '#38bdf8';
+      ctx.strokeStyle = accentBlue;
       ctx.beginPath();
       ctx.moveTo(ox, oy);
       ctx.lineTo(xCom, yCom);
       ctx.lineTo(ox + pw, yCom);
       ctx.stroke();
 
-      ctx.fillStyle = ink;
-      ctx.font = '700 10px system-ui, sans-serif';
+      // 共速点高亮与当前时刻扫描竖线
+      ctx.fillStyle = accentGreen;
+      ctx.beginPath();
+      ctx.arc(xCom, yCom, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = accentGreen;
+      ctx.font = labFont(10, viewport, 700, true);
       ctx.textAlign = 'left';
-      ctx.fillText(`v-t 阴影面积 = 相对位移 d_相 (${state.relDispM.toFixed(2)}m)`, vTL.x + 10, vTL.y + 14);
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`v共=${state.vCommonMps.toFixed(1)}`, xCom + 5, yCom - 3);
+
+      const curX = ox + clamp(state.t / tAxis, 0, 1) * pw;
+      ctx.strokeStyle = accentAmber;
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(curX, innerT);
+      ctx.lineTo(curX, oy);
+      ctx.stroke();
+      ctx.setLineDash([]);
       ctx.restore();
     }
   },

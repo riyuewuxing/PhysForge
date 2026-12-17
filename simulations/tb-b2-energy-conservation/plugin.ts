@@ -9,6 +9,13 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawChromeBall,
+  drawInstrumentPanel,
+  drawTickerTimer,
+  labFont,
+  labFontScale,
+} from '../textbookVisualKit.js';
+import {
   energyConservationEngine,
   type EnergyConservationParams,
   type EnergyConservationState,
@@ -176,9 +183,9 @@ export const energyConservationPlugin: SimulationPluginV2<EnergyConservationPara
   renderCanvas(ctx, state, params, viewport, activeLayers) {
     const isPaper = viewport.theme === 'projector';
     const ppm = getPixelsPerMeter(viewport);
+    const fScale = labFontScale(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.78)';
     const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
     const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
     const accentGreen = isPaper ? '#15803d' : '#4ade80';
@@ -186,128 +193,240 @@ export const energyConservationPlugin: SimulationPluginV2<EnergyConservationPara
     const accentAmber = isPaper ? '#b45309' : '#fbbf24';
 
     ctx.save();
-    // 1. 初始释放高度虚线
+    // 1. 左侧实验主体玻璃托盘背景与初始释放高度标尺
+    const stageTL = worldToScreen(-2.62, 1.44, viewport);
+    const stageBR = worldToScreen(0.58, -1.04, viewport);
+    drawInstrumentPanel(
+      ctx,
+      stageTL.x,
+      stageTL.y,
+      stageBR.x - stageTL.x,
+      stageBR.y - stageTL.y,
+      params.mode === 'roller-track'
+        ? (params.frictionMu > 0 ? `粗糙曲面轨道（μ=${params.frictionMu.toFixed(2)} · 生热损耗）` : '光滑曲面滑道（机械能严格守恒）')
+        : '铁架台重锤自由下落打点验证',
+      isPaper,
+      viewport
+    );
+
     if (activeLayers.has('ref-height')) {
       const hY = TRACK_BOTTOM_Y + params.releaseHeightM * TRACK_SCALE_Y;
       const pL = worldToScreen(-2.45, hY, viewport);
-      const pR = worldToScreen(0.55, hY, viewport);
+      const pR = worldToScreen(0.45, hY, viewport);
       ctx.strokeStyle = accentAmber;
-      ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(pL.x, pL.y);
       ctx.lineTo(pR.x, pR.y);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = accentAmber;
-      ctx.font = '600 10px ui-monospace, monospace';
+      ctx.font = labFont(11, viewport, 700, true);
       ctx.textAlign = 'left';
-      ctx.fillText(`h₀=${params.releaseHeightM.toFixed(1)}m`, pL.x, pL.y - 8);
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`释放等高线 h₀ = ${params.releaseHeightM.toFixed(1)} m`, pL.x + 4, pL.y - 4);
     }
 
     if (params.mode === 'roller-track') {
-      // 抛物线滑道
-      ctx.strokeStyle = params.frictionMu > 0 ? accentRose : accentBlue;
-      ctx.lineWidth = 3.2;
-      ctx.beginPath();
-      for (let i = 0; i <= 48; i++) {
-        const px = -4.6 + (9.2 * i) / 48;
+      // 抛物线滑道实体底座填充 + 金属凹槽高光轨面
+      const trackPts: Array<{ x: number; y: number }> = [];
+      for (let i = 0; i <= 56; i++) {
+        const px = -4.3 + (8.6 * i) / 56;
         const py = 0.25 * px * px;
-        if (py > 5.4) continue;
-        const sp = worldToScreen(TRACK_CX + px * TRACK_SCALE_X, TRACK_BOTTOM_Y + py * TRACK_SCALE_Y, viewport);
-        if (i === 0) ctx.moveTo(sp.x, sp.y);
-        else ctx.lineTo(sp.x, sp.y);
+        if (py > 4.7) continue;
+        trackPts.push(worldToScreen(TRACK_CX + px * TRACK_SCALE_X, TRACK_BOTTOM_Y + py * TRACK_SCALE_Y, viewport));
       }
-      ctx.stroke();
+      const floorY = worldToScreen(TRACK_CX, TRACK_BOTTOM_Y, viewport).y + 8;
 
-      const ballP = worldToScreen(TRACK_CX + state.x * TRACK_SCALE_X, TRACK_BOTTOM_Y + state.y * TRACK_SCALE_Y + 0.06, viewport);
-      ctx.fillStyle = accentBlue;
-      ctx.beginPath();
-      ctx.arc(ballP.x, ballP.y, Math.max(8, ppm * 0.08), 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      // 重锤打点实验台
-      const topP = worldToScreen(-0.85, TRACK_BOTTOM_Y + 5.2 * TRACK_SCALE_Y, viewport);
-      const botP = worldToScreen(-0.85, TRACK_BOTTOM_Y, viewport);
-      const gL = worldToScreen(-1.7, TRACK_BOTTOM_Y, viewport);
-      const gR = worldToScreen(0.1, TRACK_BOTTOM_Y, viewport);
-
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(topP.x, topP.y);
-      ctx.lineTo(botP.x, botP.y);
-      ctx.moveTo(gL.x, gL.y);
-      ctx.lineTo(gR.x, gR.y);
-      ctx.stroke();
-
-      for (const dot of state.dots) {
-        const dp = worldToScreen(-0.85, TRACK_BOTTOM_Y + dot.h * TRACK_SCALE_Y, viewport);
-        ctx.fillStyle = accentBlue;
+      if (trackPts.length > 2) {
+        ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.22)' : 'rgba(30,41,59,0.75)';
         ctx.beginPath();
-        ctx.arc(dp.x, dp.y, 4, 0, Math.PI * 2);
+        ctx.moveTo(trackPts[0]!.x, floorY);
+        for (const p of trackPts) ctx.lineTo(p.x, p.y);
+        ctx.lineTo(trackPts[trackPts.length - 1]!.x, floorY);
+        ctx.closePath();
         ctx.fill();
+
+        // 金属外槽暗边 + 亮色滑道主轨
+        ctx.strokeStyle = isPaper ? '#334155' : '#0f172a';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        trackPts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
+
+        ctx.strokeStyle = params.frictionMu > 0 ? accentRose : accentBlue;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        trackPts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
       }
 
-      const wP = worldToScreen(-0.85, TRACK_BOTTOM_Y + state.y * TRACK_SCALE_Y, viewport);
-      ctx.fillStyle = accentAmber;
-      ctx.beginPath();
-      ctx.roundRect(wP.x - 14, wP.y - 10, 28, 20, 4);
-      ctx.fill();
-    }
+      // 水平基底参考线与最低点 O 标注
+      const botPt = worldToScreen(TRACK_CX, TRACK_BOTTOM_Y, viewport);
+      ctx.fillStyle = muted;
+      ctx.font = labFont(10.5, viewport, 700, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText('最低点 h = 0 (E_p = 0)', botPt.x, floorY + 2);
 
-    // 2. 右侧 4 根实时动态能量柱 (E_k / E_p / Q / E_总)
-    if (activeLayers.has('energy-bars')) {
-      const boxL = 0.72;
-      const boxR = 2.72;
-      const boxT = 1.42;
-      const boxB = -0.95;
-      const pTL = worldToScreen(boxL, boxT, viewport);
-      const pBR = worldToScreen(boxR, boxB, viewport);
+      // 镜面高光钢球
+      const ballP = worldToScreen(TRACK_CX + state.x * TRACK_SCALE_X, TRACK_BOTTOM_Y + state.y * TRACK_SCALE_Y + 0.08, viewport);
+      drawChromeBall(ctx, ballP.x, ballP.y, Math.max(11, ppm * 0.105), accentBlue, isPaper);
+    } else {
+      // 重锤打点验证实验台（铁架台 + 顶部打点计时器 + 暖米色纸带 + 清晰点迹 + 金属重锤）
+      const postX = -1.65;
+      const dropX = -0.82;
+      const topY = TRACK_BOTTOM_Y + 4.7 * TRACK_SCALE_Y;
+      const pTop = worldToScreen(postX, topY + 0.15, viewport);
+      const pBot = worldToScreen(postX, TRACK_BOTTOM_Y, viewport);
+      const armR = worldToScreen(dropX + 0.12, topY, viewport);
+      const armL = worldToScreen(postX, topY, viewport);
+      const gL = worldToScreen(-1.95, TRACK_BOTTOM_Y, viewport);
+      const gR = worldToScreen(0.15, TRACK_BOTTOM_Y, viewport);
 
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
+      // 铸铁底座与不锈钢立柱
+      ctx.fillStyle = isPaper ? '#475569' : '#334155';
+      ctx.fillRect(gL.x, gL.y, gR.x - gL.x, 10);
+      const rodGrad = ctx.createLinearGradient(pTop.x - 4, 0, pTop.x + 4, 0);
+      rodGrad.addColorStop(0, '#475569');
+      rodGrad.addColorStop(0.5, '#e2e8f0');
+      rodGrad.addColorStop(1, '#334155');
+      ctx.fillStyle = rodGrad;
+      ctx.fillRect(pTop.x - 4, pTop.y, 8, pBot.y - pTop.y);
+      ctx.fillRect(armL.x, armL.y - 3, armR.x - armL.x, 6);
+
+      // 竖直纸带条（随重锤拉出）
+      const timerPt = worldToScreen(dropX, topY, viewport);
+      const wP = worldToScreen(dropX, TRACK_BOTTOM_Y + state.y * TRACK_SCALE_Y, viewport);
+      ctx.fillStyle = isPaper ? '#fffdf5' : '#ebe1c5';
+      ctx.strokeStyle = isPaper ? '#d97706' : '#a89978';
+      ctx.lineWidth = 1.4;
+      ctx.fillRect(timerPt.x - 9, timerPt.y - 12, 18, Math.max(20, wP.y - timerPt.y + 12));
+      ctx.strokeRect(timerPt.x - 9, timerPt.y - 12, 18, Math.max(20, wP.y - timerPt.y + 12));
+
+      // 顶部实体打点计时器
+      drawTickerTimer(ctx, timerPt.x, timerPt.y, 44, 34, state.t, !state.landed, isPaper, viewport);
+
+      // 纸带碳粉打点迹
+      for (const dot of state.dots) {
+        const dp = worldToScreen(dropX, TRACK_BOTTOM_Y + dot.h * TRACK_SCALE_Y, viewport);
+        if (dp.y < timerPt.y + 18) continue;
+        ctx.fillStyle = '#1e1b4b';
+        ctx.beginPath();
+        ctx.arc(dp.x, dp.y, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = accentBlue;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+
+      // 立体黄铜重锤（带顶部吊环与铭牌）
+      const hw = 34;
+      const hh = 26;
+      const hg = ctx.createLinearGradient(wP.x - hw * 0.5, 0, wP.x + hw * 0.5, 0);
+      hg.addColorStop(0, '#92400e');
+      hg.addColorStop(0.35, '#fde68a');
+      hg.addColorStop(0.7, '#f59e0b');
+      hg.addColorStop(1, '#78350f');
+      ctx.fillStyle = hg;
+      ctx.strokeStyle = isPaper ? '#78350f' : '#fef3c7';
       ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 10);
+      ctx.roundRect(wP.x - hw * 0.5, wP.y - hh * 0.5, hw, hh, 4);
       ctx.fill();
       ctx.stroke();
+      ctx.fillStyle = '#0f172a';
+      ctx.font = labFont(10, viewport, 700, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${params.massKg.toFixed(1)}kg`, wP.x, wP.y);
+    }
 
-      ctx.fillStyle = ink;
-      ctx.font = 'bold 12px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'top';
-      ctx.fillText(`能量转化柱状对账 (总=${state.initialEnergyJ.toFixed(1)} J)`, pTL.x + 12, pTL.y + 10);
+    // 2. 右侧仪器级 4 柱动态能量对账面板 (E_k / E_p / Q / E_总)
+    if (activeLayers.has('energy-bars')) {
+      const boxL = 0.72;
+      const boxR = 2.74;
+      const boxT = 1.44;
+      const boxB = -1.04;
+      const pTL = worldToScreen(boxL, boxT, viewport);
+      const pBR = worldToScreen(boxR, boxB, viewport);
+      const { innerL, innerT, innerR, innerB } = drawInstrumentPanel(
+        ctx,
+        pTL.x,
+        pTL.y,
+        pBR.x - pTL.x,
+        pBR.y - pTL.y,
+        `能量转化实时账本（E_总 = ${state.initialEnergyJ.toFixed(1)} J）`,
+        isPaper,
+        viewport
+      );
 
       const bars = [
-        { label: 'E_k', val: state.ek, col: accentBlue },
-        { label: 'E_p', val: state.ep, col: accentAmber },
-        { label: 'Q_热', val: state.heatQ, col: accentRose },
-        { label: 'E_总', val: state.ek + state.ep + state.heatQ, col: accentGreen },
+        { label: '动能 Ek', val: state.ek, col: accentBlue },
+        { label: '势能 Ep', val: state.ep, col: accentAmber },
+        { label: '生热 Q', val: state.heatQ, col: accentRose },
+        { label: '总能 E总', val: state.ek + state.ep + state.heatQ, col: accentGreen },
       ];
-      const maxE = Math.max(10, state.initialEnergyJ * 1.12);
-      const barBaseY = boxB + 0.32;
-      const barMaxH = boxT - 0.42 - barBaseY;
+      const maxE = Math.max(10, state.initialEnergyJ * 1.15);
+      const chartL = innerL - Math.round(6 * fScale);
+      const chartW = Math.max(80, innerR - chartL);
+      const chartH = Math.max(60, innerB - innerT - 8);
+      const baseY = innerB - 6;
 
-      bars.forEach((b, idx) => {
-        const cx = boxL + 0.3 + idx * 0.46;
-        const hW = clamp(b.val / maxE, 0, 1) * barMaxH;
-        const bTL = worldToScreen(cx - 0.13, barBaseY + hW, viewport);
-        const bBR = worldToScreen(cx + 0.13, barBaseY, viewport);
-        ctx.fillStyle = b.col;
+      // 水平能量网格线与初始总能参考红虚线
+      ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.3)' : 'rgba(148,163,184,0.16)';
+      ctx.lineWidth = 1;
+      for (let g = 1; g <= 4; g++) {
+        const gy = baseY - (chartH * g) / 4;
         ctx.beginPath();
-        ctx.roundRect(bTL.x, bTL.y, bBR.x - bTL.x, Math.max(2, bBR.y - bTL.y), 4);
+        ctx.moveTo(chartL, gy);
+        ctx.lineTo(innerR, gy);
+        ctx.stroke();
+      }
+      const totalY = baseY - (state.initialEnergyJ / maxE) * chartH;
+      ctx.strokeStyle = accentGreen;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(chartL, totalY);
+      ctx.lineTo(innerR, totalY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const colStep = chartW / 4;
+      const barW = Math.max(18, colStep * 0.56);
+      bars.forEach((b, idx) => {
+        const cx = chartL + colStep * (idx + 0.5);
+        const bh = Math.max(3, clamp(b.val / maxE, 0, 1) * chartH);
+
+        // 底槽背景
+        ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.18)' : 'rgba(51,65,85,0.42)';
+        ctx.beginPath();
+        ctx.roundRect(cx - barW * 0.5, baseY - chartH, barW, chartH, 5);
         ctx.fill();
 
-        const lblP = worldToScreen(cx, barBaseY - 0.1, viewport);
-        ctx.fillStyle = ink;
-        ctx.font = 'bold 10px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(b.label, lblP.x, lblP.y);
+        // 立体高亮柱体
+        ctx.fillStyle = b.col;
+        ctx.beginPath();
+        ctx.roundRect(cx - barW * 0.5, baseY - bh, barW, bh, 5);
+        ctx.fill();
 
-        ctx.fillStyle = muted;
-        ctx.font = '600 10px ui-monospace, monospace';
-        ctx.fillText(`${b.val.toFixed(0)}J`, lblP.x, bTL.y - 12);
+        // 顶部高光条
+        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+        ctx.fillRect(cx - barW * 0.5 + 3, baseY - bh + 2, barW - 6, 3);
+
+        ctx.fillStyle = ink;
+        ctx.font = labFont(10.5, viewport, 700, false);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(b.label, cx, baseY + 5);
+
+        ctx.fillStyle = b.col;
+        ctx.font = labFont(10.5, viewport, 700, true);
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`${b.val.toFixed(1)}J`, cx, baseY - bh - 3);
       });
     }
     ctx.restore();
