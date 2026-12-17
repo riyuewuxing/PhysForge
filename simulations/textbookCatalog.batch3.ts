@@ -57,6 +57,46 @@ export const batch3CatalogEntries: readonly Batch3CatalogEntry[] = [
     },
   },
   // [BATCH3B-CATALOG-SLOT] 选必三 P29-P32 槽位
+  {
+    meta: {
+      id: 'tb-x3-oil-film-molecular-force',
+      title: '油膜法估测分子直径与分子力 F(r)-E_p(r) 曲线',
+      textbookRef: '人教版 选择性必修三 第一章 第1–3节',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '基础新授',
+      version: '1.0.0',
+    },
+  },
+  {
+    meta: {
+      id: 'tb-x3-boyle-gas-basic',
+      title: '玻意耳定律实验（等温 P-V 与 P-1/V 图像）',
+      textbookRef: '人教版 选择性必修三 第二章 第1–2节',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '基础新授',
+      version: '1.0.0',
+    },
+  },
+  {
+    meta: {
+      id: 'tb-x3-blackbody-debroglie',
+      title: '黑体辐射谱与物质波（德布罗意波长）',
+      textbookRef: '人教版 选择性必修三 第四章 第1、4节',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '基础新授',
+      version: '1.0.0',
+    },
+  },
+  {
+    meta: {
+      id: 'tb-x3-nuclear-fission-fusion',
+      title: '核结合能曲线、重核裂变与轻核聚变',
+      textbookRef: '人教版 选择性必修三 第五章 第4–5节',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '基础新授',
+      version: '1.0.0',
+    },
+  },
 ];
 
 export const BATCH3_MODEL_LOADERS: Readonly<Record<string, () => Promise<AnyPlugin>>> = {
@@ -69,4 +109,12 @@ export const BATCH3_MODEL_LOADERS: Readonly<Record<string, () => Promise<AnyPlug
   'tb-x1-polarization-fiber': async () =>
     erasePluginType((await import('./tb-x1-polarization-fiber/plugin.js')).polarizationFiberPlugin),
   // [BATCH3B-LOADER-SLOT] 选必三 P29-P32 槽位
+  'tb-x3-oil-film-molecular-force': async () =>
+    erasePluginType((await import('./tb-x3-oil-film-molecular-force/plugin.js')).oilFilmMolecularPlugin),
+  'tb-x3-boyle-gas-basic': async () =>
+    erasePluginType((await import('./tb-x3-boyle-gas-basic/plugin.js')).boyleGasPlugin),
+  'tb-x3-blackbody-debroglie': async () =>
+    erasePluginType((await import('./tb-x3-blackbody-debroglie/plugin.js')).blackbodyDebrogliePlugin),
+  'tb-x3-nuclear-fission-fusion': async () =>
+    erasePluginType((await import('./tb-x3-nuclear-fission-fusion/plugin.js')).nuclearFissionFusionPlugin),
 };
