@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -160,14 +161,41 @@ export const ampereForcePlugin: SimulationPluginV2<AmpereForceParams, AmpereForc
 
   engine: ampereForceEngine,
 
-  getControlHandles(_state, params): ControlHandle[] {
-    const y = clamp(params.currentA * 0.13, -1.1, 1.1);
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    if (params.mode === 'galvanometer') {
+      return [
+        {
+          id: 'ampere-specs',
+          label: `线圈 N=${params.turnsN}匝 / B=${params.bFieldT.toFixed(1)}T`,
+          keys: ['turnsN', 'bFieldT'],
+          position: { x: 0.0, y: -1.48 },
+          requiredLayer: 'bfield',
+        },
+      ];
+    }
     return [
       {
+        id: 'ampere-specs',
+        label: `L=${params.wireLengthM.toFixed(2)}m / θ=${params.angleDeg}° / m=${params.massKg.toFixed(2)}kg`,
+        keys: ['wireLengthM', 'angleDeg', 'massKg'],
+        position: { x: 0.0, y: -1.48 },
+        requiredLayer: 'bfield',
+      },
+    ];
+  },
+
+  getControlHandles(state, params): ControlHandle[] {
+    const y = clamp(params.currentA * 0.13, -1.1, 1.1);
+    const by = clamp((params.bFieldT - 0.8) * 1.2, -1.0, 1.0);
+    const handles: ControlHandle[] = [
+      {
         id: 'drag-current-i',
-        label: `电流 I=${params.currentA >= 0 ? '+' : ''}${params.currentA.toFixed(1)}A`,
+        label: `上下拖调电流 I = ${params.currentA >= 0 ? '+' : ''}${params.currentA.toFixed(1)} A`,
         position: { x: -2.05, y },
         origin: { x: -2.05, y: 0 },
+        hitSegment: { from: { x: -2.05, y: Math.min(-0.3, y) }, to: { x: -2.05, y: Math.max(0.3, y) } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'vectors',
         handleKind: 'vector',
         color: '#fbbf24',
         onDrag(worldPos) {
@@ -177,9 +205,12 @@ export const ampereForcePlugin: SimulationPluginV2<AmpereForceParams, AmpereForc
       },
       {
         id: 'drag-bfield',
-        label: `B=${params.bFieldT.toFixed(1)}T`,
-        position: { x: 2.05, y: clamp((params.bFieldT - 0.8) * 1.2, -1.0, 1.0) },
+        label: `上下拖调磁场 B = ${params.bFieldT.toFixed(1)} T`,
+        position: { x: 2.05, y: by },
         origin: { x: 2.05, y: -0.96 },
+        hitSegment: { from: { x: 2.05, y: -0.96 }, to: { x: 2.05, y: Math.max(-0.4, by) } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'bfield',
         handleKind: 'vector',
         color: '#38bdf8',
         onDrag(worldPos) {
@@ -188,6 +219,24 @@ export const ampereForcePlugin: SimulationPluginV2<AmpereForceParams, AmpereForc
         },
       },
     ];
+    if (params.mode === 'wire-rail') {
+      const wx = clamp(state.wireX, -1.4, 1.4);
+      handles.push({
+        id: 'drag-wire-body',
+        label: `上下拖导体棒调电流 I = ${params.currentA >= 0 ? '+' : ''}${params.currentA.toFixed(1)} A`,
+        position: { x: wx, y: 0 },
+        hitSegment: { from: { x: wx, y: -0.82 }, to: { x: wx, y: 0.82 } },
+        showWhenIdle: false,
+        requiredLayer: 'vectors',
+        handleKind: 'vector',
+        color: '#fbbf24',
+        onDrag(worldPos) {
+          const nextI = clamp(Math.round((worldPos.y / 0.13) * 2) / 2, -8, 8);
+          return { currentA: nextI };
+        },
+      });
+    }
+    return handles;
   },
 
   getForceVectors(state): ForceVectorItem[] {

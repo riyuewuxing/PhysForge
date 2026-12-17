@@ -2,6 +2,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
@@ -94,13 +95,41 @@ export const opticsComboPlugin: SimulationPluginV2<OpticsComboParams, OpticsComb
 
   engine: opticsComboEngine,
 
-  getControlHandles(_state, params): ControlHandle[] {
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
     if (params.mode === 'water-tir-circle') {
       return [
         {
+          id: 'optics-medium-n',
+          label: `介质折射率 n=${params.refractiveIndexN.toFixed(2)}`,
+          keys: ['refractiveIndexN'],
+          position: { x: 1.75, y: 1.15 },
+          requiredLayer: 'rays',
+        },
+      ];
+    }
+    return [
+      {
+        id: 'optics-lens-f',
+        label: `凸透镜焦距 f=${params.focalLengthCm}cm`,
+        keys: ['focalLengthCm'],
+        position: { x: 1.65, y: 1.15 },
+        requiredLayer: 'rays',
+      },
+    ];
+  },
+
+  getControlHandles(_state, params): ControlHandle[] {
+    if (params.mode === 'water-tir-circle') {
+      const sy = 0.35 - params.sourceDepthM;
+      return [
+        {
           id: 'drag-source-depth',
-          label: `光源深度 H=${params.sourceDepthM.toFixed(1)}m`,
-          position: { x: 0, y: 0.35 - params.sourceDepthM },
+          label: `上下拖水下光源调深度 H = ${params.sourceDepthM.toFixed(1)} m`,
+          position: { x: 0, y: sy },
+          origin: { x: 0, y: 0.35 },
+          hitSegment: { from: { x: 0, y: 0.35 }, to: { x: 0, y: sy } },
+          showLabelWhenIdle: false,
+          requiredLayer: 'rays',
           handleKind: 'point',
           color: '#fbbf24',
           onDrag(worldPos) {
@@ -113,8 +142,12 @@ export const opticsComboPlugin: SimulationPluginV2<OpticsComboParams, OpticsComb
     return [
       {
         id: 'drag-object-u',
-        label: `物距 u=${params.objectDistCm}cm`,
+        label: `左右拖蜡烛本体调物距 u = ${params.objectDistCm} cm`,
         position: { x: objX, y: 0.55 },
+        origin: { x: objX, y: 0 },
+        hitSegment: { from: { x: objX, y: -0.05 }, to: { x: objX, y: 0.65 } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'rays',
         handleKind: 'point',
         color: '#fbbf24',
         onDrag(worldPos) {

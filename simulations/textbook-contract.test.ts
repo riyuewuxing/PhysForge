@@ -112,11 +112,16 @@ describe('Textbook & Gaokao new-model strict contract gate (textbookCatalog / te
 
       expect(plugin.presets.length, `${modelId} must define at least 3 classroom presets`).toBeGreaterThanOrEqual(3);
       expect(typeof plugin.getControlHandles, `${modelId} must implement getControlHandles`).toBe('function');
+      expect(typeof plugin.getDirectScalarGroups, `${modelId} must implement getDirectScalarGroups`).toBe('function');
       expect(typeof plugin.formatFormulas, `${modelId} must implement formatFormulas`).toBe('function');
       expect(typeof plugin.exportDiagramIR, `${modelId} must implement exportDiagramIR`).toBe('function');
       expect(plugin.telemetryChannels.length, `${modelId} must expose telemetryChannels`).toBeGreaterThanOrEqual(2);
 
+      const schemaKeys = new Set(plugin.paramSchema.map((f) => f.key));
+      const layerIds = new Set(plugin.layers.map((l) => l.id));
       let testedHandle = false;
+      let testedHitSegment = false;
+      let testedScalarGroup = false;
       for (const preset of plugin.presets) {
         const params = resolvePluginParams(plugin.paramSchema, preset.params);
         const init = plugin.engine.createInitialState(params);
@@ -145,7 +150,7 @@ describe('Textbook & Gaokao new-model strict contract gate (textbookCatalog / te
         const ir = plugin.exportDiagramIR!(state, params);
         expect(ir.primitives.length, `${modelId}/${preset.id} empty DiagramIR`).toBeGreaterThan(0);
 
-        // 4. Control handles usable & produce finite next step
+        // 4. Control handles usable, include physical hitSegment & produce finite next step
         const handles = plugin.getControlHandles!(state, params);
         if (handles.length > 0) {
           testedHandle = true;
@@ -153,6 +158,16 @@ describe('Textbook & Gaokao new-model strict contract gate (textbookCatalog / te
             expect(handle.id.trim().length).toBeGreaterThan(0);
             expect(handle.label.trim().length).toBeGreaterThan(0);
             expect(Number.isFinite(handle.position.x) && Number.isFinite(handle.position.y)).toBe(true);
+            if (handle.hitSegment) {
+              testedHitSegment = true;
+              expect(
+                Number.isFinite(handle.hitSegment.from.x) &&
+                  Number.isFinite(handle.hitSegment.from.y) &&
+                  Number.isFinite(handle.hitSegment.to.x) &&
+                  Number.isFinite(handle.hitSegment.to.y),
+                `${modelId} handle ${handle.id} non-finite hitSegment`
+              ).toBe(true);
+            }
             const patch = handle.onDrag({ x: handle.position.x + 0.35, y: handle.position.y + 0.25 });
             expect(Object.keys(patch).length, `${modelId} handle ${handle.id} returned empty patch`).toBeGreaterThan(0);
             const nextParams = resolvePluginParams(plugin.paramSchema, { ...params, ...patch });
@@ -162,6 +177,22 @@ describe('Textbook & Gaokao new-model strict contract gate (textbookCatalog / te
             for (const [k, v] of Object.entries(nextObs)) {
               expect(Number.isFinite(v), `${modelId} handle ${handle.id} non-finite ${k}`).toBe(true);
             }
+          }
+        }
+
+        // 4b. DirectScalarGroups contract (valid anchor, schema keys & existing requiredLayer)
+        const scalarGroups = plugin.getDirectScalarGroups!(params);
+        if (scalarGroups.length > 0) {
+          testedScalarGroup = true;
+          for (const g of scalarGroups) {
+            expect(g.id.trim().length, `${modelId} empty scalar group id`).toBeGreaterThan(0);
+            expect(g.label.trim().length, `${modelId} empty scalar group label`).toBeGreaterThan(0);
+            expect(Number.isFinite(g.position.x) && Number.isFinite(g.position.y), `${modelId} scalar group ${g.id} non-finite position`).toBe(true);
+            expect(g.keys.length, `${modelId} scalar group ${g.id} has empty keys`).toBeGreaterThan(0);
+            for (const k of g.keys) {
+              expect(schemaKeys.has(k), `${modelId} scalar group ${g.id} unknown param key ${k}`).toBe(true);
+            }
+            expect(layerIds.has(g.requiredLayer), `${modelId} scalar group ${g.id} unknown layer ${g.requiredLayer}`).toBe(true);
           }
         }
 
@@ -175,6 +206,8 @@ describe('Textbook & Gaokao new-model strict contract gate (textbookCatalog / te
         }
       }
       expect(testedHandle, `${modelId} returned no control handles across all presets`).toBe(true);
+      expect(testedHitSegment, `${modelId} must expose at least one physical hitSegment handle`).toBe(true);
+      expect(testedScalarGroup, `${modelId} must expose at least one DirectScalarGroup`).toBe(true);
 
       // 6. Coordinate pan/zoom alignment on both chalkboard and projector themes
       const firstParams = resolvePluginParams(plugin.paramSchema, plugin.presets[0]!.params);

@@ -2,6 +2,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
@@ -155,15 +156,31 @@ export const waveFormationPlugin: SimulationPluginV2<WaveFormationParams, WaveFo
 
   engine: waveFormationEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'wave-params-group',
+        label: `λ=${params.wavelengthM.toFixed(1)}m / T=${params.periodS.toFixed(1)}s`,
+        keys: ['wavelengthM', 'periodS', 'direction', 'causalStartup'],
+        position: { x: 1.55, y: -1.42 },
+        requiredLayer: 'rope',
+      },
+    ];
+  },
+
   getControlHandles(state, params): ControlHandle[] {
     const px = ropeWorldX(state.probeXM);
     const py = ROPE_CENTER_Y + state.probeYM * AMP_SCALE;
+    const ampSpan = params.amplitudeM * AMP_SCALE;
     return [
       {
         id: 'drag-probe-particle',
-        label: `追踪质点 P${Math.round(params.probeIndex)} (x=${state.probeXM.toFixed(2)}m)`,
+        label: `左右拖追踪质点 P${Math.round(params.probeIndex)} (x=${state.probeXM.toFixed(2)}m)`,
         position: { x: px, y: py },
         origin: { x: px, y: ROPE_CENTER_Y },
+        hitSegment: { from: { x: px, y: ROPE_CENTER_Y - ampSpan }, to: { x: px, y: ROPE_CENTER_Y + ampSpan } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'rope',
         handleKind: 'point',
         color: '#fb7185',
         onDrag(worldPos) {
@@ -174,9 +191,15 @@ export const waveFormationPlugin: SimulationPluginV2<WaveFormationParams, WaveFo
       },
       {
         id: 'drag-wave-amplitude',
-        label: `振幅 A = ${params.amplitudeM.toFixed(2)} m`,
-        position: { x: ROPE_LEFT_X - 0.16, y: ROPE_CENTER_Y + params.amplitudeM * AMP_SCALE },
+        label: `上下拖波源调振幅 A = ${params.amplitudeM.toFixed(2)} m`,
+        position: { x: ROPE_LEFT_X - 0.16, y: ROPE_CENTER_Y + ampSpan },
         origin: { x: ROPE_LEFT_X - 0.16, y: ROPE_CENTER_Y },
+        hitSegment: {
+          from: { x: ROPE_LEFT_X - 0.16, y: ROPE_CENTER_Y - ampSpan },
+          to: { x: ROPE_LEFT_X - 0.16, y: ROPE_CENTER_Y + ampSpan },
+        },
+        showLabelWhenIdle: false,
+        requiredLayer: 'rope',
         handleKind: 'vector',
         color: '#38bdf8',
         onDrag(worldPos) {

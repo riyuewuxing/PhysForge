@@ -2,6 +2,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
@@ -90,15 +91,31 @@ export const closedCircuitPlugin: SimulationPluginV2<ClosedCircuitParams, Closed
 
   engine: closedCircuitEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'closed-circuit-source',
+        label: `电源 E=${params.emfV.toFixed(1)}V / r=${params.internalROhm.toFixed(1)}Ω`,
+        keys: ['emfV', 'internalROhm', 'autoSweep'],
+        position: { x: 1.45, y: -1.46 },
+        requiredLayer: 'circuit',
+      },
+    ];
+  },
+
   getControlHandles(state, params): ControlHandle[] {
     const frac = clamp(state.effectiveROhm / 20, 0, 1);
     const x = -2.35 + frac * 1.85;
+    const emfY = 0.92 + clamp((params.emfV - 6) * 0.06, -0.35, 0.45);
     return [
       {
         id: 'drag-rheostat',
-        label: `滑变 R=${state.effectiveROhm.toFixed(1)}Ω`,
+        label: `左右拖滑变滑片调 R = ${state.effectiveROhm.toFixed(1)} Ω`,
         position: { x, y: -0.78 },
         origin: { x: -2.35, y: -0.78 },
+        hitSegment: { from: { x: -2.35, y: -0.78 }, to: { x: -0.5, y: -0.78 } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'circuit',
         handleKind: 'point',
         color: '#4ade80',
         onDrag(worldPos) {
@@ -109,9 +126,12 @@ export const closedCircuitPlugin: SimulationPluginV2<ClosedCircuitParams, Closed
       },
       {
         id: 'drag-emf',
-        label: `E=${params.emfV.toFixed(1)}V`,
-        position: { x: -1.42, y: 0.92 + clamp((params.emfV - 6) * 0.06, -0.35, 0.45) },
+        label: `上下拖电源调电动势 E = ${params.emfV.toFixed(1)} V`,
+        position: { x: -1.42, y: emfY },
         origin: { x: -1.42, y: 0.92 },
+        hitSegment: { from: { x: -1.42, y: 0.65 }, to: { x: -1.42, y: 1.32 } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'circuit',
         handleKind: 'vector',
         color: '#fbbf24',
         onDrag(worldPos) {

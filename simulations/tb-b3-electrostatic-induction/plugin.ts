@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -170,13 +171,51 @@ export const electrostaticInductionPlugin: SimulationPluginV2<
 
   engine: electrostaticInductionEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    if (params.mode === 'electroscope') {
+      return [
+        {
+          id: 'induction-controls',
+          label: `验电器初电 q₀=${params.electroscopeInitMicroC.toFixed(1)}μC`,
+          keys: ['electroscopeInitMicroC', 'rodChargeMicroC'],
+          position: { x: 1.55, y: 1.45 },
+          requiredLayer: 'charges',
+        },
+      ];
+    }
+    if (params.mode === 'shielding') {
+      return [
+        {
+          id: 'induction-controls',
+          label: `法拉第网罩：${params.shieldOn ? '已罩上' : '已移开'}`,
+          keys: ['shieldOn', 'rodChargeMicroC'],
+          position: { x: 1.55, y: 1.45 },
+          requiredLayer: 'charges',
+        },
+      ];
+    }
+    return [
+      {
+        id: 'induction-controls',
+        label: `${params.separated ? '已分开A/B' : '接触中'} · ${params.grounded ? '已接地' : '未接地'}`,
+        keys: ['separated', 'grounded'],
+        position: { x: 1.55, y: 1.45 },
+        requiredLayer: 'charges',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
     const rodTipX = -0.35 - params.rodDistanceM;
+    const qY = 0.25 + clamp(params.rodChargeMicroC * 0.08, -0.8, 0.8);
     return [
       {
         id: 'drag-charged-rod',
-        label: `带电棒 d=${params.rodDistanceM.toFixed(2)}m`,
+        label: `左右拖带电棒调距离 d = ${params.rodDistanceM.toFixed(2)} m`,
         position: { x: rodTipX, y: 0.25 },
+        hitSegment: { from: { x: rodTipX - 0.72, y: 0.25 }, to: { x: rodTipX, y: 0.25 } },
+        nearestAnchorGroup: 'charged-rod',
+        showLabelWhenIdle: false,
         handleKind: 'point',
         color: params.rodChargeMicroC >= 0 ? '#fb7185' : '#38bdf8',
         onDrag(worldPos) {
@@ -186,9 +225,15 @@ export const electrostaticInductionPlugin: SimulationPluginV2<
       },
       {
         id: 'adjust-rod-charge',
-        label: `Q=${params.rodChargeMicroC >= 0 ? '+' : ''}${params.rodChargeMicroC.toFixed(1)}μC`,
-        position: { x: rodTipX - 0.55, y: 0.25 + clamp(params.rodChargeMicroC * 0.08, -0.8, 0.8) },
+        label: `上下拖电量矢量调 Q = ${params.rodChargeMicroC >= 0 ? '+' : ''}${params.rodChargeMicroC.toFixed(1)} μC`,
+        position: { x: rodTipX - 0.55, y: qY },
         origin: { x: rodTipX - 0.55, y: 0.25 },
+        hitSegment: {
+          from: { x: rodTipX - 0.55, y: Math.min(0.25, qY) },
+          to: { x: rodTipX - 0.55, y: Math.max(0.25, qY) },
+        },
+        nearestAnchorGroup: 'charged-rod',
+        showLabelWhenIdle: false,
         handleKind: 'vector',
         color: '#fbbf24',
         onDrag(worldPos) {

@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
@@ -118,17 +119,35 @@ export const particleMagneticBoundaryPlugin: SimulationPluginV2<
 
   engine: particleMagneticBoundaryEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'magnetic-boundary-field',
+        label: `磁场 B=${params.bFieldT.toFixed(1)}T / q/m=${params.qOverM1e6.toFixed(1)}`,
+        keys: ['bFieldT', 'qOverM1e6'],
+        position: { x: -1.85, y: 1.52 },
+        requiredLayer: 'field-region',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
     const theta = (params.entryAngleDeg * Math.PI) / 180;
     const ox = params.mode === 'scaling-circle' ? -1.2 : 0;
     const oy = params.mode === 'scaling-circle' ? 0 : params.mode === 'rotating-circle' ? -0.9 : -params.boundarySizeM;
     const vLen = clamp(params.speed1e6 * 0.55, 0.3, 1.35);
+    const vTip = { x: ox + Math.cos(theta) * vLen, y: oy + Math.sin(theta) * vLen };
+    const bx = params.mode === 'scaling-circle' ? -1.2 + params.boundarySizeM : params.boundarySizeM;
+    const bSpanY = params.mode === 'scaling-circle' ? 1.18 : 0.72;
     return [
       {
         id: 'drag-velocity-vec',
-        label: `v=${params.speed1e6.toFixed(2)}×10⁶, θ=${params.entryAngleDeg}°`,
-        position: { x: ox + Math.cos(theta) * vLen, y: oy + Math.sin(theta) * vLen },
+        label: `拖入射速度矢量调 v=${params.speed1e6.toFixed(2)}×10⁶, θ=${params.entryAngleDeg}°`,
+        position: vTip,
         origin: { x: ox, y: oy },
+        hitSegment: { from: { x: ox, y: oy }, to: vTip },
+        showLabelWhenIdle: false,
+        requiredLayer: 'field-region',
         handleKind: 'vector',
         color: '#fbbf24',
         onDrag(worldPos) {
@@ -141,11 +160,14 @@ export const particleMagneticBoundaryPlugin: SimulationPluginV2<
       },
       {
         id: 'drag-boundary-d',
-        label: params.mode === 'magnetic-focusing' ? `圆场 R_B=${params.boundarySizeM.toFixed(1)}m` : `宽 d=${params.boundarySizeM.toFixed(1)}m`,
-        position: {
-          x: params.mode === 'scaling-circle' ? -1.2 + params.boundarySizeM : params.boundarySizeM,
-          y: 0,
-        },
+        label:
+          params.mode === 'magnetic-focusing'
+            ? `左右拖边界调圆场 R_B = ${params.boundarySizeM.toFixed(1)} m`
+            : `左右拖右界竖线调宽 d = ${params.boundarySizeM.toFixed(1)} m`,
+        position: { x: bx, y: 0 },
+        hitSegment: { from: { x: bx, y: -bSpanY }, to: { x: bx, y: bSpanY } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'field-region',
         handleKind: 'point',
         color: '#38bdf8',
         onDrag(worldPos) {

@@ -2,6 +2,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -159,13 +160,29 @@ export const potentialWorkPlugin: SimulationPluginV2<PotentialWorkParams, Potent
 
   engine: potentialWorkEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'potential-field-charge',
+        label: `场强 E=${params.fieldStrength} / q=${params.testChargeMicroC >= 0 ? '+' : ''}${params.testChargeMicroC.toFixed(1)}μC`,
+        keys: ['fieldStrength', 'testChargeMicroC'],
+        position: { x: -1.85, y: -1.52 },
+        requiredLayer: 'field-lines',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
     const mid = evalPathPoint(0.5, params);
+    const endB = { x: params.endX, y: params.endY };
     return [
       {
         id: 'drag-end-b',
-        label: `终点 B (${params.endX.toFixed(1)}, ${params.endY.toFixed(1)})`,
-        position: { x: params.endX, y: params.endY },
+        label: `拖动终点 B (${params.endX.toFixed(1)}, ${params.endY.toFixed(1)})`,
+        position: endB,
+        hitSegment: { from: mid, to: endB },
+        nearestAnchorGroup: 'potential-path',
+        showLabelWhenIdle: false,
         handleKind: 'point',
         color: '#4ade80',
         onDrag(worldPos) {
@@ -177,8 +194,11 @@ export const potentialWorkPlugin: SimulationPluginV2<PotentialWorkParams, Potent
       },
       {
         id: 'drag-path-bend',
-        label: `拉弯路径 (偏离 ${params.pathDetourM.toFixed(1)}m)`,
+        label: `拖动路径验证做功与路径无关（偏离 ${params.pathDetourM.toFixed(1)}m）`,
         position: mid,
+        hitSegment: { from: START_A, to: mid },
+        nearestAnchorGroup: 'potential-path',
+        showLabelWhenIdle: false,
         handleKind: 'point',
         color: '#fbbf24',
         onDrag(worldPos) {

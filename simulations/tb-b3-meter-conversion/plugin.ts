@@ -3,6 +3,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
@@ -105,21 +106,54 @@ export const meterConversionPlugin: SimulationPluginV2<MeterConversionParams, Me
 
   engine: meterConversionEngine,
 
-  getControlHandles(_state, params): ControlHandle[] {
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'meter-spec-params',
+        label: `表头 I_g=${params.igMicroA}μA / R_g=${params.rgOhm}Ω`,
+        keys: ['igMicroA', 'rgOhm', 'targetRange'],
+        position: { x: 1.35, y: -1.36 },
+        requiredLayer: 'circuit',
+      },
+    ];
+  },
+
+  getControlHandles(state, params): ControlHandle[] {
+    // 彻底消灭底部假滑槽：直接拖动表盘指针本体（支点 -1.35, -0.45，表盘弧 1.18π → 1.82π）实时调节待测输入量
     const maxInput = params.mode === 'ohmmeter' ? 20 : Math.max(1, params.targetRange);
-    const frac = clamp(params.measuredInput / maxInput, 0, 1);
-    const x = -1.6 + frac * 3.2;
     const unit = params.mode === 'ammeter' ? 'mA' : params.mode === 'voltmeter' ? 'V' : 'kΩ';
+    const pivot = { x: -1.35, y: -0.45 };
+    const startAng = Math.PI * 1.18;
+    const endAng = Math.PI * 1.82;
+    const frac = clamp(state.deflectionRatio, 0, 1);
+    const canvasAng = startAng + (endAng - startAng) * frac;
+    const needleR = 1.02;
+    const tip = {
+      x: pivot.x + Math.cos(canvasAng) * needleR,
+      y: pivot.y - Math.sin(canvasAng) * needleR,
+    };
+    const rMidK = Math.max(0.2, state.equivalentROhm / 1000);
     return [
       {
         id: 'slide-measured-input',
-        label: `输入 ${params.measuredInput.toFixed(1)} ${unit}`,
-        position: { x, y: -1.48 },
-        origin: { x: -1.6, y: -1.48 },
-        handleKind: 'point',
+        label: `左右拨动表盘指针调输入：${params.measuredInput.toFixed(1)} ${unit}`,
+        position: tip,
+        origin: pivot,
+        hitSegment: { from: pivot, to: tip },
+        showLabelWhenIdle: false,
+        requiredLayer: 'dial',
+        handleKind: 'angle',
         color: '#38bdf8',
         onDrag(worldPos) {
-          const nextFrac = clamp((worldPos.x + 1.6) / 3.2, 0, 1);
+          const dx = worldPos.x - pivot.x;
+          const dy = worldPos.y - pivot.y;
+          let angC = Math.atan2(-dy, dx);
+          if (angC < 0) angC += Math.PI * 2;
+          const nextFrac = clamp((angC - startAng) / (endAng - startAng), 0, 1);
+          if (params.mode === 'ohmmeter') {
+            const rxK = nextFrac >= 0.99 ? 0 : (rMidK * (1 - nextFrac)) / Math.max(0.05, nextFrac);
+            return { measuredInput: clamp(Math.round(rxK * 10) / 10, 0, 25) };
+          }
           const nextVal = Math.round(nextFrac * maxInput * 10) / 10;
           return { measuredInput: clamp(nextVal, 0, 25) };
         },
@@ -448,22 +482,14 @@ export const meterConversionPlugin: SimulationPluginV2<MeterConversionParams, Me
       ctx.restore();
     }
 
-    // 3. 底部拖拽滑轨背景
-    const trL = worldToScreen(-1.6, -1.48, viewport);
-    const trR = worldToScreen(1.6, -1.48, viewport);
+    // 3. 底部极简直操提示（已消灭假滑槽，改为直接拨动左侧表盘指针）
+    const tipPos = worldToScreen(-1.35, -1.36, viewport);
     ctx.save();
-    ctx.strokeStyle = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.45)';
-    ctx.lineWidth = 4.5;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(trL.x, trL.y);
-    ctx.lineTo(trR.x, trR.y);
-    ctx.stroke();
     ctx.fillStyle = muted;
-    ctx.font = labFont(11.5, viewport, 600, false);
+    ctx.font = labFont(11, viewport, 600, false);
     ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    ctx.fillText('← 左右拖动蓝色手柄实时改变待测输入量，观察指针偏转与满偏保护 →', (trL.x + trR.x) / 2, trL.y + 12);
+    ctx.textBaseline = 'middle';
+    ctx.fillText('← 直接左右拨动表盘指针改变待测输入量，观察偏转与满偏保护 →', tipPos.x, tipPos.y);
     ctx.restore();
   },
 };

@@ -2,6 +2,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -139,6 +140,18 @@ export const springOscillatorPlugin: SimulationPluginV2<SpringOscillatorParams, 
 
   engine: springOscillatorEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'shm-oscillator-props',
+        label: `m=${params.massKg.toFixed(1)}kg / k=${params.springK}N/m / φ₀=${params.phaseDeg}°`,
+        keys: ['massKg', 'springK', 'phaseDeg', 'showPhaseCircle'],
+        position: { x: 1.45, y: 1.28 },
+        requiredLayer: 'oscillator',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
     const eqX = -1.35;
     const scaleX = 0.72;
@@ -146,9 +159,12 @@ export const springOscillatorPlugin: SimulationPluginV2<SpringOscillatorParams, 
     return [
       {
         id: 'drag-amplitude',
-        label: `振幅 A = ${params.amplitudeM.toFixed(2)} m`,
+        label: `左右拉振子/弹簧调振幅 A = ${params.amplitudeM.toFixed(2)} m`,
         position: { x: handleX, y: 0.52 },
         origin: { x: eqX, y: 0.52 },
+        hitSegment: { from: { x: eqX, y: 0.52 }, to: { x: handleX + 0.16, y: 0.52 } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'oscillator',
         handleKind: 'vector',
         color: '#38bdf8',
         onDrag(worldPos) {

@@ -2,6 +2,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
@@ -100,6 +101,29 @@ export const polarizationFiberPlugin: SimulationPluginV2<PolarizationFiberParams
 
   engine: polarizationFiberEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    if (params.mode === 'polarization') {
+      return [
+        {
+          id: 'polarizer-angle-input',
+          label: `检偏角 θ=${params.analyzerAngleDeg.toFixed(0)}°`,
+          keys: ['analyzerAngleDeg'],
+          position: { x: -1.85, y: -1.28 },
+          requiredLayer: 'main-apparatus',
+        },
+      ];
+    }
+    return [
+      {
+        id: 'fiber-index-params',
+        label: `纤芯 n₁=${params.coreIndexN1.toFixed(2)} / 包层 n₂=${params.cladIndexN2.toFixed(2)}`,
+        keys: ['coreIndexN1', 'cladIndexN2'],
+        position: { x: 1.55, y: -1.28 },
+        requiredLayer: 'main-apparatus',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
     if (params.mode === 'polarization') {
       const cx = 0.55;
@@ -111,9 +135,15 @@ export const polarizationFiberPlugin: SimulationPluginV2<PolarizationFiberParams
       return [
         {
           id: 'drag-analyzer-angle',
-          label: `检偏器 θ = ${params.analyzerAngleDeg.toFixed(0)}°`,
+          label: `旋转检偏器转盘调 θ = ${params.analyzerAngleDeg.toFixed(0)}°`,
           position: { x: hx, y: hy },
           origin: { x: cx, y: cy },
+          hitSegment: {
+            from: { x: cx - r * Math.sin(angRad), y: cy - r * Math.cos(angRad) },
+            to: { x: hx, y: hy },
+          },
+          showLabelWhenIdle: false,
+          requiredLayer: 'main-apparatus',
           handleKind: 'angle',
           color: '#fbbf24',
           onDrag(worldPos) {
@@ -129,12 +159,16 @@ export const polarizationFiberPlugin: SimulationPluginV2<PolarizationFiberParams
     const endY = 0.25;
     const rad = (params.entryAngleDeg * Math.PI) / 180;
     const r = 0.68;
+    const rayStart = { x: endX - r * Math.cos(rad), y: endY - r * Math.sin(rad) };
     return [
       {
         id: 'drag-entry-angle',
-        label: `入纤角 α_in = ${params.entryAngleDeg.toFixed(0)}°`,
-        position: { x: endX - r * Math.cos(rad), y: endY - r * Math.sin(rad) },
+        label: `转动入射激光束调 α_in = ${params.entryAngleDeg.toFixed(0)}°`,
+        position: rayStart,
         origin: { x: endX, y: endY },
+        hitSegment: { from: rayStart, to: { x: endX, y: endY } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'main-apparatus',
         handleKind: 'angle',
         color: '#38bdf8',
         onDrag(worldPos) {

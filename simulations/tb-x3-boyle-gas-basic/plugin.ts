@@ -2,6 +2,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
@@ -95,15 +96,30 @@ export const boyleGasPlugin: SimulationPluginV2<BoyleGasParams, BoyleGasState> =
 
   engine: boyleGasEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'boyle-gas-env',
+        label: `T=${params.temperatureK}K / n=${params.molesMilli.toFixed(1)}mmol`,
+        keys: ['temperatureK', 'molesMilli', 'compareHotCurve', 'showSamplePoints'],
+        position: { x: -1.38, y: -1.42 },
+        requiredLayer: 'syringe',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
     const frac = clamp((params.gasVolumeMl - 10) / 50, 0, 1);
     const pistonX = -2.2 + 0.25 + frac * 1.45;
     return [
       {
         id: 'drag-syringe-piston',
-        label: `活塞体积 V = ${params.gasVolumeMl.toFixed(0)} mL`,
+        label: `左右推拉注射器活塞调体积 V = ${params.gasVolumeMl.toFixed(0)} mL`,
         position: { x: pistonX, y: 0.65 },
         origin: { x: -2.2, y: 0.65 },
+        hitSegment: { from: { x: pistonX, y: 0.28 }, to: { x: Math.min(-0.28, pistonX + 0.45), y: 1.0 } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'syringe',
         handleKind: 'point',
         color: '#4ade80',
         onDrag(worldPos) {

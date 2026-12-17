@@ -2,6 +2,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
@@ -107,14 +108,29 @@ export const thermoPvCyclePlugin: SimulationPluginV2<ThermoPvCycleParams, Thermo
 
   engine: thermoPvCycleEngine,
 
+  getDirectScalarGroups(params): readonly DirectScalarGroup[] {
+    return [
+      {
+        id: 'thermo-cycle-base',
+        label: `基准 P₁=${params.pA_atm} / V₁=${params.vA_L}L / ${params.direction === 'cw' ? '热机' : '制冷'}`,
+        keys: ['pA_atm', 'vA_L', 'moles', 'direction'],
+        position: { x: 1.35, y: -1.32 },
+        requiredLayer: 'pv-plot',
+      },
+    ];
+  },
+
   getControlHandles(_state, params): ControlHandle[] {
     const x = -2.25 + clamp((params.vRatio - 1.5) / 2.0, 0, 1) * 1.8;
     const y = -0.75 + clamp((params.pRatio - 1.5) / 2.0, 0, 1) * 1.8;
     return [
       {
         id: 'drag-cycle-corner',
-        label: `拉大循环 (P×${params.pRatio.toFixed(1)}, V×${params.vRatio.toFixed(1)})`,
+        label: `拖循环顶边/角点缩放 (P×${params.pRatio.toFixed(1)}, V×${params.vRatio.toFixed(1)})`,
         position: { x, y },
+        hitSegment: { from: { x: -2.25, y }, to: { x, y } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'pv-plot',
         handleKind: 'point',
         color: '#fbbf24',
         onDrag(worldPos) {
