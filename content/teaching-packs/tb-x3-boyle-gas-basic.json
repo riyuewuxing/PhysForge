@@ -1,0 +1,126 @@
+{
+  "id": "pack-tb-x3-boyle-gas-basic",
+  "title": "玻意耳定律实验（等温 P-V 与 P-1/V 图像）",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修三",
+    "chapter": "第二章 气体、固体和液体",
+    "section": "第1–2节 温度和温标与气体的等温变化",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解玻意耳定律的实验条件（一定质量的某种气体、温度保持不变）与公式 p₁V₁ = p₂V₂",
+      "掌握“化曲为直”数据处理思想：将双曲线 P-V 图像转化为过原点的 P-1/V 直线以严格检验反比关系",
+      "理解不同温度等温线的位置规律（温度越高，pV = nRT 乘积越大，双曲线越远离原点且 P-1/V 斜率越大）"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x3-bg-pv-linear",
+      "title": "注射器等温压缩 P-V 双曲线与 P-1/V 直线化验证 POE 探究",
+      "modelId": "tb-x3-boyle-gas-basic",
+      "presetId": "room-temp-isothermal",
+      "predictPrompt": "注射器内封闭 1.2 mmol 理想气体，初始温度 T = 300 K、体积 V₁ = 30 mL（压强 p₁ ≈ 99.77 kPa）。若缓慢拉动活塞使体积增至 V₂ = 60 mL，压强会变为多少？为何在实验中常改画 P-1/V 图像而不是只看 P-V 曲线？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生计算膨胀后压强 p₂ 及常量 PV",
+        "对比“标准室温等温压缩（30 mL）”与“等温膨胀降压（60 mL）”两预设，再开启“注射器慢推验证采样”观察 6 组点落于过原点直线"
+      ],
+      "dataTableHeaders": ["气体体积 V (mL)", "体积倒数 1/V (L⁻¹)", "压强 P (kPa)", "乘积 P·V (kPa·mL)"],
+      "explainPrompt": "比较两条不同温度（280 K 与 360 K）的等温线，为何高温等温线总是位于低温等温线的右上方？",
+      "conclusionSummary": "等温变化满足 P·V = 2993.2 kPa·mL 恒量，体积翻倍至 60 mL 后压强精确减半至 49.89 kPa；改用 P-1/V 坐标后将双曲线转化为过原点直线，便于检验正比例关系。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x3-bg-mother",
+      "tier": "母题",
+      "stem": "注射器内封闭 n = 1.2 mmol 理想气体，在 T = 300 K 恒温条件下体积为 V = 30 mL。求此时气体压强 P、体积倒数 1/V（L⁻¹）以及等温常量 P·V（kPa·mL）。",
+      "options": [
+        "P ≈ 99.77 kPa, 1/V ≈ 33.33 L⁻¹, P·V ≈ 2993.2 kPa·mL",
+        "P ≈ 49.89 kPa, 1/V ≈ 16.67 L⁻¹, P·V ≈ 1496.6 kPa·mL",
+        "P ≈ 99.77 kPa, 1/V ≈ 0.033 L⁻¹, P·V ≈ 2993.2 kPa·mL",
+        "P ≈ 149.66 kPa, 1/V ≈ 50.00 L⁻¹, P·V ≈ 2993.2 kPa·mL"
+      ],
+      "answer": "A",
+      "analysis": "由理想气体状态方程 PV = nRT = 1.2×10⁻³×8.314×300 ≈ 2.9932 J = 2993.21 kPa·mL；V = 30 mL = 0.03 L 时 1/V = 33.333 L⁻¹，压强 P = 2993.21 / 30 ≈ 99.774 kPa。",
+      "modelId": "tb-x3-boyle-gas-basic",
+      "presetId": "room-temp-isothermal",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "pressureKpa": 99.773551,
+          "gasVolumeMl": 30.0,
+          "invVolumePerL": 33.333333,
+          "pvConstantKpaMl": 2993.206536
+        }
+      }
+    },
+    {
+      "id": "q-x3-bg-basic",
+      "tier": "基础",
+      "stem": "保持温度 T = 300 K 与气体质量（1.2 mmol）不变，缓慢拉出注射器活塞使气体体积从 30 mL 膨胀至 V = 60 mL。求膨胀后的压强 P、体积倒数 1/V 与乘积 P·V。",
+      "options": [
+        "P ≈ 49.89 kPa, 1/V ≈ 16.67 L⁻¹, P·V ≈ 2993.2 kPa·mL",
+        "P ≈ 199.55 kPa, 1/V ≈ 66.67 L⁻¹, P·V ≈ 5986.4 kPa·mL",
+        "P ≈ 49.89 kPa, 1/V ≈ 33.33 L⁻¹, P·V ≈ 1496.6 kPa·mL",
+        "P ≈ 99.77 kPa, 1/V ≈ 16.67 L⁻¹, P·V ≈ 2993.2 kPa·mL"
+      ],
+      "answer": "A",
+      "analysis": "由玻意耳定律 P₁V₁ = P₂V₂，体积增大为 2 倍（60 mL），压强精确减半为 99.7736/2 ≈ 49.8868 kPa，乘积 P·V 保持 2993.21 kPa·mL 不变。",
+      "modelId": "tb-x3-boyle-gas-basic",
+      "presetId": "isothermal-expansion-half-p",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "pressureKpa": 49.886776,
+          "gasVolumeMl": 60.0,
+          "invVolumePerL": 16.666667,
+          "pvConstantKpaMl": 2993.206536
+        }
+      }
+    },
+    {
+      "id": "q-x3-bg-advanced",
+      "tier": "进阶",
+      "stem": "将 1.2 mmol 气体体积固定在 V = 30 mL，对比低温 T₁ = 280 K 与高温对照 T₂ = 360 K（T₁ + 80 K）两条等温线。求 T₁ 下压强 P₁、乘积 P₁V 及同体积下高温线压强 P₂。",
+      "options": [
+        "P₁ ≈ 93.12 kPa, P₁V ≈ 2793.7 kPa·mL, P₂ ≈ 119.73 kPa",
+        "P₁ ≈ 119.73 kPa, P₁V ≈ 3591.8 kPa·mL, P₂ ≈ 93.12 kPa",
+        "P₁ ≈ 93.12 kPa, P₁V ≈ 2793.7 kPa·mL, P₂ ≈ 93.12 kPa",
+        "P₁ ≈ 99.77 kPa, P₁V ≈ 2993.2 kPa·mL, P₂ ≈ 126.38 kPa"
+      ],
+      "answer": "A",
+      "analysis": "280 K 时 P₁ = (280/300)×99.7736 ≈ 93.1220 kPa，P₁V ≈ 2793.66 kPa·mL；升温 80 K 至 360 K 时同体积压强增至 P₂ = (360/280)×93.1220 ≈ 119.7283 kPa，因此高温等温线更远离原点。",
+      "modelId": "tb-x3-boyle-gas-basic",
+      "presetId": "two-temperature-isotherms",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "pressureKpa": 93.121981,
+          "pvConstantKpaMl": 2793.659434,
+          "hotPressureKpa": 119.728261
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x3-bg-quick-push",
+      "title": "忽略玻意耳定律实验“慢推慢拉”与“手不握注射器筒”的等温前提",
+      "misconception": "只记住 p₁V₁ = p₂V₂ 公式，误认为只要封闭气体不漏气，快速压缩注射器也严格遵守玻意耳定律。",
+      "scientificConcept": "快速压缩来不及与外界热交换，气体温度升高导致 PV 增大偏离等温线；必须缓慢推拉并避免手温传热才能维持等温条件。",
+      "counterExampleModelId": "tb-x3-boyle-gas-basic",
+      "counterExamplePresetId": "two-temperature-isotherms",
+      "diagnosticQuestion": "观察 280 K 与 360 K 两条等温线，若压缩过程中气体温度升高了 80 K，压强为何会偏离原曲线向上跳升至 hotPressureKpa？"
+    }
+  ]
+}

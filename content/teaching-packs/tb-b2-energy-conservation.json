@@ -1,0 +1,127 @@
+{
+  "id": "pack-tb-b2-energy-conservation",
+  "title": "动能定理与验证机械能守恒定律",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第二册",
+    "chapter": "第八章 机械能守恒定律",
+    "section": "第3–5节 动能定理与实验：验证机械能守恒定律",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解重力势能与动能之间的无损转化，确认只有重力做功时系统机械能严格守恒",
+      "探究粗糙轨道上摩擦生热 Q 与机械能减少量 ΔE_机 的等量对应关系（能量守恒定律）",
+      "掌握“落体法验证机械能守恒”教材实验及空气阻力导致的误差方向分析"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b2-ec-rough-heat",
+      "title": "粗糙曲面往复滑行中机械能向内能转化 POE 探究",
+      "modelId": "tb-b2-energy-conservation",
+      "presetId": "rough-track-heat",
+      "predictPrompt": "质量 m = 2 kg 的小球从高度 h₀ = 3.6 m 的粗糙抛物线轨道（μ = 0.08, g = 9.8 m/s²）静止滑下。运行过程中机械能 E_k + E_p 会怎么变化？总能量 E_k + E_p + Q 是否依然守恒？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生计算初始重力势能 E_p0 = mgh₀ = 70.56 J",
+        "运行仿真分别读取 t = 1.0 s 与 t = 2.0 s 时的动能 E_k、势能 E_p、生热 Q 及总能量 E_总"
+      ],
+      "dataTableHeaders": ["时刻 t (s)", "动能 E_k (J)", "重力势能 E_p (J)", "摩擦生热 Q (J)", "总能量 E_总 (J)"],
+      "explainPrompt": "对比“光滑曲面滑行”预设，说明为何有摩擦时机械能不再守恒，但 E_k + E_p + Q 依然严格等于 70.56 J？",
+      "conclusionSummary": "只有重力做功时机械能守恒（E_机 ≡ 70.56 J）；存在滑动摩擦时，摩擦力做负功将机械能转化为内能 Q，总能量始终保持 70.56 J 守恒。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b2-ec-mother",
+      "tier": "母题",
+      "stem": "质量 m = 2 kg 的小球从光滑抛物线轨道高度 h₀ = 3.6 m 处静止释放（g = 9.8 m/s²）。运行至 t = 1.0 s 时小球高度约为 0.3571 m，求此时重力势能 E_p、动能 E_k 及总机械能。",
+      "options": [
+        "E_p ≈ 7.00 J, E_k ≈ 63.56 J, 机械能 70.56 J",
+        "E_p ≈ 63.56 J, E_k ≈ 7.00 J, 机械能 70.56 J",
+        "E_p ≈ 7.00 J, E_k ≈ 70.56 J, 机械能 77.56 J",
+        "E_p = 0 J, E_k = 70.56 J, 机械能 70.56 J"
+      ],
+      "answer": "A",
+      "analysis": "初始机械能 E_0 = mgh₀ = 2×9.8×3.6 = 70.56 J；t = 1.0 s 时 E_p = 2×9.8×0.357113 ≈ 6.9994 J，由机械能守恒得 E_k = 70.56 − 6.9994 ≈ 63.5606 J，生热 Q = 0。",
+      "modelId": "tb-b2-energy-conservation",
+      "presetId": "smooth-track-conserve",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "ek": 63.560593,
+          "ep": 6.999407,
+          "mechEnergy": 70.56,
+          "heatQ": 0.0
+        }
+      }
+    },
+    {
+      "id": "q-b2-ec-basic",
+      "tier": "基础",
+      "stem": "在“落体法验证机械能守恒”理想实验中，质量 m = 1.5 kg 的重锤从 h₀ = 4.0 m 处自由下落（g = 9.8 m/s²）。求 t = 0.5 s 时重锤的速度 v、动能增加量 E_k 及剩余重力势能 E_p。",
+      "options": [
+        "v = −4.9 m/s, E_k = 18.0075 J, E_p = 40.7925 J",
+        "v = −4.9 m/s, E_k = 40.7925 J, E_p = 18.0075 J",
+        "v = −9.8 m/s, E_k = 72.03 J, E_p = 0 J",
+        "v = −4.9 m/s, E_k = 18.0075 J, E_p = 58.8 J"
+      ],
+      "answer": "A",
+      "analysis": "t = 0.5 s 时下落 1.225 m，剩余高度 2.775 m，速度 v = −gt = −4.9 m/s；E_k = 0.5×1.5×4.9² = 18.0075 J，E_p = 1.5×9.8×2.775 = 40.7925 J，两者之和恒为 58.8 J。",
+      "modelId": "tb-b2-energy-conservation",
+      "presetId": "drop-verify-ideal",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "v": -4.9,
+          "ek": 18.0075,
+          "ep": 40.7925,
+          "mechEnergy": 58.8
+        }
+      }
+    },
+    {
+      "id": "q-b2-ec-advanced",
+      "tier": "进阶",
+      "stem": "质量 m = 2 kg 小球从粗糙抛物线轨道 h₀ = 3.6 m 处静止滑下（μ = 0.08, g = 9.8 m/s²），运行至 t = 2.0 s 时测得 E_k ≈ 2.280 J、E_p ≈ 42.939 J。求此时摩擦生热 Q 及系统总能量。",
+      "options": [
+        "Q ≈ 25.340 J, 总能量 70.56 J",
+        "Q ≈ 45.220 J, 总能量 70.56 J",
+        "Q = 0 J, 总能量 45.22 J",
+        "Q ≈ 25.340 J, 总能量 45.22 J"
+      ],
+      "answer": "A",
+      "analysis": "系统初始总能量为 70.56 J；t = 2.0 s 时机械能 E_机 = E_k + E_p ≈ 45.2195 J，减少的机械能全部转化为摩擦内能 Q = 70.56 − 45.2195 ≈ 25.3405 J。",
+      "modelId": "tb-b2-energy-conservation",
+      "presetId": "rough-track-heat",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 2.0,
+        "expectedMetrics": {
+          "ek": 2.280318,
+          "ep": 42.939205,
+          "heatQ": 25.340477,
+          "totalEnergy": 70.56
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b2-ec-error-sign",
+      "title": "实验误差分析误判：以为“ΔE_k 总是略大于 ΔE_p”",
+      "misconception": "学生在做验证机械能守恒实验误差分析时，常把重力势能减少量与动能增加量的大小关系记反。",
+      "scientificConcept": "由于不可避免存在空气阻力与纸带限位孔摩擦，部分减小的重力势能转化为内能 Q，因此真实实验必定测得 ΔE_p 略大于 ΔE_k。",
+      "counterExampleModelId": "tb-b2-energy-conservation",
+      "counterExamplePresetId": "drop-verify-drag",
+      "diagnosticQuestion": "在存在阻力预设（drop-verify-drag）下运行至 t = 0.5 s，比较 ΔE_p (58.8 − 40.971) 与 E_k (17.477) 谁更大？"
+    }
+  ]
+}

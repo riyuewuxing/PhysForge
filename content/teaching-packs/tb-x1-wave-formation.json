@@ -1,0 +1,125 @@
+{
+  "id": "pack-tb-x1-wave-formation",
+  "title": "横波形成机制（带动作用）与波动-振动对比",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修一",
+    "chapter": "第三章 机械波",
+    "section": "第1–3节 波的形成、描述与波的图像",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解机械波形成的本质：波源带动相邻质点依次滞后起振，质点只在平衡位置上下振动而不随波迁移",
+      "掌握波速公式 v = λ/T 并能追踪波前随时间推进位置 x_前 = v·t",
+      "熟练区分波的图像（y-x）与振动图像（y-t），并用“上下坡法”由波传播方向判断质点振动速度方向"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x1-wf-startup",
+      "title": "向右传播横波的波前推进与质点原地振动 POE 探究",
+      "modelId": "tb-x1-wave-formation",
+      "presetId": "rightward-causal-startup",
+      "predictPrompt": "波源 x = 0 从 t = 0 开始做周期 T = 2.0 s、振幅 A = 0.50 m 的简谐振动，产生波长 λ = 2.0 m 向右传播的横波。在 t = 1.0 s 时波前推进到何处？追踪质点 P（位于 x = 1.5 m 处）此刻起振了吗？t = 2.0 s 时质点 P 会向右飘走还是原地向上到达波峰？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生计算波速 v = λ/T 及波前抵达 x = 1.5 m 所需时间",
+        "运行仿真依次观察 t = 1.0 s（波前 x = 1.0 m，质点 P 仍静止）与 t = 2.0 s（波前 x = 2.0 m，质点 P 恰达波峰 +0.5 m）的状态"
+      ],
+      "dataTableHeaders": ["时刻 t (s)", "波速 v (m/s)", "波前位置 x_前 (m)", "波源位移 y_0 (m)", "探针位移 y_P (m)"],
+      "explainPrompt": "用“前带后、后跟前”的弹性力带动机制，解释为何后方质点的起振方向一定与波源起振方向相同，且各质点水平坐标永不改变？",
+      "conclusionSummary": "波速 v = λ/T = 1.0 m/s；t = 1.0 s 时波前刚到达 x = 1.0 m，下游质点 P 尚未起振；t = 1.5 s 起振后在原处上下振动，t = 2.0 s 恰达波峰 y_P = +0.5 m，质点绝不随波迁移。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x1-wf-mother",
+      "tier": "母题",
+      "stem": "波源位于 x = 0 处从 t = 0 起振，形成波长 λ = 2.0 m、周期 T = 2.0 s、振幅 0.50 m 向右传播的横波，追踪质点位于 probeIndex = 6（距离波源 1.5 m）。求波速 v、t = 1.0 s 时波前位置以及 t = 2.0 s 时追踪质点的位移 y_P。",
+      "options": [
+        "v = 1.0 m/s, t = 1.0 s 波前在 1.0 m, t = 2.0 s 时 y_P = +0.50 m",
+        "v = 4.0 m/s, t = 1.0 s 波前在 4.0 m, t = 2.0 s 时 y_P = −0.50 m",
+        "v = 1.0 m/s, t = 1.0 s 波前在 2.0 m, t = 2.0 s 时 y_P = 0 m",
+        "v = 0.5 m/s, t = 1.0 s 波前在 0.5 m, t = 2.0 s 时 y_P = +0.50 m"
+      ],
+      "answer": "A",
+      "analysis": "波速 v = λ/T = 2.0/2.0 = 1.0 m/s；t = 1.0 s 时波前走过 x = vt = 1.0 m，尚未到达 x = 1.5 m；波于 t = 1.5 s 抵达追踪质点，再过 T/4（0.5 s）即 t = 2.0 s 时质点刚好到达正最大位移 +0.50 m。",
+      "modelId": "tb-x1-wave-formation",
+      "presetId": "rightward-causal-startup",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 2.0,
+        "expectedMetrics": {
+          "waveSpeedMs": 1.0,
+          "wavefrontXM": 2.0,
+          "probeYM": 0.5,
+          "probeVyMs": 0.0
+        }
+      }
+    },
+    {
+      "id": "q-x1-wf-basic",
+      "tier": "基础",
+      "stem": "已知某连续横波波长 λ = 2.0 m、周期 T = 2.0 s、振幅 A = 0.50 m。当波向右传播至 t = 1.0 s 时，追踪质点 P 位移 y_P ≈ +0.354 m、速度 v_y ≈ +1.111 m/s。若其它条件不变仅把波的传播方向反转为向左，同一时刻 t = 1.0 s 质点 P 的位移与速度各为多少？",
+      "options": [
+        "y_P ≈ +0.354 m, v_y ≈ −1.111 m/s（方向反转）",
+        "y_P ≈ −0.354 m, v_y ≈ +1.111 m/s",
+        "y_P ≈ +0.354 m, v_y ≈ +1.111 m/s（均不变）",
+        "y_P ≈ −0.354 m, v_y ≈ −1.111 m/s"
+      ],
+      "answer": "A",
+      "analysis": "由上下坡法（或波形平移法），传播方向反转后处于对称坡面的质点 P 在 t = 1.0 s 瞬时位移虽同为 +0.3536 m，但上下坡角色互换，振动速度立即反号为 −1.1107 m/s。",
+      "modelId": "tb-x1-wave-formation",
+      "presetId": "leftward-direction-flip",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "waveSpeedMs": 1.0,
+          "probeYM": 0.353553,
+          "probeVyMs": -1.110721
+        }
+      }
+    },
+    {
+      "id": "q-x1-wf-advanced",
+      "tier": "进阶",
+      "stem": "保持周期 T = 2.0 s 不变，在介质改变使波长翻倍为 λ = 4.0 m、振幅 A = 0.55 m 的简谐波中，求波速 v = λ/T 以及质点经过平衡位置时的最大振动速度大小 |v_y,max|。",
+      "options": [
+        "波速 v = 2.0 m/s, 质点最大振速 ≈ 1.728 m/s",
+        "波速 v = 8.0 m/s, 质点最大振速 = 2.000 m/s",
+        "波速 v = 2.0 m/s, 质点最大振速 = 2.000 m/s",
+        "波速 v = 0.5 m/s, 质点最大振速 ≈ 1.728 m/s"
+      ],
+      "answer": "A",
+      "analysis": "波速 v = λ/T = 4.0/2.0 = 2.0 m/s（由介质决定）；而质点最大振动速率是简谐振速 v_y,max = ωA = (2π/2)×0.55 = 0.55π ≈ 1.7279 m/s，两者概念完全不同。",
+      "modelId": "tb-x1-wave-formation",
+      "presetId": "doubled-wavelength",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "waveSpeedMs": 2.0,
+          "probeYM": 0.0,
+          "probeVyMs": 1.727876
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x1-wf-particle-drift",
+      "title": "误以为“质点随波一起向前迁移，或把波速等同于质点振动速度”",
+      "misconception": "看到波峰向右移动，误认为介质里的质点也跟着波峰水平向前跑。",
+      "scientificConcept": "机械波传递的是振动形式和能量，质点只在各自平衡位置附近做简谐振动；波速 v = λ/T 由介质决定（匀速），而质点振动速度 v_y 周期性变化。",
+      "counterExampleModelId": "tb-x1-wave-formation",
+      "counterExamplePresetId": "rightward-causal-startup",
+      "diagnosticQuestion": "比较 waveSpeedMs (1 m/s) 与探针在 t = 2 s 的振速 probeVyMs (0 m/s)，为什么波在前进而探针仍停在原横坐标？"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "pack-tb-b1-hooke-spring",
+  "title": "弹力、胡克定律与弹簧串并联",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第一册",
+    "chapter": "第三章 相互作用——力",
+    "section": "第1–2节 弹力与胡克定律",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解胡克定律 F = k·Δx 的适用条件，会从 F-Δx 图像斜率测定劲度系数 k",
+      "通过改变弹簧刚度 k₁ 与悬挂钩码数，建立形变量与弹力间的正比函数关系",
+      "推演并验证两根弹簧串联（1/k_串 = 1/k₁ + 1/k₂）与并联（k_并 = k₁ + k₂）等效劲度系数"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b1-hooke-single",
+      "title": "单弹簧挂钩码平衡伸长量定量验证 POE 探究",
+      "modelId": "tb-b1-hooke-spring",
+      "presetId": "single-hooke",
+      "predictPrompt": "劲度系数 k = 40 N/m 的轻弹簧下端悬挂 2 个 0.5 kg 钩码（总重力 mg = 9.8 N）。当阻尼振动最终稳定后，弹簧的伸长量 Δx 与弹力 F 各是多少？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生计算理论平衡伸长量 Δx = mg/k",
+        "运行仿真至 t = 5.0 s 待振动衰减稳定，读取伸长量 Δx 与弹力读数",
+        "切换至“高刚度弹簧对比（k = 80 N/m）”预设，比较直线斜率与伸长量变化"
+      ],
+      "dataTableHeaders": ["弹簧组合", "等效劲度 k_eff (N/m)", "钩码总重 mg (N)", "稳定伸长 Δx (m)", "弹力 F (N)"],
+      "explainPrompt": "为何把弹簧串联后挂相同钩码，总伸长量会变成单根时的两倍？每根弹簧所受拉力是多少？",
+      "conclusionSummary": "在弹性限度内弹簧弹力与伸长量成正比 F = kΔx；串联时各弹簧拉力相同，等效劲度减小（k_串 = k/2）；并联时共同分担拉力，等效劲度增大（k_并 = 2k）。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b1-hs-mother",
+      "tier": "母题",
+      "stem": "劲度系数 k₁ = 40 N/m 的竖直弹簧悬挂总重 9.8 N 的钩码（g = 9.8 m/s²），从原长释放并在阻尼作用下稳定至 t = 5.0 s。求平衡伸长量 Δx_eq 与此时弹力大小 F。",
+      "options": [
+        "Δx_eq = 0.245 m, F ≈ 9.80 N",
+        "Δx_eq = 0.490 m, F ≈ 9.80 N",
+        "Δx_eq = 0.123 m, F ≈ 4.90 N",
+        "Δx_eq = 0.245 m, F ≈ 19.60 N"
+      ],
+      "answer": "A",
+      "analysis": "由胡克定律平衡条件 k₁Δx_eq = mg 得 Δx_eq = 9.8 / 40 = 0.245 m；t = 5.0 s 时阻尼已基本消除振动，弹簧弹力平衡钩码重力约 9.80 N。",
+      "modelId": "tb-b1-hooke-spring",
+      "presetId": "single-hooke",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 5.0,
+        "expectedMetrics": {
+          "kEff": 40.0,
+          "eqExtensionM": 0.245,
+          "loadForceN": 9.8,
+          "springForceN": 9.800078
+        }
+      }
+    },
+    {
+      "id": "q-b1-hs-basic",
+      "tier": "基础",
+      "stem": "保持钩码总重 9.8 N 不变，换用劲度系数翻倍的硬弹簧（k₁ = 80 N/m），稳定至 t = 5.0 s 时，弹簧的平衡伸长量 Δx 与等效劲度系数 k_eff 为多少？",
+      "options": [
+        "Δx = 0.1225 m, k_eff = 80 N/m",
+        "Δx = 0.2450 m, k_eff = 80 N/m",
+        "Δx = 0.4900 m, k_eff = 40 N/m",
+        "Δx = 0.0613 m, k_eff = 160 N/m"
+      ],
+      "answer": "A",
+      "analysis": "拉力相同（9.8 N）时，伸长量与劲度系数成反比：Δx = 9.8 / 80 = 0.1225 m。",
+      "modelId": "tb-b1-hooke-spring",
+      "presetId": "stiff-spring",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 5.0,
+        "expectedMetrics": {
+          "kEff": 80.0,
+          "eqExtensionM": 0.1225,
+          "x": 0.1225
+        }
+      }
+    },
+    {
+      "id": "q-b1-hs-advanced",
+      "tier": "进阶",
+      "stem": "将两根劲度系数均为 40 N/m 的轻弹簧首尾串联后悬挂 9.8 N 钩码，稳定至 t = 5.0 s。求串联系统的等效劲度系数 k_eff 及总平衡伸长量 Δx_eq。",
+      "options": [
+        "k_eff = 20 N/m, Δx_eq = 0.49 m",
+        "k_eff = 80 N/m, Δx_eq = 0.1225 m",
+        "k_eff = 40 N/m, Δx_eq = 0.245 m",
+        "k_eff = 20 N/m, Δx_eq = 0.245 m"
+      ],
+      "answer": "A",
+      "analysis": "串联时两根弹簧均承受 9.8 N 拉力，各自伸长 0.245 m，总伸长 Δx_eq = 0.49 m，故等效劲度系数 k_eff = F / Δx_eq = 9.8 / 0.49 = 20 N/m。",
+      "modelId": "tb-b1-hooke-spring",
+      "presetId": "series-springs",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 5.0,
+        "expectedMetrics": {
+          "kEff": 20.0,
+          "eqExtensionM": 0.49,
+          "x": 0.490012
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b1-hs-series",
+      "title": "误以为“两根弹簧串联后劲度系数相加变大”",
+      "misconception": "类比电阻串联相加的记忆，学生常误判两根 40 N/m 弹簧串联后等效劲度变成 80 N/m。",
+      "scientificConcept": "串联时每根弹簧都承担全部分力而各自伸长，总伸长翻倍，相当于更软，因此等效劲度系数按倒数相加规则减小为 k/2 = 20 N/m。",
+      "counterExampleModelId": "tb-b1-hooke-spring",
+      "counterExamplePresetId": "series-springs",
+      "diagnosticQuestion": "观察串联预设的平衡伸长量是单弹簧（0.245 m）的一半还是两倍？"
+    }
+  ]
+}

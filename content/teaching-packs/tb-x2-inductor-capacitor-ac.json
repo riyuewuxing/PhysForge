@@ -1,0 +1,129 @@
+{
+  "id": "pack-tb-x2-inductor-capacitor-ac",
+  "title": "电感器与电容器对交变电流的阻碍作用",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第三章 交变电流",
+    "section": "第5节 电感器与电容器对交变电流的作用（探究拓展）",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "掌握“通直流、阻交流；通低频、阻高频”的电感感抗规律 X_L = 2πfL",
+      "掌握“隔直流、通交流；阻低频、通高频”的电容容抗规律 X_C = 1/(2πfC)",
+      "能利用阻抗 Z = √(R² + X²) 定量比较三支路并联时各灯泡亮度随电源频率变化的趋势"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x2-lcac-freq",
+      "title": "交流频率从 25 Hz 升至 250 Hz 时电感与电容支路明暗反转 POE 探究",
+      "modelId": "tb-x2-inductor-capacitor-ac",
+      "presetId": "ac-low-freq",
+      "predictPrompt": "三盏相同灯泡（R = 20 Ω）分别与纯电阻、电感 L = 80 mH、电容 C = 80 μF 串联后并接在 12 V 交变电源上。当电源频率从 25 Hz 提高到 250 Hz 时，三盏灯的亮度分别如何变化？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生分别写出感抗 X_L = 2πfL 与容抗 X_C = 1/(2πfC) 随频率 f 的单调性",
+        "对比“低频交流 25 Hz”、“高频交流 250 Hz”与“感抗容抗相等交点（63 Hz）”三个预设的支路电流"
+      ],
+      "dataTableHeaders": ["电源类型/频率", "感抗 X_L (Ω)", "容抗 X_C (Ω)", "电感支路 I_L (A)", "电容支路 I_C (A)"],
+      "explainPrompt": "为什么纯电阻对照灯电流始终保持 0.6 A 不变，而电感灯与电容灯却呈现此消彼长的亮度反转？",
+      "conclusionSummary": "电感阻碍电流变化，频率越高感抗 X_L = 2πfL 越大（阻高频）；电容通过充放电导电，频率越高容抗 X_C = 1/(2πfC) 越小（通高频）；直流时 X_L = 0、X_C = ∞。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x2-lcac-mother",
+      "tier": "母题",
+      "stem": "三支路（灯泡电阻均 R = 20 Ω）并接在 U = 12 V 直流电源上：支路 1 纯电阻、支路 2 串 L = 80 mH 电感、支路 3 串 C = 80 μF 电容。求感抗 X_L 及三支路稳态电流 I_R、I_L、I_C。",
+      "options": [
+        "X_L = 0 Ω, I_R = 0.6 A, I_L = 0.6 A, I_C = 0 A",
+        "X_L = 0 Ω, I_R = 0.6 A, I_L = 0 A, I_C = 0.6 A",
+        "X_L = 25.1 Ω, I_R = 0.6 A, I_L = 0.37 A, I_C = 0 A",
+        "X_L = 0 Ω, I_R = 0.6 A, I_L = 0.6 A, I_C = 0.6 A"
+      ],
+      "answer": "A",
+      "analysis": "直流电频率 f = 0，理想电感感抗 X_L = 2πfL = 0（通直流），故 I_L = I_R = 12/20 = 0.6 A；电容器在直流稳态下相当于断路（隔直流），I_C = 0。",
+      "modelId": "tb-x2-inductor-capacitor-ac",
+      "presetId": "dc-pass-block",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "xlOhm": 0.0,
+          "currentRA": 0.6,
+          "currentLA": 0.6,
+          "currentCA": 0.0
+        }
+      }
+    },
+    {
+      "id": "q-x2-lcac-basic",
+      "tier": "基础",
+      "stem": "将上述电路（U = 12 V, R = 20 Ω, L = 80 mH, C = 80 μF）改接频率 f = 25 Hz 的正弦交流电源。求感抗 X_L、容抗 X_C 以及电感支路、电容支路有效值电流 I_L 与 I_C。",
+      "options": [
+        "X_L ≈ 12.57 Ω, X_C ≈ 79.58 Ω, I_L ≈ 0.508 A, I_C ≈ 0.146 A",
+        "X_L ≈ 79.58 Ω, X_C ≈ 12.57 Ω, I_L ≈ 0.146 A, I_C ≈ 0.508 A",
+        "X_L ≈ 12.57 Ω, X_C ≈ 79.58 Ω, I_L ≈ 0.368 A, I_C ≈ 0.120 A",
+        "X_L ≈ 125.7 Ω, X_C ≈ 7.96 Ω, I_L ≈ 0.094 A, I_C ≈ 0.557 A"
+      ],
+      "answer": "A",
+      "analysis": "X_L = 2π×25×0.08 ≈ 12.566 Ω，I_L = 12/√(20² + 12.566²) ≈ 0.5080 A；X_C = 1/(2π×25×80×10⁻⁶) ≈ 79.577 Ω，I_C = 12/√(20² + 79.577²) ≈ 0.1462 A（电感灯更亮）。",
+      "modelId": "tb-x2-inductor-capacitor-ac",
+      "presetId": "ac-low-freq",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "xlOhm": 12.566371,
+          "xcOhm": 79.577472,
+          "currentRA": 0.6,
+          "currentLA": 0.50804,
+          "currentCA": 0.146248
+        }
+      }
+    },
+    {
+      "id": "q-x2-lcac-advanced",
+      "tier": "进阶",
+      "stem": "将电源频率提高 10 倍至 f = 250 Hz（仍为 12 V 交流，R = 20 Ω, L = 80 mH, C = 80 μF）。求此时感抗 X_L、容抗 X_C 及两支路电流 I_L、I_C。",
+      "options": [
+        "X_L ≈ 125.66 Ω, X_C ≈ 7.96 Ω, I_L ≈ 0.094 A, I_C ≈ 0.557 A",
+        "X_L ≈ 12.57 Ω, X_C ≈ 79.58 Ω, I_L ≈ 0.508 A, I_C ≈ 0.146 A",
+        "X_L ≈ 125.66 Ω, X_C ≈ 7.96 Ω, I_L ≈ 0.557 A, I_C ≈ 0.094 A",
+        "X_L ≈ 31.67 Ω, X_C ≈ 31.58 Ω, I_L ≈ 0.320 A, I_C ≈ 0.321 A"
+      ],
+      "answer": "A",
+      "analysis": "频率增至 10 倍后，感抗增为 10 倍 X_L ≈ 125.664 Ω（I_L 剧降至 0.0943 A 变暗），容抗缩为 1/10 即 X_C ≈ 7.958 Ω（I_C 升至 0.5575 A 接近最亮）。",
+      "modelId": "tb-x2-inductor-capacitor-ac",
+      "presetId": "ac-high-freq",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "xlOhm": 125.663706,
+          "xcOhm": 7.957747,
+          "currentRA": 0.6,
+          "currentLA": 0.094306,
+          "currentCA": 0.557491
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x2-lcac-cap-through",
+      "title": "误以为“自由电子真的穿过了电容器绝缘电介质”",
+      "misconception": "看到高频交流下电容支路灯泡很亮，便以为电荷穿过了电容器两极板间的绝缘介质。",
+      "scientificConcept": "电荷并未穿过电介质；交流电源电压周期性反向，驱动两极板反复充电与放电，从而在外电路导线上形成持续的交变电流。",
+      "counterExampleModelId": "tb-x2-inductor-capacitor-ac",
+      "counterExamplePresetId": "dc-pass-block",
+      "diagnosticQuestion": "当改接恒定直流电源（dc-pass-block）时，电容支路为何在稳态电流电流表读数为 0 A？"
+    }
+  ]
+}

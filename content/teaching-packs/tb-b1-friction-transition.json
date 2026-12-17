@@ -1,0 +1,128 @@
+{
+  "id": "pack-tb-b1-friction-transition",
+  "title": "静摩擦力与滑动摩擦力突变实验",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第一册",
+    "chapter": "第三章 相互作用——力",
+    "section": "第2节 摩擦力",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "区分静摩擦力（随外力被动平衡，0 ≤ f_s ≤ f_max）与滑动摩擦力（f_k = μ_k N）",
+      "理解木块起动瞬间摩擦力从最大静摩擦 f_max 突降至滑动摩擦 f_k 的临界峰现象",
+      "能定量计算拉动临界时刻、滑行加速度及正压力与粗糙程度对摩擦力的影响"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b1-fric-ramp-peak",
+      "title": "拉力线性递增时摩擦力突变峰值 POE 探究",
+      "modelId": "tb-b1-friction-transition",
+      "presetId": "ramp-transition",
+      "predictPrompt": "质量 m = 3 kg 木块置于 μ_s = 0.50、μ_k = 0.35 的水平桌面上（g = 9.8 m/s²），水平拉力从 0 起以 3 N/s 均匀增大。请预测木块何时开始滑动？滑动前后摩擦力传感器图像呈现什么形状？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生草绘 f-t 曲线并标注预期最大静摩擦与滑动摩擦数值",
+        "运行仿真至 t = 5.0 s，观察 t* = 4.9 s 时摩擦力从 14.7 N 突降至 10.29 N 的跳变峰"
+      ],
+      "dataTableHeaders": ["时刻 t (s)", "外拉力 F_拉 (N)", "摩擦力 f (N)", "速度 v (m/s)", "运动状态"],
+      "explainPrompt": "为何静止时摩擦力随 F_拉 线性上升，而木块一旦滑动后摩擦力反而变小并保持恒定？",
+      "conclusionSummary": "静止阶段静摩擦力被动等于外拉力（f = F_拉），直到 F_拉 超过最大静摩擦 f_max = 14.7 N；木块启动后转为滑动摩擦 f_k = μ_k N = 10.29 N，并产生加速运动。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b1-ft-mother",
+      "tier": "母题",
+      "stem": "质量 m = 3 kg 的木块放在水平面上（μ_s = 0.50, μ_k = 0.35, g = 9.8 m/s²），水平拉力从 0 按 3 N/s 线性递增。求木块开始滑动的临界时刻 t* 以及 t = 5.0 s 时的摩擦力 f 和加速度 a。",
+      "options": [
+        "t* = 4.9 s, f = 10.29 N, a = 1.57 m/s²",
+        "t* = 3.43 s, f = 14.7 N, a = 0.10 m/s²",
+        "t* = 4.9 s, f = 14.7 N, a = 0.10 m/s²",
+        "t* = 4.9 s, f = 15.0 N, a = 0 m/s²"
+      ],
+      "answer": "A",
+      "analysis": "最大静摩擦 f_max = μ_s mg = 0.5×3×9.8 = 14.7 N，临界时刻 t* = 14.7 / 3 = 4.9 s；t = 5.0 s 时 F_拉 = 15 N，木块已滑动，滑动摩擦 f_k = 0.35×29.4 = 10.29 N，加速度 a = (15 − 10.29)/3 = 1.57 m/s²。",
+      "modelId": "tb-b1-friction-transition",
+      "presetId": "ramp-transition",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 5.0,
+        "expectedMetrics": {
+          "firstEventTime": 4.9,
+          "fPull": 15.0,
+          "frictionN": 10.29,
+          "maxStaticN": 14.7,
+          "a": 1.57
+        }
+      }
+    },
+    {
+      "id": "q-b1-ft-basic",
+      "tier": "基础",
+      "stem": "质量 m = 3 kg 木块置于 μ_s = 0.50、μ_k = 0.35 的水平桌面上（g = 9.8 m/s²），用 F = 10 N 的恒定水平力拉木块，t = 2.0 s 时木块受到的摩擦力大小与速度分别是多少？",
+      "options": [
+        "f = 10 N, v = 0 m/s",
+        "f = 14.7 N, v = 0 m/s",
+        "f = 10.29 N, v = 0 m/s",
+        "f = 10.29 N, v = 0.19 m/s"
+      ],
+      "answer": "A",
+      "analysis": "最大静摩擦 f_max = 14.7 N > 10 N，木块未被拉动保持静止（v = 0），静摩擦力由平衡条件决定，大小严格等于外拉力 10 N。",
+      "modelId": "tb-b1-friction-transition",
+      "presetId": "static-equilibrium",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 2.0,
+        "expectedMetrics": {
+          "fPull": 10.0,
+          "frictionN": 10.0,
+          "v": 0.0
+        }
+      }
+    },
+    {
+      "id": "q-b1-ft-advanced",
+      "tier": "进阶",
+      "stem": "更换较光滑桌面（μ_s = 0.25, μ_k = 0.18），3 kg 木块受 F_拉 = 3t (N) 拉力作用（g = 9.8 m/s²）。求木块起动时刻 t* 以及 t = 3.0 s 时的加速度 a 与速度 v。",
+      "options": [
+        "t* = 2.45 s, a = 1.236 m/s², v ≈ 0.529 m/s",
+        "t* = 1.76 s, a = 1.236 m/s², v ≈ 0.529 m/s",
+        "t* = 2.45 s, a = 0.550 m/s², v ≈ 0.300 m/s",
+        "t* = 2.45 s, a = 3.000 m/s², v ≈ 1.650 m/s"
+      ],
+      "answer": "A",
+      "analysis": "f_max = 0.25×29.4 = 7.35 N，t* = 7.35/3 = 2.45 s；f_k = 0.18×29.4 = 5.292 N；t = 3.0 s 时 F_拉 = 9 N，a = (9 − 5.292)/3 = 1.236 m/s²，经 0.55 s 变加速末速约为 0.5286 m/s。",
+      "modelId": "tb-b1-friction-transition",
+      "presetId": "smooth-surface",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 3.0,
+        "expectedMetrics": {
+          "firstEventTime": 2.45,
+          "fPull": 9.0,
+          "frictionN": 5.292,
+          "a": 1.236,
+          "v": 0.52855
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b1-ft-static-formula",
+      "title": "误以为“静摩擦力总是等于 μ_s·N”",
+      "misconception": "学生常不加区分地把最大静摩擦公式 f_max = μ_s N 直接当作静止时的静摩擦力大小。",
+      "scientificConcept": "μ_s N 是静摩擦力的上限（最大静摩擦）；只要物体静止，实际静摩擦力必须由受力平衡条件 f_s = F_外 求解。",
+      "counterExampleModelId": "tb-b1-friction-transition",
+      "counterExamplePresetId": "static-equilibrium",
+      "diagnosticQuestion": "当 10 N 拉力小于最大静摩擦 14.7 N 时，仿真测得的摩擦力究竟是 10 N 还是 14.7 N？"
+    }
+  ]
+}

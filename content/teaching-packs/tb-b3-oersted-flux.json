@@ -1,0 +1,121 @@
+{
+  "id": "pack-tb-b3-oersted-flux",
+  "title": "奥斯特实验、安培定则与磁通量变化",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第三册",
+    "chapter": "第十三章 电磁感应与电磁波初步",
+    "section": "第1–3节 磁场、磁感线与电磁感应现象",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "重现奥斯特电流磁效应实验，理解导线南北放置以避开地磁场平行干扰的设计逻辑",
+      "熟练运用安培定则判断通电直导线周围磁感线方向，并计算合成磁场中小磁针偏转角",
+      "掌握磁通量 Φ = BScosα 的正负符号意义，突破“线圈翻转 180° 磁通量变化量 |ΔΦ| = 2BS”易错点"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b3-of-flip180",
+      "title": "匀强磁场中线圈翻转 180° 时磁通量变化量 POE 探究",
+      "modelId": "tb-b3-oersted-flux",
+      "presetId": "flux-rotation",
+      "predictPrompt": "面积 S = 0.25 m² 的线圈垂直置于 B = 0.8 T 匀强磁场中（Φ₀ = +0.20 Wb）。若将线圈绕中心轴翻转 180°（α = 180°），末态磁通量 Φ₂ 与磁通量变化量 ΔΦ 分别是多少？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生辨析“磁通量大小相等”与“穿入方向相反”",
+        "运行“匀强磁场中线圈转动”预设至 t = 2.0 s 观察 Φ 由正转负，再对照“线圈翻转 180°”预设读取 Φ = −0.20 Wb"
+      ],
+      "dataTableHeaders": ["线圈转角 α (°)", "瞬时磁通量 Φ (Wb)", "相对初态变化 ΔΦ (Wb)", "磁通变化率 dΦ/dt (Wb/s)"],
+      "explainPrompt": "为什么磁通量是标量却有正负号？翻转 180° 为什么不是 ΔΦ = 0 而是 −2BS？",
+      "conclusionSummary": "磁通量正负表示磁感线从线圈正面还是反面穿过；翻转 180° 后穿过方向反转，ΔΦ = (−BS) − (+BS) = −2BS = −0.40 Wb。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b3-of-mother",
+      "tier": "母题",
+      "stem": "南北方向架设的直导线位于小磁针正上方 4 cm 处，通入 I = +6 A 电流产生 30 μT 横向磁场（当地水平地磁场亦为 30 μT）。求小磁针稳定偏转角 θ；若将电流反向为 −6 A，偏转角如何变化？",
+      "options": [
+        "θ = +45°；电流反向后偏转为 −45°",
+        "θ = +90°；电流反向后偏转为 −90°",
+        "θ = +30°；电流反向后偏转为 −30°",
+        "θ = +45°；电流反向后保持 +45°"
+      ],
+      "answer": "A",
+      "analysis": "由矢量合成 tanθ = B_I / B_地 = 30 / 30 = 1，故小磁针向一侧偏转 45°；电流反向后由安培定则知电流磁场反向为 −30 μT，小磁针立即反偏至 −45°。",
+      "modelId": "tb-b3-oersted-flux",
+      "presetId": "oersted-north-current",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "wireFieldMicroT": 30.0,
+          "needleAngleDeg": 45.0
+        }
+      }
+    },
+    {
+      "id": "q-b3-of-basic",
+      "tier": "基础",
+      "stem": "面积 S = 0.25 m² 的线圈从垂直于 B = 0.8 T 匀强磁场的位置（α = 0°）开始以 ω = 1.2 rad/s 匀速转动，求 t = 2.0 s 时的瞬时磁通量 Φ 与相对初态的变化量 ΔΦ。",
+      "options": [
+        "Φ ≈ −0.1475 Wb, ΔΦ ≈ −0.3475 Wb",
+        "Φ ≈ +0.1475 Wb, ΔΦ ≈ −0.0525 Wb",
+        "Φ ≈ −0.2000 Wb, ΔΦ = 0 Wb",
+        "Φ ≈ +0.0725 Wb, ΔΦ ≈ −0.1275 Wb"
+      ],
+      "answer": "A",
+      "analysis": "初态 Φ₀ = BS = 0.8×0.25 = 0.20 Wb；t = 2.0 s 时转过 θ = 2.4 rad > π/2，Φ = 0.20×cos(2.4) ≈ −0.14748 Wb，故 ΔΦ = Φ − Φ₀ ≈ −0.34748 Wb。",
+      "modelId": "tb-b3-oersted-flux",
+      "presetId": "flux-rotation",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 2.0,
+        "expectedMetrics": {
+          "fluxWb": -0.147479,
+          "deltaFluxWb": -0.347479,
+          "fluxRateWbS": -0.162111
+        }
+      }
+    },
+    {
+      "id": "q-b3-of-advanced",
+      "tier": "进阶",
+      "stem": "在 B = 0.8 T 匀强磁场中，面积 S = 0.25 m² 的线圈从 α = 0° 翻转 180° 至反穿状态。求翻转后末态磁通量 Φ 读数，并计算全过程磁通量变化量的绝对值 |ΔΦ|。",
+      "options": [
+        "Φ = −0.20 Wb, |ΔΦ| = 0.40 Wb",
+        "Φ = +0.20 Wb, |ΔΦ| = 0 Wb",
+        "Φ = −0.20 Wb, |ΔΦ| = 0.20 Wb",
+        "Φ = 0 Wb, |ΔΦ| = 0.20 Wb"
+      ],
+      "answer": "A",
+      "analysis": "初态 Φ₁ = +BS = +0.20 Wb，翻转 180° 后 cos180° = −1，故末态 Φ₂ = −0.20 Wb，变化量大小 |ΔΦ| = |Φ₂ − Φ₁| = 2BS = 0.40 Wb。",
+      "modelId": "tb-b3-oersted-flux",
+      "presetId": "flux-180-flip",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "fluxWb": -0.2
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b3-of-flip-zero",
+      "title": "误以为“线圈翻转 180° 磁通量大小没变，所以 ΔΦ = 0”",
+      "misconception": "将磁通量绝对值 BS 相等误认为磁通量未发生变化，进而得出感应电动势为零的错误结论。",
+      "scientificConcept": "磁通量正负号代表穿过线圈的相对方向（正面进 vs 反面进），翻转 180° 使穿过方向反号，变化量 |ΔΦ| = 2BS 恰为最大。",
+      "counterExampleModelId": "tb-b3-oersted-flux",
+      "counterExamplePresetId": "flux-180-flip",
+      "diagnosticQuestion": "观察 flux-180-flip 预设的 fluxWb 为什么显示为 −0.2 Wb 而不是 +0.2 Wb？"
+    }
+  ]
+}

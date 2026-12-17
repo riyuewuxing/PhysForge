@@ -1,0 +1,128 @@
+{
+  "id": "pack-tb-b2-projectile-basic",
+  "title": "平抛运动规律与双球对比实验",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第二册",
+    "chapter": "第五章 抛体运动",
+    "section": "第3–4节 实验：探究平抛运动的特点与抛体运动规律",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "通过三球同步对比实验，理解平抛运动可分解为水平匀速直线运动与竖直自由落体运动",
+      "明确平抛飞行时间仅由高度 h 决定（t = √(2h/g)），水平射程由初速度与高度共同决定（x = v₀t）",
+      "掌握速度偏转角正切值与位移偏转角正切值的二倍关系：tanα = 2·tanθ"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b2-pb-three-balls",
+      "title": "平抛球与自由落体球、水平匀速球三球同步交汇 POE 探究",
+      "modelId": "tb-b2-projectile-basic",
+      "presetId": "three-balls-sync",
+      "predictPrompt": "从同一高度 h = 20 m 同时释放三球：A 球以 v₀ = 8 m/s 水平抛出，B 球自由下落，C 球在地面以 8 m/s 水平匀速运动。下落过程中 A 球始终与 B 球等高吗？落地瞬间三球能否恰好撞在一起？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生预测三球轨迹交点与各时刻坐标关系",
+        "运行仿真至 t = 1.0 s（接近落地前），观察辅助水平虚线与竖直虚线是否始终把 A 球锁定在 B、C 投影交点上"
+      ],
+      "dataTableHeaders": ["时刻 t (s)", "水平位移 x_A (m)", "当前高度 y_A (m)", "竖直速度 v_y (m/s)", "合速度 v (m/s)"],
+      "explainPrompt": "为什么无论初速度 v₀ 调为多少，只要抛出高度 h = 20 m 不变，A 球与 B 球永远同时落地？",
+      "conclusionSummary": "平抛运动水平与竖直分运动相互独立且具有等时性，飞行时间 t = √(2h/g) ≈ 2.02 s 与初速度无关。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b2-pb-mother",
+      "tier": "母题",
+      "stem": "小球从高 h = 20 m 处以初速度 v₀ = 8.0 m/s 水平抛出（g = 9.8 m/s²）。求 t = 1.0 s 时小球的水平位移 x_A、离地高度 y_A、合速度大小 v 以及理论总飞行时间和水平射程。",
+      "options": [
+        "x_A = 8.0 m, y_A = 15.1 m, v ≈ 12.65 m/s, 总时间 ≈ 2.020 s, 射程 ≈ 16.16 m",
+        "x_A = 8.0 m, y_A = 4.9 m, v ≈ 12.65 m/s, 总时间 ≈ 2.020 s, 射程 ≈ 16.16 m",
+        "x_A = 16.0 m, y_A = 15.1 m, v ≈ 17.80 m/s, 总时间 ≈ 2.041 s, 射程 ≈ 32.65 m",
+        "x_A = 8.0 m, y_A = 15.1 m, v = 17.80 m/s, 总时间 ≈ 1.428 s, 射程 ≈ 11.43 m"
+      ],
+      "answer": "A",
+      "analysis": "t = 1.0 s 时 x_A = v₀t = 8.0 m，下落 4.9 m 故高度 y_A = 20 − 4.9 = 15.1 m，v_y = −9.8 m/s，合速度 v = √(8² + 9.8²) ≈ 12.6507 m/s；总飞行时间 t_总 = √(40/9.8) ≈ 2.0203 s，射程 x_总 = 8×2.0203 ≈ 16.1624 m。",
+      "modelId": "tb-b2-projectile-basic",
+      "presetId": "three-balls-sync",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "xA": 8.0,
+          "yA": 15.1,
+          "vyA": -9.8,
+          "speed": 12.650692,
+          "theoreticalFlightTime": 2.020305,
+          "theoreticalRange": 16.162441
+        }
+      }
+    },
+    {
+      "id": "q-b2-pb-basic",
+      "tier": "基础",
+      "stem": "保持抛出高度 h = 20 m 不变（g = 9.8 m/s²），将平抛初速度翻倍至 v₀ = 16 m/s。求 t = 2.0 s 时小球的水平位移 x_A、高度 y_A 以及理论水平射程。",
+      "options": [
+        "x_A = 32.0 m, y_A = 0.4 m, 理论射程 ≈ 32.32 m",
+        "x_A = 16.0 m, y_A = 0.4 m, 理论射程 ≈ 16.16 m",
+        "x_A = 32.0 m, y_A = 10.2 m, 理论射程 ≈ 64.65 m",
+        "x_A = 32.0 m, y_A = 0.4 m, 理论射程 ≈ 45.71 m"
+      ],
+      "answer": "A",
+      "analysis": "初速度翻倍不改变飞行时间（仍为 2.0203 s），但水平射程成正比翻倍至 32.3249 m；t = 2.0 s 时 x_A = 16×2 = 32.0 m，y_A = 20 − 0.5×9.8×4 = 0.4 m。",
+      "modelId": "tb-b2-projectile-basic",
+      "presetId": "higher-speed-range",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 2.0,
+        "expectedMetrics": {
+          "xA": 32.0,
+          "yA": 0.4,
+          "theoreticalFlightTime": 2.020305,
+          "theoreticalRange": 32.324881
+        }
+      }
+    },
+    {
+      "id": "q-b2-pb-advanced",
+      "tier": "进阶",
+      "stem": "物体从高 h = 20 m 处以 v₀ = 10 m/s 水平抛出（g = 9.8 m/s²），求 t = 1.0 s 时速度方向与水平方向夹角的正切 tanα、位移方向与水平方向夹角的正切 tanθ 及瞬时合速率。",
+      "options": [
+        "tanα = 0.98, tanθ = 0.49, v ≈ 14.00 m/s",
+        "tanα = 0.49, tanθ = 0.98, v ≈ 14.00 m/s",
+        "tanα = 0.98, tanθ = 0.98, v ≈ 19.80 m/s",
+        "tanα = 1.96, tanθ = 0.98, v ≈ 14.00 m/s"
+      ],
+      "answer": "A",
+      "analysis": "t = 1.0 s 时 v_y = 9.8 m/s、Δy = 4.9 m、x = 10 m，故 tanα = v_y/v₀ = 0.98，tanθ = Δy/x = 0.49，严格满足 tanα = 2 tanθ；合速率 v = √(10² + 9.8²) ≈ 14.0014 m/s。",
+      "modelId": "tb-b2-projectile-basic",
+      "presetId": "angle-double-relation",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "tanAlpha": 0.98,
+          "tanTheta": 0.49,
+          "speed": 14.001428
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b2-pb-speed-time",
+      "title": "误以为“平抛初速度越大，在空中飞行时间越长”",
+      "misconception": "把斜抛或射程变远的感觉迁移到平抛，误以为扔得越快落得越晚。",
+      "scientificConcept": "平抛竖直方向初速度为零且只受重力，下落时间 t = √(2h/g) 仅由竖直高度决定，与水平初速度 v₀ 完全无关。",
+      "counterExampleModelId": "tb-b2-projectile-basic",
+      "counterExamplePresetId": "higher-speed-range",
+      "diagnosticQuestion": "将 v₀ 从 8 m/s 翻倍到 16 m/s 后，理论飞行时间 theoreticalFlightTime 是否仍为 2.0203 s？"
+    }
+  ]
+}

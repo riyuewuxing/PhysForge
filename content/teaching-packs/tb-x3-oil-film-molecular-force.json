@@ -1,0 +1,124 @@
+{
+  "id": "pack-tb-x3-oil-film-molecular-force",
+  "title": "油膜法估测分子直径与分子力 F(r)-E_p(r) 曲线",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修三",
+    "chapter": "第一章 分子动理论",
+    "section": "第1–3节 分子动理论的基本内容与分子动能和分子势能",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "掌握用油膜法估测分子大小的原理：d = V_纯/S（浓度、滴数体积换算与单分子层假设）",
+      "能分析油膜未完全散开（S 偏小）或溶液挥发等常见实验系统误差对直径估测值的影响",
+      "理解分子间同时存在引力和斥力，以及平衡位置 r = r₀ 处“分子合力为零，但分子势能取最小值（而非零）”的核心结论"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x3-of-error",
+      "title": "油膜未完全散开对分子直径测量结果的误差影响 POE 探究",
+      "modelId": "tb-x3-oil-film-molecular-force",
+      "presetId": "oil-film-standard",
+      "predictPrompt": "用体积分数 0.10% 的油酸酒精溶液（每 1 mL 有 100 滴）滴入浅盘 1 滴。标准充分散开后占 125 个 1 cm² 方格，算得 d = 0.80 nm。若痱子粉撒得过多导致油膜未充分散开，只占了 65 个方格，算得的分子直径 d 会偏大还是偏小？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生计算一滴溶液中纯油酸体积 V_纯 与 d = V_纯 / S 的反比关系",
+        "对比“油膜法标准实验测量”与“油膜未完全散开误差”两个预设下估算出的 diameterNm"
+      ],
+      "dataTableHeaders": ["预设情景", "纯油酸体积 V_纯 (10⁻¹¹ m³)", "方格数 / 面积 S (cm²)", "估测直径 d (nm)", "误差方向"],
+      "explainPrompt": "结合分子力 F(r) 与分子势能 E_p(r) 曲线，解释为何 r = r₀ 时合力为零，而分子势能却不是零而是最小值？",
+      "conclusionSummary": "一滴纯油酸体积为 10⁻⁵ cm³（10×10⁻¹² m³）；油膜未散开使面积 S 从 125 cm² 降至 65 cm²，导致 d = V_纯/S 偏大至约 1.54 nm；在 r = r₀ 处引力等于斥力（F = 0），势能处于势阱最低点 −ε。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x3-of-mother",
+      "tier": "母题",
+      "stem": "油膜法估测分子直径实验中，配制体积分数 0.10% 的油酸酒精溶液，测得每 1 mL 溶液共 100 滴，向浅盘水面上滴入 1 滴，油膜充分散开后数得 125 个 1 cm² 完整方格。求 1 滴溶液中纯油酸体积 V_纯（10⁻¹² m³）及测得的分子直径 d（nm）。",
+      "options": [
+        "V_纯 = 10 × 10⁻¹² m³, d = 0.80 nm",
+        "V_纯 = 100 × 10⁻¹² m³, d = 8.00 nm",
+        "V_纯 = 1 × 10⁻¹² m³, d = 0.08 nm",
+        "V_纯 = 10 × 10⁻¹² m³, d = 1.25 nm"
+      ],
+      "answer": "A",
+      "analysis": "一滴溶液体积 1/100 = 0.01 mL，纯油酸体积 V_纯 = 0.01 × 0.001 mL = 10⁻⁵ cm³ = 10⁻¹¹ m³ = 10 pL；面积 S = 125 cm² = 0.0125 m²，故 d = 10⁻¹¹ / 0.0125 = 8.0×10⁻¹⁰ m = 0.80 nm。",
+      "modelId": "tb-x3-oil-film-molecular-force",
+      "presetId": "oil-film-standard",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "pureOilVolumePicoliterM3": 10.0,
+          "areaCm2": 125.0,
+          "diameterNm": 0.8
+        }
+      }
+    },
+    {
+      "id": "q-x3-of-basic",
+      "tier": "基础",
+      "stem": "沿用上述 0.10% 溶液（100 滴/mL），若水面痱子粉撒得过多阻碍油膜散开，最终只数出 65 cm²，则按单分子层模型估测出的油酸分子直径 d 约为多少？相对真实值偏大还是偏小？",
+      "options": [
+        "d ≈ 1.538 nm，测量结果偏大",
+        "d ≈ 0.416 nm，测量结果偏小",
+        "d ≈ 0.800 nm，测量结果不变",
+        "d ≈ 15.38 nm，测量结果偏大"
+      ],
+      "answer": "A",
+      "analysis": "油膜未散开使测量面积 S 偏小为 65 cm²，而纯油酸体积不变，由 d = V_纯/S = 10⁻¹¹ / 0.0065 ≈ 1.5385×10⁻⁹ m = 1.5385 nm，结果显著偏大。",
+      "modelId": "tb-x3-oil-film-molecular-force",
+      "presetId": "oil-film-incomplete-spread-error",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "areaCm2": 65.0,
+          "diameterNm": 1.538462
+        }
+      }
+    },
+    {
+      "id": "q-x3-of-advanced",
+      "tier": "进阶",
+      "stem": "在 Lennard-Jones 归一化分子力与分子势能曲线中（分子间距 r = 1.35 r₀，位于引力主导区）。仿真读出归一化斥力为 +0.2426、引力为 −1.4684。求归一化分子合力与势能，并对比 r = r₀ 平衡点处的合力与势能值。",
+      "options": [
+        "r = 1.35 r₀ 时合力 ≈ −1.226、势能 ≈ −0.303；r = r₀ 时合力 = 0、势能 = −1.0（最小）",
+        "r = 1.35 r₀ 时合力 ≈ +1.226、势能 ≈ +0.303；r = r₀ 时合力 = 0、势能 = 0",
+        "r = 1.35 r₀ 时合力 ≈ −1.711、势能 ≈ −0.303；r = r₀ 时合力 = 0、势能 = −1.0",
+        "r = 1.35 r₀ 时合力 ≈ −1.226、势能 ≈ −1.303；r = r₀ 时合力 = −1.0、势能 = 0"
+      ],
+      "answer": "A",
+      "analysis": "r = 1.35 r₀ > r₀ 时引力大于斥力，合力 F_合 = 0.242573 − 1.468402 = −1.225829（表现为吸引），此时势能从 r₀ 处的极小值 −1.0 上升到 −0.303101（越拉越做负功，势能升高）。",
+      "modelId": "tb-x3-oil-film-molecular-force",
+      "presetId": "molecular-attraction-peak",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "netForce": -1.225829,
+          "repulsiveForce": 0.242573,
+          "attractiveForce": -1.468402,
+          "potentialEnergyNorm": -0.303101
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x3-of-r0-ep",
+      "title": "误以为“在平衡位置 r = r₀ 处分子合力为零，所以分子势能也为零”",
+      "misconception": "类比弹簧原长，误判分子力为零的位置就是分子势能为零的位置；或者误以为只有分子距离大于 r₀ 时分子间才存在引力。",
+      "scientificConcept": "规定 r → ∞ 时分子势能为零；从无穷远靠近到 r₀ 过程中分子力始终表现引力做正功，因此 r = r₀ 处分子势能取负的最小值（−ε），且任意距离处引力与斥力都同时存在。",
+      "counterExampleModelId": "tb-x3-oil-film-molecular-force",
+      "counterExamplePresetId": "molecular-equilibrium-r0",
+      "diagnosticQuestion": "观察 r = r₀ 平衡点预设下，netForce 为 0 的同时，repulsiveForce、attractiveForce 与 potentialEnergyNorm 分别是多少？"
+    }
+  ]
+}

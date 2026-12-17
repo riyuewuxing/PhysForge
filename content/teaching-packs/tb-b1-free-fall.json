@@ -1,0 +1,125 @@
+{
+  "id": "pack-tb-b1-free-fall",
+  "title": "自由落体、牛顿管与竖直上抛",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第一册",
+    "chapter": "第二章 匀变速直线运动的研究",
+    "section": "第4节 自由落体运动",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "通过牛顿管抽真空与充空气对比，确认自由落体运动规律与物体质量无关",
+      "掌握自由落体位移公式 h = ½gt² 与速度公式 v = gt，能迁移至不同星球重力加速度情景",
+      "理解竖直上抛运动的上升与下落时间对称性及最高点临界条件"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b1-ff-newton-tube",
+      "title": "牛顿管抽真空前后落体同步性 POE 探究",
+      "modelId": "tb-b1-free-fall",
+      "presetId": "newton-tube-vacuum",
+      "predictPrompt": "将铁球与轻质羽毛同时置于 20 m 高牛顿管顶端释放。抽成真空与充满空气两种情况下，两者的下落高度差 Δy 如何随时间变化？",
+      "observeSteps": [
+        "先在“牛顿管抽真空”预设下运行至 t = 2.0 s，观察铁球与羽毛的速度和高度差 Δy",
+        "切换至“牛顿管充空气”预设再次运行，对比 t = 2.0 s 时两者的速度差与高度差"
+      ],
+      "dataTableHeaders": ["管内环境", "时刻 t (s)", "铁球速度 v₁ (m/s)", "羽毛速度 v₂ (m/s)", "高度差 Δy (m)"],
+      "explainPrompt": "从受力分析出发，说明空气阻力如何破坏轻重物体下落的等时性，以及伽利略对亚里士多德观点的实验反驳。",
+      "conclusionSummary": "同一地点一切物体自由下落的加速度均相同（g = 9.8 m/s²），与质量无关；日常所见重物先落地是空气阻力差异所致。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b1-ff-mother",
+      "tier": "母题",
+      "stem": "在抽成真空的 20 m 高牛顿管顶端同时静止释放铁球和羽毛（g = 9.8 m/s²），求 t = 2.0 s 末铁球离地高度 y₁、速度 v₁ 以及此时两者的高度差 Δy。",
+      "options": [
+        "y₁ = 0.40 m, v₁ = −19.6 m/s, Δy = 0 m",
+        "y₁ = 19.6 m, v₁ = −19.6 m/s, Δy = 0 m",
+        "y₁ = 0.40 m, v₁ = −19.6 m/s, Δy = 10.9 m",
+        "y₁ = 0.40 m, v₁ = −9.8 m/s, Δy = 0 m"
+      ],
+      "answer": "A",
+      "analysis": "自由下落位移 Δh = ½gt² = 0.5×9.8×2.0² = 19.6 m，故离地高度 y₁ = 20 − 19.6 = 0.40 m，速度 v₁ = −gt = −19.6 m/s；真空中羽毛与铁球加速度完全相同，高度差 Δy = 0。",
+      "modelId": "tb-b1-free-fall",
+      "presetId": "newton-tube-vacuum",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 2.0,
+        "expectedMetrics": {
+          "yBall": 0.4,
+          "vBall": -19.6,
+          "heightGap": 0.0
+        }
+      }
+    },
+    {
+      "id": "q-b1-ff-basic",
+      "tier": "基础",
+      "stem": "宇航员在月球表面（g_月 = 1.6 m/s²）从 h = 20 m 高处静止释放锤子。求下落 t = 3.0 s 时锤子距地面高度 y₁、瞬时速度 v₁ 以及落到月面的理论总时间。",
+      "options": [
+        "y₁ = 12.8 m, v₁ = −4.8 m/s, 总时间 5.0 s",
+        "y₁ = 7.2 m, v₁ = −4.8 m/s, 总时间 5.0 s",
+        "y₁ = 12.8 m, v₁ = −9.6 m/s, 总时间 2.5 s",
+        "y₁ = 15.2 m, v₁ = −4.8 m/s, 总时间 5.0 s"
+      ],
+      "answer": "A",
+      "analysis": "3 s 内下落 ½g_月t² = 0.5×1.6×9 = 7.2 m，距月面高度 y₁ = 20 − 7.2 = 12.8 m，速度 v₁ = −1.6×3 = −4.8 m/s；总落地时间 t_总 = √(2×20/1.6) = 5.0 s。",
+      "modelId": "tb-b1-free-fall",
+      "presetId": "moon-free-fall",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 3.0,
+        "expectedMetrics": {
+          "yBall": 12.8,
+          "vBall": -4.8,
+          "theoreticalTime": 5.0
+        }
+      }
+    },
+    {
+      "id": "q-b1-ff-advanced",
+      "tier": "进阶",
+      "stem": "在地面以初速度 v₀ = 20 m/s 竖直上抛一小球（不计空气阻力，g = 9.8 m/s²）。求到达最高点时刻 t*、最大高度 H_max 以及 t = 3.0 s 时小球的高度与速度。",
+      "options": [
+        "t* ≈ 2.041 s, H_max ≈ 20.41 m, y = 15.9 m, v = −9.4 m/s",
+        "t* = 2.000 s, H_max = 20.00 m, y = 15.0 m, v = −10.0 m/s",
+        "t* ≈ 2.041 s, H_max ≈ 20.41 m, y = 15.9 m, v = +9.4 m/s",
+        "t* ≈ 4.082 s, H_max ≈ 40.82 m, y = 15.9 m, v = −9.4 m/s"
+      ],
+      "answer": "A",
+      "analysis": "上升至最高点时间 t* = v₀/g = 20/9.8 ≈ 2.0408 s，最大高度 H_max = v₀²/(2g) ≈ 20.408 m；t = 3.0 s 时位置 y = 20×3 − 0.5×9.8×9 = 15.9 m，速度 v = 20 − 9.8×3 = −9.4 m/s。",
+      "modelId": "tb-b1-free-fall",
+      "presetId": "vertical-throw-sym",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 3.0,
+        "expectedMetrics": {
+          "yBall": 15.9,
+          "vBall": -9.4,
+          "theoreticalMaxH": 20.408163,
+          "firstEventTime": 2.040816
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b1-ff-heavy-faster",
+      "title": "误以为“物体越重下落加速度越大、落地越快”",
+      "misconception": "受日常落叶比石子慢的生活经验影响，误以为质量越大重力加速度越大。",
+      "scientificConcept": "真空中一切物体仅受重力，a = mg/m = g 与质量无关；空气中羽毛滞后是因为空气阻力占其重力的比例远大于铁球。",
+      "counterExampleModelId": "tb-b1-free-fall",
+      "counterExamplePresetId": "newton-tube-air",
+      "diagnosticQuestion": "对比充空气与抽真空两预设在 t = 2.0 s 时铁球和羽毛的速度差，说明谁改变了下落快慢？"
+    }
+  ]
+}

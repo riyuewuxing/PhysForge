@@ -1,0 +1,131 @@
+{
+  "id": "pack-tb-b2-work-power-vehicle",
+  "title": "功、功率与机车两种启动方式",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第二册",
+    "chapter": "第八章 机械能守恒定律",
+    "section": "第1–2节 功与功率",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解瞬时功率公式 P = Fv 及其在机车启动分析中的核心制约关系",
+      "掌握恒定功率启动过程中牵引力 F 减小、加速度 a 减小直至 F = f 达到极速 v_m = P_额/f 的演化特征",
+      "区分恒定加速度启动的两个阶段（匀加速结束达额功速度 v₁，再变加速至最大速度 v_m）"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b2-wp-two-stage",
+      "title": "机车恒定加速度启动两阶段转折点 POE 探究",
+      "modelId": "tb-b2-work-power-vehicle",
+      "presetId": "const-accel-two-stage",
+      "predictPrompt": "质量 m = 2000 kg 的机车额定功率 P_额 = 80 kW、所受恒定阻力 f = 2000 N，以 a₀ = 1.0 m/s² 匀加速启动。当机车功率刚达到额定功率 P_额 时，速度 v₁ 是多少？此时机车是否已经达到最大速度？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生计算匀加速阶段牵引力 F = f + ma₀ 与 v₁ = P_额/F",
+        "运行仿真至 t = 5.0 s，观察匀加速阶段功率 P = Fv 随时间线性爬升的过程并对比 v₁ 与 v_m"
+      ],
+      "dataTableHeaders": ["时刻 t (s)", "速度 v (m/s)", "牵引力 F (kN)", "瞬时功率 P (kW)", "动能 E_k (kJ)"],
+      "explainPrompt": "为什么功率刚达到 80 kW 时速度只有 20 m/s，之后还能继续加速到 40 m/s？",
+      "conclusionSummary": "匀加速结束时 F = 4000 N > f = 2000 N，故速度尚未达到极值；之后保持额定功率 80 kW 变加速，直到 F 降至 f = 2000 N 时才达到最大速度 v_m = 40 m/s。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b2-wp-mother",
+      "tier": "母题",
+      "stem": "质量 m = 2000 kg 的汽车额定功率 P_额 = 80 kW，受恒定阻力 f = 2000 N，按“恒定功率启动”预设启动至 t = 5.0 s（已进入额定功率段）时速度约为 15.207 m/s。求此时牵引力 F（kN）、加速度 a 及最终最大速度 v_m。",
+      "options": [
+        "F ≈ 5.261 kN, a ≈ 1.630 m/s², v_m = 40 m/s",
+        "F = 2.000 kN, a = 0 m/s², v_m = 40 m/s",
+        "F ≈ 5.261 kN, a ≈ 2.630 m/s², v_m = 20 m/s",
+        "F ≈ 10.00 kN, a ≈ 4.000 m/s², v_m = 40 m/s"
+      ],
+      "answer": "A",
+      "analysis": "由 P = Fv 得 F = 80000 / 15.20703 ≈ 5260.7 N = 5.261 kN；由牛顿第二定律 a = (F − f)/m = (5260.7 − 2000)/2000 ≈ 1.6304 m/s²；最终 F = f 时极速 v_m = 80000/2000 = 40 m/s。",
+      "modelId": "tb-b2-work-power-vehicle",
+      "presetId": "const-power-launch",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 5.0,
+        "expectedMetrics": {
+          "v": 15.20703,
+          "a": 1.630362,
+          "tractionForceKn": 5.260725,
+          "powerKw": 80.0,
+          "maxSpeedMps": 40.0
+        }
+      }
+    },
+    {
+      "id": "q-b2-wp-basic",
+      "tier": "基础",
+      "stem": "质量 m = 2000 kg、额定功率 80 kW、阻力 2000 N 的机车从静止开始以 a = 1.0 m/s² 匀加速启动。求 t = 5.0 s 时机车的速度 v、瞬时功率 P、动能 E_k 以及匀加速阶段结束时的临界速度 v₁。",
+      "options": [
+        "v = 5.0 m/s, P = 20 kW, E_k = 25 kJ, v₁ = 20 m/s",
+        "v = 5.0 m/s, P = 10 kW, E_k = 25 kJ, v₁ = 40 m/s",
+        "v = 5.0 m/s, P = 80 kW, E_k = 25 kJ, v₁ = 20 m/s",
+        "v = 10.0 m/s, P = 40 kW, E_k = 100 kJ, v₁ = 20 m/s"
+      ],
+      "answer": "A",
+      "analysis": "匀加速阶段牵引力 F = f + ma = 4000 N，故匀加速末速 v₁ = P_额/F = 80000/4000 = 20 m/s；t = 5.0 s 时 v = 5 m/s，功率 P = Fv = 4000×5 = 20 kW，动能 E_k = 0.5×2000×5² = 25 kJ。",
+      "modelId": "tb-b2-work-power-vehicle",
+      "presetId": "const-accel-two-stage",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 5.0,
+        "expectedMetrics": {
+          "v": 5.0,
+          "a": 1.0,
+          "tractionForceKn": 4.0,
+          "powerKw": 20.0,
+          "kineticEnergyKj": 25.0,
+          "phase1EndSpeedMps": 20.0
+        }
+      }
+    },
+    {
+      "id": "q-b2-wp-advanced",
+      "tier": "进阶",
+      "stem": "若上述 2000 kg、80 kW 机车遇到上坡或泥泞路面，阻力增至 f = 4000 N，仍以 a = 1.0 m/s² 匀加速启动。求 t = 3.0 s 时的瞬时功率 P、最大极速 v_m 及匀加速结束速度 v₁。",
+      "options": [
+        "P = 18 kW, v_m = 20 m/s, v₁ ≈ 13.33 m/s",
+        "P = 12 kW, v_m = 40 m/s, v₁ = 20.0 m/s",
+        "P = 18 kW, v_m = 13.33 m/s, v₁ = 20.0 m/s",
+        "P = 24 kW, v_m = 20 m/s, v₁ ≈ 13.33 m/s"
+      ],
+      "answer": "A",
+      "analysis": "所需牵引力 F = 4000 + 2000×1 = 6000 N；t = 3.0 s 时 v = 3 m/s，功率 P = 6×3 = 18 kW；极速 v_m = 80000/4000 = 20 m/s，匀加速结束速度 v₁ = 80000/6000 ≈ 13.3333 m/s。",
+      "modelId": "tb-b2-work-power-vehicle",
+      "presetId": "high-drag-vm",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 3.0,
+        "expectedMetrics": {
+          "v": 3.0,
+          "tractionForceKn": 6.0,
+          "powerKw": 18.0,
+          "maxSpeedMps": 20.0,
+          "phase1EndSpeedMps": 13.333333
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b2-wp-v1-vm",
+      "title": "误以为“恒定加速度启动达到额定功率时速度已达最大”",
+      "misconception": "学生常混淆 v₁（匀加速结束速度）与 v_m（最终最大速度），以为功率一到 P_额 就立即匀速行驶。",
+      "scientificConcept": "匀加速阶段牵引力 F = f + ma 严格大于阻力 f，因此达到额定功率时仍有正加速度，机车将继续以恒定功率做加速度减小的变加速运动直至 F = f。",
+      "counterExampleModelId": "tb-b2-work-power-vehicle",
+      "counterExamplePresetId": "const-accel-two-stage",
+      "diagnosticQuestion": "查看 const-accel-two-stage 预设下 phase1EndSpeedMps (20 m/s) 与 maxSpeedMps (40 m/s) 为何相差一倍？"
+    }
+  ]
+}

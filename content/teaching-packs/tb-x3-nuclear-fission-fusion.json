@@ -1,0 +1,125 @@
+{
+  "id": "pack-tb-x3-nuclear-fission-fusion",
+  "title": "核结合能曲线、重核裂变与轻核聚变",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修三",
+    "chapter": "第五章 原子核",
+    "section": "第4–5节 核裂变与核聚变",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解比结合能（结合能与核子数之比）是衡量原子核稳定程度的物理量，掌握铁核 ⁵⁶Fe 处于比结合能最高峰的物理图像",
+      "理解无论是重核裂变还是轻核聚变，本质都是比结合能较低的核转化为比结合能更高的中等核或氦核，从而释放巨大核能",
+      "掌握质量亏损与质能方程 ΔE = Δm·c²（1 u ≈ 931.5 MeV）的定量计算，并对比聚变与裂变的平均单核子释能"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x3-nff-curve",
+      "title": "从比结合能曲线解释“裂变与聚变均释放核能” POE 探究",
+      "modelId": "tb-x3-nuclear-fission-fusion",
+      "presetId": "binding-energy-curve-overview",
+      "predictPrompt": "重核 ²³⁵U 裂变是“大核变小核”，而氘氚聚变是“小核变大核”，方向完全相反，为什么两个反应都会对外释放能量而非吸收能量？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生在比结合能-质量数曲线上标出 ²H、³H、⁴He、⁵⁶Fe 与 ²³⁵U 的大致相对位置",
+        "依次切换“比结合能曲线全景”、“铀-235 裂变反应”与“氘氚核聚变反应”预设，对比各核比结合能与单核子平均释能"
+      ],
+      "dataTableHeaders": ["核反应/核素", "比结合能 EB/A (MeV)", "质量亏损 Δm (u)", "总释能 ΔE (MeV)", "单核子平均释能 (MeV)"],
+      "explainPrompt": "从“核子结合成更紧密原子核（比结合能升高）总质量减小”出发，计算并比较氘氚聚变与铀-235 裂变的单核子平均释能谁更高。",
+      "conclusionSummary": "⁵⁶Fe 比结合能约 8.89 MeV 最稳定；裂变（从约 7.69 MeV 向 8.5+ MeV 移动）与聚变（从约 1–2.8 MeV 跃升至 ⁴He 的 7.07 MeV）均导致产物总比结合能升高、发生质量亏损并释放核能，且氘氚聚变单核子释能（3.52 MeV）超过裂变（0.85 MeV）的 4 倍。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x3-nff-mother",
+      "tier": "母题",
+      "stem": "慢中子轰击 ²³⁵₉₂U 发生裂变反应：²³⁵₉₂U + ¹₀n → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3¹₀n。仿真显示 ²³⁵U 比结合能约为 7.694 MeV，单次裂变释放能量 200.6 MeV。求该反应的质量亏损 Δm（u）与平均每个核子释放的能量。",
+      "options": [
+        "Δm ≈ 0.2154 u, 单核子释能 ≈ 0.85 MeV",
+        "Δm ≈ 0.0189 u, 单核子释能 ≈ 3.52 MeV",
+        "Δm ≈ 0.2154 u, 单核子释能 ≈ 7.69 MeV",
+        "Δm ≈ 1.808 u, 单核子释能 ≈ 0.85 MeV"
+      ],
+      "answer": "A",
+      "analysis": "由质能关系 1 u 对应 931.5 MeV，得质量亏损 Δm = 200.6 / 931.5 ≈ 0.21535 u；反应共有 236 个核子参与，平均每核子释能 200.6 / 236 = 0.85 MeV。",
+      "modelId": "tb-x3-nuclear-fission-fusion",
+      "presetId": "u235-nuclear-fission",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "probeBindingPerNucleonMev": 7.693858,
+          "reactionEnergyMev": 200.6,
+          "massDefectU": 0.215353,
+          "energyPerNucleonMev": 0.85
+        }
+      }
+    },
+    {
+      "id": "q-x3-nff-basic",
+      "tier": "基础",
+      "stem": "比结合能曲线中铁核 ⁵⁶Fe 位于稳定最高峰，仿真读出其比结合能 EB/A ≈ 8.886 MeV。求 ⁵⁶Fe 原子核的总结合能 E_B（即把 56 个核子完全拆散所需最小能量）。",
+      "options": [
+        "约 497.63 MeV",
+        "约 8.89 MeV",
+        "约 200.6 MeV",
+        "约 1808.1 MeV"
+      ],
+      "answer": "A",
+      "analysis": "总结合能等于核子数乘以比结合能：E_B = A × (EB/A) = 56 × 8.886277 ≈ 497.6315 MeV。",
+      "modelId": "tb-x3-nuclear-fission-fusion",
+      "presetId": "binding-energy-curve-overview",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "probeBindingPerNucleonMev": 8.886277,
+          "probeTotalBindingMev": 497.631503
+        }
+      }
+    },
+    {
+      "id": "q-x3-nff-advanced",
+      "tier": "进阶",
+      "stem": "氘氚核聚变反应 ²₁H + ³₁H → ⁴₂He + ¹₀n 释放核能 17.59 MeV，产物 ⁴He 的比结合能高达 7.074 MeV。求该聚变反应的质量亏损 Δm（u）以及平均每核子释能（MeV）。",
+      "options": [
+        "Δm ≈ 0.01888 u, 单核子释能 ≈ 3.518 MeV",
+        "Δm ≈ 0.21535 u, 单核子释能 ≈ 0.850 MeV",
+        "Δm ≈ 0.01888 u, 单核子释能 ≈ 7.074 MeV",
+        "Δm ≈ 0.03040 u, 单核子释能 ≈ 4.398 MeV"
+      ],
+      "answer": "A",
+      "analysis": "质量亏损 Δm = 17.59 / 931.5 ≈ 0.018884 u；反应共涉及 2 + 3 = 5 个核子，单核子平均释能 17.59 / 5 = 3.518 MeV，超过铀裂变的 4 倍。",
+      "modelId": "tb-x3-nuclear-fission-fusion",
+      "presetId": "dt-nuclear-fusion",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "probeBindingPerNucleonMev": 7.074,
+          "reactionEnergyMev": 17.59,
+          "massDefectU": 0.018884,
+          "energyPerNucleonMev": 3.518
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x3-nff-total-vs-avg",
+      "title": "混淆“总结合能最大”与“比结合能最大（原子核最稳定）”，或混淆单次释能与核能密度",
+      "misconception": "看到 ²³⁵U 总结合能（1808 MeV）远高于 ⁵⁶Fe（498 MeV）或裂变单次放能 200.6 MeV 大于聚变 17.59 MeV，就误认为重核更稳定或裂变产能效率更高。",
+      "scientificConcept": "核稳定性由平均每个核子的比结合能 EB/A 决定（⁵⁶Fe 最高最稳定）；核燃料产能效率取决于平均单核子释能，聚变高达 3.52 MeV/核子，远超裂变的 0.85 MeV/核子。",
+      "counterExampleModelId": "tb-x3-nuclear-fission-fusion",
+      "counterExamplePresetId": "dt-nuclear-fusion",
+      "diagnosticQuestion": "比较 u235-nuclear-fission 与 dt-nuclear-fusion 预设的 energyPerNucleonMev（0.85 vs 3.518 MeV），说明聚变为何威力更高效？"
+    }
+  ]
+}

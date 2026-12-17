@@ -1,0 +1,138 @@
+{
+  "id": "pack-tb-b1-apparent-weight",
+  "title": "超重和失重（电梯台秤与侧孔水瓶）",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第一册",
+    "chapter": "第四章 运动和力的关系",
+    "section": "第6节 超重和失重",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解超重与失重的动力学实质：视重变化源于加速度方向，物体真实重力 mg 保持不变",
+      "区分速度方向与加速度方向，破除“上升即超重、下降即失重”的前概念误区",
+      "能定量计算电梯匀变速各阶段台秤支持力 N = m(g + a) 与完全失重临界条件"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b1-apparent-decel-up",
+      "title": "电梯向上减速过程中的超重/失重判定 POE 探究",
+      "modelId": "tb-b1-apparent-weight",
+      "presetId": "elevator-up-decel-hypo",
+      "predictPrompt": "质量 m = 60 kg 的乘客乘电梯以初速度 v₀ = +8 m/s 向上运行，临近顶层时以 a = −3.0 m/s² 匀减速制动（g = 9.8 m/s²）。请预测此时台秤支持力示数大于还是小于 588 N？侧孔水瓶水柱如何变化？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生画出乘客的重力 mg 与支持力 N 示意图并标出加速度方向",
+        "运行仿真至 t = 2.0 s，记录台秤支持力 N、视重质量及速度变化曲线",
+        "对比“电梯减速下降”预设，归纳超重与失重判据只与加速度方向有关"
+      ],
+      "dataTableHeaders": ["时刻 t (s)", "电梯速度 v (m/s)", "加速度 a (m/s²)", "台秤支持力 N (N)", "超/失重状态"],
+      "explainPrompt": "结合牛顿第二定律 N − mg = ma，解释为何电梯仍在向上运动，台秤示数却只有 408 N。",
+      "conclusionSummary": "超重和失重取决于加速度方向而非速度方向：加速度向上（加速上升或减速下降）时 N > mg 为超重；加速度向下（加速下降或减速上升）时 N < mg 为失重。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b1-aw-mother",
+      "tier": "母题",
+      "stem": "质量 m = 60 kg 的乘客站在电梯内的台秤上（g = 9.8 m/s²），电梯从静止开始以 a = +2.5 m/s² 匀加速上升，求 t = 2.0 s 时电梯的速度 v、台秤支持力 N 及台秤显示的视重质量。",
+      "options": [
+        "v = 5.0 m/s, N = 738 N, 视重约 75.3 kg",
+        "v = 5.0 m/s, N = 438 N, 视重约 44.7 kg",
+        "v = 2.5 m/s, N = 588 N, 视重 60.0 kg",
+        "v = 5.0 m/s, N = 588 N, 视重 60.0 kg"
+      ],
+      "answer": "A",
+      "analysis": "由运动学公式 v = at = 2.5 × 2.0 = 5.0 m/s；取向上为正，由牛顿第二定律 N − mg = ma 得 N = 60 × (9.8 + 2.5) = 738 N，视重质量 m_视 = N/g = 738/9.8 ≈ 75.31 kg。",
+      "modelId": "tb-b1-apparent-weight",
+      "presetId": "elevator-up-accel-hyper",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 2.0,
+        "expectedMetrics": {
+          "v": 5.0,
+          "normalForceN": 738.0,
+          "trueWeightN": 588.0,
+          "apparentMassKg": 75.306122
+        }
+      }
+    },
+    {
+      "id": "q-b1-aw-basic",
+      "tier": "基础",
+      "stem": "质量 m = 60 kg 的乘客站在以 v₀ = +8.0 m/s 向上运行的电梯内，电梯突然以 a = −3.0 m/s² 减速上升（g = 9.8 m/s²）。求 t = 2.0 s 时电梯的瞬时速度 v 与台秤支持力 N。",
+      "options": [
+        "v = 2.0 m/s, N = 408 N",
+        "v = 2.0 m/s, N = 768 N",
+        "v = 14.0 m/s, N = 408 N",
+        "v = 2.0 m/s, N = 588 N"
+      ],
+      "answer": "A",
+      "analysis": "速度 v = v₀ + at = 8.0 − 3.0 × 2.0 = 2.0 m/s；由 N = m(g + a) = 60 × (9.8 − 3.0) = 408 N，乘客处于失重状态。",
+      "modelId": "tb-b1-apparent-weight",
+      "presetId": "elevator-up-decel-hypo",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 2.0,
+        "expectedMetrics": {
+          "v": 2.0,
+          "normalForceN": 408.0,
+          "deltaWeightN": -180.0
+        }
+      }
+    },
+    {
+      "id": "q-b1-aw-advanced",
+      "tier": "进阶",
+      "stem": "60 kg 乘客乘电梯完成三阶段上行（每段时长 2.0 s：先以 +2.0 m/s² 匀加速上升，再匀速 2.0 s，最后以 −2.0 m/s² 匀减速至停靠，g = 9.8 m/s²）。求 t = 5.0 s 时电梯上升高度 y、速度 v 与支持力 N。",
+      "options": [
+        "y = 15.0 m, v = 2.0 m/s, N = 468 N",
+        "y = 16.0 m, v = 2.0 m/s, N = 708 N",
+        "y = 15.0 m, v = 4.0 m/s, N = 588 N",
+        "y = 12.0 m, v = 2.0 m/s, N = 468 N"
+      ],
+      "answer": "A",
+      "analysis": "0–2 s 上升 0.5×2×2² = 4 m，末速 4 m/s；2–4 s 匀速上升 4×2 = 8 m；4–5 s 减速 1 s 内位移 4×1 − 0.5×2×1² = 3 m，总高度 y = 15 m，v = 2 m/s，此时 a = −2 m/s²，支持力 N = 60×(9.8 − 2) = 468 N。",
+      "modelId": "tb-b1-apparent-weight",
+      "presetId": "elevator-full-trip-up",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 5.0,
+        "expectedMetrics": {
+          "y": 15.0,
+          "v": 2.0,
+          "a": -2.0,
+          "normalForceN": 468.0,
+          "firstEventTime": 2.0,
+          "lastEventTime": 4.0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b1-aw-up-hyper",
+      "title": "误以为“向上运动就一定处于超重状态”",
+      "misconception": "学生常将“运动方向向上”等同于“超重”，误判电梯向上减速时台秤示数仍大于真实重力。",
+      "scientificConcept": "超重或失重仅由加速度方向决定：电梯向上减速时加速度方向竖直向下，支持力 N = m(g − |a|) < mg，处于失重状态。",
+      "counterExampleModelId": "tb-b1-apparent-weight",
+      "counterExamplePresetId": "elevator-up-decel-hypo",
+      "diagnosticQuestion": "观察电梯以 8 m/s 向上运行同时制动减速时，台秤支持力读数是大于还是小于 588 N？"
+    },
+    {
+      "id": "mis-b1-aw-zero-gravity",
+      "title": "误以为“完全失重时物体的重力消失了”",
+      "misconception": "看到自由落体时台秤示数为零且侧孔水瓶不再喷水，便误认为地球对物体的引力消失。",
+      "scientificConcept": "完全失重时物体重力 G = mg 丝毫未变，正是重力全部用来提供向下加速度 g，才使物体与台秤间弹力 N 降为零。",
+      "counterExampleModelId": "tb-b1-apparent-weight",
+      "counterExamplePresetId": "free-fall-weightlessness",
+      "diagnosticQuestion": "观察剪断缆绳后遥测面板中的 trueWeightN（真实重力）与 normalForceN（支持力）分别是什么数值？"
+    }
+  ]
+}

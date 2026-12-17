@@ -1,0 +1,132 @@
+{
+  "id": "pack-tb-b2-circular-transmission",
+  "title": "圆周运动描述与三大传动装置",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第二册",
+    "chapter": "第六章 圆周运动",
+    "section": "第1节 圆周运动",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解线速度 v、角速度 ω、周期 T 及向心加速度 a_n 的物理意义与换算公式 v = ωr",
+      "掌握皮带/链条传动与齿轮啮合传动的共同不变量（边缘线速度 v 相等）",
+      "掌握同轴转动的不变量（角速度 ω 与周期 T 相等），能快速对比多轮边缘物理量比例"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b2-ct-belt",
+      "title": "皮带传动大小轮角速度与向心加速度比例 POE 探究",
+      "modelId": "tb-b2-circular-transmission",
+      "presetId": "belt-2-to-1",
+      "predictPrompt": "皮带轮 A 半径 r_A = 1.2 m、角速度 ω_A = 2.0 rad/s，通过不打滑皮带带动小轮 B（r_B = 0.6 m）。请预测小轮 B 边缘的线速度 v_B、角速度 ω_B 与向心加速度 a_nB 分别是 A 轮的几倍？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生列出皮带传动的等量关系并估算 ω_B 与 a_nB",
+        "运行仿真读取遥测面板中 A、B 两轮的 v、ω、a_n 与 T，再切换至“同轴双轮”预设对比"
+      ],
+      "dataTableHeaders": ["传动方式", "r_A : r_B", "v_A : v_B", "ω_A : ω_B", "a_nA : a_nB"],
+      "explainPrompt": "为什么皮带传动中 r 越小反而向心加速度越大，而同轴转动中 r 越大向心加速度越大？",
+      "conclusionSummary": "皮带与齿轮传动边缘 v 相等，故 ω ∝ 1/r、a_n = v²/r ∝ 1/r；同轴转动 ω 相等，故 v = ωr ∝ r、a_n = ω²r ∝ r。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b2-ct-mother",
+      "tier": "母题",
+      "stem": "皮带传动装置中大轮 A 半径 r_A = 1.2 m、角速度 ω_A = 2.0 rad/s，小轮 B 半径 r_B = 0.6 m（皮带不打滑）。求 B 轮边缘线速度 v_B、角速度 ω_B 及向心加速度 a_nB。",
+      "options": [
+        "v_B = 2.4 m/s, ω_B = 4.0 rad/s, a_nB = 9.6 m/s²",
+        "v_B = 1.2 m/s, ω_B = 2.0 rad/s, a_nB = 2.4 m/s²",
+        "v_B = 2.4 m/s, ω_B = 1.0 rad/s, a_nB = 2.4 m/s²",
+        "v_B = 4.8 m/s, ω_B = 8.0 rad/s, a_nB = 19.2 m/s²"
+      ],
+      "answer": "A",
+      "analysis": "皮带不打滑时边缘线速度相等：v_B = v_A = ω_A r_A = 2.0×1.2 = 2.4 m/s；故 ω_B = v_B/r_B = 2.4/0.6 = 4.0 rad/s，向心加速度 a_nB = v_B²/r_B = 2.4²/0.6 = 9.6 m/s²。",
+      "modelId": "tb-b2-circular-transmission",
+      "presetId": "belt-2-to-1",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "vA": 2.4,
+          "vB": 2.4,
+          "omegaA": 2.0,
+          "omegaB": 4.0,
+          "anA": 4.8,
+          "anB": 9.6
+        }
+      }
+    },
+    {
+      "id": "q-b2-ct-basic",
+      "tier": "基础",
+      "stem": "A、B 两轮固定在同一转轴上，半径分别为 r_A = 1.4 m、r_B = 0.7 m，共轴角速度 ω = 2.5 rad/s。求 A、B 两轮边缘的线速度与向心加速度。",
+      "options": [
+        "v_A = 3.5 m/s, v_B = 1.75 m/s, a_nA = 8.75 m/s², a_nB = 4.375 m/s²",
+        "v_A = 3.5 m/s, v_B = 3.5 m/s, a_nA = 8.75 m/s², a_nB = 17.5 m/s²",
+        "v_A = 1.75 m/s, v_B = 3.5 m/s, a_nA = 4.375 m/s², a_nB = 8.75 m/s²",
+        "v_A = 3.5 m/s, v_B = 1.75 m/s, a_nA = 4.375 m/s², a_nB = 8.75 m/s²"
+      ],
+      "answer": "A",
+      "analysis": "同轴转动 ω_A = ω_B = 2.5 rad/s；线速度 v = ωr 得 v_A = 3.5 m/s、v_B = 1.75 m/s；向心加速度 a_n = ω²r 得 a_nA = 8.75 m/s²、a_nB = 4.375 m/s²。",
+      "modelId": "tb-b2-circular-transmission",
+      "presetId": "coaxial-same-omega",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "omegaA": 2.5,
+          "omegaB": 2.5,
+          "vA": 3.5,
+          "vB": 1.75,
+          "anA": 8.75,
+          "anB": 4.375
+        }
+      }
+    },
+    {
+      "id": "q-b2-ct-advanced",
+      "tier": "进阶",
+      "stem": "自行车前牙盘半径 r_A = 1.5 m（模拟尺度），以 ω_A = 2.0 rad/s 转动，通过链条带动半径 r_B = 0.5 m 的后飞轮。求后飞轮角速度 ω_B、周期 T_B 与向心加速度 a_nB。",
+      "options": [
+        "ω_B = 6.0 rad/s, T_B ≈ 1.047 s, a_nB = 18.0 m/s²",
+        "ω_B = 6.0 rad/s, T_B ≈ 3.142 s, a_nB = 6.0 m/s²",
+        "ω_B = 0.67 rad/s, T_B ≈ 9.425 s, a_nB = 2.0 m/s²",
+        "ω_B = 3.0 rad/s, T_B ≈ 2.094 s, a_nB = 9.0 m/s²"
+      ],
+      "answer": "A",
+      "analysis": "链条不打滑满足 v_B = v_A = 2.0×1.5 = 3.0 m/s，故 ω_B = 3.0/0.5 = 6.0 rad/s，T_B = 2π/6 ≈ 1.0472 s，a_nB = ω_B² r_B = 36×0.5 = 18.0 m/s²。",
+      "modelId": "tb-b2-circular-transmission",
+      "presetId": "bicycle-chain-ratio",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "vA": 3.0,
+          "vB": 3.0,
+          "omegaB": 6.0,
+          "anB": 18.0,
+          "periodB": 1.047198
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b2-ct-coaxial-v",
+      "title": "混淆传动方式：误以为“同轴双轮边缘线速度也相等”",
+      "misconception": "把皮带传动“边缘线速度相等”的结论错误迁移到同轴转动的两轮上。",
+      "scientificConcept": "共轴物体在相同时间内转过相同角度（ω 相等、T 相等），半径越大的外缘走过弧长越长，故线速度 v = ωr 成正比增大。",
+      "counterExampleModelId": "tb-b2-circular-transmission",
+      "counterExamplePresetId": "coaxial-same-omega",
+      "diagnosticQuestion": "观察同轴双轮预设中，A、B 两轮的哪对指标（v 还是 ω/T）严格相等？"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "pack-tb-x1-impulse-momentum",
+  "title": "动量定理、冲量与缓冲减震实验",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修一",
+    "chapter": "第一章 动量守恒定律",
+    "section": "第2节 动量定理",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解冲量 I = FΔt 与动量变化量 Δp = mv′ − mv 的矢量性，掌握动量定理 I_合 = Δp",
+      "用动量定理解释缓冲减震原理：动量变化量一定时，延长作用时间 Δt 可大幅减小平均冲击力",
+      "认识弹性碰撞反弹时速度方向反转使 |Δp| = m(1 + e)v 近乎翻倍的动力学特征"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x1-im-buffer",
+      "title": "鸡蛋落向水泥地与海绵垫的冲量及冲击力对比 POE 探究",
+      "modelId": "tb-x1-impulse-momentum",
+      "presetId": "hard-concrete-landing",
+      "predictPrompt": "质量 m = 0.5 kg 的物体从 h = 2.0 m 高处自由下落（g = 9.8 m/s²），分别落在刚性水泥地（缓冲时间 Δt = 15 ms）与厚海绵垫（缓冲时间 Δt = 180 ms）上且均不反弹停住。两种情况下物体动量变化量 Δp 相同吗？平均冲击力约相差多少倍？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生计算落地瞬时速率 v = √(2gh) 与动量变化量 Δp = mv",
+        "分别运行“水泥地硬着陆”与“厚海绵垫缓冲”预设至 t = 1.0 s，对比合外力冲量 netImpulseNs、平均冲击力 avgImpactForceN 与峰值冲击力"
+      ],
+      "dataTableHeaders": ["着陆介质", "缓冲时间 Δt (ms)", "合冲量 |Δp| (N·s)", "平均冲击力 F̄ (N)", "峰值冲击力 F_max (N)"],
+      "explainPrompt": "为何缓冲时间从 15 ms 延长 12 倍到 180 ms 时，平均冲击力不仅大幅减小，还要额外加上物体自身重力 mg？",
+      "conclusionSummary": "两种着陆方式触地动量变化量严格相等（3.13 N·s）；由 (F̄_地 − mg)Δt = Δp，水泥地平均冲击力高达 213.6 N，而海绵垫延长作用时间至 180 ms 后骤降至 22.3 N。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x1-im-mother",
+      "tier": "母题",
+      "stem": "质量 m = 0.5 kg 的物体从 h = 2.0 m 处自由下落（g = 9.8 m/s²），落到水泥地上在 Δt = 15 ms 内停住（不反弹）。求触地过程所需合外力冲量大小 |I_合|、地面平均冲击力 F̄_撞 以及地面峰值冲击力。",
+      "options": [
+        "|I_合| ≈ 3.13 N·s, F̄_撞 ≈ 213.6 N, F_max ≈ 332.7 N",
+        "|I_合| ≈ 6.26 N·s, F̄_撞 ≈ 422.2 N, F_max ≈ 665.4 N",
+        "|I_合| ≈ 3.13 N·s, F̄_撞 ≈ 22.3 N, F_max ≈ 32.2 N",
+        "|I_合| ≈ 3.13 N·s, F̄_撞 ≈ 208.7 N, F_max ≈ 208.7 N"
+      ],
+      "answer": "A",
+      "analysis": "触地速度 v = √(2×9.8×2) ≈ 6.2610 m/s，故合冲量 |I_合| = mv ≈ 3.1305 N·s；缓冲内力满足 (F̄_撞 − mg)Δt = mv，得 F̄_撞 = 3.1305/0.015 + 4.9 ≈ 213.60 N，半正弦脉冲峰值约 332.72 N。",
+      "modelId": "tb-x1-impulse-momentum",
+      "presetId": "hard-concrete-landing",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "netImpulseNs": 3.130495,
+          "avgImpactForceN": 213.599678,
+          "peakImpactForceN": 332.724687,
+          "fallTimeS": 0.638877,
+          "firstEventTime": 0.638877,
+          "lastEventTime": 0.653877
+        }
+      }
+    },
+    {
+      "id": "q-x1-im-basic",
+      "tier": "基础",
+      "stem": "将上述 0.5 kg 物体从 h = 2.0 m 处落到厚海绵垫上，缓冲时间延长至 Δt = 180 ms（仍不反弹停住，g = 9.8 m/s²）。求合冲量大小与海绵垫对物体的平均冲击力。",
+      "options": [
+        "|I_合| ≈ 3.13 N·s, F̄_撞 ≈ 22.29 N",
+        "|I_合| ≈ 0.26 N·s, F̄_撞 ≈ 22.29 N",
+        "|I_合| ≈ 3.13 N·s, F̄_撞 ≈ 213.6 N",
+        "|I_合| ≈ 3.13 N·s, F̄_撞 ≈ 4.90 N"
+      ],
+      "answer": "A",
+      "analysis": "下落高度与质量不变，触地动量变化量（合冲量）仍为 3.1305 N·s；因缓冲时间延长至 0.18 s，平均冲击力 F̄_撞 = 3.1305/0.18 + 4.9 ≈ 22.292 N，比硬水泥地降低近 10 倍。",
+      "modelId": "tb-x1-impulse-momentum",
+      "presetId": "sponge-cushion-buffer",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "netImpulseNs": 3.130495,
+          "avgImpactForceN": 22.29164,
+          "peakImpactForceN": 32.218724,
+          "firstEventTime": 0.638877,
+          "lastEventTime": 0.818877
+        }
+      }
+    },
+    {
+      "id": "q-x1-im-advanced",
+      "tier": "进阶",
+      "stem": "若 0.5 kg 弹性橡胶球从 2.0 m 高处下落并与地面发生恢复系数 e = 0.80 的反弹（撞击时间 Δt = 40 ms）。求撞击过程合外力冲量大小 |I_合| 及 t = 1.0 s 时弹起上升的速度。",
+      "options": [
+        "|I_合| ≈ 5.635 N·s, v ≈ +1.862 m/s",
+        "|I_合| ≈ 3.130 N·s, v ≈ +1.862 m/s",
+        "|I_合| ≈ 0.626 N·s, v ≈ −1.862 m/s",
+        "|I_合| ≈ 5.635 N·s, v ≈ +5.009 m/s"
+      ],
+      "answer": "A",
+      "analysis": "动量是矢量，反弹后速度从 −6.261 m/s 变为 +0.8×6.261 = +5.009 m/s，故合冲量 |I_合| = 0.5×(1+0.8)×6.2610 ≈ 5.6349 N·s（是不反弹时的 1.8 倍）；t = 0.6789 s 离地后经约 0.321 s 减速至 +1.8618 m/s。",
+      "modelId": "tb-x1-impulse-momentum",
+      "presetId": "elastic-rebound-compare",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "netImpulseNs": 5.634891,
+          "avgImpactForceN": 145.772283,
+          "yM": 1.103151,
+          "vMs": 1.861783
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x1-im-rebound-diff",
+      "title": "弹性反弹求动量变化量时忘加矢量负号（误算成 mv₁ − mv₂）",
+      "misconception": "计算碰撞反弹动量变化量时直接把速率相减 Δp = m(v₀ − ev₀)，得出“反弹比粘住不动冲量还小”的错误结果。",
+      "scientificConcept": "动量是矢量，速度反向必须代入负号：Δp = m(ev₀) − m(−v₀) = m(1 + e)v₀，反弹越剧烈，地面对物体施加的冲量越大。",
+      "counterExampleModelId": "tb-x1-impulse-momentum",
+      "counterExamplePresetId": "elastic-rebound-compare",
+      "diagnosticQuestion": "比较硬着陆（不反弹 netImpulseNs = 3.13 N·s）与弹性反弹（e = 0.8, netImpulseNs = 5.635 N·s），为何后者合冲量几乎翻倍？"
+    }
+  ]
+}

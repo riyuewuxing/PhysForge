@@ -1,0 +1,130 @@
+{
+  "id": "pack-tb-x2-self-inductance",
+  "title": "通电自感与断电自感闪亮实验",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第二章 电磁感应",
+    "section": "第4节 互感和自感",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解自感现象本质：线圈自身电流变化引起自感电动势 E_自 = −L·ΔI/Δt，阻碍原电流变化",
+      "解释通电自感中电感支路灯泡“缓慢变亮”及断电自感中电流方向反转的物理过程",
+      "严格掌握断电自感“闪亮”的定量充要条件：稳态时流过线圈的电流 I_L > 流过灯泡的电流 I_A（即 R_L < R_A）"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x2-si-flash-cond",
+      "title": "断电自感灯泡“是否一定会闪亮”条件 POE 探究",
+      "modelId": "tb-x2-self-inductance",
+      "presetId": "power-off-flash",
+      "predictPrompt": "电源 E = 6 V 与灯泡 R_A 并联自感线圈（L = 2.4 H, 线圈内阻 R_L）。当开关接通稳定后再突然断开时，灯泡一定会突然闪亮一下再熄灭吗？分别取 R_L = 4 Ω, R_A = 16 Ω 与 R_L = 20 Ω, R_A = 10 Ω 结果有何不同？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生分别计算两种参数下稳态电流 I_L 与 I_A 的大小关系",
+        "对比“断电自感强烈闪亮”与“断电自感不闪亮对照”两预设在 t = 0.8 s 断电瞬间的电流曲线与 flashRatio"
+      ],
+      "dataTableHeaders": ["预设情景", "稳态 I_L (A)", "稳态 I_A (A)", "断电前 I_L/I_A", "是否闪亮 & 电流方向"],
+      "explainPrompt": "为什么断电后两条支路构成串联闭合回路，流过灯泡的电流方向必然反向？",
+      "conclusionSummary": "断电瞬间线圈维持原电流 I_L 从左侧流回灯泡右侧，灯泡电流方向反向；仅当稳态 I_L > I_A（即线圈电阻 R_L < 灯泡电阻 R_A）时灯泡才会闪亮一下，否则只逐渐熄灭。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x2-si-mother",
+      "tier": "母题",
+      "stem": "通电自感电路（E = 6 V, L = 2.5 H, 线圈电阻 R_L = 5 Ω, 灯泡 R_A = 10 Ω，且另有一纯电阻支路灯泡 A₂ 总阻同为 15 Ω）。闭合开关瞬间及 t = 0.5 s 时，求电感支路电流 I_L、纯电阻支路电流 I_2 与时间常数 τ。",
+      "options": [
+        "τ ≈ 0.1667 s, t = 0.5 s 时 I_L ≈ 0.380 A, I_2 = 0.400 A",
+        "τ ≈ 0.5000 s, t = 0.5 s 时 I_L ≈ 0.253 A, I_2 = 0.400 A",
+        "τ ≈ 0.1667 s, t = 0.5 s 时 I_L = 0.400 A, I_2 = 0.400 A",
+        "τ ≈ 0.2500 s, t = 0.5 s 时 I_L ≈ 0.380 A, I_2 = 0.600 A"
+      ],
+      "answer": "A",
+      "analysis": "总电阻 R_总 = 5 + 10 = 15 Ω，时间常数 τ = L/R_总 = 2.5/15 ≈ 0.1667 s，稳态电流 6/15 = 0.40 A；纯电阻支路瞬间达 0.40 A，电感支路经 3τ（t = 0.5 s）时 I_L = 0.4(1 − e⁻³) ≈ 0.3801 A。",
+      "modelId": "tb-x2-self-inductance",
+      "presetId": "power-on-lag",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "tauS": 0.166667,
+          "coilCurrentA": 0.380085,
+          "bulbACurrentA": 0.380085,
+          "bulb2CurrentA": 0.4,
+          "selfEmfV": -0.298722
+        }
+      }
+    },
+    {
+      "id": "q-x2-si-basic",
+      "tier": "基础",
+      "stem": "断电自感电路中，E = 6 V、L = 2.4 H、线圈内阻 R_L = 4 Ω、灯泡 R_A = 16 Ω，在 t = 0.8 s 处断开开关。求时间常数 τ，以及 t = 1.0 s（断电后 0.2 s）时流过灯泡的电流 I_A 与自感电动势 E_自。",
+      "options": [
+        "τ = 0.12 s, I_A ≈ −0.283 A, E_自 ≈ 5.666 V",
+        "τ = 0.60 s, I_A ≈ +0.283 A, E_自 ≈ 5.666 V",
+        "τ = 0.12 s, I_A ≈ −0.375 A, E_自 = 6.000 V",
+        "τ = 0.15 s, I_A ≈ −0.100 A, E_自 ≈ 2.000 V"
+      ],
+      "answer": "A",
+      "analysis": "断电前稳态 I_L0 = 6/4 = 1.5 A（远大于 I_A0 = 0.375 A，故断电瞬间剧烈闪亮 16 倍）；断电后回路时间常数 τ = L/(R_L + R_A) = 2.4/20 = 0.12 s；t = 1.0 s 时衰减至 I_A = −1.5·e⁻(0.2/0.12) ≈ −0.2833 A，E_自 = |I|·(4+16) ≈ 5.6663 V。",
+      "modelId": "tb-x2-self-inductance",
+      "presetId": "power-off-flash",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "tauS": 0.12,
+          "coilCurrentA": 0.283313,
+          "bulbACurrentA": -0.283313,
+          "selfEmfV": 5.666268,
+          "flashRatio": 0.570784
+        }
+      }
+    },
+    {
+      "id": "q-x2-si-advanced",
+      "tier": "进阶",
+      "stem": "将断电自感电路参数改为 E = 6 V、L = 4.0 H、R_L = 5 Ω、R_A = 15 Ω，同样在 t = 0.8 s 断开开关。求时间常数 τ 以及断电 0.2 s 后（t = 1.0 s）的灯泡电流 I_A 与相对稳态亮度比。",
+      "options": [
+        "τ = 0.20 s, I_A ≈ −0.441 A, 相对稳态亮度比 ≈ 1.218",
+        "τ = 0.20 s, I_A ≈ −0.283 A, 相对稳态亮度比 ≈ 0.571",
+        "τ = 0.80 s, I_A ≈ −0.935 A, 相对稳态亮度比 ≈ 5.460",
+        "τ = 0.20 s, I_A ≈ +0.441 A, 相对稳态亮度比 ≈ 0.800"
+      ],
+      "answer": "A",
+      "analysis": "τ = 4.0 / (5 + 15) = 0.20 s；稳态电流 I_L0 = 6/5 = 1.2 A、I_A0 = 6/15 = 0.4 A；断电 0.2 s = 1τ 后，I(1.0) = 1.2·e⁻¹ ≈ 0.4415 A（反向），因仍大于原稳态 0.4 A，亮度比 (0.4415/0.4)² ≈ 1.2180。",
+      "modelId": "tb-x2-self-inductance",
+      "presetId": "large-inductance-slow-decay",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "tauS": 0.2,
+          "coilCurrentA": 0.441455,
+          "bulbACurrentA": -0.441455,
+          "selfEmfV": 8.829107,
+          "flashRatio": 1.218018
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x2-si-always-flash",
+      "title": "误以为“只要电路中有自感线圈，断电时灯泡就一定会闪亮一下”",
+      "misconception": "死记硬背教材闪亮实验现象，忽略线圈电阻与灯泡电阻的比较条件。",
+      "scientificConcept": "灯泡是否闪亮取决于断电后初始电流 |I_L0| 是否大于原稳态灯泡电流 I_A0；当线圈直流电阻 R_L ≥ R_A 时，I_L0 ≤ I_A0，灯泡只会直接变暗熄灭。",
+      "counterExampleModelId": "tb-x2-self-inductance",
+      "counterExamplePresetId": "power-off-no-flash",
+      "diagnosticQuestion": "观察 power-off-no-flash 预设在 t = 0.8 s 断电瞬间前后，flashRatio 是否曾超过 1？"
+    }
+  ]
+}

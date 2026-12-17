@@ -1,0 +1,135 @@
+{
+  "id": "pack-tb-b1-kinematics-graphs",
+  "title": "直线运动图像与打点纸带入门",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第一册",
+    "chapter": "第一–二章 运动的描述与匀变速直线运动",
+    "section": "x-t / v-t 图像与打点计时器纸带分析",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解 x-t 图像斜率表示速度、v-t 图像斜率表示加速度且与时间轴围成面积表示位移",
+      "掌握匀变速直线运动纸带逐差法 Δx = aT² 测定加速度",
+      "区分刹车零速锁止与折返运动，辨析位移大小与总路程的本质差异"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b1-kg-brake",
+      "title": "汽车刹车零速锁止与位移上限 POE 探究",
+      "modelId": "tb-b1-kinematics-graphs",
+      "presetId": "brake-to-stop",
+      "predictPrompt": "汽车以初速度 v₀ = 8.0 m/s 遇险刹车，制动力提供加速度 a = −2.0 m/s²（开启零速锁止）。如果直接套用 x = v₀t + ½at² 计算 t = 5.0 s 时的位移，会算出 15 m 还是真实停靠位移？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生分别计算 t = 4.0 s 与直接套公式到 t = 5.0 s 的结果",
+        "运行仿真至 t = 5.0 s，观察 t* = 4.0 s 速度归零后位移与路程定格在 16 m 的锁止过程"
+      ],
+      "dataTableHeaders": ["时刻 t (s)", "瞬时速度 v (m/s)", "位移 x (m)", "总路程 s (m)", "加速度 a (m/s²)"],
+      "explainPrompt": "对比关闭零速锁止的“匀减速折返”预设，说明为何刹车问题必须先求刹车总时间 t_停 = v₀/|a|。",
+      "conclusionSummary": "汽车刹车速度减为零后即停止，不再反向倒退；t > t_停 后的位移和路程均保持在刹车总位移 v₀²/(2|a|) = 16 m 不变。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b1-kg-mother",
+      "tier": "母题",
+      "stem": "小车从静止开始以 a = 2.0 m/s² 做匀加速直线运动，打点周期 T = 0.1 s。求 t = 3.0 s 时的位移 x、瞬时速度 v 以及纸带上相邻相等时间间隔内的位移差 Δ(Δx) = aT²。",
+      "options": [
+        "x = 9.0 m, v = 6.0 m/s, Δ(Δx) = 0.02 m",
+        "x = 18.0 m, v = 6.0 m/s, Δ(Δx) = 0.20 m",
+        "x = 9.0 m, v = 3.0 m/s, Δ(Δx) = 0.02 m",
+        "x = 4.5 m, v = 6.0 m/s, Δ(Δx) = 0.01 m"
+      ],
+      "answer": "A",
+      "analysis": "由 x = ½at² = 0.5×2×3² = 9.0 m，v = at = 6.0 m/s；相邻时间间隔 T = 0.1 s 的位移差 Δ(Δx) = aT² = 2.0 × 0.1² = 0.02 m。",
+      "modelId": "tb-b1-kinematics-graphs",
+      "presetId": "start-from-rest",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 3.0,
+        "expectedMetrics": {
+          "x": 9.0,
+          "v": 6.0,
+          "deltaDeltaX": 0.02,
+          "lastDeltaX": 0.59
+        }
+      }
+    },
+    {
+      "id": "q-b1-kg-basic",
+      "tier": "基础",
+      "stem": "汽车以初速度 v₀ = 8.0 m/s 开始刹车（a = −2.0 m/s²，开启刹车零速锁止）。求汽车停稳时刻 t* 以及 t = 5.0 s 时汽车的位移 x 与路程 s。",
+      "options": [
+        "t* = 4.0 s, x = 16.0 m, s = 16.0 m",
+        "t* = 4.0 s, x = 15.0 m, s = 17.0 m",
+        "t* = 5.0 s, x = 15.0 m, s = 15.0 m",
+        "t* = 4.0 s, x = 32.0 m, s = 32.0 m"
+      ],
+      "answer": "A",
+      "analysis": "刹车停稳时间 t* = 8.0 / 2.0 = 4.0 s < 5.0 s，因此 4.0 s 后汽车保持静止，t = 5.0 s 时位移与路程均为 x = s = v₀²/(2|a|) = 64/4 = 16.0 m。",
+      "modelId": "tb-b1-kinematics-graphs",
+      "presetId": "brake-to-stop",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 5.0,
+        "expectedMetrics": {
+          "firstEventTime": 4.0,
+          "x": 16.0,
+          "v": 0.0,
+          "totalDistance": 16.0
+        }
+      }
+    },
+    {
+      "id": "q-b1-kg-advanced",
+      "tier": "进阶",
+      "stem": "物体以初速度 v₀ = 6.0 m/s 出发，始终以恒定加速度 a = −2.0 m/s² 运动（允许反向折返）。求 t = 5.0 s 时物体的速度 v、位移 x 以及总路程 s。",
+      "options": [
+        "v = −4.0 m/s, x = 5.0 m, s = 13.0 m",
+        "v = −4.0 m/s, x = 5.0 m, s = 5.0 m",
+        "v = 0 m/s, x = 9.0 m, s = 9.0 m",
+        "v = −4.0 m/s, x = 13.0 m, s = 13.0 m"
+      ],
+      "answer": "A",
+      "analysis": "速度 v = 6 − 2×5 = −4.0 m/s；t = 3 s 时到达最远点 x_max = 9 m，随后 2 s 反向运动 ½×2×2² = 4 m，故 t = 5 s 时位移 x = 9 − 4 = 5.0 m，而总路程 s = 9 + 4 = 13.0 m。",
+      "modelId": "tb-b1-kinematics-graphs",
+      "presetId": "reverse-turnaround",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 5.0,
+        "expectedMetrics": {
+          "x": 5.0,
+          "v": -4.0,
+          "totalDistance": 13.0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b1-kg-brake-trap",
+      "title": "刹车问题盲目代公式导致“倒车”幻觉",
+      "misconception": "将 t = 5 s 直接代入 x = v₀t + ½at² 算出 15 m，误以为汽车刹车后还会自己向后倒退。",
+      "scientificConcept": "刹车制动力只能减到零速，不能使汽车反向加速；必须先判定刹车停稳时间 t*，超过 t* 后按静止处理。",
+      "counterExampleModelId": "tb-b1-kinematics-graphs",
+      "counterExamplePresetId": "brake-to-stop",
+      "diagnosticQuestion": "观察刹车锁止预设在 t = 4.0 s 之后，x-t 曲线与 v-t 曲线是如何保持水平的？"
+    },
+    {
+      "id": "mis-b1-kg-disp-dist",
+      "title": "混淆折返直线运动中的位移与路程",
+      "misconception": "误以为直线运动的路程永远等于位移大小。",
+      "scientificConcept": "在 v-t 图像穿过时间轴的折返运动中，时间轴上方面积为正位移，下方面积为负位移，总位移为代数和而总路程为面积绝对值之和。",
+      "counterExampleModelId": "tb-b1-kinematics-graphs",
+      "counterExamplePresetId": "reverse-turnaround",
+      "diagnosticQuestion": "对比折返预设在 t = 5.0 s 时的位移 x (5 m) 与总路程 totalDistance (13 m) 为何相差 8 m？"
+    }
+  ]
+}

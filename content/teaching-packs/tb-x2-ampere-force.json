@@ -1,0 +1,124 @@
+{
+  "id": "pack-tb-x2-ampere-force",
+  "title": "安培力、左手定则与磁电式电流表原理",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第一章 安培力与洛伦兹力",
+    "section": "第1节 磁场对通电导线的作用力",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "掌握安培力公式 F = BILsinθ 的矢量方向判定（左手定则）及 θ = 0° 平行时受力为零的边界条件",
+      "区分左手定则（判定通电导线/运动电荷受力方向）与右手螺旋定则/安培定则（判定电流产生磁场方向）",
+      "理解磁电式电流表中辐向均匀磁场使磁力矩 M = NBIS 与偏角成正比的设计原理"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x2-af-angle-zero",
+      "title": "通电导线与磁场平行或反向时的安培力判定 POE 探究",
+      "modelId": "tb-x2-ampere-force",
+      "presetId": "rail-perpendicular-right",
+      "predictPrompt": "垂直纸面向里的匀强磁场 B = 0.6 T 中，长 L = 0.4 m 的导轨导体棒通入 I = +4 A 电流。若改为 I = −4 A（反向），或保持 I = 5 A 但把导轨转至与磁场方向平行（θ = 0°），安培力分别如何变化？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生用左手定则比划正反向电流时的受力方向",
+        "依次观察“垂直磁场通电导体棒”、“反向电流对照”与“电流平行磁场方向”三个预设的安培力与运动状态"
+      ],
+      "dataTableHeaders": ["预设情景", "夹角 θ (°)", "电流 I (A)", "安培力 F_安 (N)", "加速度 a (m/s²)"],
+      "explainPrompt": "为什么磁电式电流表的极靴与铁芯要做成圆柱形，以产生辐向磁场而不是普通平行匀强磁场？",
+      "conclusionSummary": "安培力大小为 F = BILsinθ：当 θ = 0° 时无论 B、I 多大，F ≡ 0；磁电式电流表利用辐向磁场使线圈转动到任何角度时磁感线始终与线圈平面平行（θ ≡ 90°），从而保证刻度均匀。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x2-af-mother",
+      "tier": "母题",
+      "stem": "质量 m = 0.2 kg、有效长度 L = 0.4 m 的导体棒静止在水平光滑导轨上，垂直置于 B = 0.6 T 匀强磁场中，通入恒定电流 I = 4.0 A。求导体棒所受安培力 F_安、加速度 a 以及加速至 t = 0.5 s 时的速度 v。",
+      "options": [
+        "F_安 = 0.96 N, a = 4.8 m/s², v = 2.4 m/s",
+        "F_安 = 0.24 N, a = 1.2 m/s², v = 0.6 m/s",
+        "F_安 = 0.96 N, a = 0.192 m/s², v = 0.096 m/s",
+        "F_安 = 1.92 N, a = 9.6 m/s², v = 4.8 m/s"
+      ],
+      "answer": "A",
+      "analysis": "垂直磁场时 F_安 = BIL = 0.6×4.0×0.4 = 0.96 N；加速度 a = F_安/m = 0.96/0.2 = 4.8 m/s²；t = 0.5 s 时导体棒速度 v = at = 2.4 m/s。",
+      "modelId": "tb-x2-ampere-force",
+      "presetId": "rail-perpendicular-right",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "ampereForceN": 0.96,
+          "accelMps2": 4.8,
+          "wireV": 2.4,
+          "wireX": 0.605
+        }
+      }
+    },
+    {
+      "id": "q-x2-af-basic",
+      "tier": "基础",
+      "stem": "将有效长度 L = 0.4 m 的直导线通入 I = 5.0 A 电流，置于 B = 0.8 T 的匀强磁场中，且导线方向与磁感线方向平行（θ = 0°）。求导线所受安培力 F_安 与加速度 a。",
+      "options": [
+        "F_安 = 0 N, a = 0 m/s²",
+        "F_安 = 1.6 N, a = 8.0 m/s²",
+        "F_安 = 0.8 N, a = 4.0 m/s²",
+        "F_安 = 2.0 N, a = 10.0 m/s²"
+      ],
+      "answer": "A",
+      "analysis": "由安培力公式 F = BILsinθ，当电流方向与磁场方向平行（θ = 0°）时 sin0° = 0，因此导线不受安培力，加速度为零。",
+      "modelId": "tb-x2-ampere-force",
+      "presetId": "rail-parallel-zero",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "ampereForceN": 0.0,
+          "accelMps2": 0.0
+        }
+      }
+    },
+    {
+      "id": "q-x2-af-advanced",
+      "tier": "进阶",
+      "stem": "磁电式电流表（N = 200 匝）处于磁感应强度 B = 0.5 T 的辐向均匀磁场中，每边长 L = 0.4 m、通入电流 I = 4.0 A。求单边受力 F_安、总磁力矩 M（mN·m 标度）与表针稳定偏角 α。",
+      "options": [
+        "F_安 = 0.8 N, 力矩读数 1.6, 偏角 α = 20°",
+        "F_安 = 0.8 N, 力矩读数 0.8, 偏角 α = 10°",
+        "F_安 = 1.6 N, 力矩读数 3.2, 偏角 α = 40°",
+        "F_安 = 0 N, 力矩读数 0, 偏角 α = 0°"
+      ],
+      "answer": "A",
+      "analysis": "辐向磁场中导线始终垂直磁感线，单边安培力 F_安 = BIL = 0.5×4.0×0.4 = 0.8 N；在辐向磁场下力矩 M 与电流成正比（此处仿真输出 torqueMnm = 1.6, galvoAngleDeg = 20°），保证表盘刻度均匀。",
+      "modelId": "tb-x2-ampere-force",
+      "presetId": "galvanometer-radial-b",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "ampereForceN": 0.8,
+          "torqueMnm": 1.6,
+          "galvoAngleDeg": 20.0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x2-af-always-bil",
+      "title": "误以为“通电导线放在磁场中一定受到安培力 F = BIL”",
+      "misconception": "套用 F = BIL 时忘记乘 sinθ，以为只要有电流又有磁场就一定受力。",
+      "scientificConcept": "安培力取决于电流与磁场的垂直分量 F = BILsinθ；当通电导线平行于磁感线放置时，安培力严格为零。",
+      "counterExampleModelId": "tb-x2-ampere-force",
+      "counterExamplePresetId": "rail-parallel-zero",
+      "diagnosticQuestion": "在 rail-parallel-zero 预设中，B = 0.8 T 且 I = 5 A，为什么测得安培力 ampereForceN 仍为 0？"
+    }
+  ]
+}

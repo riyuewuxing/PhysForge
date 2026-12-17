@@ -1,0 +1,125 @@
+{
+  "id": "pack-tb-x1-polarization-fiber",
+  "title": "光的偏振、马吕斯定律与光导纤维全反射",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修一",
+    "chapter": "第四章 光",
+    "section": "第2、5–6节 全反射与光的偏振",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解光的偏振现象证明光是横波，掌握起偏器透光 I₁ = 0.5 I₀ 与马吕斯定律 I₂ = I₁ cos²θ",
+      "掌握光发生全反射的两个必要条件：光从光密介质射向光疏介质，且入射角 θ_i ≥ 临界角 C（sinC = n₂/n₁）",
+      "会定量计算光导纤维芯-包全反射临界角、最大受光角与漏光失效判据"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x1-pf-fiber-tir",
+      "title": "光导纤维入纤角与全反射临界角导光条件 POE 探究",
+      "modelId": "tb-x1-polarization-fiber",
+      "presetId": "optical-fiber-tir-guided",
+      "predictPrompt": "光导纤维纤芯折射率 n₁ = 1.52、包层折射率 n₂ = 1.40。光线以入纤角 α_in = 18° 从空气端面射入纤芯时，芯-包界面的入射角 θ_i 是否大于全反射临界角 C？若把入纤角增大到 50°（包层 n₂ = 1.44），光线还能全反射传下去吗？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生利用折射定律 n₁ sinα_refr = sinα_in 与 θ_i = 90° − α_refr 计算入射角",
+        "对比“光纤全反射稳定导光”与“光纤入纤角过大折射漏光”两预设，观察全反射标志位与临界角读数"
+      ],
+      "dataTableHeaders": ["预设情景", "n₁ / n₂", "临界角 C (°)", "芯-包入射角 θ_i (°)", "最大受光角 (°)", "是否全反射"],
+      "explainPrompt": "为什么增大入纤角 α_in 反而会减小芯-包界面的入射角 θ_i，从而导致光纤侧壁漏光？",
+      "conclusionSummary": "端面折射角 α_refr 越大，内壁入射角 θ_i = 90° − α_refr 越小；当 θ_i < C（即入纤角超过最大受光角）时全反射条件破坏，光能量从包层漏出。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x1-pf-mother",
+      "tier": "母题",
+      "stem": "光强为 I₀ 的自然光先后垂直穿过起偏器 P₁ 与检偏器 P₂。当 P₁ 与 P₂ 偏振化方向平行（θ = 0°）及正交（θ = 90°）时，出射光强占原自然光强的比例 I₂/I₀ 分别为多少？",
+      "options": [
+        "θ = 0° 时为 0.50；θ = 90° 时为 0",
+        "θ = 0° 时为 1.00；θ = 90° 时为 0.50",
+        "θ = 0° 时为 0.50；θ = 90° 时为 0.25",
+        "θ = 0° 时为 0.25；θ = 90° 时为 0"
+      ],
+      "answer": "A",
+      "analysis": "自然光经起偏器 P₁ 后变为线偏振光，光强减半 I₁ = 0.5 I₀；由马吕斯定律 I₂ = I₁ cos²θ，θ = 0° 时 I₂ = 0.5 I₀，θ = 90° 时 cos90° = 0 彻底消光。",
+      "modelId": "tb-x1-polarization-fiber",
+      "presetId": "polarizers-crossed-extinction",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "polarizerRatio": 0.5,
+          "analyzerRatio": 0.0
+        }
+      }
+    },
+    {
+      "id": "q-x1-pf-basic",
+      "tier": "基础",
+      "stem": "光导纤维纤芯折射率 n₁ = 1.52，包层折射率 n₂ = 1.40，光线以入纤角 α_in = 18° 从空气射入纤芯。求芯-包界面的全反射临界角 C、界面入射角 θ_i 及最大受光角。",
+      "options": [
+        "C ≈ 67.08°, θ_i ≈ 78.27°, 最大受光角 ≈ 36.30°（全反射导光）",
+        "C ≈ 41.14°, θ_i ≈ 11.73°, 最大受光角 ≈ 36.30°（漏光）",
+        "C ≈ 67.08°, θ_i ≈ 59.74°, 最大受光角 ≈ 29.12°（漏光）",
+        "C ≈ 71.33°, θ_i ≈ 78.27°, 最大受光角 ≈ 50.00°（全反射导光）"
+      ],
+      "answer": "A",
+      "analysis": "相对全反射临界角 C = arcsin(1.40/1.52) ≈ 67.080°；端面折射角 arcsin(sin18°/1.52) ≈ 11.730°，故内壁入射角 θ_i = 90° − 11.730° ≈ 78.270° > C，满足全反射条件，最大受光角 arcsin√(n₁²−n₂²) ≈ 36.295°。",
+      "modelId": "tb-x1-polarization-fiber",
+      "presetId": "optical-fiber-tir-guided",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "criticalAngleDeg": 67.080458,
+          "claddingIncidenceDeg": 78.269961,
+          "maxAcceptanceDeg": 36.29522,
+          "isTotalInternalReflection": 1.0
+        }
+      }
+    },
+    {
+      "id": "q-x1-pf-advanced",
+      "tier": "进阶",
+      "stem": "若光纤纤芯 n₁ = 1.52、包层提高至 n₂ = 1.44，光线以大入纤角 α_in = 50° 射入端面。求此时临界角 C、实际芯-包入射角 θ_i 与数值孔径临界受光角，并判断光束能否全反射。",
+      "options": [
+        "C ≈ 71.33°, θ_i ≈ 59.74° < C, 最大受光角 ≈ 29.12°, 折射漏光",
+        "C ≈ 67.08°, θ_i ≈ 78.27° > C, 最大受光角 ≈ 36.30°, 稳定导光",
+        "C ≈ 71.33°, θ_i ≈ 78.27° > C, 最大受光角 ≈ 55.00°, 稳定导光",
+        "C ≈ 41.14°, θ_i ≈ 59.74° > C, 最大受光角 ≈ 29.12°, 稳定导光"
+      ],
+      "answer": "A",
+      "analysis": "临界角 C = arcsin(1.44/1.52) ≈ 71.328°；50° 入射导致端面折射角 30.263°、内壁入射角仅 θ_i ≈ 59.737° < C（已超出最大受光角 29.119°），无法发生全反射，发生包层漏光（isTotalInternalReflection = 0）。",
+      "modelId": "tb-x1-polarization-fiber",
+      "presetId": "optical-fiber-cladding-leak",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "criticalAngleDeg": 71.328282,
+          "claddingIncidenceDeg": 59.736559,
+          "maxAcceptanceDeg": 29.118731,
+          "isTotalInternalReflection": 0.0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x1-pf-fiber-index",
+      "title": "误以为“光纤是光从包层射向纤芯，或者任何角度射入端面都能全反射”",
+      "misconception": "混淆光纤包层与纤芯折射率大小，或以为只要 n₁ > n₂ 无论端面入纤角多大都能全反射。",
+      "scientificConcept": "全反射要求光密进光疏，因此必定是纤芯折射率 n₁ > 包层折射率 n₂；且只有端面入纤角不超过最大受光角时，芯-包入射角 θ_i 才会大于临界角 C。",
+      "counterExampleModelId": "tb-x1-polarization-fiber",
+      "counterExamplePresetId": "optical-fiber-cladding-leak",
+      "diagnosticQuestion": "当入纤角调至 50° 时，为何芯-包入射角降到了 59.74° 并低于临界角 71.33°？"
+    }
+  ]
+}

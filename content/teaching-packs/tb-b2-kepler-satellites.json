@@ -1,0 +1,126 @@
+{
+  "id": "pack-tb-b2-kepler-satellites",
+  "title": "开普勒三定律与多卫星轨道对比",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第二册",
+    "chapter": "第七章 万有引力与宇宙航行",
+    "section": "第1–4节 行星的运动、万有引力定律与宇宙航行",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解开普勒第二定律：椭圆轨道上行星在近日点速率大、远日点速率小，但等时间扫过面积相等",
+      "掌握开普勒第三定律 a³/T² = k 及轨道半径对线速度、角速度、周期和向心加速度的单调规律",
+      "理解第一宇宙速度（约 7.9 km/s）是近地卫星最大环绕速度与最小发射速度"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b2-ks-area",
+      "title": "椭圆轨道近日点与远日点扫过面积相等 POE 探究",
+      "modelId": "tb-b2-kepler-satellites",
+      "presetId": "kepler-second-law",
+      "predictPrompt": "卫星沿偏心率 e = 0.55、半长轴 a = 2.0 R_E 的椭圆轨道运行。卫星从近日点（r = 0.9 R_E）向远日点运动时，运行速度、比角动量 L 与单位时间扫过面积速率将如何变化？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生比较近日点与远日点的速度大小及面积扇形形状",
+        "运行仿真至 t = 1.0 s 与 t = 5.0 s，记录轨道半径 r、线速度 speedKms、比角动量 angMom 与面积比 keplerRatio"
+      ],
+      "dataTableHeaders": ["时刻 t (s)", "轨道半径 r (R_E)", "运行速度 v (km/s)", "比角动量 L", "能量守恒量"],
+      "explainPrompt": "从有心力矩为零（角动量守恒 L = r × v = 恒量）出发，解释为何扫过面积速率 ½|r × v| 保持严格不变？",
+      "conclusionSummary": "万有引力始终指向地心，角动量严格守恒，因此矢径在相等时间内扫过相等的面积（近日点快、远日点慢）。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b2-ks-mother",
+      "tier": "母题",
+      "stem": "卫星沿半长轴 a = 2.0 R_E、偏心率 e = 0.55 的椭圆轨道从近日点出发，运行至 t = 1.0 s 时轨道半径增至 r ≈ 1.1683 R_E。求此时运行速度（km/s）、比角动量 L 以及开普勒第二定律面积比验证指标。",
+      "options": [
+        "v ≈ 8.708 km/s, L ≈ 1.1811, 面积比 = 1.0",
+        "v ≈ 10.381 km/s, L ≈ 1.1811, 面积比 = 0.55",
+        "v ≈ 8.708 km/s, L ≈ 0.9000, 面积比 = 1.0",
+        "v ≈ 6.756 km/s, L ≈ 1.1811, 面积比 = 1.55"
+      ],
+      "answer": "A",
+      "analysis": "由开普勒第二定律及角动量守恒，近日点 r_p = a(1−e) = 0.9 R_E，t = 1.0 s 处 r ≈ 1.1683 R_E 时速率由初值 10.381 km/s 降至 8.7076 km/s，而比角动量恒为 1.1811，面积比恒为 1。",
+      "modelId": "tb-b2-kepler-satellites",
+      "presetId": "kepler-second-law",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.0,
+        "expectedMetrics": {
+          "r": 1.168341,
+          "speedKms": 8.707575,
+          "angMom": 1.181101,
+          "keplerRatio": 1.0
+        }
+      }
+    },
+    {
+      "id": "q-b2-ks-basic",
+      "tier": "基础",
+      "stem": "将自定义圆轨道卫星设定在近地轨道 r = 1.1 R_E 处（已知第一宇宙速度约为 7.91 km/s）。求该轨道卫星的环绕线速度、运行周期（小时）与向心加速度。",
+      "options": [
+        "v ≈ 7.542 km/s, T ≈ 1.623 h, a_n ≈ 8.099 m/s²",
+        "v ≈ 7.910 km/s, T ≈ 1.410 h, a_n ≈ 9.800 m/s²",
+        "v ≈ 4.228 km/s, T ≈ 9.211 h, a_n ≈ 0.800 m/s²",
+        "v ≈ 11.20 km/s, T ≈ 1.623 h, a_n ≈ 8.099 m/s²"
+      ],
+      "answer": "A",
+      "analysis": "由 v = √(GM/r) = v₁ / √1.1 ≈ 7.5419 km/s，周期 T ∝ r^(3/2) 约为 1.6229 h，向心加速度 a_n = g_0 / 1.1² ≈ 8.0992 m/s²。",
+      "modelId": "tb-b2-kepler-satellites",
+      "presetId": "first-cosmic-leo",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "vCustomKms": 7.541889,
+          "periodCustomHours": 1.622857,
+          "accelCustomMs2": 8.099174
+        }
+      }
+    },
+    {
+      "id": "q-b2-ks-advanced",
+      "tier": "进阶",
+      "stem": "将椭圆轨道半长轴增大至 a = 2.8 R_E（偏心率 e = 0.4），运行至 t = 3.0 s 时。求卫星当前半径 r、瞬时速度 v、无量纲比机械能及开普勒第三定律比值检验指标。",
+      "options": [
+        "r ≈ 2.167 R_E, v ≈ 5.949 km/s, 比机械能 ≈ −0.1786, 比值 = 1.0",
+        "r ≈ 1.680 R_E, v ≈ 7.221 km/s, 比机械能 ≈ −0.2500, 比值 = 1.0",
+        "r ≈ 2.167 R_E, v ≈ 5.949 km/s, 比机械能 ≈ +0.1786, 比值 = 1.0",
+        "r ≈ 2.800 R_E, v ≈ 4.931 km/s, 比机械能 ≈ −0.1786, 比值 = 2.8"
+      ],
+      "answer": "A",
+      "analysis": "无量纲比机械能 ε = −1/(2a) = −1/5.6 ≈ −0.17857；t = 3.0 s 时轨道半径 r ≈ 2.1672 R_E，运行速率降至 5.9495 km/s，开普勒第三定律校验比值恒为 1。",
+      "modelId": "tb-b2-kepler-satellites",
+      "presetId": "kepler-third-law",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 3.0,
+        "expectedMetrics": {
+          "r": 2.16717,
+          "speedKms": 5.949455,
+          "energySim": -0.178571,
+          "keplerRatio": 1.0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b2-ks-high-fast",
+      "title": "误以为“轨道越高的卫星（如同步卫星）运行线速度越大”",
+      "misconception": "觉得同步卫星一天绕地球一圈路程很长，误认为它比近地卫星跑得更快。",
+      "scientificConcept": "由 GMm/r² = mv²/r 得 v = √(GM/r)，轨道半径 r 越大，运行线速度越小、角速度越小、向心加速度越小，仅周期 T 增大（高轨低速大周期）。",
+      "counterExampleModelId": "tb-b2-kepler-satellites",
+      "counterExamplePresetId": "three-orbits-race",
+      "diagnosticQuestion": "观察三轨同屏竞速预设中，1.05 R_E 近地卫星与 3.5 R_E 中轨卫星的速度和周期谁大谁小？"
+    }
+  ]
+}

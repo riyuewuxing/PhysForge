@@ -1,0 +1,129 @@
+{
+  "id": "pack-tb-b2-motion-composition",
+  "title": "曲线运动条件与蜡块运动合成",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第二册",
+    "chapter": "第五章 抛体运动",
+    "section": "第1–2节 曲线运动与运动的合成与分解",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "基础新授",
+    "learningObjectives": [
+      "理解物体做曲线运动的动力学条件：合外力方向与初速度方向不在同一直线上，且轨迹夹在两者之间并向合力一侧弯曲",
+      "掌握相互垂直两分运动的独立性与等时性（如蜡块水平匀加速与竖直匀速合成为抛物线）",
+      "会求解小船渡河的“最短时间”（船头垂直河岸）与“最短位移”（合速度垂直河岸）两类极值模型"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b2-mc-wax-curve",
+      "title": "水平匀加速与竖直匀速合成的蜡块曲线轨迹 POE 探究",
+      "modelId": "tb-b2-motion-composition",
+      "presetId": "wax-accel-curve",
+      "predictPrompt": "蜡块在竖直方向保持 v_y = 2.5 m/s 匀速上升，同时玻璃管从 v_x0 = 0.5 m/s 开始以 a_x = 1.6 m/s² 水平向右匀加速运动。蜡块将沿直线还是曲线运动？轨迹向左侧还是右侧弯曲？",
+      "observeSteps": [
+        "开启 POE 预测遮罩，让学生在草稿纸上定性画出蜡块轨迹草图并标出合力与速度方向",
+        "运行仿真至 t = 2.0 s，记录水平位移 x、竖直位移 y 与合速度大小 speed"
+      ],
+      "dataTableHeaders": ["时刻 t (s)", "水平位移 x (m)", "竖直位移 y (m)", "水平速度 v_x (m/s)", "合速度 v (m/s)"],
+      "explainPrompt": "对比“蜡块双匀速合成”预设，为何同样是两个方向的运动叠加，一个成直线而另一个向右侧弯曲成抛物线？",
+      "conclusionSummary": "双匀速合成时合加速度为零，合轨迹为直线；水平有加速度 a_x = 1.6 m/s² 时合力向右与初速不共线，轨迹夹在初速与合力之间向右侧弯曲。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b2-mc-mother",
+      "tier": "母题",
+      "stem": "蜡块在玻璃管中以 v_y = 2.5 m/s 竖直匀速上浮，同时玻璃管以初速度 v_x0 = 0.5 m/s、加速度 a_x = 1.6 m/s² 水平向右匀加速移动。求 t = 2.0 s 时蜡块的坐标 (x, y) 及合速度大小 v。",
+      "options": [
+        "x = 4.2 m, y = 5.0 m, v ≈ 4.465 m/s",
+        "x = 3.2 m, y = 5.0 m, v ≈ 4.000 m/s",
+        "x = 4.2 m, y = 5.0 m, v = 6.200 m/s",
+        "x = 1.0 m, y = 5.0 m, v ≈ 2.550 m/s"
+      ],
+      "answer": "A",
+      "analysis": "由运动独立性：x = 0.5×2 + 0.5×1.6×2² = 4.2 m，y = 2.5×2 = 5.0 m；v_x = 0.5 + 1.6×2 = 3.7 m/s，v_y = 2.5 m/s，故合速度 v = √(3.7² + 2.5²) ≈ 4.4654 m/s。",
+      "modelId": "tb-b2-motion-composition",
+      "presetId": "wax-accel-curve",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 2.0,
+        "expectedMetrics": {
+          "x": 4.2,
+          "y": 5.0,
+          "vx": 3.7,
+          "vy": 2.5,
+          "speed": 4.465423
+        }
+      }
+    },
+    {
+      "id": "q-b2-mc-basic",
+      "tier": "基础",
+      "stem": "河宽 d = 40 m，水流速度 v_水 = 3.0 m/s，小船在静水中速度 v_船 = 4.0 m/s。若要求以最短时间渡河，船头应垂直河岸（θ = 90°）。求最短渡河总时间 t_min 以及出发 t = 5.0 s 时小船的位置 (x, y) 与合速度。",
+      "options": [
+        "t_min = 10 s, x = 15 m, y = 20 m, v_合 = 5.0 m/s",
+        "t_min = 8.0 s, x = 15 m, y = 20 m, v_合 = 5.0 m/s",
+        "t_min = 10 s, x = 0 m, y = 20 m, v_合 = 4.0 m/s",
+        "t_min = 13.3 s, x = 20 m, y = 15 m, v_合 = 5.0 m/s"
+      ],
+      "answer": "A",
+      "analysis": "垂直河岸分速度最大为 v_船 = 4 m/s，最短渡河时间 t_min = 40/4 = 10 s；t = 5.0 s 时沿河漂移 x = 3×5 = 15 m，过河距离 y = 4×5 = 20 m，合速度 v_合 = √(3² + 4²) = 5.0 m/s。",
+      "modelId": "tb-b2-motion-composition",
+      "presetId": "river-min-time",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-4,
+        "simDurationSec": 5.0,
+        "expectedMetrics": {
+          "x": 15.0,
+          "y": 20.0,
+          "speed": 5.0,
+          "minCrossTimeS": 10.0
+        }
+      }
+    },
+    {
+      "id": "q-b2-mc-advanced",
+      "tier": "进阶",
+      "stem": "河宽 d = 40 m，水速 v_水 = 2.5 m/s，小船静水速 v_船 = 5.0 m/s。为垂直正对岸渡河实现最短位移，船头应偏向上游（θ = 120°）。求 t = 5.0 s 时垂直河岸位移 y、过河分速度 v_y 及理论渡河总时间。",
+      "options": [
+        "y ≈ 21.65 m, v_y ≈ 4.330 m/s, 总时间 ≈ 9.238 s",
+        "y = 25.00 m, v_y = 5.000 m/s, 总时间 = 8.000 s",
+        "y ≈ 21.65 m, v_y ≈ 2.500 m/s, 总时间 = 16.00 s",
+        "y = 12.50 m, v_y = 2.500 m/s, 总时间 = 10.00 s"
+      ],
+      "answer": "A",
+      "analysis": "由 cos120° = −0.5 知水平分速度 v_x = 2.5 + 5×(−0.5) = 0 恰好抵消水流；垂直河岸速度 v_y = 5·sin120° ≈ 4.3301 m/s，t = 5 s 时 y ≈ 21.6506 m，总渡河时间 40/4.3301 ≈ 9.2376 s。",
+      "modelId": "tb-b2-motion-composition",
+      "presetId": "river-min-dist",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 5.0,
+        "expectedMetrics": {
+          "x": 0.0,
+          "y": 21.650635,
+          "vx": 0.0,
+          "vy": 4.330127,
+          "theoreticalCrossTimeS": 9.237604
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b2-mc-boat-both",
+      "title": "误以为“小船最短位移渡河同时也是时间最短”",
+      "misconception": "觉得垂直正对岸直线距离最短（40 m），所以渡河所需时间也应该最短。",
+      "scientificConcept": "渡河时间仅由垂直河岸的分速度决定：船头偏向上游抵消水流时，垂直分速度变为 v_船·sinθ < v_船，渡河时间反而比最短时间 t_min = d/v_船 更长。",
+      "counterExampleModelId": "tb-b2-motion-composition",
+      "counterExamplePresetId": "river-min-dist",
+      "diagnosticQuestion": "观察最短位移渡河预设中，minCrossTimeS (8 s) 与实际垂直渡河时间 theoreticalCrossTimeS (9.238 s) 为什么不相等？"
+    }
+  ]
+}
