@@ -7,6 +7,11 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawInstrumentPanel,
+  labFont,
+  labFontScale,
+} from '../textbookVisualKit.js';
+import {
   bindingEnergyPerNucleonMev,
   nuclearFissionFusionEngine,
   type NuclearFissionFusionParams,
@@ -16,6 +21,87 @@ import { nuclearFissionFusionPresets } from './presets.js';
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
+}
+
+function drawNucleonCluster(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  radiusPx: number,
+  nucleonCount: number,
+  tintHex: string,
+  label: string,
+  viewport: { width: number; height: number }
+): void {
+  ctx.save();
+  // 外层核力强相互作用微光晕
+  const glow = ctx.createRadialGradient(cx, cy, radiusPx * 0.4, cx, cy, radiusPx * 1.45);
+  glow.addColorStop(0, `${tintHex}44`);
+  glow.addColorStop(1, `${tintHex}00`);
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(cx, cy, radiusPx * 1.45, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (nucleonCount <= 1) {
+    // 单中子立体银灰球
+    const g = ctx.createRadialGradient(cx - 3, cy - 3, 1, cx, cy, radiusPx);
+    g.addColorStop(0, '#f1f5f9');
+    g.addColorStop(0.6, '#94a3b8');
+    g.addColorStop(1, '#334155');
+    ctx.fillStyle = g;
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radiusPx, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else {
+    // 质子（红）与中子（蓝灰）螺旋紧密排布团簇
+    const nDots = clamp(nucleonCount, 2, 22);
+    const subR = clamp(radiusPx * (nDots <= 4 ? 0.46 : nDots <= 10 ? 0.32 : 0.23), 3.5, 9.5);
+    const golden = 2.399963229728653;
+    for (let i = 0; i < nDots; i++) {
+      const frac = nDots === 2 ? 0.45 : Math.sqrt((i + 0.5) / nDots) * 0.78;
+      const ang = nDots === 2 ? i * Math.PI : i * golden;
+      const nx = cx + Math.cos(ang) * radiusPx * frac;
+      const ny = cy + Math.sin(ang) * radiusPx * frac;
+      const isProton = i % 2 === 0;
+      const ng = ctx.createRadialGradient(nx - subR * 0.3, ny - subR * 0.3, 1, nx, ny, subR);
+      if (isProton) {
+        ng.addColorStop(0, '#fecdd3');
+        ng.addColorStop(0.55, '#f43f5e');
+        ng.addColorStop(1, '#881337');
+      } else {
+        ng.addColorStop(0, '#e2e8f0');
+        ng.addColorStop(0.55, '#64748b');
+        ng.addColorStop(1, '#1e293b');
+      }
+      ctx.fillStyle = ng;
+      ctx.beginPath();
+      ctx.arc(nx, ny, subR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // 核外描边光环
+    ctx.strokeStyle = tintHex;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radiusPx, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // 居中高对比核素标签胶囊
+  ctx.font = labFont(radiusPx >= 20 ? 11.5 : 10, viewport, 700, true);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(15,23,42,0.72)';
+  const tw = ctx.measureText(label).width + 8;
+  ctx.beginPath();
+  ctx.roundRect(cx - tw * 0.5, cy - 8, tw, 16, 4);
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(label, cx, cy);
+  ctx.restore();
 }
 
 export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusionParams, NuclearFissionFusionState> = {
@@ -192,49 +278,100 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
 
   renderCanvas(ctx, state, params, viewport, activeLayers) {
     const isPaper = viewport.theme === 'projector';
+    const fs = labFontScale(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.74)';
-    const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
+    const accentViolet = isPaper ? '#6d28d9' : '#a78bfa';
 
     if (params.mode === 'binding-curve') {
       if (activeLayers.has('main-stage')) {
-        const boxTL = worldToScreen(-2.68, 1.56, viewport);
-        const boxBR = worldToScreen(2.68, -1.52, viewport);
+        const boxTL = worldToScreen(-2.72, 1.6, viewport);
+        const boxBR = worldToScreen(2.72, -1.54, viewport);
+        const panel = drawInstrumentPanel(
+          ctx,
+          boxTL.x,
+          boxTL.y,
+          boxBR.x - boxTL.x,
+          boxBR.y - boxTL.y,
+          `核子比结合能曲线 EB/A（轻核聚变与重核裂变均向 ⁵⁶Fe 铁峰跃升释能）`,
+          isPaper,
+          viewport
+        );
+
         ctx.save();
-        ctx.fillStyle = panelFill;
-        ctx.strokeStyle = borderCol;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.roundRect(boxTL.x, boxTL.y, boxBR.x - boxTL.x, boxBR.y - boxTL.y, 12);
-        ctx.fill();
-        ctx.stroke();
+        const ox = panel.innerL + 14;
+        const barY = worldToScreen(-2.2, -1.32, viewport).y;
+        const oy = Math.min(panel.innerB - 24, barY - 38);
+        const pw = Math.max(120, panel.innerR - ox - 10);
+        const ph = Math.max(90, oy - panel.innerT - 10);
 
-        const ox = boxTL.x + 54;
-        const oy = boxBR.y - 68;
-        const pw = boxBR.x - boxTL.x - 86;
-        const ph = boxBR.y - boxTL.y - 122;
+        const aToX = (a: number) => ox + (a / 245) * pw;
+        const eToY = (e: number) => oy - (e / 9.8) * ph;
 
+        // 聚变放能区 (A < 56) 与裂变放能区 (A > 56) 柔和分区底色
+        const feX = aToX(56);
+        ctx.fillStyle = isPaper ? 'rgba(34,197,94,0.1)' : 'rgba(74,222,128,0.1)';
+        ctx.fillRect(ox, oy - ph, feX - ox, ph);
+        ctx.fillStyle = isPaper ? 'rgba(249,115,22,0.1)' : 'rgba(251,146,60,0.1)';
+        ctx.fillRect(feX, oy - ph, ox + pw - feX, ph);
+
+        // 仪器网格
+        ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.26)' : 'rgba(148,163,184,0.15)';
+        ctx.lineWidth = 1;
+        for (const eTick of [2, 4, 6, 8]) {
+          const gy = eToY(eTick);
+          ctx.beginPath();
+          ctx.moveTo(ox, gy);
+          ctx.lineTo(ox + pw, gy);
+          ctx.stroke();
+        }
+        for (const aTick of [50, 100, 150, 200]) {
+          const gx = aToX(aTick);
+          ctx.beginPath();
+          ctx.moveTo(gx, oy - ph);
+          ctx.lineTo(gx, oy);
+          ctx.stroke();
+        }
+
+        // 坐标轴
         ctx.strokeStyle = muted;
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.moveTo(ox, oy - ph);
         ctx.lineTo(ox, oy);
         ctx.lineTo(ox + pw, oy);
         ctx.stroke();
 
-        const aToX = (a: number) => ox + (a / 245) * pw;
-        const eToY = (e: number) => oy - (e / 9.6) * ph;
+        // 聚变 → 与 ← 裂变放能方向顶标
+        ctx.font = labFont(10.5, viewport, 700, false);
+        ctx.textBaseline = 'top';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = accentGreen;
+        ctx.fillText('轻核聚变释能 →', (ox + feX) * 0.5, oy - ph + 5);
+        ctx.fillStyle = accentAmber;
+        ctx.fillText('← 重核裂变向最稳定峰释能', (feX + ox + pw) * 0.5, oy - ph + 5);
 
-        // 聚变放能区与裂变放能区底色标注
-        ctx.fillStyle = isPaper ? 'rgba(34,197,94,0.1)' : 'rgba(74,222,128,0.1)';
-        ctx.fillRect(ox, oy - ph, aToX(56) - ox, ph);
-        ctx.fillStyle = isPaper ? 'rgba(251,146,60,0.1)' : 'rgba(251,146,60,0.1)';
-        ctx.fillRect(aToX(56), oy - ph, ox + pw - aToX(56), ph);
+        // 曲线下方淡蓝渐变填充
+        const areaGrad = ctx.createLinearGradient(0, oy - ph, 0, oy);
+        areaGrad.addColorStop(0, isPaper ? 'rgba(2,132,199,0.22)' : 'rgba(56,189,248,0.24)');
+        areaGrad.addColorStop(1, 'rgba(56,189,248,0.02)');
+        ctx.fillStyle = areaGrad;
+        ctx.beginPath();
+        ctx.moveTo(aToX(2), oy);
+        for (let A = 2; A <= 238; A += 1) {
+          ctx.lineTo(aToX(A), eToY(bindingEnergyPerNucleonMev(A)));
+        }
+        ctx.lineTo(aToX(238), oy);
+        ctx.closePath();
+        ctx.fill();
 
-        // 比结合能曲线
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2.8;
+        // 比结合能主曲线
+        ctx.strokeStyle = accentBlue;
+        ctx.lineWidth = 3;
         ctx.beginPath();
         for (let A = 2; A <= 238; A += 1) {
           const px = aToX(A);
@@ -244,176 +381,292 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
         }
         ctx.stroke();
 
-        // 教材关键核素锚点：2H, 4He, 56Fe, 235U
+        // ⁵⁶Fe 稳定峰竖直虚线
+        ctx.strokeStyle = accentGreen;
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(feX, eToY(8.79));
+        ctx.lineTo(feX, oy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 教材关键核素锚点
         const anchors = [
-          { a: 2, label: '²H', dy: 16 },
-          { a: 4, label: '⁴He (7.07)', dy: -12 },
-          { a: 56, label: '⁵⁶Fe 铁峰 (8.79 MeV)', dy: -12 },
-          { a: 235, label: '²³⁵U (7.59)', dy: 18 },
-        ];
-        ctx.font = '700 10px ui-monospace, monospace';
-        ctx.textAlign = 'center';
+          { a: 2, label: '²H', dy: 16, align: 'left' as const },
+          { a: 4, label: '⁴He (7.07)', dy: -14, align: 'left' as const },
+          { a: 56, label: '★ ⁵⁶Fe 铁峰 (8.79 MeV)', dy: -14, align: 'center' as const },
+          { a: 235, label: '²³⁵U (7.59)', dy: 16, align: 'right' as const },
+        ] as const;
+        ctx.font = labFont(10.5, viewport, 700, true);
+        ctx.textBaseline = 'middle';
         for (const anc of anchors) {
           const ax = aToX(anc.a);
           const ay = eToY(bindingEnergyPerNucleonMev(anc.a));
-          ctx.fillStyle = anc.a === 56 ? '#4ade80' : '#fbbf24';
+          ctx.fillStyle = anc.a === 56 ? accentGreen : accentAmber;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.arc(ax, ay, 4.5, 0, Math.PI * 2);
+          ctx.arc(ax, ay, anc.a === 56 ? 5.5 : 4.5, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillText(anc.label, ax, ay + anc.dy);
+          ctx.stroke();
+          ctx.textAlign = anc.align;
+          ctx.fillText(anc.label, ax + (anc.align === 'left' ? 6 : anc.align === 'right' ? -4 : 0), ay + anc.dy);
         }
 
-        // 当前定位游标
+        // 当前定位游标与十字投影线
         const curX = aToX(state.probeMassA);
         const curY = eToY(state.probeBindingPerNucleonMev);
-        ctx.fillStyle = '#fb7185';
+        ctx.strokeStyle = accentRose;
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(curX, curY, 6, 0, Math.PI * 2);
+        ctx.moveTo(curX, oy);
+        ctx.lineTo(curX, curY);
+        ctx.lineTo(ox, curY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = accentRose;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(curX, curY, 6.5, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
 
-        ctx.fillStyle = ink;
-        ctx.font = '700 12px system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(
-          `原子核比结合能 EB/A 曲线（轻核聚变↑与重核裂变↑均向 ⁵⁶Fe 铁峰跃升释能）`,
-          boxTL.x + 14,
-          boxTL.y + 18
-        );
+        // 坐标刻度标注
+        ctx.fillStyle = muted;
+        ctx.font = labFont(10, viewport, 600, true);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (const eTick of [0, 2, 4, 6, 8]) {
+          ctx.fillText(`${eTick}`, ox - 5, eToY(eTick));
+        }
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (const aTick of [0, 50, 100, 150, 200]) {
+          ctx.fillText(`${aTick}`, aToX(aTick), oy + 4);
+        }
+        ctx.textAlign = 'right';
+        ctx.fillText('质量数 A', ox + pw, oy + 17);
 
+        // 底部拉丝滑槽
         const barL = worldToScreen(-2.2, -1.32, viewport);
         const barR = worldToScreen(2.2, -1.32, viewport);
-        ctx.strokeStyle = borderCol;
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.38)';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(barL.x, barL.y);
         ctx.lineTo(barR.x, barR.y);
         ctx.stroke();
         ctx.fillStyle = muted;
-        ctx.font = '600 10px system-ui, sans-serif';
+        ctx.font = labFont(10.5, viewport, 600, true);
         ctx.textAlign = 'center';
-        ctx.fillText(`← 拖动蓝点定位质量数 A = ${state.probeMassA} (EB/A = ${state.probeBindingPerNucleonMev.toFixed(2)} MeV) →`, (barL.x + barR.x) / 2, barL.y - 12);
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(
+          `← 拖动蓝点定位质量数 A = ${state.probeMassA} · EB/A = ${state.probeBindingPerNucleonMev.toFixed(2)} MeV →`,
+          (barL.x + barR.x) * 0.5,
+          barL.y - 10
+        );
         ctx.restore();
       }
       return;
     }
 
-    // === 模式二/三：裂变 / 聚变反应碰撞与质量亏损天平 ===
+    // === 模式二/三：真空反应腔核子团簇裂变/聚变舞台 + 守恒对账仪 ===
     if (activeLayers.has('main-stage')) {
-      const boxTL = worldToScreen(-2.68, 1.56, viewport);
-      const boxBR = worldToScreen(2.68, -0.52, viewport);
+      const boxTL = worldToScreen(-2.72, 1.6, viewport);
+      const boxBR = worldToScreen(2.72, -0.52, viewport);
+      const isFission = params.mode === 'fission';
+      drawInstrumentPanel(
+        ctx,
+        boxTL.x,
+        boxTL.y,
+        boxBR.x - boxTL.x,
+        boxBR.y - boxTL.y,
+        isFission
+          ? '重核裂变反应腔：²³⁵₉₂U + ¹₀n → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n'
+          : '轻核聚变反应腔：²₁H + ³₁H → ⁴₂He + ¹₀n（单核子释能为裂变 4.1 倍）',
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(boxTL.x, boxTL.y, boxBR.x - boxTL.x, boxBR.y - boxTL.y, 12);
-      ctx.fill();
-      ctx.stroke();
-
       const prog = clamp(state.liveProgressPct / 100, 0, 1);
-      const centerS = worldToScreen(0, 0.55, viewport);
+      const centerS = worldToScreen(0, 0.52, viewport);
 
-      // 碰撞光爆（prog ∈ [0.38, 0.68]）
-      if (prog > 0.36 && prog < 0.72) {
-        const flashStrength = Math.sin(((prog - 0.36) / 0.36) * Math.PI);
-        const halo = ctx.createRadialGradient(centerS.x, centerS.y, 4, centerS.x, centerS.y, 110 * flashStrength);
-        halo.addColorStop(0, `rgba(253, 224, 71, ${(0.85 * flashStrength).toFixed(2)})`);
-        halo.addColorStop(0.5, `rgba(251, 146, 60, ${(0.4 * flashStrength).toFixed(2)})`);
+      // 真空靶室同心探测环底纹
+      ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.16)';
+      ctx.lineWidth = 1.2;
+      for (const rr of [36, 72, 108] as const) {
+        ctx.beginPath();
+        ctx.arc(centerS.x, centerS.y, rr, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // 碰撞 γ 射线光爆与能量波环（prog ∈ [0.36, 0.74]）
+      if (prog > 0.36 && prog < 0.74) {
+        const flashStrength = Math.sin(((prog - 0.36) / 0.38) * Math.PI);
+        const haloR = 115 * flashStrength;
+        const halo = ctx.createRadialGradient(centerS.x, centerS.y, 4, centerS.x, centerS.y, Math.max(8, haloR));
+        halo.addColorStop(0, `rgba(254, 240, 138, ${(0.9 * flashStrength).toFixed(2)})`);
+        halo.addColorStop(0.45, `rgba(251, 146, 60, ${(0.45 * flashStrength).toFixed(2)})`);
         halo.addColorStop(1, 'rgba(251, 146, 60, 0)');
         ctx.fillStyle = halo;
         ctx.beginPath();
-        ctx.arc(centerS.x, centerS.y, 110 * flashStrength, 0, Math.PI * 2);
+        ctx.arc(centerS.x, centerS.y, Math.max(8, haloR), 0, Math.PI * 2);
         ctx.fill();
+
+        // 放射状 γ 光子波纹线
+        ctx.strokeStyle = `rgba(250, 204, 21, ${(0.75 * flashStrength).toFixed(2)})`;
+        ctx.lineWidth = 2;
+        for (let k = 0; k < 8; k++) {
+          const a = (k * Math.PI) / 4 + 0.2;
+          ctx.beginPath();
+          ctx.moveTo(centerS.x + Math.cos(a) * 18, centerS.y + Math.sin(a) * 18);
+          ctx.lineTo(centerS.x + Math.cos(a) * (35 + 48 * flashStrength), centerS.y + Math.sin(a) * (35 + 48 * flashStrength));
+          ctx.stroke();
+        }
       }
 
-      const drawNucleus = (wx: number, wy: number, rPx: number, color: string, label: string) => {
-        const p = worldToScreen(wx, wy, viewport);
-        ctx.fillStyle = color;
+      const drawTrail = (x1: number, y1: number, x2: number, y2: number, col: string) => {
+        const p1 = worldToScreen(x1, y1, viewport);
+        const p2 = worldToScreen(x2, y2, viewport);
+        ctx.strokeStyle = col;
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, rPx, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 1.4;
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
         ctx.stroke();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '700 10px ui-monospace, monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(label, p.x, p.y);
+        ctx.setLineDash([]);
       };
 
-      if (params.mode === 'fission') {
+      if (isFission) {
         if (prog < 0.48) {
           const u = prog / 0.48;
-          drawNucleus(-1.95 + u * 1.85, 0.55, 8, '#94a3b8', 'n');
-          drawNucleus(0.15, 0.55, 34, '#38bdf8', '²³⁵U');
+          const nx = -2.05 + u * 1.92;
+          drawTrail(-2.15, 0.52, nx, 0.52, muted);
+          const pN = worldToScreen(nx, 0.52, viewport);
+          const pU = worldToScreen(0.15, 0.52, viewport);
+          drawNucleonCluster(ctx, pU.x, pU.y, 35, 22, accentBlue, '²³⁵U', viewport);
+          drawNucleonCluster(ctx, pN.x, pN.y, 9, 1, '#94a3b8', 'n', viewport);
         } else {
           const u = (prog - 0.48) / 0.52;
-          drawNucleus(-u * 1.45, 0.55 + u * 0.45, 25, '#4ade80', '¹⁴¹Ba');
-          drawNucleus(-u * 1.2, 0.55 - u * 0.45, 21, '#a78bfa', '⁹²Kr');
-          drawNucleus(u * 1.7, 0.85, 7, '#94a3b8', 'n');
-          drawNucleus(u * 1.9, 0.55, 7, '#94a3b8', 'n');
-          drawNucleus(u * 1.7, 0.25, 7, '#94a3b8', 'n');
+          const baX = -u * 1.52;
+          const baY = 0.52 + u * 0.44;
+          const krX = -u * 1.28;
+          const krY = 0.52 - u * 0.44;
+          drawTrail(0, 0.52, baX, baY, accentGreen);
+          drawTrail(0, 0.52, krX, krY, accentViolet);
+          drawTrail(0, 0.52, u * 1.78, 0.88, muted);
+          drawTrail(0, 0.52, u * 1.98, 0.52, muted);
+          drawTrail(0, 0.52, u * 1.78, 0.16, muted);
+
+          const pBa = worldToScreen(baX, baY, viewport);
+          const pKr = worldToScreen(krX, krY, viewport);
+          drawNucleonCluster(ctx, pBa.x, pBa.y, 26, 16, accentGreen, '¹⁴¹Ba', viewport);
+          drawNucleonCluster(ctx, pKr.x, pKr.y, 22, 12, accentViolet, '⁹²Kr', viewport);
+          for (const [nx, ny] of [
+            [u * 1.78, 0.88],
+            [u * 1.98, 0.52],
+            [u * 1.78, 0.16],
+          ] as const) {
+            const pN = worldToScreen(nx, ny, viewport);
+            drawNucleonCluster(ctx, pN.x, pN.y, 8.5, 1, '#94a3b8', 'n', viewport);
+          }
         }
       } else {
-        // 聚变：²H + ³H -> ⁴He + n
         if (prog < 0.48) {
           const u = prog / 0.48;
-          drawNucleus(-1.7 + u * 1.6, 0.65, 16, '#38bdf8', '²H');
-          drawNucleus(1.7 - u * 1.6, 0.45, 19, '#fb7185', '³H');
+          const dX = -1.78 + u * 1.65;
+          const tX = 1.78 - u * 1.65;
+          drawTrail(-1.85, 0.62, dX, 0.62, accentBlue);
+          drawTrail(1.85, 0.42, tX, 0.42, accentRose);
+          const pD = worldToScreen(dX, 0.62, viewport);
+          const pT = worldToScreen(tX, 0.42, viewport);
+          drawNucleonCluster(ctx, pD.x, pD.y, 17, 2, accentBlue, '²H', viewport);
+          drawNucleonCluster(ctx, pT.x, pT.y, 20, 3, accentRose, '³H', viewport);
         } else {
           const u = (prog - 0.48) / 0.52;
-          drawNucleus(-u * 1.35, 0.55, 22, '#fbbf24', '⁴He');
-          drawNucleus(u * 1.95, 0.55, 8, '#94a3b8', 'n');
+          const heX = -u * 1.42;
+          const nX = u * 1.95;
+          drawTrail(0, 0.52, heX, 0.52, accentAmber);
+          drawTrail(0, 0.52, nX, 0.52, muted);
+          const pHe = worldToScreen(heX, 0.52, viewport);
+          const pN = worldToScreen(nX, 0.52, viewport);
+          drawNucleonCluster(ctx, pHe.x, pHe.y, 23, 4, accentAmber, '⁴He', viewport);
+          drawNucleonCluster(ctx, pN.x, pN.y, 9, 1, '#94a3b8', 'n', viewport);
         }
       }
 
-      ctx.fillStyle = ink;
-      ctx.font = '700 12px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(
-        params.mode === 'fission'
-          ? '重核裂变：²³⁵₉₂U + ¹₀n → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n  (ΔE ≈ 200.6 MeV)'
-          : '轻核聚变：²₁H + ³₁H → ⁴₂He + ¹₀n  (ΔE = 17.59 MeV，单核子释能为裂变的 4.1 倍)',
-        boxTL.x + 14,
-        boxTL.y + 18
-      );
+      // 右上释能标签胶囊
+      const tagText = `释放核能 ΔE = ${state.reactionEnergyMev.toFixed(2)} MeV (${state.energyPerNucleonMev.toFixed(2)} MeV/核子)`;
+      ctx.font = labFont(11, viewport, 700, true);
+      const tw = ctx.measureText(tagText).width + 18;
+      const tx = boxBR.x - tw - 12;
+      const ty = boxTL.y + Math.round(32 * fs);
+      ctx.fillStyle = isPaper ? 'rgba(255,255,255,0.92)' : 'rgba(15,23,42,0.84)';
+      ctx.strokeStyle = accentAmber;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(tx, ty, tw, 22, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = accentAmber;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(tagText, tx + tw * 0.5, ty + 11);
       ctx.restore();
     }
 
     if (activeLayers.has('conservation-ledger')) {
-      const boxTL = worldToScreen(-2.68, -0.62, viewport);
-      const boxBR = worldToScreen(2.68, -1.52, viewport);
-      ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(boxTL.x, boxTL.y, boxBR.x - boxTL.x, boxBR.y - boxTL.y, 10);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#4ade80';
-      ctx.font = '700 11px ui-monospace, monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText(
-        `守恒核对：总核子数 ${state.nucleonsBefore} = ${state.nucleonsAfter} ✓   |   总电荷数 ${state.chargeBefore} = ${state.chargeAfter} ✓   |   质量亏损 Δm = ${state.massDefectU.toFixed(4)} u → ΔE = ${state.reactionEnergyMev.toFixed(2)} MeV`,
-        boxTL.x + 14,
-        boxTL.y + 20
+      const boxTL = worldToScreen(-2.72, -0.6, viewport);
+      const boxBR = worldToScreen(2.72, -1.54, viewport);
+      const panel = drawInstrumentPanel(
+        ctx,
+        boxTL.x,
+        boxTL.y,
+        boxBR.x - boxTL.x,
+        boxBR.y - boxTL.y,
+        '核反应守恒对账仪（质量数守恒 · 电荷数守恒 · 质量亏损释放核能）',
+        isPaper,
+        viewport
       );
 
+      ctx.save();
+      const midY = panel.innerT + 10;
+      const w = boxBR.x - boxTL.x - 24;
+      const cols = [
+        { label: `核子数守恒：${state.nucleonsBefore} = ${state.nucleonsAfter} ✓`, col: accentGreen },
+        { label: `电荷数守恒：${state.chargeBefore} = ${state.chargeAfter} ✓`, col: accentBlue },
+        { label: `质量亏损 Δm = ${state.massDefectU.toFixed(4)} u → ${state.reactionEnergyMev.toFixed(2)} MeV`, col: accentAmber },
+      ] as const;
+      ctx.font = labFont(11, viewport, 700, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      cols.forEach((c, i) => {
+        ctx.fillStyle = c.col;
+        ctx.fillText(c.label, boxTL.x + 12 + (w * (i + 0.5)) / 3, midY);
+      });
+
+      // 底部手动控进滑槽
       const barL = worldToScreen(-2.2, -1.32, viewport);
       const barR = worldToScreen(2.2, -1.32, viewport);
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.38)';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(barL.x, barL.y);
       ctx.lineTo(barR.x, barR.y);
       ctx.stroke();
       ctx.fillStyle = muted;
-      ctx.font = '600 10px system-ui, sans-serif';
+      ctx.font = labFont(10, viewport, 600, false);
       ctx.textAlign = 'center';
-      ctx.fillText(`← 拖动黄点手动控制反应进度 (${state.liveProgressPct.toFixed(0)}%) →`, (barL.x + barR.x) / 2, barL.y - 12);
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`← 拖动黄点手动控制反应进度 (${state.liveProgressPct.toFixed(0)}%) →`, (barL.x + barR.x) * 0.5, barL.y - 8);
       ctx.restore();
     }
   },

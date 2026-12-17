@@ -7,6 +7,10 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawInstrumentPanel,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   dynamicCircuitBridgeEngine,
   type DynamicCircuitBridgeParams,
   type DynamicCircuitBridgeState,
@@ -15,6 +19,81 @@ import { dynamicCircuitBridgePresets } from './presets.js';
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
+}
+
+function drawArmResistor(
+  ctx: CanvasRenderingContext2D,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  isAdjustable: boolean,
+  isPaper: boolean
+): void {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  if (len < 24) return;
+  const ux = dx / len;
+  const uy = dy / len;
+  const nx = -uy;
+  const ny = ux;
+  const mx = (x1 + x2) * 0.5;
+  const my = (y1 + y2) * 0.5;
+  const halfL = 17;
+  const halfW = 7.5;
+
+  const pt = (l: number, w: number) => ({ x: mx + ux * l + nx * w, y: my + uy * l + ny * w });
+  const c0 = pt(-halfL, -halfW);
+  const c1 = pt(halfL, -halfW);
+  const c2 = pt(halfL, halfW);
+  const c3 = pt(-halfL, halfW);
+
+  ctx.save();
+  ctx.fillStyle = isAdjustable
+    ? isPaper
+      ? '#bbf7d0'
+      : '#166534'
+    : isPaper
+      ? '#fde68a'
+      : '#d6b88e';
+  ctx.strokeStyle = isAdjustable ? (isPaper ? '#15803d' : '#4ade80') : isPaper ? '#92400e' : '#78350f';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(c0.x, c0.y);
+  ctx.lineTo(c1.x, c1.y);
+  ctx.lineTo(c2.x, c2.y);
+  ctx.lineTo(c3.x, c3.y);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // 三道色环
+  const cols = isAdjustable ? ['#22c55e', '#facc15', '#38bdf8'] : ['#b91c1c', '#0f172a', '#d97706'];
+  for (let i = 0; i < 3; i++) {
+    const pos = -9 + i * 9;
+    const b1 = pt(pos, -halfW + 1);
+    const b2 = pt(pos, halfW - 1);
+    ctx.strokeStyle = cols[i]!;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(b1.x, b1.y);
+    ctx.lineTo(b2.x, b2.y);
+    ctx.stroke();
+  }
+
+  // 可调电阻斜向滑臂箭头
+  if (isAdjustable) {
+    const a1 = pt(-12, halfW + 6);
+    const a2 = pt(12, -halfW - 6);
+    ctx.strokeStyle = '#4ade80';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(a1.x, a1.y);
+    ctx.lineTo(a2.x, a2.y);
+    ctx.stroke();
+  }
+  ctx.restore();
 }
 
 export const dynamicCircuitBridgePlugin: SimulationPluginV2<
@@ -131,18 +210,38 @@ export const dynamicCircuitBridgePlugin: SimulationPluginV2<
     const isPaper = viewport.theme === 'projector';
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.74)';
-    const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
+    const balanced = Math.abs(state.uBridgeV) < 0.05;
 
+    // 1. 左侧精密菱形电桥实验台
     if (activeLayers.has('bridge')) {
-      const top = worldToScreen(-1.35, 1.25, viewport);
-      const left = worldToScreen(-2.3, 0.15, viewport);
-      const right = worldToScreen(-0.4, 0.15, viewport);
-      const bot = worldToScreen(-1.35, -0.95, viewport);
+      const boxTL = worldToScreen(-2.62, 1.56, viewport);
+      const boxBR = worldToScreen(-0.08, -1.24, viewport);
+      drawInstrumentPanel(
+        ctx,
+        boxTL.x,
+        boxTL.y,
+        boxBR.x - boxTL.x,
+        boxBR.y - boxTL.y,
+        params.mode === 'rc-bridge'
+          ? `含容菱形电桥 · U_外 = ${state.terminalV.toFixed(2)} V (r=${params.internalROhm}Ω)`
+          : `惠斯通电桥平衡仪 · E = ${params.emfV} V (r=${params.internalROhm}Ω)`,
+        isPaper,
+        viewport
+      );
+
+      const top = worldToScreen(-1.35, 1.04, viewport);
+      const left = worldToScreen(-2.22, 0.16, viewport);
+      const right = worldToScreen(-0.48, 0.16, viewport);
+      const bot = worldToScreen(-1.35, -0.72, viewport);
 
       ctx.save();
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2.6;
+      // 菱形铜导线框架
+      ctx.strokeStyle = isPaper ? '#b45309' : '#d97706';
+      ctx.lineWidth = 2.8;
       ctx.beginPath();
       ctx.moveTo(top.x, top.y);
       ctx.lineTo(left.x, left.y);
@@ -151,88 +250,210 @@ export const dynamicCircuitBridgePlugin: SimulationPluginV2<
       ctx.closePath();
       ctx.stroke();
 
-      // 中间桥臂（电容或检流计）
-      const balanced = Math.abs(state.uBridgeV) < 0.05;
-      ctx.strokeStyle = balanced ? '#22c55e' : '#fbbf24';
+      // 上下电源端接线桩 (+U_外 / 0V)
+      ctx.fillStyle = accentRose;
+      ctx.beginPath();
+      ctx.arc(top.x, top.y, 4.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = accentBlue;
+      ctx.beginPath();
+      ctx.arc(bot.x, bot.y, 4.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = labFont(10, viewport, 700, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillStyle = accentRose;
+      ctx.fillText(`+ ${state.terminalV.toFixed(1)}V`, top.x, top.y - 6);
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = accentBlue;
+      ctx.fillText('GND 0V', bot.x, bot.y + 6);
+
+      // 四臂实体斜向色环电阻（R₄ 绿色可调滑臂）
+      drawArmResistor(ctx, top.x, top.y, left.x, left.y, false, isPaper);
+      drawArmResistor(ctx, left.x, left.y, bot.x, bot.y, false, isPaper);
+      drawArmResistor(ctx, top.x, top.y, right.x, right.y, false, isPaper);
+      drawArmResistor(ctx, right.x, right.y, bot.x, bot.y, true, isPaper);
+
+      // 中间桥臂连线 + 电容器极板（带 +/− 极性）或偏转检流计 G
+      ctx.strokeStyle = balanced ? accentGreen : accentAmber;
       ctx.lineWidth = 2.6;
       ctx.beginPath();
       ctx.moveTo(left.x, left.y);
       ctx.lineTo(right.x, right.y);
       ctx.stroke();
 
-      const midX = (left.x + right.x) / 2;
-      ctx.fillStyle = isPaper ? '#ffffff' : '#0f172a';
-      ctx.strokeStyle = balanced ? '#22c55e' : '#fb7185';
-      ctx.lineWidth = 2.2;
-      ctx.fillRect(midX - 38, left.y - 16, 76, 32);
-      ctx.strokeRect(midX - 38, left.y - 16, 76, 32);
-      ctx.fillStyle = ink;
-      ctx.font = '700 11px ui-monospace, monospace';
+      const midX = (left.x + right.x) * 0.5;
+      const midY = left.y;
+      if (params.mode === 'rc-bridge') {
+        // 真实双平行极板电容器 + 极性电荷标注
+        ctx.fillStyle = isPaper ? '#f8fafc' : '#0f172a';
+        ctx.fillRect(midX - 16, midY - 18, 32, 36);
+        const leftPos = state.uBridgeV > 0.05;
+        const rightPos = state.uBridgeV < -0.05;
+        ctx.fillStyle = leftPos ? accentRose : rightPos ? accentBlue : accentGreen;
+        ctx.fillRect(midX - 10, midY - 16, 4.5, 32);
+        ctx.fillStyle = rightPos ? accentRose : leftPos ? accentBlue : accentGreen;
+        ctx.fillRect(midX + 5.5, midY - 16, 4.5, 32);
+
+        if (!balanced) {
+          ctx.font = labFont(11, viewport, 700, true);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = leftPos ? accentRose : accentBlue;
+          ctx.fillText(leftPos ? '+' : '−', midX - 20, midY - 12);
+          ctx.fillStyle = rightPos ? accentRose : accentBlue;
+          ctx.fillText(rightPos ? '+' : '−', midX + 20, midY - 12);
+        }
+        ctx.fillStyle = ink;
+        ctx.font = labFont(10.5, viewport, 700, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(`C=${params.capUf}μF`, midX, midY + 20);
+      } else {
+        // 圆形中零式灵敏检流计 G（指针随 U_AB 偏转）
+        ctx.fillStyle = isPaper ? '#ffffff' : '#0f172a';
+        ctx.strokeStyle = balanced ? accentGreen : accentAmber;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(midX, midY, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // 表盘刻度弧
+        ctx.strokeStyle = muted;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(midX, midY + 2, 13, Math.PI * 1.2, Math.PI * 1.8);
+        ctx.stroke();
+
+        // 实时偏转红针（平衡时直指 12 点）
+        const defl = clamp(state.uBridgeV / Math.max(2, params.emfV * 0.45), -1, 1) * 0.75;
+        const pAng = -Math.PI * 0.5 + defl;
+        ctx.strokeStyle = balanced ? accentGreen : accentRose;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(midX, midY + 6);
+        ctx.lineTo(midX + Math.cos(pAng) * 14, midY + 6 + Math.sin(pAng) * 14);
+        ctx.stroke();
+
+        ctx.fillStyle = ink;
+        ctx.font = labFont(10, viewport, 700, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText('G', midX, midY + 7);
+      }
+
+      // 四电阻清晰数值标注
+      const rLabels = [
+        [(top.x + left.x) * 0.5 - 32, (top.y + left.y) * 0.5 - 10, `R₁=${params.r1Ohm}Ω`, ink],
+        [(bot.x + left.x) * 0.5 - 32, (bot.y + left.y) * 0.5 + 10, `R₂=${params.r2Ohm}Ω`, ink],
+        [(top.x + right.x) * 0.5 + 32, (top.y + right.y) * 0.5 - 10, `R₃=${params.r3Ohm}Ω`, ink],
+        [(bot.x + right.x) * 0.5 + 32, (bot.y + right.y) * 0.5 + 10, `R₄=${params.r4Ohm}Ω`, accentGreen],
+      ] as const;
+      ctx.font = labFont(10.5, viewport, 700, true);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(params.mode === 'rc-bridge' ? `C=${params.capUf}μF` : 'G 检流计', midX, left.y);
-
-      // 四电阻标签
-      const labels: Array<[number, number, string]> = [
-        [(top.x + left.x) / 2 - 22, (top.y + left.y) / 2, `R₁=${params.r1Ohm}Ω`],
-        [(bot.x + left.x) / 2 - 22, (bot.y + left.y) / 2, `R₂=${params.r2Ohm}Ω`],
-        [(top.x + right.x) / 2 + 24, (top.y + right.y) / 2, `R₃=${params.r3Ohm}Ω`],
-        [(bot.x + right.x) / 2 + 24, (bot.y + right.y) / 2, `R₄=${params.r4Ohm}Ω`],
-      ];
-      ctx.fillStyle = ink;
-      for (const [lx, ly, txt] of labels) {
+      for (const [lx, ly, txt, col] of rLabels) {
+        ctx.fillStyle = col;
         ctx.fillText(txt, lx, ly);
       }
 
-      // A/B 节点电势与极性
+      // A、B 节点焊点与电势标牌
       const phiA = state.iLeftA * params.r2Ohm;
       const phiB = state.iRightA * params.r4Ohm;
-      ctx.fillStyle = state.uBridgeV >= 0 ? '#fb7185' : '#38bdf8';
-      ctx.fillText(`A (${phiA.toFixed(1)}V)`, left.x - 10, left.y - 18);
-      ctx.fillStyle = state.uBridgeV <= 0 ? '#fb7185' : '#38bdf8';
-      ctx.fillText(`B (${phiB.toFixed(1)}V)`, right.x + 10, right.y - 18);
+      for (const [pt, tag, phi, col, dx] of [
+        [left, 'A', phiA, state.uBridgeV >= 0 ? accentRose : accentBlue, -14],
+        [right, 'B', phiB, state.uBridgeV <= 0 ? accentRose : accentBlue, 14],
+      ] as const) {
+        ctx.fillStyle = col;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = col;
+        ctx.font = labFont(10.5, viewport, 700, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`${tag}:${phi.toFixed(1)}V`, pt.x + dx, pt.y - 10);
+      }
 
-      ctx.fillStyle = balanced ? '#22c55e' : '#fbbf24';
-      ctx.font = '700 12px system-ui, sans-serif';
-      ctx.fillText(
-        balanced
-          ? '★ 电桥平衡：R₁R₄ = R₂R₃，U_AB = 0'
-          : `U_AB = ${state.uBridgeV >= 0 ? '+' : ''}${state.uBridgeV.toFixed(2)}V | Q = ${state.capChargeUc.toFixed(1)}μC`,
-        midX,
-        bot.y + 24
-      );
+      // 底部平衡/电量状态徽章
+      const pillY = boxBR.y - 22;
+      const statusText = balanced
+        ? '★ 电桥平衡：R₁R₄ = R₂R₃ ⇒ U_AB = 0'
+        : `U_AB = ${state.uBridgeV >= 0 ? '+' : ''}${state.uBridgeV.toFixed(2)} V | Q = ${state.capChargeUc.toFixed(1)} μC`;
+      ctx.fillStyle = balanced ? accentGreen : accentAmber;
+      ctx.font = labFont(11, viewport, 700, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(statusText, midX, pillY);
       ctx.restore();
     }
 
+    // 2. 右侧精密 U_AB(R₄) 极性翻转特性分析仪
     if (activeLayers.has('curve')) {
-      const pTL = worldToScreen(0.15, 1.5, viewport);
-      const pBR = worldToScreen(2.55, -1.05, viewport);
+      const pTL = worldToScreen(0.08, 1.56, viewport);
+      const pBR = worldToScreen(2.62, -1.24, viewport);
+      const panel = drawInstrumentPanel(
+        ctx,
+        pTL.x,
+        pTL.y,
+        pBR.x - pTL.x,
+        pBR.y - pTL.y,
+        '桥压 U_AB(R₄) 极性翻转特性仪',
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(pTL.x, pTL.y, pBR.x - pTL.x, pBR.y - pTL.y, 12);
-      ctx.fill();
-      ctx.stroke();
+      const ox = panel.innerL + 8;
+      const pw = Math.max(80, panel.innerR - ox - 6);
+      const plotT = panel.innerT + 6;
+      const plotB = panel.innerB - 10;
+      const oy = (plotT + plotB) * 0.5;
+      const halfH = (plotB - plotT) * 0.46;
 
-      const ox = pTL.x + 34;
-      const oy = (pTL.y + pBR.y) / 2 + 8;
-      const pw = pBR.x - pTL.x - 50;
-      const halfH = (pBR.y - pTL.y) * 0.36;
+      // 上正（φA > φB）与下负（φA < φB）柔和色域
+      ctx.fillStyle = isPaper ? 'rgba(251,113,133,0.08)' : 'rgba(251,113,133,0.09)';
+      ctx.fillRect(ox, plotT, pw, oy - plotT);
+      ctx.fillStyle = isPaper ? 'rgba(56,189,248,0.08)' : 'rgba(56,189,248,0.09)';
+      ctx.fillRect(ox, oy, pw, plotB - oy);
 
+      // 坐标轴与零压横线
       ctx.strokeStyle = muted;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(ox, pTL.y + 30);
-      ctx.lineTo(ox, pBR.y - 16);
+      ctx.moveTo(ox, plotT);
+      ctx.lineTo(ox, plotB);
       ctx.moveTo(ox, oy);
       ctx.lineTo(ox + pw, oy);
       ctx.stroke();
 
-      const uMax = Math.max(4, params.emfV * 0.75);
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 2.5;
+      // 理论平衡点 R4_bal = R2*R3/R1 绿虚线
+      const r4Bal = (params.r2Ohm * params.r3Ohm) / params.r1Ohm;
+      if (r4Bal >= 5 && r4Bal <= 60) {
+        const bx = ox + ((r4Bal - 5) / 55) * pw;
+        ctx.strokeStyle = accentGreen;
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(bx, plotT);
+        ctx.lineTo(bx, plotB);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = accentGreen;
+        ctx.font = labFont(10, viewport, 700, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(`平衡点 ${r4Bal.toFixed(0)}Ω`, bx, plotT + 2);
+      }
+
+      // U_AB(R₄) 曲线
+      const uMax = Math.max(4, params.emfV * 0.72);
+      ctx.strokeStyle = accentAmber;
+      ctx.lineWidth = 2.8;
       ctx.beginPath();
       for (let i = 0; i <= 80; i++) {
         const r4 = 5 + (55 * i) / 80;
@@ -244,18 +465,62 @@ export const dynamicCircuitBridgePlugin: SimulationPluginV2<
       }
       ctx.stroke();
 
+      // 当前工作点投影与红点
       const curX = ox + ((params.r4Ohm - 5) / 55) * pw;
       const curY = oy - clamp(state.uBridgeV / uMax, -1, 1) * halfH;
-      ctx.fillStyle = '#fb7185';
+      ctx.strokeStyle = accentRose;
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(curX, oy);
+      ctx.lineTo(curX, curY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = balanced ? accentGreen : accentRose;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(curX, curY, 6, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
 
-      ctx.fillStyle = ink;
-      ctx.font = '700 11px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('桥压 U_AB 随 R₄ 变化（过零点即平衡极性翻转点）', pTL.x + 12, pTL.y + 18);
+      // 极性说明与刻度
+      ctx.font = labFont(10, viewport, 700, false);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = accentRose;
+      ctx.fillText('φ_A > φ_B（左正右负）', ox + pw - 4, plotT + 16);
+      ctx.textBaseline = 'bottom';
+      ctx.fillStyle = accentBlue;
+      ctx.fillText('φ_A < φ_B（极性翻转）', ox + pw - 4, plotB - 4);
+
+      ctx.fillStyle = muted;
+      ctx.font = labFont(9.5, viewport, 600, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (const rTick of [10, 25, 40, 55]) {
+        ctx.fillText(`${rTick}Ω`, ox + ((rTick - 5) / 55) * pw, plotB + 3);
+      }
       ctx.restore();
     }
+
+    // 3. 底部可调电阻 R₄ 拉丝滑槽（与 drag-r4 手柄 y=-1.42 对齐）
+    const trL = worldToScreen(0.25, -1.42, viewport);
+    const trR = worldToScreen(2.4, -1.42, viewport);
+    ctx.save();
+    ctx.strokeStyle = isPaper ? '#cbd5e1' : 'rgba(148,163,184,0.38)';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(trL.x, trL.y);
+    ctx.lineTo(trR.x, trR.y);
+    ctx.stroke();
+    ctx.fillStyle = muted;
+    ctx.font = labFont(10.5, viewport, 600, true);
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('拖曳调 R₄', trL.x - 10, trL.y);
+    ctx.restore();
   },
 };
