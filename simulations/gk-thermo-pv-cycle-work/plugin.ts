@@ -7,6 +7,10 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawInstrumentPanel,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   getCycleVertices,
   thermoPvCycleEngine,
   type ThermoPvCycleParams,
@@ -16,6 +20,34 @@ import { thermoPvCyclePresets } from './presets.js';
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
+}
+
+function drawCycleArrow(
+  ctx: CanvasRenderingContext2D,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  color: string
+): void {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  if (len < 16) return;
+  const ux = dx / len;
+  const uy = dy / len;
+  const mx = (x1 + x2) * 0.5;
+  const my = (y1 + y2) * 0.5;
+  const h = 7.5;
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(mx + ux * h * 0.55, my + uy * h * 0.55);
+  ctx.lineTo(mx - ux * h * 0.65 - uy * h * 0.45, my - uy * h * 0.65 + ux * h * 0.45);
+  ctx.lineTo(mx - ux * h * 0.65 + uy * h * 0.45, my - uy * h * 0.65 - ux * h * 0.45);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
 }
 
 export const thermoPvCyclePlugin: SimulationPluginV2<ThermoPvCycleParams, ThermoPvCycleState> = {
@@ -138,111 +170,242 @@ export const thermoPvCyclePlugin: SimulationPluginV2<ThermoPvCycleParams, Thermo
     const isPaper = viewport.theme === 'projector';
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const panelFill = isPaper ? 'rgba(241,245,249,0.92)' : 'rgba(15,23,42,0.74)';
-    const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
+    const accentViolet = isPaper ? '#6d28d9' : '#a78bfa';
+
     const verts = getCycleVertices(params);
     const nR = params.moles * 8.314;
+    const pMaxAxis = Math.max(...verts.map((v) => v.p)) * 1.22;
+    const vMaxAxis = Math.max(...verts.map((v) => v.v)) * 1.22;
+    const tMaxAxis = Math.max(state.maxTempK * 1.18, 220);
+    const isEngine = state.netWorkCycleJ >= 0;
 
-    const pMaxAxis = Math.max(...verts.map((v) => v.p)) * 1.2;
-    const vMaxAxis = Math.max(...verts.map((v) => v.v)) * 1.2;
-    const tMaxAxis = Math.max(state.maxTempK * 1.18, 200);
-
-    // 1. 左图：P-V 闭合循环与阴影做功面积
+    // 1. 左图：精密热力学 P-V 循环示功仪（含等温参考双曲线、过程方向箭头与净功阴影面积）
     if (activeLayers.has('pv-plot')) {
-      const tl = worldToScreen(-2.6, 1.52, viewport);
-      const br = worldToScreen(-0.1, -1.32, viewport);
+      const tl = worldToScreen(-2.82, 1.56, viewport);
+      const br = worldToScreen(-0.08, -1.36, viewport);
+      const panel = drawInstrumentPanel(
+        ctx,
+        tl.x,
+        tl.y,
+        br.x - tl.x,
+        br.y - tl.y,
+        `P-V 示功图 · ${isEngine ? '顺时针热机' : '逆时针制冷'} W_净=${state.netWorkCycleJ >= 0 ? '+' : ''}${state.netWorkCycleJ.toFixed(0)}J`,
+        isPaper,
+        viewport
+      );
+
       ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.roundRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y, 12);
-      ctx.fill();
-      ctx.stroke();
+      const ox = panel.innerL + 8;
+      const oy = panel.innerB - 14;
+      const pw = Math.max(80, panel.innerR - ox - 6);
+      const ph = Math.max(80, oy - panel.innerT - 8);
 
-      const ox = tl.x + 36;
-      const oy = br.y - 30;
-      const pw = br.x - tl.x - 52;
-      const ph = br.y - tl.y - 62;
+      // 仪器网格
+      ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.26)' : 'rgba(148,163,184,0.14)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 4; i++) {
+        const gx = ox + (pw * i) / 4;
+        const gy = oy - (ph * i) / 4;
+        ctx.beginPath();
+        ctx.moveTo(gx, oy - ph);
+        ctx.lineTo(gx, oy);
+        ctx.moveTo(ox, gy);
+        ctx.lineTo(ox + pw, gy);
+        ctx.stroke();
+      }
 
-      ctx.strokeStyle = muted;
+      // 当前等温参考双曲线 PV = P_cur * V_cur（帮助直观判断温度升降）
+      const pvCur = state.pAtm * state.vL;
+      ctx.strokeStyle = isPaper ? 'rgba(109,40,217,0.34)' : 'rgba(167,139,250,0.34)';
+      ctx.setLineDash([4, 4]);
       ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      let isoStarted = false;
+      for (let i = 4; i <= 80; i++) {
+        const vv = (vMaxAxis * i) / 80;
+        const pp = pvCur / Math.max(0.05, vv);
+        if (pp > pMaxAxis * 1.02) continue;
+        const px = ox + (vv / vMaxAxis) * pw;
+        const py = oy - (pp / pMaxAxis) * ph;
+        if (!isoStarted) {
+          ctx.moveTo(px, py);
+          isoStarted = true;
+        } else {
+          ctx.lineTo(px, py);
+        }
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 坐标轴
+      ctx.strokeStyle = muted;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(ox, oy - ph);
       ctx.lineTo(ox, oy);
       ctx.lineTo(ox + pw, oy);
       ctx.stroke();
 
-      // 阴影面积 = 循环净功 W_net
-      ctx.fillStyle = state.netWorkCycleJ >= 0 ? 'rgba(74,222,128,0.18)' : 'rgba(251,113,133,0.18)';
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2.6;
+      // 闭合循环阴影面积 = 循环净功 W_净
+      const pts = verts.map((vt) => ({
+        x: ox + (vt.v / vMaxAxis) * pw,
+        y: oy - (vt.p / pMaxAxis) * ph,
+        label: vt.label,
+      }));
+      ctx.fillStyle = isEngine
+        ? isPaper
+          ? 'rgba(34,197,94,0.22)'
+          : 'rgba(74,222,128,0.22)'
+        : isPaper
+          ? 'rgba(244,63,94,0.2)'
+          : 'rgba(251,113,133,0.2)';
+      ctx.strokeStyle = accentBlue;
+      ctx.lineWidth = 2.8;
       ctx.beginPath();
-      verts.forEach((vt, idx) => {
-        const px = ox + (vt.v / vMaxAxis) * pw;
-        const py = oy - (vt.p / pMaxAxis) * ph;
-        if (idx === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+      pts.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
       });
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // 顶点标签
-      ctx.fillStyle = ink;
-      ctx.font = '700 11px ui-monospace, monospace';
+      // 各边过程方向箭头（区分顺时针/逆时针）
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i]!;
+        const b = pts[(i + 1) % pts.length]!;
+        drawCycleArrow(ctx, a.x, a.y, b.x, b.y, isEngine ? accentGreen : accentRose);
+      }
+
+      // 面积中心净功标识
+      const cenX = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+      const cenY = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+      ctx.fillStyle = isEngine ? accentGreen : accentRose;
+      ctx.font = labFont(10.5, viewport, 700, true);
       ctx.textAlign = 'center';
-      verts.forEach((vt) => {
-        const px = ox + (vt.v / vMaxAxis) * pw;
-        const py = oy - (vt.p / pMaxAxis) * ph;
-        ctx.fillText(vt.label, px, py - 10);
+      ctx.textBaseline = 'middle';
+      ctx.fillText(isEngine ? `净做功 +${state.netWorkCycleJ.toFixed(0)}J` : `净放热 ${state.netWorkCycleJ.toFixed(0)}J`, cenX, cenY);
+
+      // 顶点标牌
+      ctx.font = labFont(11, viewport, 700, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      pts.forEach((pt) => {
+        ctx.fillStyle = accentBlue;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 3.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = ink;
+        ctx.fillText(pt.label, pt.x, pt.y - 6);
       });
 
-      // 当前状态红点
+      // 当前运动状态红点 + 坐标虚线投影
       const cx = ox + (state.vL / vMaxAxis) * pw;
       const cy = oy - (state.pAtm / pMaxAxis) * ph;
-      ctx.fillStyle = '#fb7185';
+      ctx.strokeStyle = accentRose;
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.arc(cx, cy, 6, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.moveTo(cx, oy);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(ox, cy);
+      ctx.stroke();
+      ctx.setLineDash([]);
 
-      ctx.fillStyle = ink;
-      ctx.font = '700 11px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(`P-V 图（面积 = W_净 = ${state.netWorkCycleJ >= 0 ? '+' : ''}${state.netWorkCycleJ.toFixed(0)} J）`, tl.x + 12, tl.y + 18);
-      ctx.restore();
-    }
-
-    // 2. 右图：同步映射的 P-T 图（过原点虚线即等容线！）
-    if (activeLayers.has('pt-plot')) {
-      const tl = worldToScreen(0.1, 1.52, viewport);
-      const br = worldToScreen(2.6, -1.32, viewport);
-      ctx.save();
-      ctx.fillStyle = panelFill;
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.8;
+      ctx.fillStyle = accentRose;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y, 12);
+      ctx.arc(cx, cy, 6.2, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      const ox = tl.x + 36;
-      const oy = br.y - 30;
-      const pw = br.x - tl.x - 52;
-      const ph = br.y - tl.y - 62;
+      // 轴标尺与等温线图例
+      ctx.fillStyle = muted;
+      ctx.font = labFont(10, viewport, 600, true);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillText('V (L)', ox + pw, oy + 4);
+      ctx.textAlign = 'left';
+      ctx.fillText('P (×10⁵Pa)', ox + 4, oy - ph + 2);
+      ctx.fillStyle = accentViolet;
+      ctx.textAlign = 'right';
+      ctx.fillText(`-- 当前等温线 T=${state.tempK.toFixed(0)}K`, ox + pw, oy - ph + 2);
+      ctx.restore();
+    }
 
+    // 2. 右图：精密同步映射 P-T 互译仪（过原点等容射线 + 最高温 T_max 抛物弧极值标尺）
+    if (activeLayers.has('pt-plot')) {
+      const tl = worldToScreen(0.08, 1.56, viewport);
+      const br = worldToScreen(2.68, -1.36, viewport);
+      const panel = drawInstrumentPanel(
+        ctx,
+        tl.x,
+        tl.y,
+        br.x - tl.x,
+        br.y - tl.y,
+        `P-T 同步互译图 · T=${state.tempK.toFixed(0)}K | U=${state.internalEnergyJ.toFixed(0)}J`,
+        isPaper,
+        viewport
+      );
+
+      ctx.save();
+      const ox = panel.innerL + 8;
+      const oy = panel.innerB - 14;
+      const pw = Math.max(80, panel.innerR - ox - 6);
+      const ph = Math.max(80, oy - panel.innerT - 8);
+
+      // 仪器网格
+      ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.26)' : 'rgba(148,163,184,0.14)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 4; i++) {
+        const gx = ox + (pw * i) / 4;
+        const gy = oy - (ph * i) / 4;
+        ctx.beginPath();
+        ctx.moveTo(gx, oy - ph);
+        ctx.lineTo(gx, oy);
+        ctx.moveTo(ox, gy);
+        ctx.lineTo(ox + pw, gy);
+        ctx.stroke();
+      }
+
+      // 坐标轴
       ctx.strokeStyle = muted;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(ox, oy - ph);
       ctx.lineTo(ox, oy);
       ctx.lineTo(ox + pw, oy);
       ctx.stroke();
 
-      // 绘制高密采样映射曲线（斜线段在 P-T 图上呈现明显抛物弧，凸显温度先升后降！）
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
+      // 过原点等容参考射线（P ∝ T）
+      ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.34)' : 'rgba(148,163,184,0.28)';
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.3;
+      const seenV = new Set<string>();
+      verts.forEach((vt) => {
+        const key = vt.v.toFixed(2);
+        if (seenV.has(key)) return;
+        seenV.add(key);
+        const tt = (vt.p * vt.v * 100) / nR;
+        const px = ox + (tt / tMaxAxis) * pw;
+        const py = oy - (vt.p / pMaxAxis) * ph;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // 高密采样 P-T 闭合映射轨迹（自动定位斜线段抛物弧最高温 T_max）
+      let peakT = -1;
+      let peakPx = ox;
+      let peakPy = oy;
+      const sampled: Array<{ x: number; y: number }> = [];
       const totalSamples = 120;
       for (let i = 0; i <= totalSamples; i++) {
         const s = (i / totalSamples) * verts.length;
@@ -255,42 +418,85 @@ export const thermoPvCyclePlugin: SimulationPluginV2<ThermoPvCycleParams, Thermo
         const tt = (pp * vv * 100) / nR;
         const px = ox + (tt / tMaxAxis) * pw;
         const py = oy - (pp / pMaxAxis) * ph;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        sampled.push({ x: px, y: py });
+        if (tt > peakT) {
+          peakT = tt;
+          peakPx = px;
+          peakPy = py;
+        }
       }
+
+      ctx.fillStyle = isPaper ? 'rgba(245,158,11,0.12)' : 'rgba(251,191,36,0.14)';
+      ctx.strokeStyle = accentAmber;
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      sampled.forEach((pt, i) => {
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
       ctx.closePath();
+      ctx.fill();
       ctx.stroke();
 
-      // 顶点映射标注与原点等容射线
-      ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.28)' : 'rgba(148,163,184,0.24)';
-      ctx.setLineDash([4, 4]);
+      // 采样过程箭头（每段中点画 1 枚）
+      for (let seg = 0; seg < verts.length; seg++) {
+        const idx1 = Math.floor(((seg + 0.45) / verts.length) * totalSamples);
+        const idx2 = Math.floor(((seg + 0.55) / verts.length) * totalSamples);
+        const p1 = sampled[idx1];
+        const p2 = sampled[idx2];
+        if (p1 && p2) drawCycleArrow(ctx, p1.x, p1.y, p2.x, p2.y, accentAmber);
+      }
+
+      // 标注顶点
+      ctx.font = labFont(11, viewport, 700, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
       verts.forEach((vt) => {
         const tt = (vt.p * vt.v * 100) / nR;
         const px = ox + (tt / tMaxAxis) * pw;
         const py = oy - (vt.p / pMaxAxis) * ph;
+        ctx.fillStyle = accentAmber;
         ctx.beginPath();
-        ctx.moveTo(ox, oy);
-        ctx.lineTo(px, py);
-        ctx.stroke();
+        ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+        ctx.fill();
         ctx.fillStyle = ink;
-        ctx.font = '700 11px ui-monospace, monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(vt.label, px, py - 10);
+        ctx.fillText(vt.label, px, py - 6);
       });
-      ctx.setLineDash([]);
 
-      // 当前同步状态红点
+      // 最高温 T_max 竖直标尺（在三角形斜线模式下直击“先升后降”极值点）
+      ctx.strokeStyle = accentGreen;
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(peakPx, peakPy);
+      ctx.lineTo(peakPx, oy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = accentGreen;
+      ctx.font = labFont(10, viewport, 700, true);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillText(`T_max=${peakT.toFixed(0)}K`, peakPx - 4, oy - ph + 2);
+
+      // 当前同步状态发光红点
       const curX = ox + (state.tempK / tMaxAxis) * pw;
       const curY = oy - (state.pAtm / pMaxAxis) * ph;
-      ctx.fillStyle = '#fb7185';
+      ctx.fillStyle = accentRose;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(curX, curY, 6, 0, Math.PI * 2);
+      ctx.arc(curX, curY, 6.2, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
 
-      ctx.fillStyle = ink;
-      ctx.font = '700 11px system-ui, sans-serif';
+      // 轴标尺说明
+      ctx.fillStyle = muted;
+      ctx.font = labFont(10, viewport, 600, true);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillText('T (K)', ox + pw, oy + 4);
       ctx.textAlign = 'left';
-      ctx.fillText(`P-T 同步互译图（当前 T=${state.tempK.toFixed(0)}K, 过原点虚线=等容）`, tl.x + 12, tl.y + 18);
+      ctx.fillText('过原点虚线=等容', ox + 4, oy - ph + 2);
       ctx.restore();
     }
   },

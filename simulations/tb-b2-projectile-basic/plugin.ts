@@ -9,6 +9,11 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawChromeBall,
+  drawCrispVector,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   projectileBasicEngine,
   type ProjectileBasicParams,
   type ProjectileBasicState,
@@ -22,40 +27,6 @@ const MAX_VIS_X = 4.2;
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
-}
-
-function drawArrow(
-  ctx: CanvasRenderingContext2D,
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number,
-  color: string,
-  width = 2.6
-): void {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const len = Math.hypot(dx, dy);
-  if (len < 3) return;
-  const ux = dx / len;
-  const uy = dy / len;
-  const head = Math.min(10, Math.max(6, len * 0.25));
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color;
-  ctx.lineWidth = width;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(x1, y1);
-  ctx.lineTo(x2 - ux * head * 0.7, y2 - uy * head * 0.7);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(x2, y2);
-  ctx.lineTo(x2 - ux * head - uy * head * 0.45, y2 - uy * head + ux * head * 0.45);
-  ctx.lineTo(x2 - ux * head + uy * head * 0.45, y2 - uy * head - ux * head * 0.45);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
 }
 
 export const projectileBasicPlugin: SimulationPluginV2<ProjectileBasicParams, ProjectileBasicState> = {
@@ -228,60 +199,111 @@ export const projectileBasicPlugin: SimulationPluginV2<ProjectileBasicParams, Pr
     const ppm = getPixelsPerMeter(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
-    const borderCol = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.35)';
     const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
     const accentGreen = isPaper ? '#15803d' : '#4ade80';
     const accentRose = isPaper ? '#be123c' : '#fb7185';
     const accentAmber = isPaper ? '#b45309' : '#fbbf24';
 
     const g = Math.max(0.5, params.gravityG);
-    const rangeRef = Math.max(24, params.v0 * Math.sqrt((2 * params.heightM) / g) * 1.05);
+    const tFlight = Math.sqrt((2 * params.heightM) / g);
+    const rangeRef = Math.max(24, params.v0 * tFlight * 1.05);
     const sX = MAX_VIS_X / rangeRef;
     const sY = MAX_VIS_H / Math.max(10, params.heightM);
     const toW = (xM: number, yM: number) => ({ x: ORIGIN_X + xM * sX, y: GROUND_Y + yM * sY });
 
-    const gL = worldToScreen(-2.45, GROUND_Y, viewport);
-    const gR = worldToScreen(2.65, GROUND_Y, viewport);
+    const gL = worldToScreen(-2.48, GROUND_Y, viewport);
+    const gR = worldToScreen(2.68, GROUND_Y, viewport);
     const topP = worldToScreen(ORIGIN_X, GROUND_Y + params.heightM * sY, viewport);
     const baseP = worldToScreen(ORIGIN_X, GROUND_Y, viewport);
 
     ctx.save();
-    // 高台实体填充 + 底座剖面斜线 + 光滑水平轨道
-    const platL = worldToScreen(-2.45, GROUND_Y + params.heightM * sY, viewport);
+    // 1. 精密实验发射高台（拉丝铝合金支架 + 高度刻度立柱 + 电磁同步释放槽）
+    const platL = worldToScreen(-2.48, GROUND_Y + params.heightM * sY, viewport);
     const platBR = worldToScreen(ORIGIN_X, GROUND_Y, viewport);
-    ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.26)' : 'rgba(30,41,59,0.82)';
-    ctx.fillRect(platL.x, platL.y, platBR.x - platL.x, platBR.y - platL.y);
-    ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.35)' : 'rgba(148,163,184,0.22)';
-    ctx.lineWidth = 1.2;
+    const towerGrad = ctx.createLinearGradient(platL.x, 0, platBR.x, 0);
+    towerGrad.addColorStop(0, isPaper ? '#cbd5e1' : '#1e293b');
+    towerGrad.addColorStop(0.55, isPaper ? '#e2e8f0' : '#334155');
+    towerGrad.addColorStop(1, isPaper ? '#94a3b8' : '#1e293b');
+    ctx.fillStyle = towerGrad;
+    ctx.strokeStyle = isPaper ? '#64748b' : 'rgba(148,163,184,0.45)';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    for (let hx = platL.x; hx < platBR.x + (platBR.y - platL.y); hx += 12) {
-      ctx.moveTo(Math.max(platL.x, hx), platL.y);
-      ctx.lineTo(Math.max(platL.x, hx - (platBR.y - platL.y)), platBR.y);
-    }
+    ctx.roundRect(platL.x, platL.y, platBR.x - platL.x, platBR.y - platL.y, [5, 2, 0, 0]);
+    ctx.fill();
     ctx.stroke();
 
-    // 地面基底带与刻度
-    const gBot = worldToScreen(2.65, GROUND_Y - 0.16, viewport);
-    ctx.fillStyle = isPaper ? 'rgba(100,116,139,0.2)' : 'rgba(30,41,59,0.72)';
+    // 高台立柱斜撑结构纹理
+    ctx.strokeStyle = isPaper ? 'rgba(71,85,105,0.28)' : 'rgba(148,163,184,0.2)';
+    ctx.lineWidth = 1.2;
+    const towerH = platBR.y - platL.y;
+    const braceCount = Math.max(2, Math.floor(towerH / 38));
+    for (let i = 0; i < braceCount; i++) {
+      const yA = platL.y + (towerH * i) / braceCount;
+      const yB = platL.y + (towerH * (i + 1)) / braceCount;
+      ctx.beginPath();
+      ctx.moveTo(platL.x + 4, yA);
+      ctx.lineTo(platBR.x - 4, yB);
+      ctx.moveTo(platBR.x - 4, yA);
+      ctx.lineTo(platL.x + 4, yB);
+      ctx.stroke();
+    }
+
+    // 顶部水平抛射金属导轨条
+    ctx.fillStyle = isPaper ? '#475569' : '#94a3b8';
+    ctx.fillRect(platL.x - 2, platL.y - 4, platBR.x - platL.x + 6, 6);
+
+    // 高度标尺刻度线 (h)
+    ctx.strokeStyle = accentBlue;
+    ctx.lineWidth = 1.4;
+    const rulerX = platL.x + 8;
+    ctx.beginPath();
+    ctx.moveTo(rulerX, platL.y + 4);
+    ctx.lineTo(rulerX, platBR.y - 4);
+    ctx.stroke();
+    ctx.fillStyle = accentBlue;
+    ctx.font = labFont(10.5, viewport, 700, true);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`h=${params.heightM}m`, rulerX + 5, (platL.y + platBR.y) * 0.5);
+
+    // 2. 拉丝水平落球实验台底座 + 距离刻度尺
+    const gBot = worldToScreen(2.68, GROUND_Y - 0.18, viewport);
+    const gGrad = ctx.createLinearGradient(0, gL.y, 0, gBot.y);
+    gGrad.addColorStop(0, isPaper ? '#94a3b8' : '#334155');
+    gGrad.addColorStop(1, isPaper ? '#cbd5e1' : '#0f172a');
+    ctx.fillStyle = gGrad;
     ctx.fillRect(gL.x, gL.y, gR.x - gL.x, gBot.y - gL.y);
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 2.8;
+    ctx.strokeStyle = isPaper ? '#334155' : '#94a3b8';
+    ctx.lineWidth = 2.4;
     ctx.beginPath();
     ctx.moveTo(gL.x, gL.y);
     ctx.lineTo(gR.x, gR.y);
-    ctx.moveTo(platL.x, platL.y);
-    ctx.lineTo(topP.x, topP.y);
-    ctx.lineTo(baseP.x, baseP.y);
     ctx.stroke();
 
-    // 抛物线背景参考区域与虚线理论轨道
-    const tFlight = Math.sqrt((2 * params.heightM) / g);
+    // 地面水平刻度 (m)
+    const tickStepM = rangeRef > 32 ? 10 : 5;
+    ctx.strokeStyle = muted;
+    ctx.fillStyle = muted;
+    ctx.lineWidth = 1.2;
+    ctx.font = labFont(9.5, viewport, 600, true);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (let xm = tickStepM; xm <= rangeRef * 0.98; xm += tickStepM) {
+      const tx = worldToScreen(ORIGIN_X + xm * sX, GROUND_Y, viewport).x;
+      ctx.beginPath();
+      ctx.moveTo(tx, gL.y);
+      ctx.lineTo(tx, gL.y + 6);
+      ctx.stroke();
+      ctx.fillText(`${xm}m`, tx, gL.y + 7);
+    }
+
+    // 3. 抛物线包络柔光区域 + 理论抛物虚线 + 竖直等高网格
     ctx.fillStyle = isPaper ? 'rgba(2,132,199,0.06)' : 'rgba(56,189,248,0.08)';
     ctx.beginPath();
     ctx.moveTo(topP.x, baseP.y);
     ctx.lineTo(topP.x, topP.y);
-    for (let i = 0; i <= 32; i++) {
-      const tt = (tFlight * i) / 32;
+    for (let i = 0; i <= 36; i++) {
+      const tt = (tFlight * i) / 36;
       const w = toW(params.v0 * tt, params.heightM - 0.5 * g * tt * tt);
       const sp = worldToScreen(w.x, w.y, viewport);
       ctx.lineTo(sp.x, sp.y);
@@ -289,14 +311,14 @@ export const projectileBasicPlugin: SimulationPluginV2<ProjectileBasicParams, Pr
     ctx.closePath();
     ctx.fill();
 
-    // 竖直等高 1:3:5 参照水平虚线与高度标尺
-    ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.25)' : 'rgba(148,163,184,0.18)';
-    ctx.setLineDash([3, 4]);
-    ctx.lineWidth = 1.2;
-    for (const frac of [0.25, 0.5, 0.75, 1.0]) {
+    // 竖直 1:3:5 落差参照水平虚线
+    ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.24)' : 'rgba(148,163,184,0.16)';
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.1;
+    for (const frac of [0.25, 0.5, 0.75, 1.0] as const) {
       const hy = GROUND_Y + params.heightM * sY * frac;
       const hl = worldToScreen(ORIGIN_X, hy, viewport);
-      const hr = worldToScreen(2.45, hy, viewport);
+      const hr = worldToScreen(2.52, hy, viewport);
       ctx.beginPath();
       ctx.moveTo(hl.x, hl.y);
       ctx.lineTo(hr.x, hr.y);
@@ -304,12 +326,13 @@ export const projectileBasicPlugin: SimulationPluginV2<ProjectileBasicParams, Pr
     }
     ctx.setLineDash([]);
 
-    ctx.strokeStyle = isPaper ? 'rgba(2,132,199,0.72)' : 'rgba(56,189,248,0.68)';
-    ctx.setLineDash([5, 4]);
+    // 理论抛物轨道虚线
+    ctx.strokeStyle = isPaper ? 'rgba(2,132,199,0.72)' : 'rgba(56,189,248,0.7)';
+    ctx.setLineDash([6, 4]);
     ctx.lineWidth = 2.4;
     ctx.beginPath();
-    for (let i = 0; i <= 32; i++) {
-      const tt = (tFlight * i) / 32;
+    for (let i = 0; i <= 36; i++) {
+      const tt = (tFlight * i) / 36;
       const w = toW(params.v0 * tt, params.heightM - 0.5 * g * tt * tt);
       const sp = worldToScreen(w.x, w.y, viewport);
       if (i === 0) ctx.moveTo(sp.x, sp.y);
@@ -318,31 +341,34 @@ export const projectileBasicPlugin: SimulationPluginV2<ProjectileBasicParams, Pr
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // 频闪点与对齐线
+    // 4. 频闪轨迹点与 B 球落体对照频闪点
     if (activeLayers.has('strobe')) {
       for (const s of state.strobes) {
         const wA = toW(s.xA, s.yA);
         const pA = worldToScreen(wA.x, wA.y, viewport);
-        ctx.fillStyle = isPaper ? 'rgba(2,132,199,0.45)' : 'rgba(56,189,248,0.5)';
+        ctx.fillStyle = isPaper ? 'rgba(2,132,199,0.5)' : 'rgba(56,189,248,0.58)';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.arc(pA.x, pA.y, Math.max(3, ppm * 0.032), 0, Math.PI * 2);
+        ctx.arc(pA.x, pA.y, Math.max(3.6, ppm * 0.036), 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
 
         if (params.showReferenceBalls) {
           const wB = toW(0, s.yB);
           const pB = worldToScreen(wB.x, wB.y, viewport);
-          ctx.fillStyle = isPaper ? 'rgba(190,24,93,0.35)' : 'rgba(244,114,182,0.4)';
+          ctx.fillStyle = isPaper ? 'rgba(190,24,93,0.45)' : 'rgba(251,113,133,0.48)';
           ctx.beginPath();
-          ctx.arc(pB.x, pB.y, Math.max(2.5, ppm * 0.025), 0, Math.PI * 2);
+          ctx.arc(pB.x, pB.y, Math.max(3, ppm * 0.028), 0, Math.PI * 2);
           ctx.fill();
         }
       }
     }
 
-    // 三球实时对齐虚线与三球实体
+    // 5. 三球实时投影对齐线 + 镜面金属钢球（A 平抛 / B 落体 / C 水平匀速）
     const wA = toW(state.xA, state.yA);
     const pA = worldToScreen(wA.x, wA.y, viewport);
-    const rBall = Math.max(7, ppm * 0.072);
+    const rBall = Math.max(9.5, ppm * 0.09);
 
     if (params.showReferenceBalls) {
       const wB = toW(0, state.yB);
@@ -350,9 +376,10 @@ export const projectileBasicPlugin: SimulationPluginV2<ProjectileBasicParams, Pr
       const wC = toW(state.xC, 0);
       const pC = worldToScreen(wC.x, wC.y, viewport);
 
-      ctx.strokeStyle = borderCol;
+      // 水平等高线（A-B）与竖直等距线（A-C）
+      ctx.strokeStyle = isPaper ? 'rgba(15,23,42,0.35)' : 'rgba(226,232,240,0.35)';
       ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1.3;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(pB.x, pB.y);
       ctx.lineTo(pA.x, pA.y);
@@ -360,57 +387,73 @@ export const projectileBasicPlugin: SimulationPluginV2<ProjectileBasicParams, Pr
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // B 球（自由落体）
+      // B 球（自由落体 · 玫红镜面钢球）
+      drawChromeBall(ctx, pB.x, pB.y, rBall * 0.9, '#fb7185', isPaper, 'B', viewport);
       ctx.fillStyle = accentRose;
-      ctx.beginPath();
-      ctx.arc(pB.x, pB.y, rBall * 0.9, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.font = 'bold 10px system-ui, sans-serif';
+      ctx.font = labFont(10.5, viewport, 700, false);
       ctx.textAlign = 'right';
-      ctx.fillText('B(落体)', pB.x - rBall - 4, pB.y + 3);
+      ctx.textBaseline = 'middle';
+      ctx.fillText('自由落体 B', pB.x - rBall - 6, pB.y);
 
-      // C 球（水平匀速）
+      // C 球（水平匀速 · 翠绿镜面钢球）
+      drawChromeBall(ctx, pC.x, pC.y, rBall * 0.9, '#4ade80', isPaper, 'C', viewport);
       ctx.fillStyle = accentGreen;
-      ctx.beginPath();
-      ctx.arc(pC.x, pC.y, rBall * 0.9, 0, Math.PI * 2);
-      ctx.fill();
       ctx.textAlign = 'center';
-      ctx.fillText('C(匀速)', pC.x, pC.y + 18);
+      ctx.textBaseline = 'top';
+      ctx.fillText('水平匀速 C', pC.x, pC.y + rBall + 5);
     }
 
-    // A 球（平抛）
-    ctx.fillStyle = accentBlue;
-    ctx.beginPath();
-    ctx.arc(pA.x, pA.y, rBall, 0, Math.PI * 2);
-    ctx.fill();
+    // A 球（平抛主球 · 湛蓝镜面钢球）
+    drawChromeBall(ctx, pA.x, pA.y, rBall, '#38bdf8', isPaper, 'A', viewport);
     ctx.fillStyle = ink;
-    ctx.font = 'bold 11px system-ui, sans-serif';
+    ctx.font = labFont(11, viewport, 700, false);
     ctx.textAlign = 'left';
-    ctx.fillText('A(平抛)', pA.x + rBall + 5, pA.y - 6);
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('平抛 A', pA.x + rBall + 6, pA.y - 4);
 
-    // 速度分量矢量
+    // 6. 高清速度分量矢量（v_x、v_y、合速度 v）
     if (activeLayers.has('vectors')) {
-      const vScale = 0.045;
+      const vScale = 0.048;
       const pVx = worldToScreen(wA.x + state.vxA * vScale, wA.y, viewport);
       const pVy = worldToScreen(wA.x, wA.y + state.vyA * vScale, viewport);
       const pV = worldToScreen(wA.x + state.vxA * vScale, wA.y + state.vyA * vScale, viewport);
-      drawArrow(ctx, pA.x, pA.y, pVx.x, pVx.y, accentGreen, 2.2);
-      if (Math.abs(state.vyA) > 0.1) {
-        drawArrow(ctx, pA.x, pA.y, pVy.x, pVy.y, accentRose, 2.2);
+
+      // 速度合成矩形虚线
+      if (Math.abs(state.vyA) > 0.2) {
+        ctx.strokeStyle = muted;
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(pVx.x, pVx.y);
+        ctx.lineTo(pV.x, pV.y);
+        ctx.lineTo(pVy.x, pVy.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
       }
-      drawArrow(ctx, pA.x, pA.y, pV.x, pV.y, accentAmber, 2.6);
+
+      drawCrispVector(ctx, pA.x, pA.y, pVx.x, pVx.y, accentGreen, `v_x=${state.vxA.toFixed(1)}`, isPaper, viewport, -12);
+      if (Math.abs(state.vyA) > 0.2) {
+        drawCrispVector(ctx, pA.x, pA.y, pVy.x, pVy.y, accentRose, `v_y=${Math.abs(state.vyA).toFixed(1)}`, isPaper, viewport, 14);
+      }
+      drawCrispVector(ctx, pA.x, pA.y, pV.x, pV.y, accentAmber, `v=${Math.hypot(state.vxA, state.vyA).toFixed(1)}`, isPaper, viewport, 14);
     }
 
-    // 顶部数据提示条
-    const infoP = worldToScreen(0.25, 1.48, viewport);
-    ctx.fillStyle = muted;
-    ctx.font = '600 11px ui-monospace, monospace';
+    // 7. 顶部精密玻璃读数条胶囊
+    const infoP = worldToScreen(0.28, 1.48, viewport);
+    const hudText = `t=${state.t.toFixed(2)}s · x=${state.xA.toFixed(2)}m · y=${state.yA.toFixed(2)}m · 射程 x_max=${(params.v0 * tFlight).toFixed(1)}m`;
+    ctx.font = labFont(11, viewport, 700, true);
+    const hw = ctx.measureText(hudText).width + 22;
+    ctx.fillStyle = isPaper ? 'rgba(248,250,252,0.94)' : 'rgba(15,23,42,0.84)';
+    ctx.strokeStyle = isPaper ? '#94a3b8' : 'rgba(148,163,184,0.38)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.roundRect(infoP.x - hw * 0.5, infoP.y - 13, hw, 26, 7);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = ink;
     ctx.textAlign = 'center';
-    ctx.fillText(
-      `t=${state.t.toFixed(2)}s | x=${state.xA.toFixed(2)}m | y=${state.yA.toFixed(2)}m | v_x=${state.vxA.toFixed(1)} | v_y=${state.vyA.toFixed(1)}`,
-      infoP.x,
-      infoP.y
-    );
+    ctx.textBaseline = 'middle';
+    ctx.fillText(hudText, infoP.x, infoP.y);
     ctx.restore();
   },
 };
