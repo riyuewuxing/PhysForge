@@ -584,7 +584,9 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     const g=inductionDiagramGeometry(state,params),handles:ControlHandle[]=[];
     const rail1:ControlHandle={
       id:'rail-width-rod1',label:`L₁=${params.railWidth.toFixed(1)} m`,
-      position:g.rod1.end,origin:{x:g.x1,y:0},handleKind:'radius',showWhenIdle:false,requiredLayer:'rods',
+      position:g.rod1.end,origin:{x:g.x1,y:0},
+      hitSegment:{from:{x:g.x1-.16,y:g.rod1.end.y},to:{x:g.x1+.16,y:g.rod1.end.y}},
+      handleKind:'radius',showWhenIdle:false,requiredLayer:'rods',
       onDrag:(wp):Record<string,number>=>{const value=snapDirectInput(2*Math.abs(wp.y),.5,2,.1);return value===undefined?{}:{railWidth:value};}
     };
     handles.push(rail1);
@@ -592,7 +594,9 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       const width2=getEffectiveL2(params);
       handles.push({
         id:'rail-width-rod2',label:`L₂=${width2.toFixed(1)} m`,
-        position:g.rod2.end,origin:{x:g.x2,y:0},handleKind:'radius',showWhenIdle:false,requiredLayer:'rods',
+        position:g.rod2.end,origin:{x:g.x2,y:0},
+        hitSegment:{from:{x:g.x2-.16,y:g.rod2.end.y},to:{x:g.x2+.16,y:g.rod2.end.y}},
+        handleKind:'radius',showWhenIdle:false,requiredLayer:'rods',
         onDrag:(wp):Record<string,number>=>{const value=snapDirectInput(2*Math.abs(wp.y),.5,2,.1);return value===undefined?{}:{railWidth2:value};}
       });
     }
@@ -609,9 +613,10 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       if(Number.isFinite(pxPerWorld)&&pxPerWorld>0&&Number.isFinite(compact)){
         const origin={x:g.x1,y:-37/pxPerWorld};
         const rendered=inductionArrowLength(params.externalForce,24,120,availableWidth);
+        const fTip={x:origin.x+rendered/pxPerWorld,y:origin.y};
         handles.push({
           id:'external-force-rod1',label:`F外=${params.externalForce.toFixed(1)} N`,
-          position:{x:origin.x+rendered/pxPerWorld,y:origin.y},origin,handleKind:'vector',
+          position:fTip,origin,hitSegment:{from:origin,to:fTip},handleKind:'vector',
           showWhenIdle:false,requiredLayer:'forceVectors',color:'#4ade80',
           onDrag:(wp):Record<string,number>=>{
             if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};

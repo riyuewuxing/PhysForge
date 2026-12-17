@@ -240,11 +240,14 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
     // time would trigger the engine's input-key reset and visually teleport the α.
     if(p.mode==='rutherford'){
       if(s.mode!=='rutherford'||s.t!==0)return [];
-      return [{id:'impact-param-b',label:'b='+p.impactParamFm.toFixed(0)+' fm',position:{x:IMPACT_RAIL_X,y:p.impactParamFm/65},origin:{x:IMPACT_RAIL_X,y:0},handleKind:'point',color:'#38bdf8',
+      const bY=p.impactParamFm/65;
+      return [{id:'impact-param-b',label:'b='+p.impactParamFm.toFixed(0)+' fm',position:{x:IMPACT_RAIL_X,y:bY},origin:{x:IMPACT_RAIL_X,y:0},
+        hitSegment:{from:{x:IMPACT_RAIL_X,y:0},to:{x:IMPACT_RAIL_X,y:bY}},handleKind:'point',color:'#38bdf8',
         onDrag:world=>({impactParamFm:Math.max(-80,Math.min(80,Math.round(world.y*65/5)*5))})}];
     }
     if(s.mode!=='bohr'||!Number.isFinite(p.probeEnergyEv))return [];
-    return [{id:'probe-energy',label:'E='+p.probeEnergyEv.toFixed(2)+' eV',position:{x:PROBE_RAIL.x+(p.probeEnergyEv-PROBE_RAIL.min)/(PROBE_RAIL.max-PROBE_RAIL.min)*PROBE_RAIL.w,y:PROBE_RAIL.y},handleKind:'point',color:'#fbbf24',requiredLayer:'main',
+    return [{id:'probe-energy',label:'E='+p.probeEnergyEv.toFixed(2)+' eV',position:{x:PROBE_RAIL.x+(p.probeEnergyEv-PROBE_RAIL.min)/(PROBE_RAIL.max-PROBE_RAIL.min)*PROBE_RAIL.w,y:PROBE_RAIL.y},
+      hitSegment:{from:{x:PROBE_RAIL.x,y:PROBE_RAIL.y},to:{x:PROBE_RAIL.x+PROBE_RAIL.w,y:PROBE_RAIL.y}},handleKind:'point',color:'#fbbf24',requiredLayer:'main',
       onDrag:(world):Record<string,number>=>Number.isFinite(world.x)?({probeEnergyEv:Math.max(PROBE_RAIL.min,Math.min(PROBE_RAIL.max,Math.round((PROBE_RAIL.min+(world.x-PROBE_RAIL.x)/PROBE_RAIL.w*(PROBE_RAIL.max-PROBE_RAIL.min))*100)/100))}):{}}];
   },
   getForceVectors:s=>{

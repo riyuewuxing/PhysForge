@@ -49,6 +49,7 @@ const inkOwners = typeof __PF_NATIVE_FAMILY__ === 'string'
   "mech-spring-separation",
   "mech-vertical-circular",
   "optics-wave-interference",
+  "stse-em-launch-regen-brake",
   "thermo-cycles-kinetic-md",
   "thermo-piston-gas-laws",
   "wave-2d-ripple-fdtd",

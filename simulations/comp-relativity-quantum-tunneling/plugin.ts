@@ -176,7 +176,10 @@ export const compRelativityQuantumTunnelingPlugin = Object.assign(defineSimulati
     }}];
     if(s.t>1e-12||s.inputKey!==relativityQuantumInputKey(p))return [];
     const h=potentialHandle(s,p);
-    return [{id:'potential-height',label:'|V₀|='+p.barrierHeightV0.toFixed(1),position:h.point,handleKind:'point',requiredLayer:'main',color:'#fbbf24',onDrag:world=>{
+    const halfSpan=Math.max(.18,Math.min(.65,p.barrierWidth*.14));
+    return [{id:'potential-height',label:'|V₀|='+p.barrierHeightV0.toFixed(1),position:h.point,
+      hitSegment:{from:{x:h.point.x-halfSpan,y:h.point.y},to:{x:h.point.x+halfSpan,y:h.point.y}},
+      handleKind:'point',requiredLayer:'main',color:'#fbbf24',onDrag:world=>{
       if(!Number.isFinite(world.x)||!Number.isFinite(world.y))return {barrierHeightV0:p.barrierHeightV0};
       return {barrierHeightV0:h.onHeight(world.y)};
     }}];

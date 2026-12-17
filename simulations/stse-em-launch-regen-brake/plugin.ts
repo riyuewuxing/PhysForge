@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, drawMetallicRail, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, drawMetallicRail, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type DirectScalarGroup, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { emLaunchRegenPresets } from './presets.js';
 import {
   checkInvariants,
@@ -228,32 +228,87 @@ export const stseEmLaunchRegenBrakePlugin = defineSimulationPlugin<EmLaunchRegen
     resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height);
     ctx.restore();
   },
+  getDirectScalarGroups: (params): readonly DirectScalarGroup[] => {
+    if (params.mode === 'regen-brake') {
+      return [
+        {
+          id: 'regen-brake-params',
+          label: `负载 R=${params.loadResOhm.toFixed(2)}Ω · B=${params.bFieldT.toFixed(1)}T`,
+          keys: ['loadResOhm', 'bFieldT', 'mechBrakeN', 'aeroDragCoeff'],
+          position: { x: 1.35, y: 0.92 },
+          requiredLayer: 'track',
+        },
+        {
+          id: 'regen-vehicle-mass',
+          label: `整车 M=${params.massKg}kg / L=${params.trackSpanM}m`,
+          keys: ['massKg', 'trackSpanM', 'circuitResOhm'],
+          position: { x: -1.45, y: 0.92 },
+          requiredLayer: 'track',
+        },
+      ];
+    }
+    return [
+      {
+        id: 'railgun-drive-params',
+        label:
+          params.driveMode === 'capacitor-pulse'
+            ? `电容 U₀=${params.capVoltageV}V / C=${params.capacitanceF}F`
+            : `恒流 I=${params.driveCurrentA}A / B=${params.bFieldT}T`,
+        keys:
+          params.driveMode === 'capacitor-pulse'
+            ? ['capVoltageV', 'capacitanceF', 'bFieldT']
+            : ['driveCurrentA', 'bFieldT', 'trackSpanM'],
+        position: { x: -1.35, y: 1.18 },
+        requiredLayer: 'track',
+      },
+      {
+        id: 'railgun-body-params',
+        label: `弹体 M=${params.massKg}kg / R=${params.circuitResOhm}Ω`,
+        keys: ['massKg', 'trackSpanM', 'circuitResOhm', 'aeroDragCoeff'],
+        position: { x: 1.35, y: 1.18 },
+        requiredLayer: 'track',
+      },
+    ];
+  },
   getControlHandles: (state, params) => {
     const maxVisualX = params.mode === 'railgun' ? 25 : Math.max(10, computeAnalyticPureEmStopDistance(params) * 1.15);
-    if(params.mode==='regen-brake'&&state.t>0)return [];
-    // A prescribed-current handle cannot control a capacitor-driven circuit.
-    if(params.mode==='railgun'&&params.driveMode!=='constant-current')return [];
-    const carX = params.mode==='regen-brake'?regenLayout(state,params).cx:-2 + Math.min(1, state.x / maxVisualX) * 4;
+    if (params.mode === 'regen-brake' && state.t > 0) return [];
+    // A prescribed-current handle cannot control a capacitor-driven circuit; capacitor inputs use DirectScalarGroups.
+    if (params.mode === 'railgun' && params.driveMode !== 'constant-current') return [];
+    const carX = params.mode === 'regen-brake' ? regenLayout(state, params).cx : -2 + Math.min(1, state.x / maxVisualX) * 4;
+    if (params.mode === 'railgun') {
+      const tip = { x: carX + (params.driveCurrentA / 1000) * 1.1, y: 0.58 };
+      return [
+        {
+          id: 'railgun-drive-current',
+          label: `I=${params.driveCurrentA} A`,
+          position: tip,
+          origin: { x: carX, y: 0.58 },
+          hitSegment: { from: { x: carX, y: 0.58 }, to: tip },
+          handleKind: 'vector' as const,
+          color: '#38bdf8',
+          requiredLayer: 'track',
+          onDrag: (world: { x: number; y: number }) => ({
+            driveCurrentA: Math.max(50, Math.min(1000, Math.round((((world.x - carX) / 1.1) * 1000) / 50) * 50)),
+          }),
+        },
+      ];
+    }
+    const vTip = { x: carX + (params.v0Mps / 50) * 1.2, y: 0.18 };
     return [
-      params.mode === 'railgun'
-        ? {
-            id: 'railgun-drive-current',
-            label: `I=${params.driveCurrentA} A`,
-            position: { x: carX + (params.driveCurrentA / 1000) * 1.1, y: 0.58 },
-            origin: { x: carX, y: 0.58 },
-            handleKind: 'vector' as const,
-            color: '#38bdf8',
-            onDrag: (world: { x: number; y: number }) => ({ driveCurrentA: Math.max(50, Math.min(1000, Math.round(((world.x - carX) / 1.1) * 1000 / 50) * 50)) })
-          }
-        : {
-            id: 'regen-v0',
-            label: `调参 v₀=${params.v0Mps} m/s`,
-            position: { x: carX + (params.v0Mps / 50) * 1.2, y: .18 },
-            origin: { x: carX, y: .18 },
-            handleKind: 'vector' as const,
-            color: '#4ade80',
-            onDrag: (world: { x: number; y: number }) => ({ v0Mps: Math.max(0, Math.min(50, Math.round(((world.x - carX) / 1.2) * 50))) })
-          }
+      {
+        id: 'regen-v0',
+        label: `调参 v₀=${params.v0Mps} m/s`,
+        position: vTip,
+        origin: { x: carX, y: 0.18 },
+        hitSegment: { from: { x: carX, y: 0.18 }, to: { x: Math.max(carX + 0.28, vTip.x), y: 0.18 } },
+        handleKind: 'vector' as const,
+        color: '#4ade80',
+        requiredLayer: 'track',
+        onDrag: (world: { x: number; y: number }) => ({
+          v0Mps: Math.max(0, Math.min(50, Math.round(((world.x - carX) / 1.2) * 50))),
+        }),
+      },
     ];
   },
   getForceVectors: (state, params) => {

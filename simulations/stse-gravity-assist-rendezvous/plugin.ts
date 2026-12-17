@@ -145,10 +145,12 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     if(!Number.isFinite(state.t)||Math.abs(state.t)>1e-12)return [];
     if (params.mode === 'gravity-assist') {
       const sign = params.flybySide === 'trailing' ? -1 : 1;
+      const bx=params.planetOrbitRadius-3.2,by=sign*params.impactParam;
       return [{
         id: 'impact-parameter',
         label: `b=${params.impactParam.toFixed(2)}`,
-        position: {x:params.planetOrbitRadius-3.2,y:sign*params.impactParam},
+        position: {x:bx,y:by},
+        hitSegment: {from:{x:bx,y:0},to:{x:bx,y:by}},
         handleKind: 'point',
         requiredLayer:'orbit',
         color: '#4ade80',
@@ -175,7 +177,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const tangent={x:-scaledY/radius,y:scaledX/radius};
     const sign=params.rendezvousBurn==='prograde-boost'?1:-1;
     return [{id:'rendezvous-initial-tangential-speed',label:'拖动切向速度端点调整 Δv/v₀',
-      position,origin:state.pos,handleKind:'vector',requiredLayer:'orbit',showWhenIdle:false,showLabelWhenIdle:false,color:'#fcd34d',
+      position,origin:state.pos,hitSegment:{from:state.pos,to:position},handleKind:'vector',requiredLayer:'orbit',showWhenIdle:false,showLabelWhenIdle:false,color:'#fcd34d',
       onDrag:(world)=>{
         if(!Number.isFinite(world.x)||!Number.isFinite(world.y))return {deltaVFraction:params.deltaVFraction};
         const dx=world.x-state.pos.x,dy=world.y-state.pos.y;

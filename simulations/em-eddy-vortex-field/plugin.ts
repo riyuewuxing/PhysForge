@@ -204,7 +204,8 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
       if(![s.px,s.py,p.cylinderRadiusR,p.particleInitRadius].every(Number.isFinite))return [];
       const R=rFor(p);
       return [
-        {id:'cyl-radius',label:'R='+p.cylinderRadiusR.toFixed(1)+' m',position:{x:0,y:R},handleKind:'radius' as const,
+        {id:'cyl-radius',label:'R='+p.cylinderRadiusR.toFixed(1)+' m',position:{x:0,y:R},
+          hitSegment:{from:{x:-.35*R,y:R},to:{x:.35*R,y:R}},handleKind:'radius' as const,
           color:'#38bdf8',showWhenIdle:false,requiredLayer:'vortexRings',
           onDrag:(wp):Record<string,number>=>{
             if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
@@ -212,7 +213,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
             return value===undefined?{}:{cylinderRadiusR:value};
           }},
         {id:'particle-initial-radius',label:'r₀='+p.particleInitRadius.toFixed(2)+' m',
-          position:{x:s.px,y:s.py},handleKind:'radius' as const,color:'#4ade80',
+          position:{x:s.px,y:s.py},hitSegment:{from:{x:.55*s.px,y:.55*s.py},to:{x:s.px,y:s.py}},handleKind:'radius' as const,color:'#4ade80',
           showWhenIdle:false,requiredLayer:'particle',
           onDrag:(wp):Record<string,number>=>{
             if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
@@ -227,6 +228,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
         ray={x:mid.x/L,y:mid.y/L},rayNorm2=ray.x*ray.x+ray.y*ray.y;
       return [
         {id:'pendulum-length',label:'摆长 L='+p.pendulumLengthL.toFixed(1)+' m',position:mid,
+          hitSegment:{from:pivot,to:mid},nearestAnchorGroup:'eddy-pendulum',
           handleKind:'point' as const,color:'#38bdf8',showWhenIdle:false,requiredLayer:'particle',
           // The whole comparison layout is drawn linearly in L. Project onto the exact
           // midpoint ray from the fixed diagram origin instead of a pivot that also moves with L.
@@ -237,6 +239,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
             return value===undefined?{}:{pendulumLengthL:value};
           }},
         {id:'pendulum-angle',label:'初角='+p.initialAngleDeg+'°',position:end,origin:pivot,
+          hitSegment:{from:mid,to:end},nearestAnchorGroup:'eddy-pendulum',
           handleKind:'angle' as const,color:'#fbbf24',showWhenIdle:false,requiredLayer:'particle',
           onDrag:(wp):Record<string,number>=>{
             if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};

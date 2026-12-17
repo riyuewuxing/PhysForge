@@ -358,7 +358,7 @@ export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
     const snap=(v:number,min:number,max:number,step:number)=>Number(Math.max(min,Math.min(max,min+Math.round((v-min)/step)*step)).toFixed(1));
     const handles:ControlHandle[]=[{
       id:'radius-handle',label:`R=${params.radius.toFixed(1)}m`,
-      origin:center,position:{x:params.radius,y:0},handleKind:'radius',color:'#38bdf8',requiredLayer:'track',
+      origin:center,position:{x:params.radius,y:0},hitSegment:{from:center,to:{x:params.radius,y:0}},handleKind:'radius',color:'#38bdf8',requiredLayer:'track',
       onDrag:(wp):Record<string,ParamValue>=>{
         if(!valid(wp))return {};
         const requested=Math.hypot(wp.x,wp.y);
@@ -368,7 +368,7 @@ export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
     if(params.trackMode==='outer-dome'){
       handles.push({
         id:'start-angle',label:`θ₀=${params.startAngleDeg.toFixed(1)}°`,
-        origin:center,position:{x:s.x,y:s.y},handleKind:'angle',color:'#fbbf24',
+        origin:center,position:{x:s.x,y:s.y},hitSegment:{from:center,to:{x:s.x,y:s.y}},handleKind:'angle',color:'#fbbf24',
         onDrag:(wp):Record<string,ParamValue>=>{
           if(!valid(wp))return {};
           const radiusFromCenter=Math.hypot(wp.x,wp.y);

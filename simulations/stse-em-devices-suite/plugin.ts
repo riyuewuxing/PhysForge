@@ -924,6 +924,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     const controls:ControlHandle[]=[{
       id:'device-b-field',label:`B=${magneticField.toFixed(1)} T`,
       position:{x:1.28,y:-.6+((magneticField-magneticMin)/(magneticMax-magneticMin))*1.2},
+      hitSegment:{from:{x:1.28,y:-.6},to:{x:1.28,y:.6}},
       handleKind:'point',color:'#38bdf8',requiredLayer:'main',
       // Preserve the original B-rail calibration: y=−0.6…+0.6 maps to the full
       // device-appropriate schema range; non-finite pointer samples are a no-op.
@@ -938,6 +939,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       controls.push({
         id:'device-e-field',label:`E=${(params.eFieldVPerM/1e5).toFixed(1)}×10⁵ V/m`,
         position:{x:-1.65,y:-.6+((params.eFieldVPerM-1e4)/4.9e5)*1.2},
+        hitSegment:{from:{x:-1.65,y:-.6},to:{x:-1.65,y:.6}},
         handleKind:'point',color:'#fbbf24',requiredLayer:'main',
         // Preserve the prior E-rail calibration and its 10⁴ V/m schema step.
         onDrag:(world):Record<string,number>=>{

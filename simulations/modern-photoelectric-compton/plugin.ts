@@ -215,12 +215,17 @@ export const modernPhotoelectricComptonPlugin = Object.assign(defineSimulationPl
     const a=quantumPanelOffset(p.mode,'apparatus',viewport),g=quantumPanelOffset(p.mode,'characteristic',viewport);
     if(p.mode==='compton'){
       const v=comptonMomentumVectors(s.compton,p.scatterAngleDeg);
-      return [{id:'compton-scatter-angle',label:'θ='+p.scatterAngleDeg.toFixed(0)+'°',position:{x:COMPTON_ORIGIN.x+v.scattered.x+a.x,y:v.scattered.y+a.y},origin:{x:COMPTON_ORIGIN.x+a.x,y:COMPTON_ORIGIN.y+a.y},handleKind:'angle',color:'#c084fc',
+      const origin={x:COMPTON_ORIGIN.x+a.x,y:COMPTON_ORIGIN.y+a.y};
+      const tip={x:COMPTON_ORIGIN.x+v.scattered.x+a.x,y:v.scattered.y+a.y};
+      return [{id:'compton-scatter-angle',label:'θ='+p.scatterAngleDeg.toFixed(0)+'°',position:tip,origin,hitSegment:{from:origin,to:tip},handleKind:'angle',color:'#c084fc',
         onDrag:world=>({scatterAngleDeg:Math.max(0,Math.min(180,Math.round(Math.atan2(Math.max(0,world.y-a.y),world.x-a.x-COMPTON_ORIGIN.x)*180/Math.PI/5)*5))})}];
     }
-    return [{id:'anode-voltage-point',label:'U_AK='+p.anodeVoltageV.toFixed(1)+' V',position:{x:graphX(p.anodeVoltageV)+g.x,y:graphY(s.photoelectric.currentMa)+g.y},handleKind:'point',color:'#fbbf24',
+    const anodeX=graphX(p.anodeVoltageV)+g.x,anodeY=graphY(s.photoelectric.currentMa)+g.y;
+    return [{id:'anode-voltage-point',label:'U_AK='+p.anodeVoltageV.toFixed(1)+' V',position:{x:anodeX,y:anodeY},
+      hitSegment:{from:{x:anodeX,y:graphY(0)+g.y},to:{x:anodeX,y:anodeY}},handleKind:'point',color:'#fbbf24',
       onDrag:world=>({anodeVoltageV:Math.max(IV_PLOT.uMin,Math.min(IV_PLOT.uMax,Math.round(graphV(world.x-g.x)*10)/10))})},
-      {id:'incident-wavelength',label:'λ='+p.wavelengthNm.toFixed(0)+' nm',position:{x:-2.28+a.x,y:-.15+(750-p.wavelengthNm)/550*.80+a.y},handleKind:'point',color:s.beamHex,
+      {id:'incident-wavelength',label:'λ='+p.wavelengthNm.toFixed(0)+' nm',position:{x:-2.28+a.x,y:-.15+(750-p.wavelengthNm)/550*.80+a.y},
+        hitSegment:{from:{x:-2.28+a.x,y:-.15+a.y},to:{x:-2.28+a.x,y:.65+a.y}},handleKind:'point',color:s.beamHex,
         onDrag:world=>({wavelengthNm:Math.max(200,Math.min(750,Math.round((750-(world.y-a.y+.15)/.8*550)/5)*5))})}];
   },
   formatFormulas:(s,p)=>{

@@ -518,6 +518,7 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
           label: `z_c=${params.coilHalfSpanM.toFixed(1)} m`,
           position: { x: params.coilHalfSpanM, y: 0 },
           origin: { x: 0, y: 0 },
+          hitSegment: { from: { x: 0, y: 0 }, to: { x: params.coilHalfSpanM, y: 0 } },
           handleKind: 'point' as const,
           color: '#f59e0b',
           onDrag: (world: { x: number; y: number }) => {
@@ -530,6 +531,7 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
           label: `R₀=${params.majorRadiusM.toFixed(1)} m`,
           position: { x: params.majorRadiusM, y: 0 },
           origin: { x: 0, y: 0 },
+          hitSegment: { from: { x: 0, y: 0 }, to: { x: params.majorRadiusM, y: 0 } },
           handleKind: 'radius' as const,
           color: '#f59e0b',
           onDrag: (world: { x: number; y: number }) => {
