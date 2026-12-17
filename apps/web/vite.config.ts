@@ -236,6 +236,16 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    sourcemap: false
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/node_modules/katex/') || id.includes('\\node_modules\\katex\\')) {
+            return 'vendor-katex';
+          }
+          return undefined;
+        }
+      }
+    }
   }
 });

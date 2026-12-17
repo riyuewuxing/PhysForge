@@ -1,5 +1,6 @@
 import type { ParamRecord, SimulationMeta, SimulationPlugin } from '@physforge/sim-sdk';
 import { BATCH2_MODEL_LOADERS, batch2CatalogEntries } from './textbookCatalog.batch2.js';
+import { GAOKAO_MODEL_LOADERS, gaokaoCatalogEntries } from './textbookCatalog.gaokao.js';
 
 export interface TextbookCatalogEntry {
   readonly meta: SimulationMeta;
@@ -163,6 +164,8 @@ export const textbookCatalogEntries: readonly TextbookCatalogEntry[] = [
   },
   // [GEMINI-BATCH2-CATALOG-SLOT] Batch 2 电磁学同步新课（必修三 + 选必二）
   ...batch2CatalogEntries,
+  // [GEMINI-GAOKAO-CATALOG-SLOT] 第二阶段高考专题补缺 6 模型
+  ...gaokaoCatalogEntries,
   // [BATCH3-CATALOG-SLOT] 选必一 + 选必三 槽位
 ];
 
@@ -198,5 +201,7 @@ export const TEXTBOOK_MODEL_LOADERS: Readonly<Record<string, () => Promise<AnyPl
     erasePluginType((await import('./tb-b2-energy-conservation/plugin.js')).energyConservationPlugin),
   // [GEMINI-BATCH2-LOADER-SLOT] Batch 2 电磁学动态 import 懒加载器
   ...BATCH2_MODEL_LOADERS,
+  // [GEMINI-GAOKAO-LOADER-SLOT] 第二阶段高考专题补缺动态 import 懒加载器
+  ...GAOKAO_MODEL_LOADERS,
   // [BATCH3-LOADER-SLOT] 选必一 + 选必三 槽位
 };

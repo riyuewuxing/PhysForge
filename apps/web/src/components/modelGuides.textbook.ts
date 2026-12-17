@@ -1,5 +1,6 @@
 import type { ModelGuideEntry } from './modelGuides.js';
 import { BATCH2_MODEL_GUIDES } from './modelGuides.batch2.js';
+import { GAOKAO_MODEL_GUIDES } from './modelGuides.gaokao.js';
 
 /**
  * 人教版高中物理 6 册同步新课模型专用四段式简介表。
@@ -93,5 +94,7 @@ export const TEXTBOOK_MODEL_GUIDES: Readonly<Record<string, ModelGuideEntry>> = 
   },
   // [GEMINI-BATCH2-GUIDES-SLOT] Batch 2 电磁学同步新课
   ...BATCH2_MODEL_GUIDES,
+  // [GEMINI-GAOKAO-GUIDES-SLOT] 第二阶段高考专题补缺 6 模型
+  ...GAOKAO_MODEL_GUIDES,
   // [BATCH3-GUIDES-SLOT] 选必一 + 选必三 槽位
 };

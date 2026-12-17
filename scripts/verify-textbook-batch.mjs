@@ -57,7 +57,7 @@ if (!browserOnly) {
   // 3. 新增同步新课/高考专题严格合同单测 + 所有 tb-*/gk-* 模型引擎单测 + modelGuides 覆盖校验
   step(
     'Textbook Contract, Model Guides & Engine Unit Tests',
-    'pnpm exec vitest run simulations/textbook-contract.test.ts apps/web/src/components/modelGuides.test.ts simulations/tb-'
+    'pnpm exec vitest run simulations/textbook-contract.test.ts apps/web/src/components/modelGuides.test.ts simulations/tb- simulations/gk-'
   );
 }
 
@@ -125,15 +125,25 @@ if (runBrowser) {
       console.log(`[PASS] Browser smoke: ${id} (${Math.round(canvasBox.width)}x${Math.round(canvasBox.height)})`);
     }
 
-    // 校验左侧目录三轨切换 Tab
+    // 校验左侧目录三轨切换 Tab（tb-* 在同步新课轨，gk-* 在高考专题轨）
+    const textbookIds = tbIds.filter((id) => id.startsWith('tb-'));
+    const gaokaoIds = tbIds.filter((id) => id.startsWith('gk-'));
     await page.getByTestId('rail-btn-catalog').click();
     await page.getByTestId('catalog-track-textbook').click();
     await page.waitForTimeout(150);
-    for (const id of tbIds) {
+    for (const id of textbookIds) {
       const visible = await page.getByTestId(`model-card-${id}`).isVisible();
       if (!visible) throw new Error(`Model card ${id} not visible in textbook track tab`);
     }
-    console.log(`[PASS] Catalog 3-track filter verified (${tbIds.length} textbook models visible)`);
+    if (gaokaoIds.length > 0) {
+      await page.getByTestId('catalog-track-gaokao').click();
+      await page.waitForTimeout(150);
+      for (const id of gaokaoIds) {
+        const visible = await page.getByTestId(`model-card-${id}`).isVisible();
+        if (!visible) throw new Error(`Model card ${id} not visible in gaokao track tab`);
+      }
+    }
+    console.log(`[PASS] Catalog 3-track filter verified (${textbookIds.length} textbook + ${gaokaoIds.length} gaokao models visible)`);
 
     if (errors.length > 0) {
       throw new Error(`Browser runtime errors:\n${errors.join('\n')}`);

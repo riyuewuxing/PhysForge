@@ -115,6 +115,14 @@ const EXPLICIT_TRACK_MAP: Readonly<Record<string, ModelTrackInfo>> = {
   'modern-photoelectric-compton': { track: 'gaokao', bookOrder: 6, bookLabel: BOOK_META[6], chapterOrder: 4.2 },
   'modern-rutherford-bohr': { track: 'gaokao', bookOrder: 6, bookLabel: BOOK_META[6], chapterOrder: 4.4 },
   'modern-nuclear-recoil-decay': { track: 'gaokao', bookOrder: 6, bookLabel: BOOK_META[6], chapterOrder: 5.3 },
+
+  // === 第二阶段高考专题补缺 6 模型 ===
+  'gk-mech-incline-pulley-system': { track: 'gaokao', bookOrder: 1, bookLabel: BOOK_META[1], chapterOrder: 4.4 },
+  'gk-em-dynamic-circuit-bridge': { track: 'gaokao', bookOrder: 3, bookLabel: BOOK_META[3], chapterOrder: 12.3 },
+  'gk-mech-bullet-block-momentum': { track: 'gaokao', bookOrder: 4, bookLabel: BOOK_META[4], chapterOrder: 1.4 },
+  'gk-optics-thin-lens-mirror-combo': { track: 'gaokao', bookOrder: 4, bookLabel: BOOK_META[4], chapterOrder: 4.3 },
+  'gk-em-particle-magnetic-boundary': { track: 'gaokao', bookOrder: 5, bookLabel: BOOK_META[5], chapterOrder: 1.2 },
+  'gk-thermo-pv-cycle-work': { track: 'gaokao', bookOrder: 6, bookLabel: BOOK_META[6], chapterOrder: 3.2 },
 };
 
 function inferBookOrder(textbookRef: string, id: string): 1 | 2 | 3 | 4 | 5 | 6 | 9 {

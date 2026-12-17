@@ -311,6 +311,30 @@
     "./tb-x2-sensors-lab": {
       "types": "./tb-x2-sensors-lab/plugin.ts",
       "default": "./tb-x2-sensors-lab/plugin.ts"
+    },
+    "./gk-mech-incline-pulley-system": {
+      "types": "./gk-mech-incline-pulley-system/plugin.ts",
+      "default": "./gk-mech-incline-pulley-system/plugin.ts"
+    },
+    "./gk-mech-bullet-block-momentum": {
+      "types": "./gk-mech-bullet-block-momentum/plugin.ts",
+      "default": "./gk-mech-bullet-block-momentum/plugin.ts"
+    },
+    "./gk-em-dynamic-circuit-bridge": {
+      "types": "./gk-em-dynamic-circuit-bridge/plugin.ts",
+      "default": "./gk-em-dynamic-circuit-bridge/plugin.ts"
+    },
+    "./gk-em-particle-magnetic-boundary": {
+      "types": "./gk-em-particle-magnetic-boundary/plugin.ts",
+      "default": "./gk-em-particle-magnetic-boundary/plugin.ts"
+    },
+    "./gk-optics-thin-lens-mirror-combo": {
+      "types": "./gk-optics-thin-lens-mirror-combo/plugin.ts",
+      "default": "./gk-optics-thin-lens-mirror-combo/plugin.ts"
+    },
+    "./gk-thermo-pv-cycle-work": {
+      "types": "./gk-thermo-pv-cycle-work/plugin.ts",
+      "default": "./gk-thermo-pv-cycle-work/plugin.ts"
     }
   },
   "dependencies": {
