@@ -1,5 +1,6 @@
 import type { ParamRecord, SimulationPlugin } from '@physforge/sim-sdk';
 import { apparentWeightPlugin } from './tb-b1-apparent-weight/plugin.js';
+import { batch2Plugins } from './textbookRegistry.batch2.js';
 
 type AnyPlugin = SimulationPlugin<ParamRecord, unknown>;
 
@@ -15,4 +16,6 @@ function erasePluginType<TParams extends ParamRecord, TState>(
 export const textbookPlugins: readonly AnyPlugin[] = [
   erasePluginType(apparentWeightPlugin),
   // [HYDROGEN-BATCH1-REGISTRY-SLOT] 反重力（氢气）在此下方依次追加插件实例
+  // [GEMINI-BATCH2-REGISTRY-SLOT]
+  ...batch2Plugins,
 ];

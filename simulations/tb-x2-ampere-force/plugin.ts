@@ -1,0 +1,431 @@
+import {
+  getPixelsPerMeter,
+  worldToScreen,
+  type ControlHandle,
+  type DiagramIR,
+  type ForceVectorItem,
+  type FormulaDisplayItem,
+  type SimulationPluginV2,
+} from '@physforge/sim-sdk';
+import {
+  ampereForceEngine,
+  type AmpereForceParams,
+  type AmpereForceState,
+} from './engine.js';
+import { ampereForcePresets } from './presets.js';
+
+function clamp(v: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, v));
+}
+
+function drawArrow(
+  ctx: CanvasRenderingContext2D,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  color: string,
+  width = 2.6
+): void {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  if (len < 4) return;
+  const ux = dx / len;
+  const uy = dy / len;
+  const head = Math.min(11, Math.max(6, len * 0.28));
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2 - ux * head * 0.7, y2 - uy * head * 0.7);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - ux * head - uy * head * 0.45, y2 - uy * head + ux * head * 0.45);
+  ctx.lineTo(x2 - ux * head + uy * head * 0.45, y2 - uy * head - ux * head * 0.45);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+export const ampereForcePlugin: SimulationPluginV2<AmpereForceParams, AmpereForceState> = {
+  meta: {
+    id: 'tb-x2-ampere-force',
+    title: '安培力、左手定则与磁电式电流表原理',
+    textbookRef: '人教版 选择性必修二 第一章 第1节',
+    curriculumTags: ['物理观念', '科学思维', '科学探究'],
+    difficulty: '基础新授',
+    version: '1.0.0',
+  },
+
+  paramSchema: [
+    {
+      key: 'mode',
+      kind: 'select',
+      label: '实验装置',
+      defaultValue: 'wire-rail',
+      options: [
+        { label: '通电导体棒受力（左手定则）', value: 'wire-rail' },
+        { label: '磁电式电流表（辐向均匀磁场）', value: 'galvanometer' },
+      ],
+    },
+    {
+      key: 'bFieldT',
+      kind: 'number',
+      label: '磁感应强度 B',
+      unit: 'T',
+      min: 0.1,
+      max: 1.5,
+      step: 0.1,
+      defaultValue: 0.6,
+    },
+    {
+      key: 'currentA',
+      kind: 'number',
+      label: '通电电流 I',
+      unit: 'A',
+      min: -8,
+      max: 8,
+      step: 0.5,
+      defaultValue: 4,
+    },
+    {
+      key: 'wireLengthM',
+      kind: 'number',
+      label: '导体有效长度 L',
+      unit: 'm',
+      min: 0.1,
+      max: 0.8,
+      step: 0.05,
+      defaultValue: 0.4,
+    },
+    {
+      key: 'angleDeg',
+      kind: 'number',
+      label: '电流与磁场夹角 θ',
+      unit: '°',
+      min: 0,
+      max: 90,
+      step: 5,
+      defaultValue: 90,
+    },
+    {
+      key: 'massKg',
+      kind: 'number',
+      label: '导体棒质量 m',
+      unit: 'kg',
+      min: 0.05,
+      max: 0.5,
+      step: 0.05,
+      defaultValue: 0.2,
+    },
+    {
+      key: 'turnsN',
+      kind: 'number',
+      label: '电流表线圈匝数 N',
+      unit: '匝',
+      min: 50,
+      max: 300,
+      step: 25,
+      defaultValue: 200,
+    },
+  ],
+
+  presets: ampereForcePresets,
+
+  layers: [
+    { id: 'bfield', label: '匀强/辐向磁场线', defaultVisible: true },
+    { id: 'vectors', label: '电流 I 与安培力 F 矢量', defaultVisible: true },
+    { id: 'hud', label: '定量公式与刻度读数', defaultVisible: true },
+  ],
+
+  telemetryChannels: [
+    { key: 'ampereForceN', label: '安培力 F_安', unit: 'N', color: '#fb7185' },
+    { key: 'accelMps2', label: '导体棒加速度 a', unit: 'm/s²', color: '#38bdf8' },
+    { key: 'wireV', label: '导体棒速度 v', unit: 'm/s', color: '#4ade80' },
+    { key: 'galvoAngleDeg', label: '表针偏转角 α', unit: '°', color: '#fbbf24' },
+  ],
+
+  defaultView: {
+    scale: 1.05,
+    offsetRatioX: 0,
+    offsetRatioY: 0,
+    minScale: 0.45,
+  },
+
+  engine: ampereForceEngine,
+
+  getControlHandles(_state, params): ControlHandle[] {
+    const y = clamp(params.currentA * 0.13, -1.1, 1.1);
+    return [
+      {
+        id: 'drag-current-i',
+        label: `电流 I=${params.currentA >= 0 ? '+' : ''}${params.currentA.toFixed(1)}A`,
+        position: { x: -2.05, y },
+        origin: { x: -2.05, y: 0 },
+        handleKind: 'vector',
+        color: '#fbbf24',
+        onDrag(worldPos) {
+          const nextI = clamp(Math.round((worldPos.y / 0.13) * 2) / 2, -8, 8);
+          return { currentA: nextI };
+        },
+      },
+      {
+        id: 'drag-bfield',
+        label: `B=${params.bFieldT.toFixed(1)}T`,
+        position: { x: 2.05, y: clamp((params.bFieldT - 0.8) * 1.2, -1.0, 1.0) },
+        origin: { x: 2.05, y: -0.96 },
+        handleKind: 'vector',
+        color: '#38bdf8',
+        onDrag(worldPos) {
+          const nextB = clamp(Math.round((0.8 + worldPos.y / 1.2) * 10) / 10, 0.1, 1.5);
+          return { bFieldT: nextB };
+        },
+      },
+    ];
+  },
+
+  getForceVectors(state): ForceVectorItem[] {
+    return [
+      {
+        id: 'ampere-f',
+        label: `F_安 = ${state.ampereForceN.toFixed(2)} N`,
+        origin: { x: state.wireX, y: 0 },
+        force: { x: state.ampereForceN * 8, y: 0 },
+        color: '#fb7185',
+      },
+    ];
+  },
+
+  formatFormulas(state, params): FormulaDisplayItem[] {
+    if (params.mode === 'galvanometer') {
+      return [
+        {
+          id: 'galvo-torque',
+          label: '辐向磁场磁力矩与游丝平衡',
+          latex: 'M = N B I S = k\\alpha \\Rightarrow \\alpha \\propto I',
+          substitutedLatex: `M = ${state.torqueMnm.toFixed(2)}\\,\\text{mN}\\cdot\\text{m},\\quad \\alpha = ${state.galvoAngleDeg.toFixed(1)}^\\circ`,
+        },
+      ];
+    }
+    return [
+      {
+        id: 'ampere-law',
+        label: '安培力大小与左手定则',
+        latex: 'F_{\\text{安}} = B I L \\sin\\theta',
+        substitutedLatex: `F_{\\text{安}} = ${params.bFieldT.toFixed(1)}\\times ${params.currentA.toFixed(1)}\\times ${params.wireLengthM.toFixed(2)}\\times\\sin(${params.angleDeg}^\\circ) = ${state.ampereForceN.toFixed(2)}\\,\\text{N}`,
+      },
+      {
+        id: 'wire-accel',
+        label: '导体棒加速度',
+        latex: 'a = \\frac{F_{\\text{安}}}{m}',
+        substitutedLatex: `a = ${state.accelMps2.toFixed(2)}\\,\\text{m/s}^2,\\quad v = ${state.wireV.toFixed(2)}\\,\\text{m/s}`,
+      },
+    ];
+  },
+
+  exportDiagramIR(state, params): DiagramIR {
+    return {
+      width: 800,
+      height: 520,
+      viewBox: { minX: -2.6, maxX: 2.6, minY: -1.8, maxY: 1.8 },
+      title: '安培力与磁电式电流表原理图',
+      primitives: [
+        { kind: 'rect', x: -1.6, y: -1.0, width: 3.2, height: 2.0 },
+        { kind: 'line', x1: state.wireX, y1: -0.9, x2: state.wireX, y2: 0.9 },
+        {
+          kind: 'arrow',
+          x1: state.wireX,
+          y1: 0,
+          x2: state.wireX + clamp(state.ampereForceN * 0.5, -1.0, 1.0),
+          y2: 0,
+          label: `F=${state.ampereForceN.toFixed(2)}N`,
+        },
+        {
+          kind: 'text',
+          x: 0,
+          y: 1.48,
+          text: `B=${params.bFieldT}T | I=${params.currentA}A | θ=${params.angleDeg}° | F=${state.ampereForceN.toFixed(2)}N`,
+          align: 'middle',
+        },
+      ],
+    };
+  },
+
+  renderCanvas(ctx, state, params, viewport, activeLayers) {
+    const isPaper = viewport.theme === 'projector';
+    const ppm = getPixelsPerMeter(viewport);
+    const ink = isPaper ? '#0f172a' : '#e2e8f0';
+    const muted = isPaper ? '#475569' : '#94a3b8';
+
+    if (params.mode === 'wire-rail') {
+      // 匀强磁场区域（垂直纸面向里 ⊗）
+      const bTL = worldToScreen(-1.65, 1.15, viewport);
+      const bBR = worldToScreen(1.65, -1.15, viewport);
+      ctx.save();
+      ctx.fillStyle = isPaper ? 'rgba(56,189,248,0.08)' : 'rgba(56,189,248,0.07)';
+      ctx.strokeStyle = isPaper ? '#0284c7' : 'rgba(56,189,248,0.45)';
+      ctx.lineWidth = 1.6;
+      ctx.fillRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y);
+      ctx.strokeRect(bTL.x, bTL.y, bBR.x - bTL.x, bBR.y - bTL.y);
+
+      if (activeLayers.has('bfield')) {
+        ctx.fillStyle = isPaper ? 'rgba(2,132,199,0.45)' : 'rgba(56,189,248,0.45)';
+        ctx.font = '600 13px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let gx = -1.3; gx <= 1.31; gx += 0.65) {
+          for (let gy = -0.8; gy <= 0.81; gy += 0.8) {
+            const pt = worldToScreen(gx, gy, viewport);
+            ctx.fillText('⊗', pt.x, pt.y);
+          }
+        }
+      }
+
+      // 上下光滑金属导轨
+      for (const ry of [0.85, -0.85]) {
+        const l = worldToScreen(-1.65, ry, viewport);
+        const r = worldToScreen(1.65, ry, viewport);
+        ctx.strokeStyle = muted;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(l.x, l.y);
+        ctx.lineTo(r.x, r.y);
+        ctx.stroke();
+      }
+
+      // 导体棒
+      const rodTop = worldToScreen(state.wireX, 0.92, viewport);
+      const rodBot = worldToScreen(state.wireX, -0.92, viewport);
+      const rodMid = worldToScreen(state.wireX, 0, viewport);
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(rodTop.x, rodTop.y);
+      ctx.lineTo(rodBot.x, rodBot.y);
+      ctx.stroke();
+
+      if (activeLayers.has('vectors')) {
+        // 电流方向箭头
+        if (Math.abs(params.currentA) > 0.1) {
+          const dirY = params.currentA > 0 ? -1 : 1; // 向上电流 -> 屏幕 y 减小
+          drawArrow(ctx, rodMid.x - 16, rodMid.y - dirY * 26, rodMid.x - 16, rodMid.y + dirY * 38, '#fbbf24', 2.8);
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = '700 12px system-ui, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(`I=${params.currentA.toFixed(1)}A`, rodMid.x - 22, rodMid.y);
+        }
+        // 安培力矢量
+        if (Math.abs(state.ampereForceN) > 0.01) {
+          const fEnd = worldToScreen(state.wireX + clamp(state.ampereForceN * 0.42, -1.1, 1.1), 0, viewport);
+          drawArrow(ctx, rodMid.x, rodMid.y, fEnd.x, fEnd.y, '#fb7185', 3.4);
+          ctx.fillStyle = '#fb7185';
+          ctx.font = '700 12px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`F_安=${state.ampereForceN.toFixed(2)}N`, (rodMid.x + fEnd.x) / 2, rodMid.y - 14);
+        }
+      }
+
+      if (activeLayers.has('hud')) {
+        const hud = worldToScreen(0, 1.48, viewport);
+        ctx.fillStyle = ink;
+        ctx.font = '700 12px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          `左手定则：B 垂直向里(⊗) | θ=${params.angleDeg}° | F_安 = BIL sinθ = ${state.ampereForceN.toFixed(2)} N`,
+          hud.x,
+          hud.y
+        );
+      }
+      ctx.restore();
+    } else {
+      // 磁电式电流表：N/S 弧形磁极 + 圆柱铁芯 + 辐向磁感线 + 偏转线圈与均匀刻度盘
+      const c = worldToScreen(0, -0.25, viewport);
+      const outerR = Math.max(76, 1.05 * ppm);
+      const coreR = Math.max(34, 0.46 * ppm);
+
+      ctx.save();
+      // N 极（左红）与 S 极（右蓝）
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, outerR, Math.PI * 0.65, Math.PI * 1.35);
+      ctx.stroke();
+      ctx.strokeStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, outerR, -Math.PI * 0.35, Math.PI * 0.35);
+      ctx.stroke();
+
+      // 辐向磁感线
+      if (activeLayers.has('bfield')) {
+        ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.45)' : 'rgba(148,163,184,0.45)';
+        ctx.lineWidth = 1.4;
+        for (let k = -2; k <= 2; k++) {
+          const ang = k * 0.32;
+          ctx.beginPath();
+          ctx.moveTo(c.x - Math.cos(ang) * (outerR - 10), c.y - Math.sin(ang) * (outerR - 10));
+          ctx.lineTo(c.x - Math.cos(ang) * (coreR + 2), c.y - Math.sin(ang) * (coreR + 2));
+          ctx.moveTo(c.x + Math.cos(ang) * (coreR + 2), c.y + Math.sin(ang) * (coreR + 2));
+          ctx.lineTo(c.x + Math.cos(ang) * (outerR - 10), c.y + Math.sin(ang) * (outerR - 10));
+          ctx.stroke();
+        }
+      }
+
+      // 软铁圆柱芯
+      ctx.fillStyle = isPaper ? '#cbd5e1' : '#334155';
+      ctx.strokeStyle = muted;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, coreR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 线圈与指针（偏角 needleAngleDeg）
+      const rad = (state.needleAngleDeg * Math.PI) / 180;
+      const coilR = (coreR + outerR) * 0.48;
+      const x1 = c.x - Math.cos(rad) * coilR;
+      const y1 = c.y - Math.sin(rad) * coilR;
+      const x2 = c.x + Math.cos(rad) * coilR;
+      const y2 = c.y + Math.sin(rad) * coilR;
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      // 上方均匀刻度扇弧
+      const scaleR = outerR + 36;
+      ctx.strokeStyle = muted;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, scaleR, -Math.PI * 0.86, -Math.PI * 0.14);
+      ctx.stroke();
+
+      // 指针指向上方刻度
+      const needleAng = -Math.PI / 2 + rad;
+      ctx.strokeStyle = '#fb7185';
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(c.x, c.y);
+      ctx.lineTo(c.x + Math.cos(needleAng) * (scaleR - 4), c.y + Math.sin(needleAng) * (scaleR - 4));
+      ctx.stroke();
+
+      ctx.fillStyle = ink;
+      ctx.font = '700 13px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('N', c.x - outerR - 20, c.y);
+      ctx.fillText('S', c.x + outerR + 20, c.y);
+      ctx.fillText(
+        `辐向磁场 M = NBIS = ${state.torqueMnm.toFixed(2)} mN·m → 偏角 α = ${state.galvoAngleDeg.toFixed(1)}° (线性均匀刻度)`,
+        c.x,
+        c.y + outerR + 26
+      );
+      ctx.restore();
+    }
+  },
+};

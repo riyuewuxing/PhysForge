@@ -1,4 +1,5 @@
 import type { ParamRecord, SimulationMeta, SimulationPlugin } from '@physforge/sim-sdk';
+import { BATCH2_MODEL_LOADERS, batch2CatalogEntries } from './textbookCatalog.batch2.js';
 
 export interface TextbookCatalogEntry {
   readonly meta: SimulationMeta;
@@ -30,10 +31,14 @@ export const textbookCatalogEntries: readonly TextbookCatalogEntry[] = [
     },
   },
   // [HYDROGEN-BATCH1-CATALOG-SLOT] 反重力（氢气）在此下方依次追加 Batch 1 模型元数据
+  // [GEMINI-BATCH2-CATALOG-SLOT]
+  ...batch2CatalogEntries,
 ];
 
 export const TEXTBOOK_MODEL_LOADERS: Readonly<Record<string, () => Promise<AnyPlugin>>> = {
   'tb-b1-apparent-weight': async () =>
     erasePluginType((await import('./tb-b1-apparent-weight/plugin.js')).apparentWeightPlugin),
   // [HYDROGEN-BATCH1-LOADER-SLOT] 反重力（氢气）在此下方依次追加动态 import 懒加载器
+  // [GEMINI-BATCH2-LOADER-SLOT]
+  ...BATCH2_MODEL_LOADERS,
 };

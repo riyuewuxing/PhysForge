@@ -219,6 +219,46 @@
     "./tb-b1-apparent-weight": {
       "types": "./tb-b1-apparent-weight/plugin.ts",
       "default": "./tb-b1-apparent-weight/plugin.ts"
+    },
+    "./tb-b3-electrostatic-induction": {
+      "types": "./tb-b3-electrostatic-induction/plugin.ts",
+      "default": "./tb-b3-electrostatic-induction/plugin.ts"
+    },
+    "./tb-b3-potential-work": {
+      "types": "./tb-b3-potential-work/plugin.ts",
+      "default": "./tb-b3-potential-work/plugin.ts"
+    },
+    "./tb-b3-meter-conversion": {
+      "types": "./tb-b3-meter-conversion/plugin.ts",
+      "default": "./tb-b3-meter-conversion/plugin.ts"
+    },
+    "./tb-b3-closed-circuit-ui": {
+      "types": "./tb-b3-closed-circuit-ui/plugin.ts",
+      "default": "./tb-b3-closed-circuit-ui/plugin.ts"
+    },
+    "./tb-b3-oersted-flux": {
+      "types": "./tb-b3-oersted-flux/plugin.ts",
+      "default": "./tb-b3-oersted-flux/plugin.ts"
+    },
+    "./tb-x2-ampere-force": {
+      "types": "./tb-x2-ampere-force/plugin.ts",
+      "default": "./tb-x2-ampere-force/plugin.ts"
+    },
+    "./tb-x2-lenz-law": {
+      "types": "./tb-x2-lenz-law/plugin.ts",
+      "default": "./tb-x2-lenz-law/plugin.ts"
+    },
+    "./tb-x2-self-inductance": {
+      "types": "./tb-x2-self-inductance/plugin.ts",
+      "default": "./tb-x2-self-inductance/plugin.ts"
+    },
+    "./tb-x2-inductor-capacitor-ac": {
+      "types": "./tb-x2-inductor-capacitor-ac/plugin.ts",
+      "default": "./tb-x2-inductor-capacitor-ac/plugin.ts"
+    },
+    "./tb-x2-sensors-lab": {
+      "types": "./tb-x2-sensors-lab/plugin.ts",
+      "default": "./tb-x2-sensors-lab/plugin.ts"
     }
   },
   "dependencies": {

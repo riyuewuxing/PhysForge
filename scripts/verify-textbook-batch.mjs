@@ -83,9 +83,20 @@ if (runBrowser) {
 
   // 5. 浏览器实测：逐个打开所有 tb-* 模型，检查零报错、画布非空白、目录三轨切换与简介弹窗正常
   const { launchBrowser, startDistServer } = await import('./visual-audit.mjs');
-  const textbookFile = fs.readFileSync(path.join(ROOT, 'simulations/textbookCatalog.ts'), 'utf8');
-  const tbIds = [...textbookFile.matchAll(/id:\s*'((?:tb|gk)-[a-z0-9-]+)'/g)].map((x) => x[1]);
-  if (tbIds.length === 0) throw new Error('No textbook models found in textbookCatalog.ts');
+  const simDir = path.join(ROOT, 'simulations');
+  const catalogFiles = fs
+    .readdirSync(simDir)
+    .filter((f) => /^textbookCatalog(?:\.[^.]+)?\.ts$/.test(f))
+    .sort();
+  const tbIds = Array.from(
+    new Set(
+      catalogFiles.flatMap((file) => {
+        const text = fs.readFileSync(path.join(simDir, file), 'utf8');
+        return [...text.matchAll(/id:\s*'((?:tb|gk)-[a-z0-9-]+)'/g)].map((x) => x[1]);
+      })
+    )
+  );
+  if (tbIds.length === 0) throw new Error('No textbook models found in textbookCatalog*.ts');
 
   const dist = await startDistServer();
   const browser = await launchBrowser();

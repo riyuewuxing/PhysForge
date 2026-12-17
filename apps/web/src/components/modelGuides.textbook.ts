@@ -1,4 +1,5 @@
 import type { ModelGuideEntry } from './modelGuides.js';
+import { BATCH2_MODEL_GUIDES } from './modelGuides.batch2.js';
 
 /**
  * 人教版高中物理 6 册同步新课模型专用四段式简介表。
@@ -12,4 +13,6 @@ export const TEXTBOOK_MODEL_GUIDES: Readonly<Record<string, ModelGuideEntry>> = 
     interact: '切换 5 套课堂预设，或直接上下拖动画布右侧的加速度矢量手柄 a，同步观察指针台秤读数、支持力/重力箭头长度变化以及下方 N-t/v-t 曲线。',
   },
   // [HYDROGEN-BATCH1-GUIDES-SLOT] 反重力（氢气）在此下方依次追加 Batch 1 模型四段式简介
+  // [GEMINI-BATCH2-GUIDES-SLOT]
+  ...BATCH2_MODEL_GUIDES,
 };
