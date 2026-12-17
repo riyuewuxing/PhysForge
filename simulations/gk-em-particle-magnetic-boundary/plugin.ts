@@ -8,6 +8,10 @@ import {
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
+  drawCrispVector,
+  labFont,
+} from '../textbookVisualKit.js';
+import {
   particleMagneticBoundaryEngine,
   type ParticleMagneticBoundaryParams,
   type ParticleMagneticBoundaryState,
@@ -199,49 +203,83 @@ export const particleMagneticBoundaryPlugin: SimulationPluginV2<
     const ppm = getPixelsPerMeter(viewport);
     const ink = isPaper ? '#0f172a' : '#e2e8f0';
     const muted = isPaper ? '#475569' : '#94a3b8';
+    const accentBlue = isPaper ? '#0369a1' : '#38bdf8';
+    const accentGreen = isPaper ? '#15803d' : '#4ade80';
+    const accentAmber = isPaper ? '#b45309' : '#fbbf24';
+    const accentRose = isPaper ? '#be123c' : '#fb7185';
 
     const R = state.orbitRadiusM;
     const d = params.boundarySizeM;
     const thetaRad = (params.entryAngleDeg * Math.PI) / 180;
+    const ox = params.mode === 'scaling-circle' ? -1.2 : 0;
+    const oy = params.mode === 'scaling-circle' ? 0 : params.mode === 'rotating-circle' ? -0.9 : -d;
 
-    // 1. 有界磁场区域绘制
+    // 1. 精密有界匀强磁场腔体与金属 ⊗ 矩阵
     if (activeLayers.has('field-region')) {
       ctx.save();
-      ctx.fillStyle = isPaper ? 'rgba(2,132,199,0.08)' : 'rgba(56,189,248,0.09)';
-      ctx.strokeStyle = isPaper ? '#0284c7' : '#38bdf8';
-      ctx.lineWidth = 2;
+      const fillCol = isPaper ? 'rgba(2,132,199,0.09)' : 'rgba(14,165,233,0.12)';
+      ctx.fillStyle = fillCol;
+      ctx.strokeStyle = accentBlue;
+      ctx.lineWidth = 2.4;
 
       if (params.mode === 'magnetic-focusing') {
         const c = worldToScreen(0, 0, viewport);
         const rPx = d * ppm;
+        const grad = ctx.createRadialGradient(c.x, c.y, rPx * 0.1, c.x, c.y, rPx);
+        grad.addColorStop(0, isPaper ? 'rgba(56,189,248,0.14)' : 'rgba(56,189,248,0.16)');
+        grad.addColorStop(1, isPaper ? 'rgba(2,132,199,0.06)' : 'rgba(14,165,233,0.08)');
+        ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(c.x, c.y, rPx, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
+
+        // 圆场中心 O_B 与半径标尺
+        ctx.fillStyle = accentBlue;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = labFont(10.5, viewport, 700, true);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`圆场中心 (R_B=${d.toFixed(1)}m)`, c.x + 8, c.y - 4);
       } else {
         const xL = params.mode === 'scaling-circle' ? -1.2 : -2.1;
         const xR = params.mode === 'scaling-circle' ? -1.2 + d : 2.1;
-        const yTop = params.mode === 'scaling-circle' ? 1.45 : -0.9 + d;
-        const yBot = params.mode === 'scaling-circle' ? -1.45 : -0.9;
+        const yTop = params.mode === 'scaling-circle' ? 1.38 : -0.9 + d;
+        const yBot = params.mode === 'scaling-circle' ? -1.42 : -0.9;
         const tl = worldToScreen(xL, yTop, viewport);
         const br = worldToScreen(xR, yBot, viewport);
-        ctx.fillRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
-        ctx.strokeRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
+        ctx.beginPath();
+        ctx.roundRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        // 宽度 d 游标标尺
+        ctx.fillStyle = accentBlue;
+        ctx.font = labFont(10.5, viewport, 700, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(
+          params.mode === 'scaling-circle' ? `条形有界磁场 (宽度 d=${d.toFixed(1)}m, B=${params.bFieldT.toFixed(1)}T ⊗)` : `水平有界磁场 (高 d=${d.toFixed(1)}m, B=${params.bFieldT.toFixed(1)}T ⊗)`,
+          (tl.x + br.x) * 0.5,
+          tl.y + 6
+        );
       }
 
-      // 磁场 ⊗ 网格符号
-      ctx.fillStyle = isPaper ? 'rgba(2,132,199,0.35)' : 'rgba(56,189,248,0.35)';
-      ctx.font = '600 12px ui-monospace, monospace';
+      // 清晰均匀 ⊗ 磁场符号矩阵
+      ctx.fillStyle = isPaper ? 'rgba(2,132,199,0.42)' : 'rgba(56,189,248,0.38)';
+      ctx.font = labFont(12, viewport, 700, true);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      for (let gx = -1.6; gx <= 1.8; gx += 0.55) {
-        for (let gy = -1.1; gy <= 1.2; gy += 0.55) {
+      for (let gx = -1.65; gx <= 1.85; gx += 0.52) {
+        for (let gy = -1.15; gy <= 1.18; gy += 0.52) {
           const inside =
             params.mode === 'magnetic-focusing'
-              ? Math.hypot(gx, gy) < d - 0.1
+              ? Math.hypot(gx, gy) < d - 0.12
               : params.mode === 'scaling-circle'
-                ? gx > -1.15 && gx < -1.2 + d - 0.05
-                : gy > -0.82 && gy < -0.9 + d - 0.05;
+                ? gx > -1.12 && gx < -1.2 + d - 0.08 && gy > -1.35 && gy < 1.2
+                : gy > -0.82 && gy < -0.9 + d - 0.12;
           if (!inside) continue;
           const sp = worldToScreen(gx, gy, viewport);
           ctx.fillText('⊗', sp.x, sp.y);
@@ -250,43 +288,66 @@ export const particleMagneticBoundaryPlugin: SimulationPluginV2<
       ctx.restore();
     }
 
-    // 2. 动态圆族（对比包络，裁剪在场区及略外扩范围内避免辅助圆向下外溢遮挡）
+    // 2. 动态圆族对比包络（严格裁剪于视窗安全区内避免向下溢出）
     if (activeLayers.has('family-arcs')) {
       ctx.save();
-      const clipTL = worldToScreen(-2.3, 1.55, viewport);
-      const clipBR = worldToScreen(2.3, -1.55, viewport);
+      const clipTL = worldToScreen(-2.3, 1.48, viewport);
+      const clipBR = worldToScreen(2.3, -1.62, viewport);
       ctx.beginPath();
       ctx.rect(clipTL.x, clipTL.y, clipBR.x - clipTL.x, clipBR.y - clipTL.y);
       ctx.clip();
-      ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.5)' : 'rgba(148,163,184,0.34)';
-      ctx.setLineDash([4, 4]);
+
+      ctx.setLineDash([5, 4]);
       ctx.lineWidth = 1.5;
       if (params.mode === 'scaling-circle') {
-        for (const mult of [0.55, 0.85, 1.35]) {
+        ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.48)' : 'rgba(148,163,184,0.34)';
+        for (const mult of [0.55, 0.85, 1.35] as const) {
           const rr = R * mult;
           const sc = worldToScreen(-1.2 + rr * Math.sin(thetaRad), -rr * Math.cos(thetaRad), viewport);
           ctx.beginPath();
           ctx.arc(sc.x, sc.y, rr * ppm, 0, Math.PI * 2);
           ctx.stroke();
         }
+        // 圆心共线射线（缩放圆本质：所有圆心落在垂直初速度的直线上）
+        const oPt = worldToScreen(ox, oy, viewport);
+        const rayEnd = worldToScreen(ox + 2.2 * Math.sin(thetaRad), oy - 2.2 * Math.cos(thetaRad), viewport);
+        ctx.strokeStyle = isPaper ? 'rgba(21,128,61,0.42)' : 'rgba(74,222,128,0.38)';
+        ctx.beginPath();
+        ctx.moveTo(oPt.x, oPt.y);
+        ctx.lineTo(rayEnd.x, rayEnd.y);
+        ctx.stroke();
       } else if (params.mode === 'rotating-circle') {
-        // 旋转圆外包络圆（以入射点为圆心、半径 2R）
+        // 旋转圆半径 2R 玫瑰红临界包络外半圆
         const src = worldToScreen(0, -0.9, viewport);
-        ctx.strokeStyle = isPaper ? 'rgba(225,29,72,0.45)' : 'rgba(251,113,133,0.45)';
+        ctx.strokeStyle = isPaper ? 'rgba(190,18,60,0.55)' : 'rgba(251,113,133,0.58)';
+        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(src.x, src.y, 2 * R * ppm, Math.PI, Math.PI * 2);
         ctx.stroke();
-        for (const deg of [-35, 0, 35]) {
+        ctx.fillStyle = accentRose;
+        ctx.font = labFont(10, viewport, 700, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('旋转圆外包络 (最大弦长=2R)', src.x, Math.max(clipTL.y + 18, src.y - 2 * R * ppm - 4));
+
+        // 旋转圆圆心共圆（半径 R）
+        ctx.strokeStyle = isPaper ? 'rgba(21,128,61,0.45)' : 'rgba(74,222,128,0.38)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(src.x, src.y, R * ppm, Math.PI, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.42)' : 'rgba(148,163,184,0.28)';
+        for (const deg of [-35, 0, 35] as const) {
           const rad = (deg * Math.PI) / 180;
           const sc = worldToScreen(-R * Math.sin(rad), -0.9 + R * Math.cos(rad), viewport);
-          ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.42)' : 'rgba(148,163,184,0.26)';
           ctx.beginPath();
           ctx.arc(sc.x, sc.y, R * ppm, 0, Math.PI * 2);
           ctx.stroke();
         }
       } else {
-        // 磁聚焦多角度对照圆弧
-        for (const deg of [-25, 0, 30]) {
+        ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.42)' : 'rgba(148,163,184,0.28)';
+        for (const deg of [-25, 0, 30] as const) {
           const rad = (deg * Math.PI) / 180;
           const sc = worldToScreen(R * Math.cos(rad), -d - R * Math.sin(rad), viewport);
           ctx.beginPath();
@@ -298,16 +359,80 @@ export const particleMagneticBoundaryPlugin: SimulationPluginV2<
       ctx.restore();
     }
 
-    // 3. 主粒子轨道圆弧与实时粒子点
-    const ox = params.mode === 'scaling-circle' ? -1.2 : 0;
-    const oy = params.mode === 'scaling-circle' ? 0 : params.mode === 'rotating-circle' ? -0.9 : -d;
+    // 3. 粒子入射狭缝炮口 + 发光主轨道圆弧 + 几何圆心/半径/偏转角扇面
     const cx = state.centerX;
     const cy = state.centerY;
     const startPhi = state.startPhi;
     const sweepRad = (state.deflectionDeg * Math.PI) / 180;
+    const oPt = worldToScreen(ox, oy, viewport);
+    const cPt = worldToScreen(cx, cy, viewport);
 
     ctx.save();
-    ctx.strokeStyle = '#fbbf24';
+    // 粒子入射口准直器标记
+    ctx.fillStyle = isPaper ? '#334155' : '#94a3b8';
+    ctx.beginPath();
+    ctx.arc(oPt.x, oPt.y, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = accentAmber;
+    ctx.beginPath();
+    ctx.arc(oPt.x, oPt.y, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 偏转圆心角 α 柔光扇面与圆心半径线
+    if (activeLayers.has('geometry')) {
+      const pPt = worldToScreen(state.x, state.y, viewport);
+      const rSec = Math.min(34, R * ppm * 0.45);
+      ctx.fillStyle = isPaper ? 'rgba(21,128,61,0.12)' : 'rgba(74,222,128,0.16)';
+      ctx.beginPath();
+      ctx.moveTo(cPt.x, cPt.y);
+      for (let i = 0; i <= 20; i++) {
+        const phi = startPhi + state.sweepSign * ((sweepRad * i) / 20);
+        const sp = worldToScreen(cx + (rSec / Math.max(1, ppm)) * Math.cos(phi), cy + (rSec / Math.max(1, ppm)) * Math.sin(phi), viewport);
+        ctx.lineTo(sp.x, sp.y);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = accentGreen;
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cPt.x, cPt.y);
+      ctx.lineTo(oPt.x, oPt.y);
+      ctx.moveTo(cPt.x, cPt.y);
+      ctx.lineTo(pPt.x, pPt.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = accentGreen;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(cPt.x, cPt.y, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = accentGreen;
+      ctx.font = labFont(11, viewport, 700, true);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`圆心 O (R=${R.toFixed(2)}m, α=${state.deflectionDeg.toFixed(0)}°)`, cPt.x + 9, cPt.y - 4);
+    }
+
+    // 主轨道发光底轨 + 锐利主轨
+    ctx.strokeStyle = isPaper ? 'rgba(245,158,11,0.28)' : 'rgba(251,191,36,0.28)';
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let i = 0; i <= 64; i++) {
+      const phi = startPhi + state.sweepSign * ((sweepRad * i) / 64);
+      const sp = worldToScreen(cx + R * Math.cos(phi), cy + R * Math.sin(phi), viewport);
+      if (i === 0) ctx.moveTo(sp.x, sp.y);
+      else ctx.lineTo(sp.x, sp.y);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = accentAmber;
     ctx.lineWidth = 3.2;
     ctx.beginPath();
     for (let i = 0; i <= 64; i++) {
@@ -318,55 +443,61 @@ export const particleMagneticBoundaryPlugin: SimulationPluginV2<
     }
     ctx.stroke();
 
-    // 圆心与半径虚线
-    if (activeLayers.has('geometry')) {
-      const cPt = worldToScreen(cx, cy, viewport);
-      const oPt = worldToScreen(ox, oy, viewport);
-      const pPt = worldToScreen(state.x, state.y, viewport);
-      ctx.strokeStyle = '#4ade80';
-      ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(cPt.x, cPt.y);
-      ctx.lineTo(oPt.x, oPt.y);
-      ctx.moveTo(cPt.x, cPt.y);
-      ctx.lineTo(pPt.x, pPt.y);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = '#4ade80';
-      ctx.beginPath();
-      ctx.arc(cPt.x, cPt.y, 4.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = ink;
-      ctx.font = '700 11px ui-monospace, monospace';
-      ctx.fillText(`O (R=${R.toFixed(2)}m)`, cPt.x + 8, cPt.y - 6);
-    }
-
-    // 实时带电粒子
+    // 实时带电粒子 (+q 3D 发光球) + 指向圆心的洛伦兹力矢量
     const curPt = worldToScreen(state.x, state.y, viewport);
-    ctx.fillStyle = '#fb7185';
+    const dxC = cx - state.x;
+    const dyC = cy - state.y;
+    const distC = Math.max(0.05, Math.hypot(dxC, dyC));
+    const fEnd = worldToScreen(state.x + (dxC / distC) * 0.42, state.y + (dyC / distC) * 0.42, viewport);
+    drawCrispVector(ctx, curPt.x, curPt.y, fEnd.x, fEnd.y, accentRose, 'F_洛', isPaper, viewport, -12);
+
+    const pGrad = ctx.createRadialGradient(curPt.x - 3, curPt.y - 3, 1.5, curPt.x, curPt.y, 10);
+    pGrad.addColorStop(0, '#fecdd3');
+    pGrad.addColorStop(0.5, '#fb7185');
+    pGrad.addColorStop(1, '#9f1239');
+    ctx.fillStyle = pGrad;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.arc(curPt.x, curPt.y, 8, 0, Math.PI * 2);
+    ctx.arc(curPt.x, curPt.y, 9.5, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 10px ui-monospace, monospace';
+    ctx.font = labFont(11, viewport, 700, true);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('+', curPt.x, curPt.y);
 
-    // 顶部读数结论
-    const hud = worldToScreen(0, 1.62, viewport);
+    // 4. 顶部精密玻璃仪器诊断胶囊条
+    const critR = d / (1 + Math.sin(thetaRad));
+    const statusStr =
+      params.mode === 'magnetic-focusing'
+        ? Math.abs(R - d) < 0.06
+          ? '★ 完美磁聚焦 (R ≈ R_B 平行射出)'
+          : `R=${R.toFixed(2)}m vs R_B=${d.toFixed(2)}m`
+        : state.crossedRight
+          ? `穿出右界 (R > R_临=${critR.toFixed(2)}m)`
+          : `折返原界 (R ≤ R_临=${critR.toFixed(2)}m)`;
+    const hudText = `R=${R.toFixed(2)}m · α=${state.deflectionDeg.toFixed(1)}° · t=${state.flightTimeUs.toFixed(2)}μs · ${statusStr}`;
+    const hud = worldToScreen(0, 1.68, viewport);
+    ctx.font = labFont(11, viewport, 700, true);
+    const hw = ctx.measureText(hudText).width + 24;
+    ctx.fillStyle = isPaper ? 'rgba(248,250,252,0.95)' : 'rgba(15,23,42,0.88)';
+    ctx.strokeStyle = state.crossedRight ? accentAmber : accentGreen;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(hud.x - hw * 0.5, hud.y - 13, hw, 26, 7);
+    ctx.fill();
+    ctx.stroke();
     ctx.fillStyle = ink;
-    ctx.font = '700 12px ui-monospace, monospace';
-    ctx.fillText(
-      `R=${state.orbitRadiusM.toFixed(2)}m | α=${state.deflectionDeg.toFixed(1)}° | t=${state.flightTimeUs.toFixed(2)}μs | ${state.crossedRight ? '穿出边界' : '折返原界'}`,
-      hud.x,
-      hud.y
-    );
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(hudText, hud.x, hud.y);
+
+    const tipPt = worldToScreen(0, -1.72, viewport);
     ctx.fillStyle = muted;
-    ctx.font = '600 11px system-ui, sans-serif';
-    ctx.fillText('拖动黄色速度矢量改变 v 与 θ；拖动蓝色点调节边界宽度 d / R_B', hud.x, hud.y + 18);
+    ctx.font = labFont(10, viewport, 600, false);
+    ctx.fillText('拖动黄色速度矢量调 v 与 θ · 拖动蓝色边界点调 d / R_B', tipPt.x, tipPt.y);
     ctx.restore();
   },
 };
