@@ -220,6 +220,58 @@
       "types": "./tb-b1-apparent-weight/plugin.ts",
       "default": "./tb-b1-apparent-weight/plugin.ts"
     },
+    "./tb-b1-kinematics-graphs": {
+      "types": "./tb-b1-kinematics-graphs/plugin.ts",
+      "default": "./tb-b1-kinematics-graphs/plugin.ts"
+    },
+    "./tb-b1-free-fall": {
+      "types": "./tb-b1-free-fall/plugin.ts",
+      "default": "./tb-b1-free-fall/plugin.ts"
+    },
+    "./tb-b1-hooke-spring": {
+      "types": "./tb-b1-hooke-spring/plugin.ts",
+      "default": "./tb-b1-hooke-spring/plugin.ts"
+    },
+    "./tb-b1-friction-transition": {
+      "types": "./tb-b1-friction-transition/plugin.ts",
+      "default": "./tb-b1-friction-transition/plugin.ts"
+    },
+    "./tb-b1-force-composition": {
+      "types": "./tb-b1-force-composition/plugin.ts",
+      "default": "./tb-b1-force-composition/plugin.ts"
+    },
+    "./tb-b1-galileo-incline": {
+      "types": "./tb-b1-galileo-incline/plugin.ts",
+      "default": "./tb-b1-galileo-incline/plugin.ts"
+    },
+    "./tb-b2-motion-composition": {
+      "types": "./tb-b2-motion-composition/plugin.ts",
+      "default": "./tb-b2-motion-composition/plugin.ts"
+    },
+    "./tb-b2-projectile-basic": {
+      "types": "./tb-b2-projectile-basic/plugin.ts",
+      "default": "./tb-b2-projectile-basic/plugin.ts"
+    },
+    "./tb-b2-circular-transmission": {
+      "types": "./tb-b2-circular-transmission/plugin.ts",
+      "default": "./tb-b2-circular-transmission/plugin.ts"
+    },
+    "./tb-b2-centripetal-banking": {
+      "types": "./tb-b2-centripetal-banking/plugin.ts",
+      "default": "./tb-b2-centripetal-banking/plugin.ts"
+    },
+    "./tb-b2-kepler-satellites": {
+      "types": "./tb-b2-kepler-satellites/plugin.ts",
+      "default": "./tb-b2-kepler-satellites/plugin.ts"
+    },
+    "./tb-b2-work-power-vehicle": {
+      "types": "./tb-b2-work-power-vehicle/plugin.ts",
+      "default": "./tb-b2-work-power-vehicle/plugin.ts"
+    },
+    "./tb-b2-energy-conservation": {
+      "types": "./tb-b2-energy-conservation/plugin.ts",
+      "default": "./tb-b2-energy-conservation/plugin.ts"
+    },
     "./tb-b3-electrostatic-induction": {
       "types": "./tb-b3-electrostatic-induction/plugin.ts",
       "default": "./tb-b3-electrostatic-induction/plugin.ts"

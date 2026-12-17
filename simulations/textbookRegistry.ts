@@ -1,5 +1,18 @@
 import type { ParamRecord, SimulationPlugin } from '@physforge/sim-sdk';
 import { apparentWeightPlugin } from './tb-b1-apparent-weight/plugin.js';
+import { kinematicsGraphsPlugin } from './tb-b1-kinematics-graphs/plugin.js';
+import { freeFallPlugin } from './tb-b1-free-fall/plugin.js';
+import { hookeSpringPlugin } from './tb-b1-hooke-spring/plugin.js';
+import { frictionTransitionPlugin } from './tb-b1-friction-transition/plugin.js';
+import { forceCompositionPlugin } from './tb-b1-force-composition/plugin.js';
+import { galileoInclinePlugin } from './tb-b1-galileo-incline/plugin.js';
+import { motionCompositionPlugin } from './tb-b2-motion-composition/plugin.js';
+import { projectileBasicPlugin } from './tb-b2-projectile-basic/plugin.js';
+import { circularTransmissionPlugin } from './tb-b2-circular-transmission/plugin.js';
+import { centripetalBankingPlugin } from './tb-b2-centripetal-banking/plugin.js';
+import { keplerSatellitesPlugin } from './tb-b2-kepler-satellites/plugin.js';
+import { workPowerVehiclePlugin } from './tb-b2-work-power-vehicle/plugin.js';
+import { energyConservationPlugin } from './tb-b2-energy-conservation/plugin.js';
 import { batch2Plugins } from './textbookRegistry.batch2.js';
 
 type AnyPlugin = SimulationPlugin<ParamRecord, unknown>;
@@ -15,7 +28,21 @@ function erasePluginType<TParams extends ParamRecord, TState>(
  */
 export const textbookPlugins: readonly AnyPlugin[] = [
   erasePluginType(apparentWeightPlugin),
-  // [HYDROGEN-BATCH1-REGISTRY-SLOT] 反重力（氢气）在此下方依次追加插件实例
-  // [GEMINI-BATCH2-REGISTRY-SLOT]
+  // [HYDROGEN-BATCH1-REGISTRY-SLOT] Batch 1 力学同步新课
+  erasePluginType(kinematicsGraphsPlugin),
+  erasePluginType(freeFallPlugin),
+  erasePluginType(hookeSpringPlugin),
+  erasePluginType(frictionTransitionPlugin),
+  erasePluginType(forceCompositionPlugin),
+  erasePluginType(galileoInclinePlugin),
+  erasePluginType(motionCompositionPlugin),
+  erasePluginType(projectileBasicPlugin),
+  erasePluginType(circularTransmissionPlugin),
+  erasePluginType(centripetalBankingPlugin),
+  erasePluginType(keplerSatellitesPlugin),
+  erasePluginType(workPowerVehiclePlugin),
+  erasePluginType(energyConservationPlugin),
+  // [GEMINI-BATCH2-REGISTRY-SLOT] Batch 2 电磁学同步新课
   ...batch2Plugins,
+  // [BATCH3-REGISTRY-SLOT] 选必一 + 选必三 槽位
 ];
