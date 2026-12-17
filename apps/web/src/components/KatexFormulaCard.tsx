@@ -35,14 +35,14 @@ function renderLatex(latex: string): string {
 const StageReadoutLine = React.memo(({ id, latex, compactReflow = false }: { id: string; latex: string; compactReflow?: boolean }) => {
   const html = useMemo(() => stageReadoutLines(id, latex, compactReflow).map(renderLatex), [id, latex, compactReflow]);
   const row = useRef<HTMLDivElement>(null);
-  useReferenceFormulaFit(row);
+  useReferenceFormulaFit(row, { contentKey: latex, stableReadout: true });
   // Keep the authored readout identity and original TeX. Only the selected
   // stage presentation rows gain independent visual break opportunities.
   if (compactReflow || html.length > 1) return <div ref={row} data-readout-id={id} data-source-substituted-latex={latex}>
-    {html.map((markup, i) => <div key={i} className="pf-katex-row overflow-x-auto text-xs text-emerald-300"
+    {html.map((markup, i) => <div key={i} className="pf-katex-row overflow-x-auto overflow-y-hidden text-xs tabular-nums text-emerald-300"
       dangerouslySetInnerHTML={{ __html: markup }} />)}
   </div>;
-  return <div ref={row} data-readout-id={id} className="pf-katex-row overflow-x-auto text-xs text-emerald-300"
+  return <div ref={row} data-readout-id={id} className="pf-katex-row overflow-x-auto overflow-y-hidden text-xs tabular-nums text-emerald-300"
     dangerouslySetInnerHTML={{ __html: html[0] ?? '' }} />;
 });
 export const StageFormulaReadouts: React.FC<{ items: readonly FormulaDisplayItem[]; compactReflowIds?: readonly string[]; valuesMaxHeightClass?: string }> = ({ items, compactReflowIds, valuesMaxHeightClass = 'max-h-[24vh]' }) => {

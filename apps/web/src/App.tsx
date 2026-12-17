@@ -13,6 +13,7 @@ import {
   Eye,
   EyeOff,
   Image as ImageIcon,
+  Info,
   Maximize2,
   Minimize2,
   MoveDiagonal2,
@@ -65,6 +66,10 @@ const LazyExportStudioDrawer = React.lazy(() =>
 
 const LazyAiCopilotDrawer = React.lazy(() =>
   import('./components/AiCopilotDrawer.js').then((m) => ({ default: m.AiCopilotDrawer }))
+);
+
+const LazyModelGuideDrawer = React.lazy(() =>
+  import('./components/ModelGuideDrawer.js').then((m) => ({ default: m.ModelGuideDrawer }))
 );
 
 const LazyLiveFormulaCard = React.lazy(() => import('./presentation/LiveFormulaCard.js'));
@@ -125,6 +130,7 @@ const ClassroomApp: React.FC = () => {
   const [exportStudioOpen, setExportStudioOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [aiCopilotOpen, setAiCopilotOpen] = useState(false);
+  const [modelGuideOpen, setModelGuideOpen] = useState(false);
   const [aiEvidenceText,setAiEvidenceText]=useState<string|null>(null);
   const [aiEvidenceRevision,setAiEvidenceRevision]=useState(0);
   const [toolsOpen, setToolsOpen] = useState(false);
@@ -429,7 +435,7 @@ const ClassroomApp: React.FC = () => {
       if (e.defaultPrevented || e.isComposing || target?.closest('input, select, textarea, [contenteditable="true"]')) return;
       // A native disclosure needs Space for its own activation, including in presentation.
       if (e.key === ' ' && target?.closest('button, summary, [role="button"]')) return;
-      if (store.annotationOpen || commandPaletteOpen || teachingPackOpen || analysisLabOpen || exportStudioOpen || aiCopilotOpen) return;
+      if (store.annotationOpen || commandPaletteOpen || teachingPackOpen || analysisLabOpen || exportStudioOpen || aiCopilotOpen || modelGuideOpen) return;
       if (!e.ctrlKey && !e.metaKey && !e.altKey && e.shiftKey && e.key === 'F5') {
         e.preventDefault();
         if (!e.repeat) { surface.request(); store.setAppMode('story', decks[0]?.id); }
@@ -501,7 +507,7 @@ const ClassroomApp: React.FC = () => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [plugin, store.appMode, store.annotationOpen, commandPaletteOpen, teachingPackOpen, analysisLabOpen, exportStudioOpen, aiCopilotOpen, has3dView, decks]);
+  }, [plugin, store.appMode, store.annotationOpen, commandPaletteOpen, teachingPackOpen, analysisLabOpen, exportStudioOpen, aiCopilotOpen, modelGuideOpen, has3dView, decks]);
 
   const toggleMeasureTool = (tool: Exclude<MeasureToolKind, 'none'>) => {
     store.setMeasureTool(store.measureTool === tool ? 'none' : tool);
@@ -546,8 +552,21 @@ const ClassroomApp: React.FC = () => {
         }}
       >
         <div className="min-w-0 max-w-[34%]">
-          <div className="truncate text-[14px] font-medium tracking-tight text-slate-100">
-            {plugin.meta.id==='em-induction-double-rod'&&store.params.rodMode==='double'?'电磁感应·双杆切割':(plugin.meta.id==='em-3d-magnetic-fields'&&store.params.geometryType==='finite-solenoid'?'3D 电磁场 · 有限螺线管':plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title.replace(/\s*\([A-Z]\d+\)$/, '')}
+          <div className="flex items-center gap-1.5 min-w-0">
+            <div className="truncate text-[14px] font-medium tracking-tight text-slate-100">
+              {plugin.meta.id==='em-induction-double-rod'&&store.params.rodMode==='double'?'电磁感应·双杆切割':(plugin.meta.id==='em-3d-magnetic-fields'&&store.params.geometryType==='finite-solenoid'?'3D 电磁场 · 有限螺线管':plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title.replace(/\s*\([A-Z]\d+\)$/, '')}
+            </div>
+            <button
+              type="button"
+              data-testid="btn-model-guide"
+              aria-label="模型简介"
+              title="查看本模型的物理建模说明、教学目的与操作建议"
+              onClick={() => setModelGuideOpen(true)}
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-sky-300 transition hover:border-sky-400/50 hover:bg-sky-400/15 hover:text-sky-200 cursor-pointer"
+            >
+              <Info className="h-3 w-3" />
+              <span>简介</span>
+            </button>
           </div>
           <div className="font-mono text-[11px] tabular-nums text-slate-400">
             <Instrument>{sample => thermoStatic?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativityStatic?'静态洛伦兹事件 · 调参比较':nuclearStatic?'静态理想化 · 调参比较':atomicStatic?'静态能级与谱线比较':quantumStatic?'静态量子实验 · 调参比较':thermalCycle?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomic?`演示时间 ${sample.t.toFixed(2)} s`:plugin.meta.id==='astro-orbital-mechanics'?`演示时间 ${sample.t.toFixed(2)} s · τ = ${(sample.observables.tNorm??0).toFixed(2)} · 物理 ${Number.isFinite(sample.observables.tPhysicalS)?(Math.abs(sample.observables.tPhysicalS!)>=1e4?`${sample.observables.tPhysicalS!.toExponential(2)} s`:`${sample.observables.tPhysicalS!.toFixed(1)} s`):'—'}`:thermalCycle||relativityModel||plugin.meta.id==='stse-gravity-assist-rendezvous'?`t* = ${sample.t.toFixed(2)}（约化）`:plugin.meta.id==='optics-wave-interference'?'静态归一化光强 · 调参比较':plugin.meta.id==='em-transformer-grid'?'稳态有效值 · 调参比较':clockLocked?'静态 · 调参比较':`t = ${sample.t.toFixed(2)} s`}</Instrument>
@@ -1096,6 +1115,7 @@ const ClassroomApp: React.FC = () => {
                 {!store.lessonPresentation && <button type="button" data-testid="btn-toggle-story" aria-label={store.appMode === 'story' ? '自由演说' : '分镜讲课'} title={store.appMode === 'story' ? '自由演说' : '分镜讲课'} disabled={!decks.length} onClick={() => store.setAppMode(store.appMode === 'story' ? 'stage' : 'story', decks[0]?.id)} className="rounded-full px-3 py-2 text-xs hover:bg-white/10 disabled:opacity-40">
                   {store.appMode === 'story' ? '自由演说' : '分镜讲课'}
                 </button>}
+                <button type="button" data-testid="btn-stage-model-guide" aria-label="模型简介" title="查看当前模型简介与预设说明" onClick={() => setModelGuideOpen((open) => !open)} className="rounded-full px-3 py-2 text-xs hover:bg-white/10">简介</button>
                 <button type="button" data-testid="btn-stage-blackout" aria-label="黑屏" title="黑屏" onClick={store.toggleBlackout} className="rounded-full px-3 py-2 text-xs hover:bg-white/10">黑屏</button>
                 <button type="button" data-testid="btn-presenter" aria-label="副屏" title="副屏" disabled={store.isLessonTransitioning} onClick={openPresenter} className="rounded-full px-3 py-2 text-xs hover:bg-white/10">副屏</button></>;
                   return e10CompactHero ? (
@@ -1249,6 +1269,24 @@ const ClassroomApp: React.FC = () => {
               store.applyExternalState(modelId, presetId, params)
             }
             onClose={() => {setAiCopilotOpen(false);setAiEvidenceText(null);}}
+          />
+        </Suspense>
+      )}
+
+      {modelGuideOpen && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 text-sky-300 font-semibold">
+              正在加载模型简介...
+            </div>
+          }
+        >
+          <LazyModelGuideDrawer
+            plugin={plugin}
+            activePresetId={store.activePresetId}
+            storyDeckCount={decks.length}
+            onApplyPreset={(presetId) => store.applyPreset(presetId)}
+            onClose={() => setModelGuideOpen(false)}
           />
         </Suspense>
       )}
