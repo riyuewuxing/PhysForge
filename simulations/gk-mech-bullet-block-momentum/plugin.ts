@@ -7,11 +7,15 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import {
+  drawInfiniteParallaxTrack,
+  resolveDeadZoneCamera1D,
+  type DeadZoneCamera1DState,
+} from '../motionCameraKit.js';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   drawCrispVector,
   drawInstrumentPanel,
-  drawLabTrack,
   labFont,
   labFontScale,
 } from '../textbookVisualKit.js';
@@ -26,16 +30,19 @@ function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
 }
 
-const BB_TRACK_L = -2.36;
-const BB_TRACK_R = 2.34;
+const BB_TRACK_L = -2.42;
+const BB_TRACK_R = 2.42;
+const BB_TRACK_Y = -0.25;
+const BB_ORIGIN_WORLD_X = -1.95;
 
-function getBulletTrackSpanM(state: BulletBlockState, params: BulletBlockParams): number {
-  const maxPos = Math.max(params.blockLengthM, state.xBlock + params.blockLengthM, state.xBullet);
-  return Math.max(5.5, Math.ceil((maxPos + 0.85) / 2) * 2);
-}
-
-function mapBulletMeterToWorldX(mVal: number, spanM: number): number {
-  return BB_TRACK_L + 0.16 + (mVal / spanM) * (BB_TRACK_R - BB_TRACK_L - 0.36);
+function getBulletBlockCamera(state: BulletBlockState, params: BulletBlockParams): DeadZoneCamera1DState {
+  const scale = clamp(2.1 / Math.max(2.0, params.blockLengthM), 0.36, 0.72);
+  const deadZoneMaxWorld = Math.max(-1.6, 1.55 - params.blockLengthM * scale);
+  return resolveDeadZoneCamera1D(state.xBlock, {
+    originWorld: BB_ORIGIN_WORLD_X,
+    scaleWorldPerM: scale,
+    deadZoneMaxWorld,
+  });
 }
 
 export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBlockState> = {
@@ -134,10 +141,10 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
   },
 
   getControlHandles(state, params): ControlHandle[] {
-    const spanM = getBulletTrackSpanM(state, params);
-    const blockStartX = mapBulletMeterToWorldX(state.xBlock, spanM);
-    const lenHandleX = mapBulletMeterToWorldX(state.xBlock + params.blockLengthM, spanM);
-    const vHandleX = blockStartX + clamp(params.v0Mps / 20, 0.12, 1) * 1.45;
+    const cam = getBulletBlockCamera(state, params);
+    const blockStartX = cam.mapMeterToWorld(state.xBlock);
+    const lenHandleX = clamp(cam.mapMeterToWorld(state.xBlock + params.blockLengthM), blockStartX + 0.28, BB_TRACK_R - 0.12);
+    const vHandleX = clamp(blockStartX + clamp(params.v0Mps / 20, 0.12, 1) * 1.45, blockStartX + 0.2, BB_TRACK_R - 0.2);
     return [
       {
         id: 'drag-v0',
@@ -163,8 +170,7 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
         handleKind: 'point',
         color: '#38bdf8',
         onDrag(worldPos) {
-          const spanUsable = BB_TRACK_R - BB_TRACK_L - 0.36;
-          const mAtPtr = ((worldPos.x - (BB_TRACK_L + 0.16)) / spanUsable) * spanM;
+          const mAtPtr = cam.mapWorldToMeter(worldPos.x);
           const nextL = clamp(Math.round((mAtPtr - state.xBlock) * 10) / 10, 0.6, 5.0);
           return { blockLengthM: nextL };
         },
@@ -241,41 +247,41 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
     const accentGreen = isPaper ? '#15803d' : '#4ade80';
     const accentOrange = isPaper ? '#c2410c' : '#f97316';
 
-    // 固定地面系 + 动态自适应缩放标尺（彻底消除中途悄悄 camShift 导致木板假停的错觉）
-    const spanM = getBulletTrackSpanM(state, params);
-    const toWX = (mVal: number) => mapBulletMeterToWorldX(mVal, spanM);
+    // 统一死区跟拍相机 + 恒定物理比例尺（先在静止死区内同框滑行，触边后平滑跟拍保持木板与划痕清晰比例）
+    const cam = getBulletBlockCamera(state, params);
+    const toWX = (mVal: number) => cam.mapMeterToWorld(mVal);
     const blockL = toWX(state.xBlock);
     const blockR = toWX(state.xBlock + params.blockLengthM);
     const bulletX = toWX(state.xBullet);
 
-    // 1. 光滑气垫导轨（带静止地面米尺）+ 实木纹理长木板 + 临界板长标尺 + 发光摩擦划痕 + 金属冲撞滑块
+    // 1. 开放式视差无限光滑气垫面 + 实木纹理长木板 + 临界板长标尺 + 发光摩擦划痕 + 金属冲撞滑块
     if (activeLayers.has('track')) {
-      const gL = worldToScreen(-2.5, -0.25, viewport);
-      const gR = worldToScreen(2.5, -0.25, viewport);
+      const gL = worldToScreen(BB_TRACK_L, BB_TRACK_Y, viewport);
+      const gR = worldToScreen(BB_TRACK_R, BB_TRACK_Y, viewport);
       ctx.save();
-      drawLabTrack(ctx, gL.x, gL.y, gR.x, 10, isPaper, true);
-      const railTopY = gL.y - 5;
+      const { railTopY } = drawInfiniteParallaxTrack(ctx, viewport, cam, {
+        leftWorldX: BB_TRACK_L,
+        rightWorldX: BB_TRACK_R,
+        trackWorldY: BB_TRACK_Y,
+        thicknessPx: 10,
+        parallaxHeightWorld: 0.9,
+        surfaceStyle: 'lab',
+        isPaper,
+        originLabel: '0m',
+        bodyPosM: state.xBlock,
+        showFollowBadge: false,
+      });
 
-      // 静止地面标尺刻度（0m 琥珀基准固定在左端，随位移外扩自动调整刻度步长）
-      const tickStep = spanM <= 8 ? 1 : spanM <= 18 ? 2 : spanM <= 40 ? 5 : 10;
-      ctx.font = labFont(9.5, viewport, 600, true);
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      for (let m = 0; m <= spanM; m += tickStep) {
-        const pt = worldToScreen(toWX(m), -0.25, viewport);
-        ctx.strokeStyle = m === 0 ? accentAmber : isPaper ? '#64748b' : 'rgba(148,163,184,0.45)';
-        ctx.lineWidth = m === 0 ? 2 : 1.2;
-        ctx.beginPath();
-        ctx.moveTo(pt.x, gL.y + 5);
-        ctx.lineTo(pt.x, gL.y + (m === 0 ? 12 : 10));
-        ctx.stroke();
-        ctx.fillStyle = m === 0 ? accentAmber : muted;
-        ctx.fillText(`${m}m`, pt.x, gL.y + 11);
-      }
+      // 水平窗口裁剪，防止穿出后的滑块或边缘箭头溢出轨道两侧
+      const clipTop = worldToScreen(BB_TRACK_L, 1.15, viewport).y;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(gL.x, clipTop, Math.max(40, gR.x - gL.x), railTopY - clipTop + 16);
+      ctx.clip();
 
       // 实木长木板 M（渐变木色 + 水平木纹 + 顶部倒角）
       const bTL = worldToScreen(blockL, 0.16, viewport);
-      const bBR = worldToScreen(blockR, -0.25, viewport);
+      const bBR = worldToScreen(blockR, BB_TRACK_Y, viewport);
       const bw = Math.max(24, bBR.x - bTL.x);
       const bh = Math.max(22, railTopY - bTL.y);
       const plankGrad = ctx.createLinearGradient(0, bTL.y, 0, railTopY);
@@ -341,39 +347,43 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
         ctx.stroke();
       }
 
-      // 金属高光冲撞滑块/子弹 m
+      // 金属高光冲撞滑块/子弹 m（穿出远飞出右边界后自然移出视野）
       const mTL = worldToScreen(bulletX - 0.19, 0.56, viewport);
       const mBR = worldToScreen(bulletX + 0.19, 0.16, viewport);
       const mw = Math.max(36, mBR.x - mTL.x);
       const mh = Math.max(26, bTL.y - mTL.y);
-      const mGrad = ctx.createLinearGradient(0, mTL.y, 0, bTL.y);
-      if (isPaper) {
-        mGrad.addColorStop(0, '#ffe4e6');
-        mGrad.addColorStop(0.5, '#fb7185');
-        mGrad.addColorStop(1, '#9f1239');
-      } else {
-        mGrad.addColorStop(0, '#fb7185');
-        mGrad.addColorStop(0.45, '#9f1239');
-        mGrad.addColorStop(1, '#4c0519');
-      }
-      ctx.fillStyle = mGrad;
-      ctx.strokeStyle = '#fda4af';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(mTL.x, mTL.y, mw, mh, 5);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,0.42)';
-      ctx.fillRect(mTL.x + 4, mTL.y + 2, mw - 8, 2.5);
+      if (mTL.x < gR.x + 40 && mBR.x > gL.x - 40) {
+        const mGrad = ctx.createLinearGradient(0, mTL.y, 0, bTL.y);
+        if (isPaper) {
+          mGrad.addColorStop(0, '#ffe4e6');
+          mGrad.addColorStop(0.5, '#fb7185');
+          mGrad.addColorStop(1, '#9f1239');
+        } else {
+          mGrad.addColorStop(0, '#fb7185');
+          mGrad.addColorStop(0.45, '#9f1239');
+          mGrad.addColorStop(1, '#4c0519');
+        }
+        ctx.fillStyle = mGrad;
+        ctx.strokeStyle = '#fda4af';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(mTL.x, mTL.y, mw, mh, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.42)';
+        ctx.fillRect(mTL.x + 4, mTL.y + 2, mw - 8, 2.5);
 
-      ctx.fillStyle = '#ffffff';
-      ctx.font = labFont(11, viewport, 700, true);
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(`m=${params.bulletMassKg}kg`, mTL.x + mw * 0.5, mTL.y + mh * 0.52);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = labFont(11, viewport, 700, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`m=${params.bulletMassKg}kg`, mTL.x + mw * 0.5, mTL.y + mh * 0.52);
+      }
 
       ctx.fillStyle = '#fefce8';
       ctx.font = labFont(11, viewport, 700, true);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       ctx.fillText(
         `木板 M=${params.blockMassKg}kg · L=${params.blockLengthM.toFixed(1)}m (L_min=${state.minLengthM.toFixed(2)}m)`,
         bTL.x + bw * 0.5,
@@ -385,15 +395,17 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
         drawCrispVector(ctx, mTL.x, mTL.y + mh * 0.5, mTL.x - 42, mTL.y + mh * 0.5, accentRose, `f=${params.frictionN}N`, isPaper, viewport, -15);
         drawCrispVector(ctx, bTL.x + bw, bTL.y + bh * 0.5, bTL.x + bw + 42, bTL.y + bh * 0.5, accentBlue, `f'=${params.frictionN}N`, isPaper, viewport, -15);
       }
+      ctx.restore();
 
-      // 顶部状态胶囊提示条
+      // 顶部状态胶囊提示条（跟拍态附带实时木板位移提示）
       const statusPt = worldToScreen(0, 1.44, viewport);
+      const camSuffix = cam.isFollowing ? ` · 镜头随动 x₂=${state.xBlock.toFixed(1)}m` : '';
       const statusText =
         state.phase === 1
-          ? `● 已共速嵌入：v₁ = v₂ = ${state.vCommonMps.toFixed(2)} m/s（未滑落，Q = ${state.heatQJ.toFixed(1)} J）`
+          ? `● 已共速嵌入：v₁ = v₂ = ${state.vCommonMps.toFixed(2)} m/s（未滑落，Q = ${state.heatQJ.toFixed(1)} J）${camSuffix}`
           : state.phase === 2
-            ? `● 已穿出滑落：v₁ = ${state.vBullet.toFixed(2)} m/s > v₂ = ${state.vBlock.toFixed(2)} m/s（总动量仍守恒）`
-            : `● 相对滑动生热中：v₁ = ${state.vBullet.toFixed(2)} m/s ↓  |  v₂ = ${state.vBlock.toFixed(2)} m/s ↑  |  d_相 = ${state.relDispM.toFixed(2)} m`;
+            ? `● 已穿出滑落：v₁ = ${state.vBullet.toFixed(2)} m/s > v₂ = ${state.vBlock.toFixed(2)} m/s（总动量仍守恒）${camSuffix}`
+            : `● 相对滑动生热中：v₁ = ${state.vBullet.toFixed(2)} m/s ↓  |  v₂ = ${state.vBlock.toFixed(2)} m/s ↑  |  d_相 = ${state.relDispM.toFixed(2)} m${camSuffix}`;
       const statusCol = state.phase === 2 ? accentRose : state.phase === 1 ? accentGreen : accentAmber;
       ctx.font = labFont(12, viewport, 700, false);
       const tw = ctx.measureText(statusText).width + 22;

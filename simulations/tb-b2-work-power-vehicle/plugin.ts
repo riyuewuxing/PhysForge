@@ -8,6 +8,11 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import {
+  drawInfiniteParallaxTrack,
+  resolveDeadZoneCamera1D,
+  type DeadZoneCamera1DState,
+} from '../motionCameraKit.js';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   drawCrispVector,
@@ -23,7 +28,19 @@ import {
 import { workPowerVehiclePresets } from './presets.js';
 
 const ROAD_Y = -0.55;
-const CAR_X = -0.85;
+const ROAD_LEFT_X = -2.65;
+const ROAD_RIGHT_X = 0.48;
+const CAR_ORIGIN_X = -1.78;
+const CAR_DEADZONE_MAX_X = -0.68;
+const CAR_SCALE_WORLD_PER_M = 0.14; // 死区起跑行程 ~7.86 m，之后无缝高速跟拍
+
+function getVehicleCamera(state: WorkPowerVehicleState): DeadZoneCamera1DState {
+  return resolveDeadZoneCamera1D(state.x, {
+    originWorld: CAR_ORIGIN_X,
+    scaleWorldPerM: CAR_SCALE_WORLD_PER_M,
+    deadZoneMaxWorld: CAR_DEADZONE_MAX_X,
+  });
+}
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
@@ -156,10 +173,11 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
     ];
   },
 
-  getControlHandles(_state, params): ControlHandle[] {
+  getControlHandles(state, params): ControlHandle[] {
+    const carX = getVehicleCamera(state).bodyWorld;
     const pTip = { x: 0.75 + (params.ratedPowerKw / 160) * 1.4, y: 1.1 };
-    const fOrigin = { x: CAR_X - 0.5, y: ROAD_Y + 0.16 };
-    const fTip = { x: fOrigin.x - (params.dragForceN / 5000) * 0.9, y: fOrigin.y };
+    const fOrigin = { x: carX - 0.5, y: ROAD_Y + 0.16 };
+    const fTip = { x: Math.max(-2.62, fOrigin.x - (params.dragForceN / 5000) * 0.72), y: fOrigin.y };
     return [
       {
         id: 'rated-power-handle',
@@ -186,7 +204,7 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
         handleKind: 'vector',
         color: '#fb7185',
         onDrag(worldPos) {
-          const frac = clamp((fOrigin.x - worldPos.x) / 0.9, 1000 / 5000, 1);
+          const frac = clamp((fOrigin.x - worldPos.x) / 0.72, 1000 / 5000, 1);
           const nextF = clamp(Math.round((frac * 5000) / 250) * 250, 1000, 5000);
           return { dragForceN: nextF };
         },
@@ -195,18 +213,19 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
   },
 
   getForceVectors(state, params): ForceVectorItem[] {
+    const carX = getVehicleCamera(state).bodyWorld;
     return [
       {
         id: 'traction',
         label: `F_牵 = ${(state.tractionForceN / 1000).toFixed(2)} kN`,
-        origin: { x: CAR_X + 0.45, y: ROAD_Y + 0.25 },
+        origin: { x: carX + 0.45, y: ROAD_Y + 0.25 },
         force: { x: state.tractionForceN * 0.01, y: 0 },
         color: '#4ade80',
       },
       {
         id: 'drag',
         label: `f_阻 = ${(params.dragForceN / 1000).toFixed(2)} kN`,
-        origin: { x: CAR_X - 0.45, y: ROAD_Y + 0.14 },
+        origin: { x: carX - 0.45, y: ROAD_Y + 0.14 },
         force: { x: -params.dragForceN * 0.01, y: 0 },
         color: '#fb7185',
         category: 'friction',
@@ -243,9 +262,9 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
       title: '机车启动受力与功率特性图',
       primitives: [
         { kind: 'hatchedGround', x1: -2.4, y1: ROAD_Y, x2: 1.4, y2: ROAD_Y, depth: 0.16 },
-        { kind: 'block', cx: CAR_X, cy: ROAD_Y + 0.25, width: 0.9, height: 0.42, label: `v=${state.v.toFixed(1)}m/s` },
-        { kind: 'arrow', x1: CAR_X + 0.45, y1: ROAD_Y + 0.25, x2: CAR_X + 1.25, y2: ROAD_Y + 0.25, label: `F=${(state.tractionForceN / 1000).toFixed(1)}kN` },
-        { kind: 'arrow', x1: CAR_X - 0.45, y1: ROAD_Y + 0.12, x2: CAR_X - 1.15, y2: ROAD_Y + 0.12, label: `f=${(params.dragForceN / 1000).toFixed(1)}kN` },
+        { kind: 'block', cx: -1.1, cy: ROAD_Y + 0.25, width: 0.9, height: 0.42, label: `v=${state.v.toFixed(1)}m/s` },
+        { kind: 'arrow', x1: -0.65, y1: ROAD_Y + 0.25, x2: 0.15, y2: ROAD_Y + 0.25, label: `F=${(state.tractionForceN / 1000).toFixed(1)}kN` },
+        { kind: 'arrow', x1: -1.55, y1: ROAD_Y + 0.12, x2: -2.25, y2: ROAD_Y + 0.12, label: `f=${(params.dragForceN / 1000).toFixed(1)}kN` },
         { kind: 'text', x: 0, y: 1.15, text: `P_额=${params.ratedPowerKw}kW | v_m=${state.maxSpeedMps.toFixed(1)}m/s`, align: 'middle' },
       ],
     };
@@ -264,82 +283,45 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
     const accentAmber = isPaper ? '#b45309' : '#fbbf24';
 
     ctx.save();
-    // 1. 无限延伸渐变沥青公路与滚动车道虚线 + 路桩标尺 + 车载跟拍视角标识
-    const roadL = worldToScreen(-2.65, ROAD_Y, viewport);
-    const roadR = worldToScreen(0.48, ROAD_Y, viewport);
+    // 1. 开放式死区跟拍无限公路（起跑先冲出 0m 起跑门，触及安全窗后平滑切入车载高速视差跟拍）
+    const cam = getVehicleCamera(state);
+    const carWorldX = cam.bodyWorld;
     const roadH = Math.max(16, ppm * 0.14);
-    const roadGrad = ctx.createLinearGradient(roadL.x, 0, roadR.x, 0);
-    const roadMid = isPaper ? '#cbd5e1' : '#1e293b';
-    const roadFade = isPaper ? 'rgba(203,213,225,0)' : 'rgba(30,41,59,0)';
-    roadGrad.addColorStop(0, roadFade);
-    roadGrad.addColorStop(0.1, roadMid);
-    roadGrad.addColorStop(0.9, roadMid);
-    roadGrad.addColorStop(1, roadFade);
-    ctx.fillStyle = roadGrad;
-    ctx.fillRect(roadL.x, roadL.y, roadR.x - roadL.x, roadH);
-    const edgeGrad = ctx.createLinearGradient(roadL.x, 0, roadR.x, 0);
-    const edgeMid = isPaper ? '#475569' : '#64748b';
-    const edgeFade = isPaper ? 'rgba(71,85,105,0)' : 'rgba(100,116,139,0)';
-    edgeGrad.addColorStop(0, edgeFade);
-    edgeGrad.addColorStop(0.1, edgeMid);
-    edgeGrad.addColorStop(0.9, edgeMid);
-    edgeGrad.addColorStop(1, edgeFade);
-    ctx.strokeStyle = edgeGrad;
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.moveTo(roadL.x, roadL.y);
-    ctx.lineTo(roadR.x, roadR.y);
-    ctx.stroke();
+    const { railTopY, leftScreenX: roadLX, rightScreenX: roadRX } = drawInfiniteParallaxTrack(ctx, viewport, cam, {
+      leftWorldX: ROAD_LEFT_X,
+      rightWorldX: ROAD_RIGHT_X,
+      trackWorldY: ROAD_Y - 0.06,
+      thicknessPx: roadH,
+      parallaxHeightWorld: 0.88,
+      surfaceStyle: 'road',
+      isPaper,
+      originLabel: '起跑 0m',
+      bodyPosM: state.x,
+    });
 
-    // 高速后掠气流速度线（随真实车速 state.v 增强）
-    if (state.v > 1.2) {
+    // 高速后掠气流速度线（随真实车速 state.v 增强，仅在跟拍或高速阶段显现）
+    if (state.v > 2.0) {
       const windAlpha = clamp(state.v / 55, 0.12, 0.45);
       const windLen = clamp(state.v * 1.3, 18, 64);
       ctx.strokeStyle = isPaper ? `rgba(3,105,161,${windAlpha})` : `rgba(125,211,252,${windAlpha})`;
       ctx.lineWidth = 1.3;
-      const roadW = roadR.x - roadL.x;
+      const roadW = Math.max(80, roadRX - roadLX);
       for (let i = 0; i < 4; i++) {
-        const phase = ((state.x * 16 + i * 97) % Math.max(80, roadW - 40));
-        const wx = roadR.x - 20 - phase;
-        const wy = roadL.y - 26 - i * 16;
+        const phase = (state.x * 16 + i * 97) % Math.max(80, roadW - 40);
+        const wx = roadRX - 20 - phase;
+        const wy = railTopY - 26 - i * 16;
         ctx.beginPath();
         ctx.moveTo(wx, wy);
-        ctx.lineTo(wx - windLen, wy);
+        ctx.lineTo(Math.max(roadLX + 10, wx - windLen), wy);
         ctx.stroke();
       }
     }
 
-    // 左上「车载跟拍视角」说明角标
-    const camTip = worldToScreen(-1.12, 0.72, viewport);
-    ctx.fillStyle = muted;
-    ctx.font = labFont(10.5, viewport, 600, false);
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('车载跟拍视角 · 公路路桩随真实位移后掠', camTip.x, camTip.y);
-
-    const span = 30;
-    const minM = Math.floor(state.x - span * 0.5);
-    const maxM = Math.ceil(state.x + span * 0.5);
-    ctx.font = labFont(11, viewport, 600, true);
-    ctx.fillStyle = muted;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    for (let m = minM; m <= maxM; m += 5) {
-      const wx = CAR_X + (m - state.x) * 0.1;
-      if (wx < -2.55 || wx > 0.38) continue;
-      const pt = worldToScreen(wx, ROAD_Y, viewport);
-      // 沥青白色滚动虚线
-      ctx.fillStyle = isPaper ? '#ffffff' : 'rgba(226,232,240,0.45)';
-      ctx.fillRect(pt.x - 10, pt.y + roadH * 0.42, 20, 3);
-      ctx.fillStyle = muted;
-      ctx.fillText(`${m}m`, pt.x, pt.y + roadH + 4);
-    }
-
     // 2. 流线型高速测试机车（斜挡风玻璃 + 金属烤漆车身 + 前大灯光束 + 实转铝合金辐条轮毂）
-    const carPt = worldToScreen(CAR_X, ROAD_Y, viewport);
-    const carW = Math.max(118, ppm * 1.12);
-    const carH = Math.max(46, ppm * 0.44);
-    const wheelR = clamp(carH * 0.31, 10, 18);
+    const carPt = { x: worldToScreen(carWorldX, ROAD_Y, viewport).x, y: railTopY };
+    const carW = Math.max(112, ppm * 1.06);
+    const carH = Math.max(44, ppm * 0.42);
+    const wheelR = clamp(carH * 0.31, 10, 17);
     const wheelY = carPt.y - wheelR;
     const chassisBot = wheelY - wheelR * 0.08;
     const leftX = carPt.x - carW * 0.5;
@@ -472,13 +454,13 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
       ctx.fill();
     }
 
-    // 3. 带清晰胶囊标签的牵引力与阻力矢量
+    // 3. 带清晰胶囊标签的牵引力与阻力矢量（收敛在左半区公路内绝不碰右侧仪表盘）
     if (activeLayers.has('forces')) {
-      const fScale = 0.0001;
-      const pFStart = worldToScreen(CAR_X + 0.56, ROAD_Y + 0.32, viewport);
-      const pFTip = worldToScreen(CAR_X + 0.56 + clamp(state.tractionForceN * fScale, 0.2, 1.05), ROAD_Y + 0.32, viewport);
-      const pDStart = worldToScreen(CAR_X - 0.56, ROAD_Y + 0.22, viewport);
-      const pDTip = worldToScreen(CAR_X - 0.56 - clamp(params.dragForceN * fScale, 0.2, 0.9), ROAD_Y + 0.22, viewport);
+      const forceScale = 0.0001;
+      const pFStart = worldToScreen(carWorldX + 0.54, ROAD_Y + 0.32, viewport);
+      const pFTip = worldToScreen(Math.min(0.46, carWorldX + 0.54 + clamp(state.tractionForceN * forceScale, 0.2, 0.85)), ROAD_Y + 0.32, viewport);
+      const pDStart = worldToScreen(carWorldX - 0.54, ROAD_Y + 0.22, viewport);
+      const pDTip = worldToScreen(Math.max(-2.6, carWorldX - 0.54 - clamp(params.dragForceN * forceScale, 0.2, 0.75)), ROAD_Y + 0.22, viewport);
       drawCrispVector(ctx, pFStart.x, pFStart.y, pFTip.x, pFTip.y, accentGreen, `F=${(state.tractionForceN / 1000).toFixed(2)}kN`, isPaper, viewport, -16);
       drawCrispVector(ctx, pDStart.x, pDStart.y, pDTip.x, pDTip.y, accentRose, `f=${(params.dragForceN / 1000).toFixed(2)}kN`, isPaper, viewport, -16);
     }

@@ -8,12 +8,12 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { drawInfiniteParallaxTrack, resolveDeadZoneCamera1D } from '../motionCameraKit.js';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   drawCrispVector,
   drawInstrumentPanel,
   drawLabCart,
-  drawLabTrack,
   drawTickerTimer,
   labFont,
   labFontScale,
@@ -29,6 +29,13 @@ const V0_ORIGIN = { x: -2.0, y: 1.38 };
 const V0_SCALE = 0.09;
 const ACCEL_ORIGIN = { x: -2.0, y: 0.96 };
 const ACCEL_SCALE = 0.13;
+const TRACK_L = -2.68;
+const TRACK_R = 0.28;
+const TRACK_Y = 0.14;
+const CART_ORIGIN_X = -1.78;
+const CART_DEADZONE_MIN_X = -2.02; // 负向死区行程 -1.2 m
+const CART_DEADZONE_MAX_X = -0.34; // 正向死区行程 +7.2 m
+const CART_SCALE_WORLD_PER_M = 0.2;
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
@@ -344,104 +351,77 @@ export const kinematicsGraphsPlugin: SimulationPluginV2<KinematicsGraphsParams, 
       ctx.restore();
     }
 
-    // 2. 精密铝合金实验导轨 + 实体打点计时器 + 高精工小车主体（车轮真实滚转 + 纸带直连车尾）
+    // 2. 开放式视差无限导轨 + 固定 0m 左侧打点计时器 + 死区跟拍小车（车轮真实滚转 + 恒定比例纸带拉长）
     if (activeLayers.has('track')) {
-      const trackL = -2.68;
-      const trackR = 0.28;
-      const trackY = 0.14;
-      const pL = worldToScreen(trackL, trackY, viewport);
-      const pR = worldToScreen(trackR, trackY, viewport);
+      const pL = worldToScreen(TRACK_L, TRACK_Y, viewport);
+      const pR = worldToScreen(TRACK_R, TRACK_Y, viewport);
       const railH = Math.max(10, ppm * 0.085);
 
-      drawLabTrack(ctx, pL.x, pL.y, pR.x, railH, isPaper, true);
+      const cam = resolveDeadZoneCamera1D(state.x, {
+        originWorld: CART_ORIGIN_X,
+        scaleWorldPerM: CART_SCALE_WORLD_PER_M,
+        deadZoneMinWorld: CART_DEADZONE_MIN_X,
+        deadZoneMaxWorld: CART_DEADZONE_MAX_X,
+      });
 
-      // 固定静止桌面标尺（彻底消灭传送带刻度滚屏）：按本次演示量程平滑外扩，0m 与打点计时器牢牢钉在导轨上不动
+      const { railTopY } = drawInfiniteParallaxTrack(ctx, viewport, cam, {
+        leftWorldX: TRACK_L,
+        rightWorldX: TRACK_R,
+        trackWorldY: TRACK_Y,
+        thicknessPx: railH,
+        parallaxHeightWorld: 0.62,
+        surfaceStyle: 'lab',
+        isPaper,
+        originLabel: '0m',
+        bodyPosM: state.x,
+      });
+
       ctx.save();
-      let minVisM = 0;
-      let maxVisM = 12;
-      if (params.brakeStop && params.v0 * params.accelA < -1e-6) {
-        const stopX = -(params.v0 * params.v0) / (2 * params.accelA);
-        minVisM = Math.min(0, Math.floor(stopX * 1.15));
-        maxVisM = Math.max(10, Math.ceil(stopX * 1.15));
-      } else {
-        const previewX = params.v0 * 2.5 + 0.5 * params.accelA * 6.25;
-        if (params.v0 < 0 || previewX < 0) minVisM = Math.min(-10, Math.floor(previewX * 1.1));
-        if (params.v0 > 0 || previewX > 0) maxVisM = Math.max(12, Math.min(20, Math.ceil(previewX * 1.1)));
-      }
-      for (const dot of state.dots) {
-        if (dot.x < minVisM) minVisM = Math.floor(dot.x * 1.12);
-        if (dot.x > maxVisM) maxVisM = Math.ceil(dot.x * 1.12);
-      }
-      if (state.x < minVisM) minVisM = Math.floor(state.x * 1.12);
-      if (state.x > maxVisM) maxVisM = Math.ceil(state.x * 1.12);
-      const spanM = Math.max(8, maxVisM - minVisM);
-      const tickStep = spanM <= 14 ? 2 : spanM <= 32 ? 4 : spanM <= 65 ? 10 : Math.ceil(spanM / 6 / 10) * 10;
-
-      const usableL = trackL + 0.58;
-      const usableR = trackR - 0.36;
-      const mapMeterToWorldX = (mVal: number) => usableL + ((mVal - minVisM) / spanM) * (usableR - usableL);
-
-      const firstTick = Math.ceil(minVisM / tickStep) * tickStep;
-      ctx.font = labFont(10.5, viewport, 600, true);
-      ctx.fillStyle = muted;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      for (let m = firstTick; m <= maxVisM + 1e-6; m += tickStep) {
-        const wx = mapMeterToWorldX(m);
-        if (wx < trackL + 0.14 || wx > trackR - 0.08) continue;
-        const pt = worldToScreen(wx, trackY, viewport);
-        ctx.strokeStyle = m === 0 ? accentAmber : isPaper ? '#64748b' : 'rgba(148,163,184,0.5)';
-        ctx.lineWidth = m === 0 ? 2 : 1.4;
-        ctx.beginPath();
-        ctx.moveTo(pt.x, pt.y + railH * 0.5);
-        ctx.lineTo(pt.x, pt.y + railH * 0.5 + (m === 0 ? 9 : 7));
-        ctx.stroke();
-        ctx.fillStyle = m === 0 ? accentAmber : muted;
-        ctx.fillText(`${m}m`, pt.x, pt.y + railH * 0.5 + 9);
-      }
-
-      // 铝合金精工小车：沿静止导轨真实滑行（轮毂按真实位移滚转，车停轮停！）
-      const cartWorldX = mapMeterToWorldX(state.x);
+      const cartWorldX = cam.bodyWorld;
       const cartWpx = Math.max(70, ppm * 0.72);
       const cartHpx = Math.max(38, ppm * 0.38);
-      const cartScreen = worldToScreen(cartWorldX, trackY, viewport);
-      const railTopY = cartScreen.y - railH * 0.5;
+      const cartScreen = worldToScreen(cartWorldX, TRACK_Y, viewport);
       const wheelPhaseRad = state.x * 4.5;
 
-      // 固定螺栓安装的电火花打点计时器（钉死在静止导轨 0m 左侧，绝不随车飘移）
-      const zeroWorldX = mapMeterToWorldX(0);
-      const timerWorldX = Math.max(trackL + 0.26, zeroWorldX - 0.34);
-      const timerPos = worldToScreen(timerWorldX, trackY, viewport);
+      // 固定安装在真实世界 0m 左侧的电火花打点计时器（进入正向跟拍后随世界坐标自然向左退出视野）
+      const zeroWorldX = cam.mapMeterToWorld(0);
+      const timerWorldX = zeroWorldX - 0.36;
+      const timerPos = worldToScreen(timerWorldX, TRACK_Y, viewport);
       const timerW = Math.max(46, ppm * 0.42);
       const timerH = Math.max(36, ppm * 0.34);
       const timerCy = railTopY - timerH * 0.5;
 
-      // 先画真实牵引纸带（从固定打点计时器右侧限位孔一路真实拉长至小车尾部夹具，并同步印出计数点）
+      // 在导轨水平可视窗口内裁剪绘制牵引纸带与打点计时器，确保滑出左端时丝滑隐入边界不越界
       const clampXEst = cartScreen.x - cartWpx * 0.5 - 6;
       const clampYEst = railTopY - cartHpx * 0.52;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(pL.x, railTopY - cartHpx * 2.2, Math.max(20, pR.x - pL.x), cartHpx * 2.5 + railH);
+      ctx.clip();
+
       if (activeLayers.has('tape')) {
         const tapeStartX = timerPos.x + timerW * 0.44;
-        ctx.save();
-        if (clampXEst >= tapeStartX + 4) {
-          // 纸带张紧拉长态
+        const visibleTapeStart = Math.max(pL.x, tapeStartX);
+        if (clampXEst >= visibleTapeStart + 3) {
+          // 纸带张紧拉长态（恒定物理比例，点距绝不因运行时间越压越扁）
           ctx.fillStyle = isPaper ? '#fef3c7' : '#f5eedc';
           ctx.strokeStyle = isPaper ? '#b45309' : '#a89978';
           ctx.lineWidth = 1.2;
-          ctx.fillRect(tapeStartX, clampYEst - 3, clampXEst - tapeStartX + 2, 6);
-          ctx.strokeRect(tapeStartX, clampYEst - 3, clampXEst - tapeStartX + 2, 6);
-          // 纸带本体同步印出真实空间分布的点迹（点距稀疏度随加速度肉眼直见）
+          ctx.fillRect(visibleTapeStart, clampYEst - 3, clampXEst - visibleTapeStart + 2, 6);
+          ctx.strokeRect(visibleTapeStart, clampYEst - 3, clampXEst - visibleTapeStart + 2, 6);
+          // 纸带本体碳粉点按真实世界坐标映射
           ctx.fillStyle = '#1e1b4b';
           let lastDotPx = -Infinity;
           for (const d of state.dots) {
-            const dxPx = worldToScreen(mapMeterToWorldX(d.x), trackY, viewport).x - cartWpx * 0.5 - 6;
-            if (dxPx < tapeStartX + 3 || dxPx > clampXEst - 2 || dxPx - lastDotPx < 5) continue;
+            const dxPx = worldToScreen(cam.mapMeterToWorld(d.x), TRACK_Y, viewport).x - cartWpx * 0.5 - 6;
+            if (dxPx < visibleTapeStart + 3 || dxPx > clampXEst - 2 || dxPx - lastDotPx < 5) continue;
             lastDotPx = dxPx;
             ctx.beginPath();
             ctx.arc(dxPx, clampYEst, 1.8, 0, Math.PI * 2);
             ctx.fill();
           }
-        } else {
-          // 小车在零点左侧/折返松弛态
+        } else if (tapeStartX >= pL.x - 40 && tapeStartX <= pR.x + 40) {
+          // 小车在零点左侧/反向折返松弛态
           ctx.strokeStyle = isPaper ? '#b45309' : '#f5eedc';
           ctx.lineWidth = 3;
           ctx.beginPath();
@@ -449,20 +429,22 @@ export const kinematicsGraphsPlugin: SimulationPluginV2<KinematicsGraphsParams, 
           ctx.quadraticCurveTo((tapeStartX + clampXEst) * 0.5, clampYEst + 12, clampXEst, clampYEst);
           ctx.stroke();
         }
-        ctx.restore();
       }
 
-      drawTickerTimer(
-        ctx,
-        timerPos.x,
-        timerCy,
-        timerW,
-        timerH,
-        state.t,
-        !state.stopped && Math.abs(state.v) > 0.05,
-        isPaper,
-        viewport
-      );
+      if (timerWorldX > TRACK_L - 0.5 && timerWorldX < TRACK_R + 0.5) {
+        drawTickerTimer(
+          ctx,
+          timerPos.x,
+          timerCy,
+          timerW,
+          timerH,
+          state.t,
+          !state.stopped && Math.abs(state.v) > 0.05,
+          isPaper,
+          viewport
+        );
+      }
+      ctx.restore();
 
       const cartAnchors = drawLabCart(ctx, cartScreen.x, railTopY, cartWpx, cartHpx, {
         wheelPhaseRad,

@@ -8,6 +8,7 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import { drawInfiniteParallaxTrack, resolveDeadZoneCamera1D } from '../motionCameraKit.js';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   drawCrispVector,
@@ -466,9 +467,7 @@ export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, Gali
     const baseY = -0.9;
     const rightRad = (params.rightAngleDeg * Math.PI) / 180;
     const trackLen = 5.4 * VIS_SCALE;
-    const pLeftTop = worldToScreen(-trackLen * Math.cos(LEFT_ANGLE_RAD), baseY + trackLen * Math.sin(LEFT_ANGLE_RAD), viewport);
-    const pBend = worldToScreen(0, baseY, viewport);
-    const pRightEnd = worldToScreen(trackLen * Math.cos(rightRad), baseY + trackLen * Math.sin(rightRad), viewport);
+    const isHorizontalExtrap = params.rightAngleDeg === 0;
 
     ctx.save();
     // 等高基准虚线 h₀
@@ -490,71 +489,118 @@ export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, Gali
       ctx.fillText(`初始高度 h₀=${params.releaseHeightM.toFixed(1)}m`, hR.x, hR.y - 8);
     }
 
-    // 斜面实体三角楔块填充（增强视觉厚度与课堂投影辨识度）
-    const pLeftBase = worldToScreen(-trackLen * Math.cos(LEFT_ANGLE_RAD), baseY, viewport);
-    const pRightBase = worldToScreen(trackLen * Math.cos(rightRad), baseY, viewport);
-    ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(30,41,59,0.78)';
-    ctx.beginPath();
-    ctx.moveTo(pLeftBase.x, pLeftBase.y);
-    ctx.lineTo(pLeftTop.x, pLeftTop.y);
-    ctx.lineTo(pBend.x, pBend.y);
-    ctx.closePath();
-    ctx.fill();
-    if (params.rightAngleDeg > 0.5) {
+    let visX: number;
+    if (isHorizontalExtrap) {
+      // β = 0° 水平无限外推：死区起跑 + 开放视差无限水平面（滚过谷底 2.74 m 后左斜坡平稳退出、小球恒速无限前行！）
+      const cam = resolveDeadZoneCamera1D(Math.max(0, state.x), {
+        originWorld: 0,
+        scaleWorldPerM: VIS_SCALE,
+        deadZoneMaxWorld: 1.15,
+      });
+      const zeroW = cam.mapMeterToWorld(0);
+      const pClipL = worldToScreen(-2.58, 1.55, viewport);
+      const pClipR = worldToScreen(2.58, -1.12, viewport);
+
+      drawInfiniteParallaxTrack(ctx, viewport, cam, {
+        leftWorldX: -2.55,
+        rightWorldX: 2.55,
+        trackWorldY: baseY,
+        thicknessPx: Math.max(9, ppm * 0.075),
+        parallaxHeightWorld: 0.78,
+        surfaceStyle: 'lab',
+        isPaper,
+        originLabel: '谷底 0m',
+        bodyPosM: Math.max(0, state.x),
+      });
+
+      // 裁剪区内绘制随世界坐标平滑左退的左侧 35° 斜坡与谷底倾角标注
+      ctx.save();
       ctx.beginPath();
-      ctx.moveTo(pBend.x, pBend.y);
-      ctx.lineTo(pRightEnd.x, pRightEnd.y);
-      ctx.lineTo(pRightBase.x, pRightBase.y);
+      ctx.rect(pClipL.x, pClipL.y, Math.max(40, pClipR.x - pClipL.x), Math.max(40, pClipR.y - pClipL.y));
+      ctx.clip();
+
+      const pLeftTop = worldToScreen(
+        zeroW - trackLen * Math.cos(LEFT_ANGLE_RAD),
+        baseY + trackLen * Math.sin(LEFT_ANGLE_RAD),
+        viewport
+      );
+      const pLeftBase = worldToScreen(zeroW - trackLen * Math.cos(LEFT_ANGLE_RAD), baseY, viewport);
+      const pBend = worldToScreen(zeroW, baseY, viewport);
+      if (pBend.x > pClipL.x - 10) {
+        ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(30,41,59,0.78)';
+        ctx.beginPath();
+        ctx.moveTo(pLeftBase.x, pLeftBase.y);
+        ctx.lineTo(pLeftTop.x, pLeftTop.y);
+        ctx.lineTo(pBend.x, pBend.y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = isPaper ? '#1e293b' : '#cbd5e1';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(pLeftTop.x, pLeftTop.y);
+        ctx.lineTo(pBend.x, pBend.y);
+        ctx.stroke();
+
+        ctx.fillStyle = muted;
+        ctx.font = '600 11px ui-monospace, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('35°', pBend.x - 42, pBend.y - 8);
+        ctx.fillText('β=0° (无限水平外推)', pBend.x + 14, pBend.y - 8);
+      }
+      ctx.restore();
+
+      visX = state.x < 0 ? zeroW + state.x * VIS_SCALE : cam.bodyWorld;
+    } else {
+      const pLeftTop = worldToScreen(-trackLen * Math.cos(LEFT_ANGLE_RAD), baseY + trackLen * Math.sin(LEFT_ANGLE_RAD), viewport);
+      const pBend = worldToScreen(0, baseY, viewport);
+      const pRightEnd = worldToScreen(trackLen * Math.cos(rightRad), baseY + trackLen * Math.sin(rightRad), viewport);
+
+      // 斜面实体三角楔块填充（增强视觉厚度与课堂投影辨识度）
+      const pLeftBase = worldToScreen(-trackLen * Math.cos(LEFT_ANGLE_RAD), baseY, viewport);
+      const pRightBase = worldToScreen(trackLen * Math.cos(rightRad), baseY, viewport);
+      ctx.fillStyle = isPaper ? 'rgba(148,163,184,0.28)' : 'rgba(30,41,59,0.78)';
+      ctx.beginPath();
+      ctx.moveTo(pLeftBase.x, pLeftBase.y);
+      ctx.lineTo(pLeftTop.x, pLeftTop.y);
+      ctx.lineTo(pBend.x, pBend.y);
       ctx.closePath();
       ctx.fill();
-    }
-    // 水平底边基准线
-    ctx.strokeStyle = borderCol;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(pLeftBase.x - 16, pBend.y);
-    ctx.lineTo(pRightBase.x + 16, pBend.y);
-    ctx.stroke();
-
-    // 轨道主体
-    ctx.strokeStyle = isPaper ? '#1e293b' : '#cbd5e1';
-    ctx.lineWidth = 5;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.beginPath();
-    ctx.moveTo(pLeftTop.x, pLeftTop.y);
-    ctx.lineTo(pBend.x, pBend.y);
-    ctx.lineTo(pRightEnd.x, pRightEnd.y);
-    ctx.stroke();
-
-    // 两侧倾角标注
-    ctx.fillStyle = muted;
-    ctx.font = '600 11px ui-monospace, monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText('35°', pBend.x - 42, pBend.y - 8);
-    ctx.fillText(`β=${params.rightAngleDeg.toFixed(0)}°`, pBend.x + 14, pBend.y - 8);
-
-    // 水平外推 (β = 0) 时采用自适应水平距离标尺，消除小球滑过 5.4m 后被钉死在 65% 的违和感
-    let visX: number;
-    if (params.rightAngleDeg === 0 && state.x > 0) {
-      const horizSpanM = Math.max(5.4, Math.ceil((state.x * 1.16) / 2) * 2);
-      visX = (state.x / horizSpanM) * trackLen;
-      const stepM = horizSpanM <= 8 ? 2 : horizSpanM <= 24 ? 5 : 10;
-      ctx.font = labFont(9.5, viewport, 600, true);
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      for (let m = 0; m <= horizSpanM; m += stepM) {
-        const pt = worldToScreen((m / horizSpanM) * trackLen, baseY, viewport);
-        ctx.strokeStyle = borderCol;
-        ctx.lineWidth = 1.2;
+      if (params.rightAngleDeg > 0.5) {
         ctx.beginPath();
-        ctx.moveTo(pt.x, pBend.y);
-        ctx.lineTo(pt.x, pBend.y + 6);
-        ctx.stroke();
-        ctx.fillStyle = muted;
-        ctx.fillText(`${m}m`, pt.x, pBend.y + 8);
+        ctx.moveTo(pBend.x, pBend.y);
+        ctx.lineTo(pRightEnd.x, pRightEnd.y);
+        ctx.lineTo(pRightBase.x, pRightBase.y);
+        ctx.closePath();
+        ctx.fill();
       }
-    } else {
+      // 水平底边基准线
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pLeftBase.x - 16, pBend.y);
+      ctx.lineTo(pRightBase.x + 16, pBend.y);
+      ctx.stroke();
+
+      // 轨道主体
+      ctx.strokeStyle = isPaper ? '#1e293b' : '#cbd5e1';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(pLeftTop.x, pLeftTop.y);
+      ctx.lineTo(pBend.x, pBend.y);
+      ctx.lineTo(pRightEnd.x, pRightEnd.y);
+      ctx.stroke();
+
+      // 两侧倾角标注
+      ctx.fillStyle = muted;
+      ctx.font = '600 11px ui-monospace, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('35°', pBend.x - 42, pBend.y - 8);
+      ctx.fillText(`β=${params.rightAngleDeg.toFixed(0)}°`, pBend.x + 14, pBend.y - 8);
       visX = clamp(state.x * VIS_SCALE, -trackLen, trackLen);
     }
     const visY = baseY + state.y * VIS_SCALE;

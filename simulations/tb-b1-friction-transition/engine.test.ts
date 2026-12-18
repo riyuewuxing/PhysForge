@@ -57,18 +57,19 @@ describe('tb-b1-friction-transition (静摩擦力与滑动摩擦力突变实验)
     expect(Object.values(obs).every(Number.isFinite)).toBe(true);
   });
 
-  it('preserves full f-F_pull curve history without sliding-window truncation and stops cleanly at board end', () => {
+  it('preserves full f-F_pull curve history and accelerates continuously without artificial end-stop clamping', () => {
     const params = makeParams({ apparatusMode: 'pull-block', driveMode: 'ramp', rampRateNS: 3.0, massKg: 3.0, muStatic: 0.5, muKinetic: 0.35 });
     let state = frictionTransitionEngine.createInitialState(params);
-    // 推进至 t = 13 s（远超突破时刻 4.9 s，检验曲线不丢前半段且木块在右端挡板真实停下）
+    // 推进至 t = 13 s（远超突破时刻 4.9 s，检验曲线不丢前半段且木块无假挡板硬停、持续真实加速）
     for (let i = 0; i < 650; i++) {
       state = frictionTransitionEngine.step(state, params, 0.02).nextState;
     }
     expect(state.samples[0]!.fPull).toBeCloseTo(0, 6);
     expect(state.samples.some((s) => Math.abs(s.fFric - state.maxStaticN) < 0.2)).toBe(true);
-    expect(state.hitEndStop).toBe(true);
-    expect(state.x).toBeCloseTo(4.0, 5);
-    expect(state.v).toBe(0);
+    expect(state.isSliding).toBe(true);
+    expect(state.x).toBeGreaterThan(20);
+    expect(state.v).toBeGreaterThan(10);
+    expect(state.a).toBeGreaterThan(5);
     expect(frictionTransitionEngine.checkInvariants!(state, state, params).every((inv) => inv.passed)).toBe(true);
   });
 

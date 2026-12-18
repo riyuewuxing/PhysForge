@@ -8,6 +8,11 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import {
+  drawInfiniteParallaxTrack,
+  resolveDeadZoneCamera1D,
+  type DeadZoneCamera1DState,
+} from '../motionCameraKit.js';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   drawCrispVector,
@@ -18,7 +23,6 @@ import {
   labFont,
 } from '../textbookVisualKit.js';
 import {
-  FRICTION_TRACK_MAX_X_M,
   frictionTransitionEngine,
   type FrictionTransitionParams,
   type FrictionTransitionState,
@@ -27,20 +31,28 @@ import { frictionTransitionPresets } from './presets.js';
 
 const BOARD_LEFT_X = -2.58;
 const BOARD_RIGHT_X = 0.48;
-const BLOCK_START_X = -2.14;
-const BLOCK_END_X = -0.96;
+const BLOCK_START_X = -2.06;
+const BLOCK_DEADZONE_MAX_X = -1.06;
+const BLOCK_SCALE_WORLD_PER_M = 0.4; // 死区起跑行程 2.5 m，之后无缝平滑跟拍
 const FIXED_BLOCK_X = -1.24;
 const TABLE_Y = -0.35;
 const PULL_SCALE = 0.02; // m / N
 
+function getPullBlockCamera(state: FrictionTransitionState): DeadZoneCamera1DState {
+  return resolveDeadZoneCamera1D(state.x, {
+    originWorld: BLOCK_START_X,
+    scaleWorldPerM: BLOCK_SCALE_WORLD_PER_M,
+    deadZoneMaxWorld: BLOCK_DEADZONE_MAX_X,
+  });
+}
+
 function getPullBlockVisX(state: FrictionTransitionState): number {
-  const frac = clamp(state.x / FRICTION_TRACK_MAX_X_M, 0, 1);
-  return BLOCK_START_X + frac * (BLOCK_END_X - BLOCK_START_X);
+  return getPullBlockCamera(state).bodyWorld;
 }
 
 function getPullBoardOffset(state: FrictionTransitionState): number {
-  const frac = clamp(state.x / FRICTION_TRACK_MAX_X_M, 0, 1);
-  return frac * 0.48;
+  // 前 1.6 m 直观呈现活动木板右端真实拉出；超过后保持拉环在左半区安全视野内、板面木纹按真实位移连续滑过
+  return clamp(state.x * 0.28, 0, 0.46);
 }
 
 function clamp(v: number, min: number, max: number): number {
@@ -387,46 +399,30 @@ export const frictionTransitionPlugin: SimulationPluginV2<FrictionTransitionPara
     const accentGreen = isPaper ? '#15803d' : '#4ade80';
     const isPullBoard = params.apparatusMode === 'pull-board';
 
-    // 1. 实验装置区（双模式彻底消除传送带假象）
+    // 1. 实验装置区（装置 1：死区跟拍 + 视差无限开放桌面；装置 2：教材改进定测力计连续抽长木板）
     if (activeLayers.has('apparatus')) {
       const pBL = worldToScreen(BOARD_LEFT_X, TABLE_Y, viewport);
       const pBR = worldToScreen(BOARD_RIGHT_X, TABLE_Y, viewport);
       const railH = Math.max(10, ppm * 0.085);
-      // 静止实验台基座（两端固定支腿始终静止）
-      drawLabTrack(ctx, pBL.x, pBL.y, pBR.x, railH, isPaper, true);
 
       ctx.save();
       if (!isPullBoard) {
-        // === 装置 1：静止长木板 + 真实刻度尺(0~4m) + 右端缓冲挡板 + 木块与测力计整体向右真实滑行 ===
-        const railTopY = pBL.y - railH * 0.5;
-        ctx.font = labFont(10.5, viewport, 600, true);
-        ctx.fillStyle = muted;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        for (let m = 0; m <= FRICTION_TRACK_MAX_X_M; m += 1) {
-          const wx = BLOCK_START_X + (m / FRICTION_TRACK_MAX_X_M) * (BLOCK_END_X - BLOCK_START_X);
-          const pt = worldToScreen(wx, TABLE_Y, viewport);
-          ctx.strokeStyle = borderCol;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(pt.x, pt.y + railH * 0.5);
-          ctx.lineTo(pt.x, pt.y + railH * 0.5 + 7);
-          ctx.stroke();
-          ctx.fillText(`${m.toFixed(0)}m`, pt.x, pt.y + railH * 0.5 + 9);
-        }
+        // === 装置 1：死区起跑 + 无支腿无红挡板开放视差无限桌面 ===
+        const cam = getPullBlockCamera(state);
+        drawInfiniteParallaxTrack(ctx, viewport, cam, {
+          leftWorldX: BOARD_LEFT_X,
+          rightWorldX: BOARD_RIGHT_X,
+          trackWorldY: TABLE_Y,
+          thicknessPx: railH,
+          parallaxHeightWorld: 0.72,
+          surfaceStyle: 'lab',
+          isPaper,
+          originLabel: '0m',
+          bodyPosM: state.x,
+        });
 
-        // 右端红色橡胶缓冲挡板（精准立于 4m 行程木块前缘，高 14px 仅挡木块底部，测力计水平悬空绝不穿模）
-        const stopP = worldToScreen(BLOCK_END_X + 0.35, TABLE_Y, viewport);
-        ctx.fillStyle = isPaper ? '#be123c' : '#e11d48';
-        ctx.strokeStyle = '#fda4af';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.roundRect(stopP.x, railTopY - 16, 9, 16, [3, 3, 0, 0]);
-        ctx.fill();
-        ctx.stroke();
-
-        // 木块按 state.x 在静止长木板上真实向右滑动
-        const blockVisX = getPullBlockVisX(state);
+        // 木块按死区相机真实起跑，抵达右安全窗后平滑由镜头接管无限加速
+        const blockVisX = cam.bodyWorld;
         const bTL = worldToScreen(blockVisX - 0.32, TABLE_Y + 0.56, viewport);
         const bBR = worldToScreen(blockVisX + 0.32, TABLE_Y + 0.04, viewport);
         const { hookX, hookY } = drawLabWoodBlock(
@@ -438,10 +434,10 @@ export const frictionTransitionPlugin: SimulationPluginV2<FrictionTransitionPara
           params.massKg,
           isPaper,
           viewport,
-          state.hitEndStop ? '抵挡板停' : state.isSliding ? '加速滑行' : '静止平衡'
+          cam.isFollowing ? '持续加速' : state.isSliding ? '加速滑行' : '静止平衡'
         );
 
-        // 透明有机玻璃弹簧测力计（随木块一同向右移动，紧凑尺寸留足右侧与图表净空）
+        // 透明有机玻璃弹簧测力计（随木块一同移动，紧凑尺寸留足右侧与图表净空）
         drawHorizontalDynamometer(
           ctx,
           hookX,
@@ -455,14 +451,14 @@ export const frictionTransitionPlugin: SimulationPluginV2<FrictionTransitionPara
 
         // 顶部状态提示（精简短句居中于左半区，绝不右侧溢出碰图表）
         const badgeP = worldToScreen(-1.12, TABLE_Y + 1.02, viewport);
-        const badgeCol = state.hitEndStop ? accentAmber : state.isSliding ? accentRose : accentBlue;
+        const badgeCol = state.isSliding ? accentRose : accentBlue;
         ctx.fillStyle = badgeCol;
         ctx.font = labFont(11.5, viewport, 700, false);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(
-          state.hitEndStop
-            ? `● 已滑抵右端挡板（x = ${FRICTION_TRACK_MAX_X_M.toFixed(1)} m）· 完整曲线见右图`
+          cam.isFollowing
+            ? `● 持续加速滑行（x = ${state.x.toFixed(1)} m）：f_k 恒为 ${state.kineticN.toFixed(1)} N`
             : state.isSliding
               ? `● 突破最大静摩擦：木块右滑，f_k 恒为 ${state.kineticN.toFixed(1)} N`
               : `● 静止平衡：静摩擦力 f = F_拉 = ${state.frictionN.toFixed(1)} N`,
@@ -470,7 +466,8 @@ export const frictionTransitionPlugin: SimulationPluginV2<FrictionTransitionPara
           badgeP.y
         );
       } else {
-        // === 装置 2：教材经典改进——左墙固定弹簧测力计 + 木块相对地面静止 + 下方无支腿活动长木板真实向右抽出 ===
+        // === 装置 2：教材经典改进——左墙固定弹簧测力计 + 木块相对地面静止 + 下方无支腿活动长木板连续向右抽出 ===
+        drawLabTrack(ctx, pBL.x, pBL.y, pBR.x, railH, isPaper, true);
         const railTopY = pBL.y - railH * 0.5;
         const boardShift = getPullBoardOffset(state);
         const mobL = -1.96 + boardShift;
@@ -492,7 +489,7 @@ export const frictionTransitionPlugin: SimulationPluginV2<FrictionTransitionPara
         ctx.fill();
         ctx.stroke();
 
-        // 2) 活动长木板实体（无支腿！带清晰左右端面、实木纹理与右端抽拉手环，真实向右滑出）
+        // 2) 活动长木板实体（无支腿！带清晰左右端面、按真实位移连续滚动的实木纹理与右端抽拉手环）
         const mTL = worldToScreen(mobL, TABLE_Y + boardHWorld + 0.03, viewport);
         const mBR = worldToScreen(mobR, TABLE_Y + 0.03, viewport);
         const mW = Math.max(60, mBR.x - mTL.x);
@@ -514,11 +511,13 @@ export const frictionTransitionPlugin: SimulationPluginV2<FrictionTransitionPara
         ctx.roundRect(mTL.x, mTL.y, mW, mH, 3);
         ctx.fill();
         ctx.stroke();
-        // 活动木板上的移动木纹刻线（清晰表明木板在向右移动）
-        ctx.strokeStyle = isPaper ? 'rgba(120,53,15,0.35)' : 'rgba(254,243,199,0.28)';
-        ctx.lineWidth = 1.2;
-        for (let k = 1; k <= 5; k++) {
-          const lx = mTL.x + (mW * k) / 6;
+        // 活动木板上的连续木纹刻线（长程抽拉时木纹按 state.x 持续向右移动，直观体现木板永不撞停）
+        ctx.strokeStyle = isPaper ? 'rgba(120,53,15,0.4)' : 'rgba(254,243,199,0.34)';
+        ctx.lineWidth = 1.3;
+        const grainStep = Math.max(18, mW / 6);
+        const extraScrollPx = Math.max(0, state.x - 0.46 / 0.28) * ppm * 0.4;
+        const grainOffset = extraScrollPx % grainStep;
+        for (let lx = mTL.x + grainOffset + 6; lx < mBR.x - 4; lx += grainStep) {
           ctx.beginPath();
           ctx.moveTo(lx, mTL.y + 3);
           ctx.lineTo(lx, mBR.y - 3);
@@ -586,11 +585,9 @@ export const frictionTransitionPlugin: SimulationPluginV2<FrictionTransitionPara
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(
-          state.hitEndStop
-            ? `● 活动木板已抽出（x = ${FRICTION_TRACK_MAX_X_M.toFixed(1)} m）· 测力计稳读 f_k = ${state.kineticN.toFixed(1)} N`
-            : state.isSliding
-              ? `● 抽板中：木块平衡静止，测力计稳读 f_k = ${state.kineticN.toFixed(1)} N`
-              : `● 抽板前静平衡：测力计 T = f_静 = ${state.frictionN.toFixed(1)} N`,
+          state.isSliding
+            ? `● 抽板中（x = ${state.x.toFixed(1)} m）：木块静止平衡，测力计稳读 f_k = ${state.kineticN.toFixed(1)} N`
+            : `● 抽板前静平衡：测力计 T = f_静 = ${state.frictionN.toFixed(1)} N`,
           badgeP.x,
           badgeP.y
         );

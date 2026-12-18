@@ -7,6 +7,11 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import {
+  drawInfiniteParallaxTrack,
+  resolveDeadZoneCamera1D,
+  type DeadZoneCamera1DState,
+} from '../motionCameraKit.js';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   drawCrispVector,
@@ -20,6 +25,23 @@ import {
   type InclinePulleyState,
 } from './engine.js';
 import { inclinePulleyPresets } from './presets.js';
+
+const PUSH_TRACK_L = -2.35;
+const PUSH_TRACK_R = 2.35;
+const PUSH_TRACK_Y = -0.58;
+const PUSH_SEAM_ORIGIN_X = -0.52;
+const PUSH_SEAM_DEADZONE_MAX_X = 0.55;
+const PUSH_SCALE_WORLD_PER_M = 0.36; // 死区起跑行程 ~2.97 m，之后镜头平稳跟拍
+const PUSH_A_WIDTH = 0.82;
+const PUSH_B_WIDTH = 0.98;
+
+function getPushBlocksCamera(state: InclinePulleyState): DeadZoneCamera1DState {
+  return resolveDeadZoneCamera1D(state.dispM, {
+    originWorld: PUSH_SEAM_ORIGIN_X,
+    scaleWorldPerM: PUSH_SCALE_WORLD_PER_M,
+    deadZoneMaxWorld: PUSH_SEAM_DEADZONE_MAX_X,
+  });
+}
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
@@ -172,21 +194,23 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
     ];
   },
 
-  getControlHandles(_state, params): ControlHandle[] {
+  getControlHandles(state, params): ControlHandle[] {
     if (params.mode === 'two-blocks-push') {
-      const fx = -2.2 + clamp(params.externalForceN / 80, 0.1, 1) * 1.1;
+      const aLeftX = getPushBlocksCamera(state).bodyWorld - PUSH_A_WIDTH;
+      const originX = aLeftX - 0.95;
+      const fx = originX + clamp(params.externalForceN / 80, 0.1, 1) * 0.9;
       return [
         {
           id: 'drag-push-f',
           label: `左右拖推力矢量调 F = ${params.externalForceN} N`,
-          position: { x: fx, y: 0.2 },
-          origin: { x: -2.2, y: 0.2 },
-          hitSegment: { from: { x: -2.2, y: 0.2 }, to: { x: Math.max(fx, -1.55), y: 0.2 } },
+          position: { x: fx, y: -0.15 },
+          origin: { x: originX, y: -0.15 },
+          hitSegment: { from: { x: originX, y: -0.15 }, to: { x: Math.max(fx, originX + 0.55), y: -0.15 } },
           showLabelWhenIdle: false,
           handleKind: 'vector',
           color: '#fbbf24',
           onDrag(worldPos) {
-            const f = clamp((worldPos.x + 2.2) / 1.1, 0.1, 1);
+            const f = clamp((worldPos.x - originX) / 0.9, 0.1, 1);
             return { externalForceN: clamp(Math.round((f * 80) / 5) * 5, 5, 80) };
           },
         },
@@ -473,7 +497,7 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
       ctx.fillText(`斜长=${slopeLen.toFixed(1)}m · μ=${params.frictionMu.toFixed(2)}`, panelTL.x + 14, panelBR.y - 22);
       ctx.restore();
     } else {
-      // 模式二：水平双物块推动模型（铝合金导轨 + 紧贴挤压 A/B 立体金属块 + 内力高光接触缝）
+      // 模式二：水平双物块推动模型（死区跟拍 + 无支腿无红挡板开放视差无限水平面 + 紧贴挤压 A/B 立体金属块）
       const panelTL = worldToScreen(-2.55, 1.48, viewport);
       const panelBR = worldToScreen(2.55, -1.15, viewport);
       drawInstrumentPanel(
@@ -482,33 +506,30 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
         panelTL.y,
         panelBR.x - panelTL.x,
         panelBR.y - panelTL.y,
-        `双物块整体法/隔离法（μ=${params.frictionMu.toFixed(2)} · a=${state.accelMps2.toFixed(2)} m/s² · 内力 N_AB=${state.internalForceN.toFixed(1)} N${state.hitEndStop ? ' · 已抵挡板' : ''}）`,
+        `双物块整体法/隔离法（μ=${params.frictionMu.toFixed(2)} · a=${state.accelMps2.toFixed(2)} m/s² · 内力 N_AB=${state.internalForceN.toFixed(1)} N · s=${state.dispM.toFixed(1)} m）`,
         isPaper,
         viewport
       );
 
-      const gL = worldToScreen(-2.35, -0.58, viewport);
-      const gR = worldToScreen(2.35, -0.58, viewport);
       ctx.save();
-      drawLabTrack(ctx, gL.x, gL.y, gR.x, 10, isPaper, true);
-      const railTopY = gL.y - 5;
+      const cam = getPushBlocksCamera(state);
+      const { railTopY } = drawInfiniteParallaxTrack(ctx, viewport, cam, {
+        leftWorldX: PUSH_TRACK_L,
+        rightWorldX: PUSH_TRACK_R,
+        trackWorldY: PUSH_TRACK_Y,
+        thicknessPx: 10,
+        parallaxHeightWorld: 0.92,
+        surfaceStyle: 'lab',
+        isPaper,
+        originLabel: '0m',
+        bodyPosM: state.dispM,
+      });
 
-      // 导轨右端红色橡胶缓冲挡板（与 dispM = 1.2 m 物理止挡严丝合缝）
-      const stopPt = worldToScreen(1.88, -0.58, viewport);
-      ctx.fillStyle = isPaper ? '#be123c' : '#e11d48';
-      ctx.strokeStyle = '#fda4af';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.roundRect(stopPt.x, railTopY - 22, 10, 22, [3, 3, 0, 0]);
-      ctx.fill();
-      ctx.stroke();
-
-      const normPush = clamp(state.dispM / 1.2, 0, 1);
-      const shift = normPush * 0.92;
-      const aTL = worldToScreen(-0.92 + shift, 0.28, viewport);
-      const aBR = worldToScreen(-0.08 + shift, -0.58, viewport);
-      const bTL = worldToScreen(-0.08 + shift, 0.28, viewport);
-      const bBR = worldToScreen(0.95 + shift, -0.58, viewport);
+      const seamX = cam.bodyWorld;
+      const aTL = worldToScreen(seamX - PUSH_A_WIDTH, 0.28, viewport);
+      const aBR = worldToScreen(seamX, PUSH_TRACK_Y, viewport);
+      const bTL = worldToScreen(seamX, 0.28, viewport);
+      const bBR = worldToScreen(seamX + PUSH_B_WIDTH, PUSH_TRACK_Y, viewport);
       const ah = railTopY - aTL.y;
 
       // 立体拉丝物块 A

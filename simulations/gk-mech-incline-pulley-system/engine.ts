@@ -95,21 +95,24 @@ export const inclinePulleyEngine: SimulationEngine<InclinePulleyParams, InclineP
 
   step(state, params, dt): StepResult<InclinePulleyState> {
     if (dt <= 0) return { nextState: state, events: [] };
-    if (state.hitEndStop) {
+    if (params.mode === 'incline-pulley' && state.hitEndStop) {
       return { nextState: makeState(state.t + dt, state.dispM, 0, params, true), events: [] };
     }
     const { a } = solveDynamics(params);
     let s = state.dispM + state.speedMps * dt + 0.5 * a * dt * dt;
     let v = state.speedMps + a * dt;
     let hitEndStop = false;
-    if (s >= 1.2) {
-      s = 1.2;
-      v = 0;
-      hitEndStop = true;
-    } else if (s <= -1.2) {
-      s = -1.2;
-      v = 0;
-      hitEndStop = true;
+    // 仅斜面+定滑轮模式存在真实物理止挡（滑轮顶端与水平桌面）；水平双物块在无限平面上自由加速，不设假挡板
+    if (params.mode === 'incline-pulley') {
+      if (s >= 1.2) {
+        s = 1.2;
+        v = 0;
+        hitEndStop = true;
+      } else if (s <= -1.2) {
+        s = -1.2;
+        v = 0;
+        hitEndStop = true;
+      }
     }
     return {
       nextState: makeState(state.t + dt, s, v, params, hitEndStop),

@@ -35,15 +35,12 @@ export interface FrictionTransitionState {
   maxStaticN: number;
   kineticN: number;
   isSliding: boolean;
-  hitEndStop: boolean;
   breakawayTime: number | null;
   samples: readonly FrictionSample[];
 }
 
 const G = 9.8;
 const MAX_PULL_RAMP_N = 40;
-/** 桌面长木板有效物理滑行/抽出行程 (m)：既满足 6s 级教学与单测，又避免桌面实验跑到上百米 */
-export const FRICTION_TRACK_MAX_X_M = 4.0;
 const MAX_SAMPLES = 600;
 
 function effectiveParams(params: FrictionTransitionParams): {
@@ -96,7 +93,6 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
       maxStaticN: fMax,
       kineticN: fK,
       isSliding,
-      hitEndStop: false,
       breakawayTime: isSliding ? 0 : null,
       samples: [{ fPull, fFric: frictionN }],
     };
@@ -114,20 +110,11 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
     let xCur = state.x;
     let vCur = state.v;
     let isSliding = state.isSliding;
-    let hitEndStop = state.hitEndStop;
     let breakawayTime = state.breakawayTime;
     let samples = state.samples;
     let remaining = dt;
 
     while (remaining > 1e-10) {
-      if (hitEndStop) {
-        tCur += remaining;
-        remaining = 0;
-        const fPullEnd = getPullForceAt(tCur, params);
-        samples = appendSample(samples, { fPull: fPullEnd, fFric: isSliding ? fK : Math.min(fPullEnd, fMax) });
-        break;
-      }
-
       const fPullStart = getPullForceAt(tCur, params);
 
       if (!isSliding) {
@@ -181,7 +168,7 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
       if (vCur > 1e-9 && aCur < -1e-9) {
         const dtToZero = -vCur / aCur;
         if (dtToZero <= subDt + 1e-9) {
-          xCur = Math.min(FRICTION_TRACK_MAX_X_M, xCur + vCur * dtToZero + 0.5 * aCur * dtToZero * dtToZero);
+          xCur += vCur * dtToZero + 0.5 * aCur * dtToZero * dtToZero;
           vCur = 0;
           tCur += dtToZero;
           remaining = Math.max(0, remaining - dtToZero);
@@ -197,30 +184,17 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
         }
       }
 
-      const nextX = xCur + vCur * subDt + 0.5 * aCur * subDt * subDt;
-      const nextV = Math.max(0, vCur + aCur * subDt);
+      xCur += vCur * subDt + 0.5 * aCur * subDt * subDt;
+      vCur = Math.max(0, vCur + aCur * subDt);
       tCur += subDt;
       remaining -= subDt;
-      if (nextX >= FRICTION_TRACK_MAX_X_M) {
-        xCur = FRICTION_TRACK_MAX_X_M;
-        vCur = 0;
-        hitEndStop = true;
-        events.push({
-          id: `end-stop-${tCur.toFixed(4)}`,
-          time: tCur,
-          label: isPullBoard ? '长木板已抽出最大行程' : '木块已滑抵长木板右端缓冲挡板',
-        });
-      } else {
-        xCur = nextX;
-        vCur = nextV;
-      }
       const fPullEnd = getPullForceAt(tCur, params);
       samples = appendSample(samples, { fPull: fPullEnd, fFric: fK });
     }
 
     const finalPull = getPullForceAt(tCur, params);
     const finalFriction = isSliding ? fK : Math.min(finalPull, fMax);
-    const finalAccel = hitEndStop ? 0 : isSliding ? (finalPull - fK) / movingMass : 0;
+    const finalAccel = isSliding ? (finalPull - fK) / movingMass : 0;
 
     return {
       nextState: {
@@ -233,7 +207,6 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
         maxStaticN: fMax,
         kineticN: fK,
         isSliding,
-        hitEndStop,
         breakawayTime,
         samples,
       },
@@ -258,18 +231,6 @@ export const frictionTransitionEngine: SimulationEngine<FrictionTransitionParams
   checkInvariants(state, _initial, params): InvariantReport[] {
     const { m, fMax, fK } = effectiveParams(params);
     const movingMass = params.apparatusMode === 'pull-board' ? 1.5 : m;
-    if (state.hitEndStop) {
-      const stopErr = Math.abs(state.x - FRICTION_TRACK_MAX_X_M) + Math.abs(state.v) + Math.abs(state.a);
-      return [
-        {
-          name: '行程终点缓冲止挡（x = L_板，v = 0）',
-          measuredError: stopErr,
-          tolerance: 1e-5,
-          passed: stopErr < 1e-5,
-          unit: 'm',
-        },
-      ];
-    }
     if (!state.isSliding) {
       const staticErr = Math.abs(state.frictionN - state.fPull) + Math.abs(state.v);
       return [

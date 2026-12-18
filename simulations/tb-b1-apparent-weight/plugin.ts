@@ -8,6 +8,11 @@ import {
   type FormulaDisplayItem,
   type SimulationPluginV2,
 } from '@physforge/sim-sdk';
+import {
+  drawInfiniteParallaxShaft,
+  resolveDeadZoneCamera1D,
+  type DeadZoneCamera1DState,
+} from '../motionCameraKit.js';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
   drawCrispVector,
@@ -24,6 +29,25 @@ import { apparentWeightPresets } from './presets.js';
 const ACCEL_HANDLE_X = 2.15;
 const ACCEL_HANDLE_BASE_Y = 0.0;
 const ACCEL_SCALE_Y = 0.16; // m per (m/s²)
+const SHAFT_CENTER_X = -0.42;
+const SHAFT_WIDTH = 2.26;
+const SHAFT_BOTTOM_Y = -2.02;
+const SHAFT_TOP_Y = 2.16;
+const CABIN_W = 1.88;
+const CABIN_H = 2.12;
+const CABIN_ORIGIN_BOTTOM_Y = -1.25;
+const CABIN_DEADZONE_MIN_Y = -1.65; // 下行死区 ~1.67 m
+const CABIN_DEADZONE_MAX_Y = -0.65; // 上行死区 ~2.50 m
+const CABIN_SCALE_WORLD_PER_M = 0.24;
+
+function getElevatorCameraY(state: ApparentWeightState): DeadZoneCamera1DState {
+  return resolveDeadZoneCamera1D(state.y, {
+    originWorld: CABIN_ORIGIN_BOTTOM_Y,
+    scaleWorldPerM: CABIN_SCALE_WORLD_PER_M,
+    deadZoneMinWorld: CABIN_DEADZONE_MIN_Y,
+    deadZoneMaxWorld: CABIN_DEADZONE_MAX_Y,
+  });
+}
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
@@ -186,6 +210,8 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
   getControlHandles(state, params): ControlHandle[] {
     const effectiveA = params.mode === 'free-fall' ? -params.gravityG : params.accelA;
     const handleY = ACCEL_HANDLE_BASE_Y + clamp(effectiveA, -params.gravityG, 8) * ACCEL_SCALE_Y;
+    const cabinTop = getElevatorCameraY(state).bodyWorld + CABIN_H;
+    const cableMidY = Math.min(SHAFT_TOP_Y - 0.15, cabinTop + 0.35);
     return [
       {
         id: 'elevator-accel-a',
@@ -214,15 +240,15 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
       {
         id: 'elevator-cable-pull',
         label: `上下拖曳引缆绳调 a = ${state.a >= 0 ? '+' : ''}${state.a.toFixed(1)} m/s²`,
-        position: { x: -0.55, y: 1.25 },
-        origin: { x: -0.55, y: 0.85 },
-        hitSegment: { from: { x: -0.55, y: 0.72 }, to: { x: -0.55, y: 1.95 } },
+        position: { x: SHAFT_CENTER_X, y: cableMidY },
+        origin: { x: SHAFT_CENTER_X, y: cabinTop },
+        hitSegment: { from: { x: SHAFT_CENTER_X, y: cabinTop }, to: { x: SHAFT_CENTER_X, y: SHAFT_TOP_Y - 0.05 } },
         showWhenIdle: false,
         requiredLayer: 'shaft',
         handleKind: 'vector',
         color: '#fbbf24',
         onDrag(worldPos): Record<string, number | boolean | string> {
-          const nextA = clamp(Math.round(((worldPos.y - 1.25) / 0.14) * 5) / 5, -params.gravityG, 8.0);
+          const nextA = clamp(Math.round(((worldPos.y - cableMidY) / 0.14) * 5) / 5, -params.gravityG, 8.0);
           return params.mode === 'free-fall' ? { mode: 'constant-accel', accelA: nextA } : { accelA: nextA };
         },
       },
@@ -231,11 +257,13 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
 
   getForceVectors(state, params): ForceVectorItem[] {
     const mg = params.massKg * params.gravityG;
+    const cabinBottom = getElevatorCameraY(state).bodyWorld;
+    const bodyX = SHAFT_CENTER_X - 0.22;
     const vectors: ForceVectorItem[] = [
       {
         id: 'gravity-mg',
         label: `G = mg = ${mg.toFixed(0)} N`,
-        origin: { x: -0.55, y: 0.15 },
+        origin: { x: bodyX, y: cabinBottom + 1.05 },
         force: { x: 0, y: -mg },
         color: '#f59e0b',
       },
@@ -244,7 +272,7 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
       vectors.push({
         id: 'normal-n',
         label: `N = ${state.normalForceN.toFixed(0)} N`,
-        origin: { x: -0.55, y: -0.58 },
+        origin: { x: bodyX, y: cabinBottom + 0.35 },
         force: { x: 0, y: state.normalForceN },
         color: '#38bdf8',
       });
@@ -337,72 +365,38 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
     const regime = regimeLabel(state.weightRegime);
     const accent = isPaper ? regime.paperColor : regime.color;
 
-    // 轿厢以视觉平滑滚动井道的方式呈现，永远稳稳居中在镜头安全区内
-    const shaftLeft = -1.75;
-    const shaftRight = 0.75;
-    const cabinW = 1.95;
-    const cabinH = 2.35;
-    const cabinLeft = -1.48;
-    const cabinBottom = -1.18;
+    // 竖直死区跟拍相机：轿厢先从 1F 静止井道真实向上/向下启动移出死区窗，再平滑切换随轿厢视差跟拍
+    const camY = getElevatorCameraY(state);
+    const cabinW = CABIN_W;
+    const cabinH = CABIN_H;
+    const cabinCenterX = SHAFT_CENTER_X;
+    const cabinLeft = cabinCenterX - cabinW * 0.5;
+    const cabinBottom = camY.bodyWorld;
     const cabinTop = cabinBottom + cabinH;
-    const cabinCenterX = cabinLeft + cabinW / 2;
 
-    // 1. 井道楼层标尺（根据真实位移 y 滚动，直观体现向上/向下运动与速度大小）
+    // 1. 开放式视差竖直井道（0.35× 背墙接缝 + 1.0× 导轨锚栓与楼层标尺，上下渐隐）
     if (activeLayers.has('shaft')) {
-      const sTopL = worldToScreen(shaftLeft, 2.2, viewport);
-      const sBotR = worldToScreen(shaftRight, -2.1, viewport);
-      ctx.save();
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = 1.6;
-      ctx.strokeRect(sTopL.x, sTopL.y, sBotR.x - sTopL.x, sBotR.y - sTopL.y);
-
-      const floorStepM = 3.0;
-      const baseFloor = Math.floor(state.y / floorStepM);
-      ctx.font = `600 ${Math.max(10, Math.round(11 * (ppm / 110)))}px ui-monospace, monospace`;
-      ctx.fillStyle = muted;
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
-      for (let f = baseFloor - 3; f <= baseFloor + 4; f++) {
-        const wy = (f * floorStepM - state.y) * 0.48;
-        if (wy < -2.0 || wy > 2.1) continue;
-        const pL = worldToScreen(shaftLeft, wy, viewport);
-        const pR = worldToScreen(shaftRight, wy, viewport);
-        ctx.strokeStyle = isPaper ? 'rgba(100,116,139,0.22)' : 'rgba(148,163,184,0.16)';
-        ctx.setLineDash([4, 5]);
-        ctx.beginPath();
-        ctx.moveTo(pL.x, pL.y);
-        ctx.lineTo(pR.x, pR.y);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        // 井道两侧随楼层滚动的导轨锚栓（强化随轿厢跟拍运动感）
-        ctx.fillStyle = isPaper ? '#64748b' : '#475569';
-        ctx.fillRect(pL.x + 2, pL.y - 3, 5, 6);
-        ctx.fillRect(pR.x - 7, pR.y - 3, 5, 6);
-        ctx.fillStyle = muted;
-        ctx.fillText(`${f >= 0 ? f + 1 : f}F`, pL.x - 8, pL.y);
-      }
-
-      // 顶部明确标注「随轿厢跟拍视角」，杜绝井道静止错觉
-      ctx.fillStyle = muted;
-      ctx.font = labFont(10, viewport, 600, false);
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'bottom';
-      ctx.fillText('随轿厢跟拍视角 · 井道楼层真实掠过', (sTopL.x + sBotR.x) * 0.5, sTopL.y - 4);
-      ctx.restore();
+      drawInfiniteParallaxShaft(ctx, viewport, camY, {
+        centerWorldX: SHAFT_CENTER_X,
+        widthWorld: SHAFT_WIDTH,
+        bottomWorldY: SHAFT_BOTTOM_Y,
+        topWorldY: SHAFT_TOP_Y,
+        floorHeightM: 3.0,
+        isPaper,
+        bodyPosM: state.y,
+      });
     }
 
-    // 2. 钢缆（完全失重剪断后：上截固定残缆按真实下坠位移向上飞离井道顶框，轿厢顶仅剩短截随坠残缆）
+    // 2. 钢缆（完全失重剪断后：上截固定残缆按真实世界坐标锚定在 0m 顶处，随下坠远离并飞出顶框）
     {
-      const cableTop = worldToScreen(cabinCenterX, 2.2, viewport);
+      const cableTop = worldToScreen(cabinCenterX, SHAFT_TOP_Y, viewport);
       const cableCar = worldToScreen(cabinCenterX, cabinTop, viewport);
       ctx.save();
       ctx.strokeStyle = params.mode === 'free-fall' ? '#ef4444' : muted;
       ctx.lineWidth = 3;
       if (params.mode === 'free-fall') {
-        // 下坠时 state.y < 0，固定断裂点相对轿厢向上远离
-        const dropWorld = Math.max(0, -state.y) * 0.48;
-        const lowerStubTopY = cabinTop + 0.24;
-        const upperBrokenEndY = lowerStubTopY + 0.14 + dropWorld;
+        const lowerStubTopY = cabinTop + 0.22;
+        const upperBrokenEndY = camY.mapMeterToWorld(0) + CABIN_H + 0.36;
         const stubTop = worldToScreen(cabinCenterX, lowerStubTopY, viewport);
 
         // 随轿厢一同自由下坠的下截残缆
@@ -411,8 +405,8 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
         ctx.lineTo(stubTop.x, stubTop.y);
         ctx.stroke();
 
-        // 若尚未完全飞出顶框，绘制固定在井道上方的上截断缆（随下坠迅速向上远离消失）
-        if (upperBrokenEndY < 2.18) {
+        // 若尚未飞出井道顶框，绘制固定在井道上方的上截断缆（随下坠迅速向上远离消失）
+        if (upperBrokenEndY < SHAFT_TOP_Y - 0.04) {
           const upperEnd = worldToScreen(cabinCenterX, upperBrokenEndY, viewport);
           ctx.setLineDash([4, 3]);
           ctx.beginPath();
@@ -426,7 +420,7 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillText(
-          dropWorld > 1.8 ? '自由落体中 (a = −g · 已远离断口)' : '缆绳已断 (a = −g)',
+          upperBrokenEndY >= SHAFT_TOP_Y - 0.04 ? '自由落体中 (a = −g · 已远离断口)' : '缆绳已断 (a = −g)',
           stubTop.x + 8,
           stubTop.y
         );
