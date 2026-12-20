@@ -36,6 +36,7 @@ import { getStoryDecks, resolvePresentationHotkey, useClassroomStore } from './s
 import type { IntentEvidenceDocumentV1 } from '@physforge/workspace-vault';
 import type { StoryCameraCapture } from './presentation/storyCamera.js';
 import { SimulationStage, type RecordedTelemetryFrame, type StoryNavigation } from './components/SimulationStage.js';
+import { isDeclarativeSvgModel } from './v5-scene/declarativeIds.js';
 import { LeftCatalogSidebar } from './components/LeftCatalogSidebar.js';
 import { RightControlPanel } from './components/RightControlPanel.js';
 import type { MeasureToolKind } from './stage/RulerToolboxOverlay.js';
@@ -81,6 +82,10 @@ const LazyStoryStageHud = React.lazy(() => import('./presentation/StoryStageHud.
 
 const LazyExternalSimStage = React.lazy(() =>
   import('./components/ExternalSimStage.js').then((m) => ({ default: m.ExternalSimStage }))
+);
+
+const LazyDeclarativeHost = React.lazy(() =>
+  import('./v5-scene/DeclarativeHost.js').then((m) => ({ default: m.DeclarativeHost }))
 );
 
 const SPEED_OPTIONS = [0.1, 0.25, 0.5, 1, 2] as const;
@@ -1056,6 +1061,35 @@ const ClassroomApp: React.FC = () => {
           <>
           <div data-testid="presentation-stage-layout" data-w01-stock-story={dockWaveSlopeStory ? "true" : undefined} inert={store.isBlackout} className={`relative flex min-h-0 min-w-0 flex-1 ${dockPresentationFormula ? "flex-row max-sm:flex-col portrait:flex-col" : "flex-col"}`}>
           <div data-testid="presentation-stage-area" className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+          {isDeclarativeSvgModel(plugin.meta.id) ? (
+            <Suspense
+              fallback={
+                <div className="flex min-h-0 flex-1 items-center justify-center bg-slate-950 text-sm text-sky-300">
+                  正在按需加载 V5 矢量 SVG 引擎…
+                </div>
+              }
+            >
+              <LazyDeclarativeHost
+                plugin={plugin}
+                params={store.params}
+                activeLayers={store.activeLayers}
+                isPlaying={store.isPlaying}
+                playbackSpeed={store.playbackSpeed}
+                poeMasked={store.poeMasked}
+                theme={store.theme}
+                autoFbdEnabled={store.autoFbdEnabled}
+                oscilloscopeCollapsed={store.oscilloscopeCollapsed}
+                presentationMode={store.fullscreenPresentation}
+                rightSidebarOpen={store.rightSidebarOpen}
+                resetViewNonce={store.resetViewNonce}
+                resetNonce={store.resetNonce}
+                stepOnceNonce={store.stepOnceNonce}
+                onToggleOscilloscope={toggleWorkbenchScope}
+                onUpdateParamsBatch={store.updateParamsBatch}
+                onTelemetryUpdate={store.setTelemetry}
+              />
+            </Suspense>
+          ) : (
           <SimulationStage
             plugin={plugin}
             params={store.params}
@@ -1100,6 +1134,7 @@ const ClassroomApp: React.FC = () => {
             onMorphProgress={(progress) => { morphProgressRef.current = progress; }}
             onWebGLFallback={() => useClassroomStore.getState().setView3d(false)}
           />
+          )}
 
           {store.fullscreenPresentation && atomicStatic && <div id="pf-bohr-direct-editor-dock" className="pf-direct-editor-dock" aria-label="能级课堂局部参数" />}
 
