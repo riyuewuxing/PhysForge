@@ -92,7 +92,7 @@ const MYPHYSICSLAB_GLOSSARY: ExternalGlossary = {
 
 export function getExternalGlossary(source: ExternalSourceId, id: string): ExternalGlossary | null {
   if (source === 'falstad') {
-    if (id.includes('ripple') || id.includes('wave') || id.includes('emwave') || id.includes('quantum')) {
+    if (!id.includes('circuit')) {
       return FALSTAD_PHYSICS_GLOSSARY;
     }
     return FALSTAD_CIRCUIT_GLOSSARY;
