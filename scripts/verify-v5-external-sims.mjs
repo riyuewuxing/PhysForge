@@ -206,6 +206,25 @@ try {
       record('Whiteboard closed restores iframe pointer events', peAfter === 'auto', `pointer-events=${peAfter}`);
     }
 
+    if (sample.source === 'falstad' || sample.source === 'myphysicslab') {
+      // Test English control glossary topbar button & floating popover
+      const glossaryBtn = page.getByTestId('btn-external-glossary');
+      await glossaryBtn.waitFor({ state: 'visible' });
+      await glossaryBtn.click();
+      await page.getByTestId('external-glossary-popover').waitFor({ state: 'visible' });
+      const popText = await page.getByTestId('external-glossary-popover').innerText();
+      record(`English glossary popover works [${sample.source}]`, popText.includes('中英对照') && popText.length > 30);
+      await page.keyboard.press('Escape');
+      await page.getByTestId('external-glossary-popover').waitFor({ state: 'hidden' });
+
+      // Test glossary card inside guide modal for English model
+      await page.getByTestId('btn-external-guide').click();
+      await page.getByTestId('external-guide-glossary').waitFor({ state: 'visible' });
+      record(`Guide modal includes glossary table [${sample.source}]`, true);
+      await page.keyboard.press('Escape');
+      await page.getByTestId('external-sim-guide-modal').waitFor({ state: 'hidden' });
+    }
+
     await page.screenshot({ path: path.join(OUT_DIR, sample.shot) });
   }
 
@@ -244,11 +263,13 @@ try {
   const directStageId = await page.getByTestId('external-sim-stage').getAttribute('data-external-id');
   record('Direct ?ext= URL opens external stage', directStageId === 'ext:ray-optics:internal-reflection', directStageId ?? '');
 
-  // 9. Verify all 3 new V5 Declarative SVG models load cleanly and interactive cut button works
+  // 9. Verify all 5 V5 Declarative SVG models load cleanly and interactive cut button works
   const svgModels = [
     { id: 'gk-mech-instant-cut-acceleration', shot: 'v5-svg-instant-cut.png' },
     { id: 'gk-em-three-stage-combo-field', shot: 'v5-svg-three-stage.png' },
     { id: 'gk-mech-collision-spring-energy', shot: 'v5-svg-collision-spring.png' },
+    { id: 'mech-block-conveyor', shot: 'v5-svg-block-conveyor.png' },
+    { id: 'gk-em-particle-magnetic-boundary', shot: 'v5-svg-magnetic-boundary.png' },
   ];
   for (const m of svgModels) {
     await page.goto(`${baseUrl}?model=${encodeURIComponent(m.id)}`, { waitUntil: 'domcontentloaded' });

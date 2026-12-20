@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ExternalLink,
   Info,
+  Languages,
   Maximize2,
   Minimize2,
   PenTool,
@@ -19,6 +20,7 @@ import {
   type ExternalSimEntry,
 } from '../external/externalSimsCatalog.js';
 import { listAllCustomSims } from '../external/customSimStore.js';
+import { getExternalGlossary } from '../external/englishGlossary.js';
 import { getOfflineMirrorUrl, loadOfflineMirrorManifest } from '../external/offlineMirror.js';
 import '../secondary-reference.css';
 
@@ -60,6 +62,7 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
   const [loaded, setLoaded] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
   const timeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -76,6 +79,7 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
     setLoaded(false);
     setTimedOut(false);
     setGuideOpen(false);
+    setGlossaryOpen(false);
     if (timeoutRef.current !== null) {
       window.clearTimeout(timeoutRef.current);
     }
@@ -91,17 +95,18 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
   }, [externalSimId, reloadNonce]);
 
   useEffect(() => {
-    if (!guideOpen) return;
+    if (!guideOpen && !glossaryOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !event.isComposing) {
         event.preventDefault();
         event.stopPropagation();
-        setGuideOpen(false);
+        if (guideOpen) setGuideOpen(false);
+        else setGlossaryOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown, true);
     return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [guideOpen]);
+  }, [guideOpen, glossaryOpen]);
 
   const handleIframeLoad = () => {
     setLoaded(true);
@@ -169,7 +174,53 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
           </header>
         )}
         <div className="relative min-h-0 flex-1 bg-slate-950">
-          <iframe
+          {/* 英文界面高频控件右上角悬浮速查卡（紧凑不遮主体） */}
+        {glossary && glossaryOpen && !fullscreenPresentation && (
+          <aside
+            data-testid="external-glossary-popover"
+            role="region"
+            aria-label={glossary.title}
+            className="absolute right-3 top-3 z-30 flex max-h-[calc(100%-24px)] w-[320px] flex-col overflow-hidden rounded-2xl border border-violet-400/35 bg-slate-950/96 text-slate-100 shadow-2xl"
+          >
+            <header className="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-2.5">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-violet-200">
+                <Languages className="h-3.5 w-3.5" />
+                <span>中英对照速查</span>
+              </div>
+              <button
+                type="button"
+                aria-label="关闭中英对照"
+                onClick={() => setGlossaryOpen(false)}
+                className="grid h-6 w-6 cursor-pointer place-items-center rounded-md text-slate-400 hover:bg-white/10 hover:text-slate-100"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </header>
+            <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3.5 py-2.5 text-[11px]">
+              <div className="grid grid-cols-1 gap-1.5">
+                {glossary.items.map((item) => (
+                  <div
+                    key={item.en}
+                    className="flex items-baseline justify-between gap-2 rounded-lg border border-white/8 bg-white/[0.04] px-2.5 py-1.5"
+                  >
+                    <span className="font-mono font-semibold text-violet-200">{item.en}</span>
+                    <span className="text-right text-slate-200">{item.zh}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="space-y-1 border-t border-white/10 pt-2 text-[10.5px] leading-relaxed text-slate-400">
+                {glossary.tips.map((tip) => (
+                  <p key={tip}>• {tip}</p>
+                ))}
+              </div>
+            </div>
+            <footer className="border-t border-white/10 px-3.5 py-1.5 text-right text-[10px] text-slate-500">
+              按 Esc 或再次点击关闭
+            </footer>
+          </aside>
+        )}
+
+        <iframe
             key={`${customEntry.id}:${reloadNonce}`}
             data-testid="external-sim-iframe"
             src={customEntry.url}
@@ -205,6 +256,7 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
   }
 
   const sourceMeta = EXTERNAL_SOURCES[entry.source];
+  const glossary = entry.language === 'en' ? getExternalGlossary(entry.source, entry.id) : null;
   const localMirrorUrl = getOfflineMirrorUrl(mirrorEntries, entry.id);
   const embedUrl = localMirrorUrl ?? computeEmbedUrl(entry);
   const fallbackNativeId = entry.replacesNativeIds?.[0];
@@ -265,6 +317,23 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
               <Info className="h-3.5 w-3.5" />
               <span>详细介绍</span>
             </button>
+            {glossary && (
+              <button
+                type="button"
+                data-testid="btn-external-glossary"
+                aria-expanded={glossaryOpen}
+                onClick={() => setGlossaryOpen((open) => !open)}
+                className={`inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition cursor-pointer ${
+                  glossaryOpen
+                    ? 'border-violet-400/70 bg-violet-500/25 text-violet-100'
+                    : 'border-violet-400/35 bg-violet-500/15 text-violet-200 hover:bg-violet-500/25'
+                }`}
+                title="展开英文界面高频控件中英速查卡"
+              >
+                <Languages className="h-3.5 w-3.5" />
+                <span>中英对照</span>
+              </button>
+            )}
             <button
               type="button"
               data-testid="btn-external-reload"
@@ -381,6 +450,52 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
               )}
             </div>
           </div>
+        )}
+
+        {/* 英文界面高频控件右上角悬浮速查卡（紧凑不遮主体） */}
+        {glossary && glossaryOpen && !fullscreenPresentation && (
+          <aside
+            data-testid="external-glossary-popover"
+            role="region"
+            aria-label={glossary.title}
+            className="absolute right-3 top-3 z-30 flex max-h-[calc(100%-24px)] w-[320px] flex-col overflow-hidden rounded-2xl border border-violet-400/35 bg-slate-950/96 text-slate-100 shadow-2xl"
+          >
+            <header className="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-2.5">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-violet-200">
+                <Languages className="h-3.5 w-3.5" />
+                <span>中英对照速查</span>
+              </div>
+              <button
+                type="button"
+                aria-label="关闭中英对照"
+                onClick={() => setGlossaryOpen(false)}
+                className="grid h-6 w-6 cursor-pointer place-items-center rounded-md text-slate-400 hover:bg-white/10 hover:text-slate-100"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </header>
+            <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3.5 py-2.5 text-[11px]">
+              <div className="grid grid-cols-1 gap-1.5">
+                {glossary.items.map((item) => (
+                  <div
+                    key={item.en}
+                    className="flex items-baseline justify-between gap-2 rounded-lg border border-white/8 bg-white/[0.04] px-2.5 py-1.5"
+                  >
+                    <span className="font-mono font-semibold text-violet-200">{item.en}</span>
+                    <span className="text-right text-slate-200">{item.zh}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="space-y-1 border-t border-white/10 pt-2 text-[10.5px] leading-relaxed text-slate-400">
+                {glossary.tips.map((tip) => (
+                  <p key={tip}>• {tip}</p>
+                ))}
+              </div>
+            </div>
+            <footer className="border-t border-white/10 px-3.5 py-1.5 text-right text-[10px] text-slate-500">
+              按 Esc 或再次点击关闭
+            </footer>
+          </aside>
         )}
 
         <iframe
@@ -503,6 +618,31 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
                   </ul>
                 </div>
               </section>
+
+              {glossary && (
+                <section data-testid="external-guide-glossary" className="pf-sec-card space-y-2.5 p-3.5">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-violet-300">
+                    <Languages className="h-3.5 w-3.5" />
+                    <span>英文界面高频控件速查对照</span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                    {glossary.items.map((item) => (
+                      <div
+                        key={item.en}
+                        className="flex items-baseline justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs"
+                      >
+                        <span className="font-mono font-semibold text-violet-200">{item.en}</span>
+                        <span className="text-right text-slate-200">{item.zh}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="space-y-1 border-t border-white/10 pt-2 text-[11px] leading-relaxed text-slate-400">
+                    {glossary.tips.map((tip) => (
+                      <p key={tip}>• {tip}</p>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {entry.relatedExternalIds && entry.relatedExternalIds.length > 0 && (
                 <section className="pf-sec-card space-y-2 p-3.5">
