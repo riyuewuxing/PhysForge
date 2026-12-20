@@ -1,0 +1,126 @@
+{
+  "id": "pack-gk-mech-collision-spring-energy",
+  "title": "碰撞 + 弹簧压缩最大弹性势能与动量能量综合",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修一",
+    "chapter": "第一章 动量守恒定律",
+    "section": "高考压轴专题：双滑块弹簧碰撞与靠墙反弹",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "熟练推导并运用共速最大弹性势能公式 E_p,max = ½[m₁m₂/(m₁+m₂)](v₁₀−v₂₀)²",
+      "区分靠墙反弹模式中离墙前（墙给冲量动量不守恒）与离墙后（动量守恒）的阶段特征",
+      "定量分析质量比对碰后速度方向与反弹行为的决定作用"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-collision-spring-wall",
+      "title": "靠墙弹簧双滑块反弹：动量分阶段守恒辨析",
+      "modelId": "gk-mech-collision-spring-energy",
+      "presetId": "wall-spring-rebound",
+      "predictPrompt": "滑块 A 撞向靠在右侧刚性墙上静止的滑块 B（中间有轻弹簧）。从接触到弹簧恢复原长拉动 B 离墙，整个过程系统动量守恒吗？机械能守恒吗？",
+      "observeSteps": [
+        "切换至预设 2“靠墙弹簧双滑块反弹”并运行",
+        "观察离墙前后总动量读数与能量柱总量变化"
+      ],
+      "explainPrompt": "为什么静止的墙壁可以改变系统总动量，却不会改变系统总机械能？",
+      "conclusionSummary": "墙的支持力作用时间非零故产生冲量改变动量，但作用点位移为零不做功，故全过程机械能守恒；离墙后无外力冲量，动量恢复严格守恒。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-col-spring-mother",
+      "tier": "母题",
+      "stem": "光滑水平面上 m₁ = 2 kg 滑块 A 以 v₁₀ = 6 m/s 撞向带轻弹簧的静止 m₂ = 4 kg 滑块 B（k = 60 N/m）。求共速最大弹性势能 E_p,max 及完全分离（t = 2.5 s）后 A、B 速度。",
+      "options": [
+        "E_p,max = 24 J, v₁ = −2 m/s, v₂ = 4 m/s",
+        "E_p,max = 36 J, v₁ = −2 m/s, v₂ = 4 m/s",
+        "E_p,max = 24 J, v₁ = 2 m/s, v₂ = 2 m/s",
+        "E_p,max = 12 J, v₁ = −4 m/s, v₂ = 5 m/s"
+      ],
+      "answer": "A",
+      "analysis": "最大弹性势能 E_p,max = ½×(2×4/6)×6² = 24.0 J；分离后弹性碰撞公式得 v₁ = −2.0 m/s，v₂ = 4.0 m/s。",
+      "modelId": "gk-mech-collision-spring-energy",
+      "presetId": "elastic-free-epmax",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 2.5,
+        "expectedMetrics": {
+          "epAnalyticMax": 24.0,
+          "v1": -2.0,
+          "v2": 4.0,
+          "momentum": 12.0,
+          "totalEnergy": 36.0
+        }
+      }
+    },
+    {
+      "id": "q-col-spring-basic",
+      "tier": "基础",
+      "stem": "将上题改为共速瞬间锁扣粘连（完全非弹性对比），求稳定运行 1.5 s 后系统共同速度与总动量。",
+      "options": [
+        "v_共 = 2.0 m/s, p = 12.0 kg·m/s",
+        "v_共 = 3.0 m/s, p = 12.0 kg·m/s",
+        "v_共 = 2.0 m/s, p = 6.0 kg·m/s",
+        "v_共 = 4.0 m/s, p = 12.0 kg·m/s"
+      ],
+      "answer": "A",
+      "analysis": "由动量守恒 m₁v₁₀ = (m₁+m₂)v_共 得 v_共 = 12/6 = 2.0 m/s，总动量严格守恒。",
+      "modelId": "gk-mech-collision-spring-energy",
+      "presetId": "inelastic-stick-compare",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 1.5,
+        "expectedMetrics": {
+          "v1": 2.0,
+          "v2": 2.0,
+          "momentum": 12.0
+        }
+      }
+    },
+    {
+      "id": "q-col-spring-advanced",
+      "tier": "进阶",
+      "stem": "小质量 m₁ = 1 kg 以 v₁₀ = 6 m/s 弹性撞向带弹簧的静止大质量 m₂ = 4 kg。求分离后（t = 2.0 s）A、B 的速度。",
+      "options": [
+        "v₁ = −3.6 m/s, v₂ = 2.4 m/s",
+        "v₁ = −2.4 m/s, v₂ = 3.6 m/s",
+        "v₁ = 0 m/s, v₂ = 1.5 m/s",
+        "v₁ = −4.0 m/s, v₂ = 2.5 m/s"
+      ],
+      "answer": "A",
+      "analysis": "v₁' = (1−4)/(1+4)×6 = −3.6 m/s（反向弹回），v₂' = 2×1/5×6 = 2.4 m/s。",
+      "modelId": "gk-mech-collision-spring-energy",
+      "presetId": "light-hits-heavy-rebound",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 2.0,
+        "expectedMetrics": {
+          "v1": -3.6,
+          "v2": 2.4,
+          "momentum": 6.0,
+          "totalEnergy": 18.0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-spring-max-ep-all-ke",
+      "title": "误以为光滑自由碰撞中弹簧能将初动能 100% 转化为弹性势能",
+      "misconception": "套用撞墙模型经验，直接写出 E_p,max = ½m₁v₁₀²。",
+      "scientificConcept": "无墙自由轨道上两滑块共速时系统整体仍以 v_共 向前运动，保留了最小动能 ½(m₁+m₂)v_共²，只有相对动能转化为弹性势能。",
+      "counterExampleModelId": "gk-mech-collision-spring-energy",
+      "counterExamplePresetId": "elastic-free-epmax",
+      "diagnosticQuestion": "比较总能量 E = 36 J 与最大弹性势能 E_p,max = 24 J，剩余 12 J 去了哪里？"
+    }
+  ]
+}

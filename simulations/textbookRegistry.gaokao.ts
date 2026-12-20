@@ -5,6 +5,9 @@ import { dynamicCircuitBridgePlugin } from './gk-em-dynamic-circuit-bridge/plugi
 import { particleMagneticBoundaryPlugin } from './gk-em-particle-magnetic-boundary/plugin.js';
 import { opticsComboPlugin } from './gk-optics-thin-lens-mirror-combo/plugin.js';
 import { thermoPvCyclePlugin } from './gk-thermo-pv-cycle-work/plugin.js';
+import { instantCutAccelerationPlugin } from './gk-mech-instant-cut-acceleration/plugin.js';
+import { threeStageComboFieldPlugin } from './gk-em-three-stage-combo-field/plugin.js';
+import { collisionSpringEnergyPlugin } from './gk-mech-collision-spring-energy/plugin.js';
 
 type AnyPlugin = SimulationPlugin<ParamRecord, unknown>;
 
@@ -24,4 +27,7 @@ export const gaokaoPlugins: readonly AnyPlugin[] = [
   erasePluginType(particleMagneticBoundaryPlugin),
   erasePluginType(opticsComboPlugin),
   erasePluginType(thermoPvCyclePlugin),
+  erasePluginType(instantCutAccelerationPlugin),
+  erasePluginType(threeStageComboFieldPlugin),
+  erasePluginType(collisionSpringEnergyPlugin),
 ];

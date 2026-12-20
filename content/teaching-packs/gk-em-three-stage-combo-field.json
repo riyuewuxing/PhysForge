@@ -1,0 +1,95 @@
+{
+  "id": "pack-gk-em-three-stage-combo-field",
+  "title": "加速电场 + 偏转电场 + 有界磁场三段拼接综合",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第一章 安培力与洛伦兹力",
+    "section": "高考压轴专题：加速偏转与有界磁场三段拼接",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "掌握加速初速度 v₀ = √(2|q|U₁/m) 与偏转角 tanθ = U₂L₂/(2dU₁) 的比荷无关结论",
+      "理解带电粒子进入纯匀强磁场后动能严格守恒且圆心位于速度垂线上",
+      "精确求解粒子不相切射出磁场右边界的临界磁感应强度 B_min"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-three-stage-isotope",
+      "title": "同位素三段拼接：偏转重合与磁场分叉探究",
+      "modelId": "gk-em-three-stage-combo-field",
+      "presetId": "dual-isotope-compare",
+      "predictPrompt": "电荷量相同、质量分别为 m 和 2m 的两种粒子由静止经过同一加速电场和同一偏转电场后，再进入同一有界匀强磁场。它们在哪里重合、在哪里分叉？",
+      "observeSteps": [
+        "切换至预设 4“异种比荷/同位素同屏分叉对比”",
+        "观察两条轨迹在偏转电场区域是否完全重叠，以及进入磁场后的回旋半径差异"
+      ],
+      "explainPrompt": "用公式推证为何偏转位移与偏转角都消去了比荷 q/m，而磁场半径却与 √m 成正比？",
+      "conclusionSummary": "电场偏转 y = U₂L₂²/(4dU₁)、tanθ = U₂L₂/(2dU₁) 均与 q/m 无关，故两轨迹严格重合；进入磁场后 R = √(2mU₁/|q|)/B 随质量增大而按 √2 增大。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-3stage-mother",
+      "tier": "母题",
+      "stem": "比荷 q/m = 1 C/kg 的正电荷经 U₁ = 18 V 加速电场后，进入长 L₂ = 2.4 m、间距 d = 2.6 m、电压 U₂ = 12 V 的偏转极板。求离开偏转板时的水平初速 v₀ 与速度偏转角正切 tanθ。",
+      "options": [
+        "v₀ = 6.00 m/s, tanθ = −0.308",
+        "v₀ = 4.24 m/s, tanθ = −0.308",
+        "v₀ = 6.00 m/s, tanθ = −0.615",
+        "v₀ = 6.00 m/s, tanθ = −0.154"
+      ],
+      "answer": "A",
+      "analysis": "由动能定理 v₀ = √(2×1×18/1) = 6.00 m/s；tanθ = −U₂L₂/(2dU₁) = −(12×2.4)/(2×2.6×18) = −0.3077。",
+      "modelId": "gk-em-three-stage-combo-field",
+      "presetId": "standard-three-stage",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "v0Analytic": 6.0,
+          "tanTheta": -0.307692
+        }
+      }
+    },
+    {
+      "id": "q-3stage-basic",
+      "tier": "基础",
+      "stem": "在强磁场折返预设（U₁ = 18 V, U₂ = 10 V, B = 4.8 T）中，求粒子加速末速度 v₀ 与偏转角正切 tanθ。",
+      "options": [
+        "v₀ = 6.00 m/s, tanθ = −0.256",
+        "v₀ = 6.00 m/s, tanθ = −0.513",
+        "v₀ = 3.00 m/s, tanθ = −0.256",
+        "v₀ = 6.00 m/s, tanθ = −0.128"
+      ],
+      "answer": "A",
+      "analysis": "v₀ = √36 = 6.00 m/s；tanθ = −(10×2.4)/(2×2.6×18) ≈ −0.2564。",
+      "modelId": "gk-em-three-stage-combo-field",
+      "presetId": "return-to-deflect-field",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "v0Analytic": 6.0,
+          "tanTheta": -0.25641
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-3stage-mass-deflect",
+      "title": "误以为较重的同位素在偏转电场中偏转得更小",
+      "misconception": "看到质量变大就直觉判断加速度变小、偏转位移必定变小。",
+      "scientificConcept": "在相同加速电压 U₁ 下，较重粒子水平初速 v₀ 变小、穿越偏转板时间变长，恰好完全抵消横向加速度减小带来的影响。",
+      "counterExampleModelId": "gk-em-three-stage-combo-field",
+      "counterExamplePresetId": "dual-isotope-compare",
+      "diagnosticQuestion": "观察紫色虚线与青色实线在偏转极板内是否严丝合缝重合？"
+    }
+  ]
+}

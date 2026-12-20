@@ -367,6 +367,18 @@
     "./gk-thermo-pv-cycle-work": {
       "types": "./gk-thermo-pv-cycle-work/plugin.ts",
       "default": "./gk-thermo-pv-cycle-work/plugin.ts"
+    },
+    "./gk-mech-instant-cut-acceleration": {
+      "types": "./gk-mech-instant-cut-acceleration/plugin.ts",
+      "default": "./gk-mech-instant-cut-acceleration/plugin.ts"
+    },
+    "./gk-em-three-stage-combo-field": {
+      "types": "./gk-em-three-stage-combo-field/plugin.ts",
+      "default": "./gk-em-three-stage-combo-field/plugin.ts"
+    },
+    "./gk-mech-collision-spring-energy": {
+      "types": "./gk-mech-collision-spring-energy/plugin.ts",
+      "default": "./gk-mech-collision-spring-energy/plugin.ts"
     }
   },
   "dependencies": {

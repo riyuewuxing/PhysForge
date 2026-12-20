@@ -76,6 +76,36 @@ export const gaokaoCatalogEntries: readonly GaokaoCatalogEntry[] = [
       version: '1.0.0',
     },
   },
+  {
+    meta: {
+      id: 'gk-mech-instant-cut-acceleration',
+      title: '轻绳/轻杆/轻弹簧剪断瞬间加速度突变对比',
+      textbookRef: '人教版 必修第一册 第四章 高考压轴专题',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '压轴专题',
+      version: '1.0.0',
+    },
+  },
+  {
+    meta: {
+      id: 'gk-em-three-stage-combo-field',
+      title: '加速电场 + 偏转电场 + 有界磁场三段拼接综合',
+      textbookRef: '人教版 选择性必修二 第一章 高考理综压轴专题',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '压轴专题',
+      version: '1.0.0',
+    },
+  },
+  {
+    meta: {
+      id: 'gk-mech-collision-spring-energy',
+      title: '碰撞 + 弹簧压缩最大弹性势能与动量能量综合',
+      textbookRef: '人教版 选择性必修一 第一章 高考动量压轴专题',
+      curriculumTags: ['物理观念', '科学思维', '科学探究'],
+      difficulty: '压轴专题',
+      version: '1.0.0',
+    },
+  },
 ];
 
 export const GAOKAO_MODEL_LOADERS: Readonly<Record<string, () => Promise<AnyPlugin>>> = {
@@ -91,4 +121,10 @@ export const GAOKAO_MODEL_LOADERS: Readonly<Record<string, () => Promise<AnyPlug
     erasePluginType((await import('./gk-optics-thin-lens-mirror-combo/plugin.js')).opticsComboPlugin),
   'gk-thermo-pv-cycle-work': async () =>
     erasePluginType((await import('./gk-thermo-pv-cycle-work/plugin.js')).thermoPvCyclePlugin),
+  'gk-mech-instant-cut-acceleration': async () =>
+    erasePluginType((await import('./gk-mech-instant-cut-acceleration/plugin.js')).instantCutAccelerationPlugin),
+  'gk-em-three-stage-combo-field': async () =>
+    erasePluginType((await import('./gk-em-three-stage-combo-field/plugin.js')).threeStageComboFieldPlugin),
+  'gk-mech-collision-spring-energy': async () =>
+    erasePluginType((await import('./gk-mech-collision-spring-energy/plugin.js')).collisionSpringEnergyPlugin),
 };

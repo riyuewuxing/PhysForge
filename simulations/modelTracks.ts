@@ -123,6 +123,10 @@ const EXPLICIT_TRACK_MAP: Readonly<Record<string, ModelTrackInfo>> = {
   'gk-optics-thin-lens-mirror-combo': { track: 'gaokao', bookOrder: 4, bookLabel: BOOK_META[4], chapterOrder: 4.3 },
   'gk-em-particle-magnetic-boundary': { track: 'gaokao', bookOrder: 5, bookLabel: BOOK_META[5], chapterOrder: 1.2 },
   'gk-thermo-pv-cycle-work': { track: 'gaokao', bookOrder: 6, bookLabel: BOOK_META[6], chapterOrder: 3.2 },
+  // === V5.0 新增 3 台高考高频压轴空白模型（声明式矢量 SVG 底座） ===
+  'gk-mech-instant-cut-acceleration': { track: 'gaokao', bookOrder: 1, bookLabel: BOOK_META[1], chapterOrder: 4.35 },
+  'gk-em-three-stage-combo-field': { track: 'gaokao', bookOrder: 5, bookLabel: BOOK_META[5], chapterOrder: 1.25 },
+  'gk-mech-collision-spring-energy': { track: 'gaokao', bookOrder: 4, bookLabel: BOOK_META[4], chapterOrder: 1.5 },
 };
 
 function inferBookOrder(textbookRef: string, id: string): 1 | 2 | 3 | 4 | 5 | 6 | 9 {

@@ -1,0 +1,124 @@
+{
+  "id": "pack-gk-mech-instant-cut-acceleration",
+  "title": "轻绳/轻杆/轻弹簧剪断瞬间加速度突变对比",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修第一册",
+    "chapter": "第四章 运动和力的关系",
+    "section": "高考压轴专题：剪断瞬间加速度突变",
+    "curriculumTags": ["物理观念", "科学思维", "科学探究"],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "区分轻绳/轻杆（弹力可瞬时突变）与轻弹簧（形变与弹力不可瞬变）的物理本质",
+      "熟练求解 t = 0⁻ 静力平衡与 t = 0⁺ 瞬时加速度跳变",
+      "掌握上弹簧下轻绳、上轻绳下弹簧、斜面弹簧绳与倾斜悬球四大母题"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-instant-cut-rope-top",
+      "title": "上轻绳下弹簧：剪断上绳瞬间加速度突变探究",
+      "modelId": "gk-mech-instant-cut-acceleration",
+      "presetId": "rope-top-spring-bottom",
+      "predictPrompt": "质量均为 2 kg 的 A、B 两球通过上方轻绳与中间轻弹簧竖直悬挂静止。若突然剪断上方轻绳，瞬间 A、B 的加速度各是多少？",
+      "observeSteps": [
+        "先在草稿纸写出剪断前 A、B 的受力平衡方程",
+        "点击画布底部红色“一键剪断”按钮，对比 t = 0⁻ 与 t = 0⁺ 卡片读数"
+      ],
+      "explainPrompt": "为什么 B 球加速度仍保持为 0，而 A 球加速度却达到 2g？",
+      "conclusionSummary": "剪断上绳瞬间轻绳张力归零，但中间轻弹簧形变来不及改变，弹力仍为 m_B g 向下拉 A、向上拉 B，故 a_B = 0、a_A = −(m_A+m_B)g/m_A = −19.6 m/s²。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-cut-mother",
+      "tier": "母题",
+      "stem": "上轻绳下弹簧竖直悬挂 m_A = m_B = 2 kg 两物块（g = 9.8 m/s²）。剪断上方轻绳瞬间 t = 0⁺，求 A、B 的瞬时加速度及剪断前绳张力 T₀。",
+      "options": [
+        "a_A = −19.6 m/s², a_B = 0, T₀ = 39.2 N",
+        "a_A = −9.8 m/s², a_B = −9.8 m/s², T₀ = 39.2 N",
+        "a_A = −19.6 m/s², a_B = −9.8 m/s², T₀ = 19.6 N",
+        "a_A = 0, a_B = −19.6 m/s², T₀ = 39.2 N"
+      ],
+      "answer": "A",
+      "analysis": "剪断前 T₀ = (m_A + m_B)g = 39.2 N，F弹 = m_B g = 19.6 N。剪断上绳瞬间 T = 0，F弹不变，故 a_A = −(19.6 + 19.6)/2 = −19.6 m/s²，a_B = 0。",
+      "modelId": "gk-mech-instant-cut-acceleration",
+      "presetId": "rope-top-spring-bottom",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "aAPlus": -19.6,
+          "aBPlus": 0,
+          "springForceMinus": 19.6,
+          "ropeTensionMinus": 39.2
+        }
+      }
+    },
+    {
+      "id": "q-cut-basic",
+      "tier": "基础",
+      "stem": "上弹簧下轻绳竖直悬挂 m_A = m_B = 2 kg 两物块。剪断下方轻绳瞬间，求 A、B 的瞬时加速度。",
+      "options": [
+        "a_A = +9.8 m/s², a_B = −9.8 m/s²",
+        "a_A = 0, a_B = −9.8 m/s²",
+        "a_A = +19.6 m/s², a_B = −9.8 m/s²",
+        "a_A = −9.8 m/s², a_B = −9.8 m/s²"
+      ],
+      "answer": "A",
+      "analysis": "下绳张力瞬间归零，B 只受重力 a_B = −g = −9.8 m/s²；上方弹簧弹力仍为 39.2 N，故 a_A = (39.2 − 19.6)/2 = +9.8 m/s²。",
+      "modelId": "gk-mech-instant-cut-acceleration",
+      "presetId": "spring-top-rope-bottom",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "aAPlus": 9.8,
+          "aBPlus": -9.8,
+          "springForceMinus": 39.2,
+          "ropeTensionMinus": 19.6
+        }
+      }
+    },
+    {
+      "id": "q-cut-advanced",
+      "tier": "进阶",
+      "stem": "倾角 30° 光滑斜面上，顶部弹簧连接 m_A = 2 kg 物块，下用轻绳连 m_B = 3 kg 物块静止。剪断轻绳瞬间，求 A、B 沿斜面的加速度（向上为正）。",
+      "options": [
+        "a_A = +7.35 m/s², a_B = −4.90 m/s²",
+        "a_A = +4.90 m/s², a_B = −4.90 m/s²",
+        "a_A = +9.80 m/s², a_B = −9.80 m/s²",
+        "a_A = 0, a_B = −4.90 m/s²"
+      ],
+      "answer": "A",
+      "analysis": "a_A = (m_B/m_A)g sin30° = 1.5 × 9.8 × 0.5 = +7.35 m/s²，a_B = −g sin30° = −4.90 m/s²。",
+      "modelId": "gk-mech-instant-cut-acceleration",
+      "presetId": "incline-spring-block-rope",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 1e-3,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "aAPlus": 7.35,
+          "aBPlus": -4.9
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-cut-spring-instant-zero",
+      "title": "误以为剪断任意连接件时弹簧弹力也会瞬间归零",
+      "misconception": "把弹簧等同于轻绳，认为系统一旦失衡弹簧拉力就立即消失。",
+      "scientificConcept": "弹簧弹力由宏观看得见的形变量决定，剪断瞬间位移为零故弹力连续不变；只有轻绳/轻杆内部弹力可发生瞬时突变。",
+      "counterExampleModelId": "gk-mech-instant-cut-acceleration",
+      "counterExamplePresetId": "rope-top-spring-bottom",
+      "diagnosticQuestion": "观察剪断上绳瞬间 B 球的加速度读数是否仍为 0.00 m/s²？"
+    }
+  ]
+}

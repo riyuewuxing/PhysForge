@@ -148,6 +148,7 @@ export function getNativePhysicsDomain(nativeId: string): PhysicsDomain {
     nativeId.startsWith('em-') ||
     nativeId === 'builder-composite-em-field' ||
     nativeId === 'gk-em-particle-magnetic-boundary' ||
+    nativeId === 'gk-em-three-stage-combo-field' ||
     nativeId === 'stse-em-devices-suite' ||
     nativeId === 'stse-em-launch-regen-brake' ||
     nativeId.startsWith('tb-b3-') ||

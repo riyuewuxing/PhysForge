@@ -1,6 +1,7 @@
 import { FLAGSHIP1_MODEL_GUIDE_DETAILS } from './modelGuideDetails.flagship1.js';
 import { FLAGSHIP2_MODEL_GUIDE_DETAILS } from './modelGuideDetails.flagship2.js';
 import { TEXTBOOK_MODEL_GUIDE_DETAILS } from './modelGuideDetails.textbook.js';
+import { V5_MODEL_GUIDE_DETAILS } from './modelGuideDetails.v5.js';
 
 export interface GuideFormulaItem {
   /** 公式名称或物理规律标题 */
@@ -55,6 +56,7 @@ export const MODEL_GUIDE_DETAILS: Readonly<Record<string, ModelGuideDetail>> = {
   ...FLAGSHIP1_MODEL_GUIDE_DETAILS,
   ...FLAGSHIP2_MODEL_GUIDE_DETAILS,
   ...TEXTBOOK_MODEL_GUIDE_DETAILS,
+  ...V5_MODEL_GUIDE_DETAILS,
 };
 
 export function getModelGuideDetail(modelId: string): ModelGuideDetail | undefined {

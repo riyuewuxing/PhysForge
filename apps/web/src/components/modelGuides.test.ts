@@ -6,7 +6,7 @@ import { MODEL_GUIDE_DETAILS, getModelGuideDetail } from './modelGuideDetails.js
 
 describe('MODEL_GUIDES coverage for all catalog models', () => {
   it('provides non-empty structured guidance for every catalog model', () => {
-    expect(simulationCatalog.length).toBeGreaterThanOrEqual(81);
+    expect(simulationCatalog.length).toBeGreaterThanOrEqual(84);
     const missing: string[] = [];
     for (const entry of simulationCatalog) {
       const guide = getModelGuide(entry.meta.id);
