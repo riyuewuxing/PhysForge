@@ -411,39 +411,6 @@ export const em3dMagneticFieldsPlugin = Object.assign(defineSimulationPlugin<Mag
   ],
   telemetryChannels:magneticChannels,
   getTelemetryChannels:p=>(p.geometryType==='uniform-helix'?['vx','vy','vz','speed','bMagT','z','ke','vDotF']:['speed','bMagMicroT','vx','vy','vz','z','ke','vDotF']).flatMap(k=>magneticChannels.filter(c=>c.key===k)),
-  getControlHandles:(_s,p)=>{
-    if(p.geometryType==='uniform-helix'){
-      return [{
-        id:'v-perp',
-        label:`v⊥=${p.vPerp.toFixed(1)} m/s`,
-        position:{x:0,y:p.vPerp*0.5},
-        origin:{x:0,y:0},
-        handleKind:'vector',
-        requiredLayer:'handednessTriad',
-        showWhenIdle:false,
-        color:'#4ade80',
-        onDrag:wp=>{
-          if(!Number.isFinite(wp.y))return {vPerp:p.vPerp};
-          return {vPerp:Number(Math.max(0,Math.min(3,Math.round(Math.abs(wp.y)*20)/10)).toFixed(1))};
-        }
-      }];
-    }
-    return [{
-      id:'conductor-radius',
-      label:`R=${p.radiusR.toFixed(1)} m`,
-      position:{x:0,y:p.radiusR},
-      origin:{x:0,y:0},
-      handleKind:'radius',
-      requiredLayer:'conductors',
-      showWhenIdle:false,
-      color:'#38bdf8',
-      onDrag:wp=>{
-        if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {radiusR:p.radiusR};
-        const r=Math.hypot(wp.x,wp.y);
-        return {radiusR:Number(Math.max(0.4,Math.min(1.6,Math.round(r*10)/10)).toFixed(1))};
-      }
-    }];
-  },
   sceneSerializer: {
     exportScene: (_s, params) => ({
       schemaVersion: '2.0',

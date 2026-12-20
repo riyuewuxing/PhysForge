@@ -174,52 +174,6 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
           </header>
         )}
         <div className="relative min-h-0 flex-1 bg-slate-950">
-          {/* 英文界面高频控件右上角悬浮速查卡（紧凑不遮主体） */}
-        {glossary && glossaryOpen && !fullscreenPresentation && (
-          <aside
-            data-testid="external-glossary-popover"
-            role="region"
-            aria-label={glossary.title}
-            className="absolute right-3 top-3 z-30 flex max-h-[calc(100%-24px)] w-[320px] flex-col overflow-hidden rounded-2xl border border-violet-400/35 bg-slate-950/96 text-slate-100 shadow-2xl"
-          >
-            <header className="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-2.5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-violet-200">
-                <Languages className="h-3.5 w-3.5" />
-                <span>中英对照速查</span>
-              </div>
-              <button
-                type="button"
-                aria-label="关闭中英对照"
-                onClick={() => setGlossaryOpen(false)}
-                className="grid h-6 w-6 cursor-pointer place-items-center rounded-md text-slate-400 hover:bg-white/10 hover:text-slate-100"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </header>
-            <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3.5 py-2.5 text-[11px]">
-              <div className="grid grid-cols-1 gap-1.5">
-                {glossary.items.map((item) => (
-                  <div
-                    key={item.en}
-                    className="flex items-baseline justify-between gap-2 rounded-lg border border-white/8 bg-white/[0.04] px-2.5 py-1.5"
-                  >
-                    <span className="font-mono font-semibold text-violet-200">{item.en}</span>
-                    <span className="text-right text-slate-200">{item.zh}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="space-y-1 border-t border-white/10 pt-2 text-[10.5px] leading-relaxed text-slate-400">
-                {glossary.tips.map((tip) => (
-                  <p key={tip}>• {tip}</p>
-                ))}
-              </div>
-            </div>
-            <footer className="border-t border-white/10 px-3.5 py-1.5 text-right text-[10px] text-slate-500">
-              按 Esc 或再次点击关闭
-            </footer>
-          </aside>
-        )}
-
         <iframe
             key={`${customEntry.id}:${reloadNonce}`}
             data-testid="external-sim-iframe"

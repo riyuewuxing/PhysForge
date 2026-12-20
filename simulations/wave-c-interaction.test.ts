@@ -13,7 +13,22 @@ describe('Wave C: full-catalog interaction coverage and anti-placeholder audit',
       const modelId = entry.meta.id;
       const loaded = await loadSimulationById(modelId);
       expect(loaded, `${modelId} could not be loaded`).toBeDefined();
-      const plugin = loaded as SimulationPluginV2<ParamRecord, unknown>;
+      const plugin = loaded as SimulationPluginV2<ParamRecord, unknown> & {
+        renderMode?: string;
+        getDirect3DTargetOracle?: (params: ParamRecord) => {
+          targets: ReadonlyArray<{ anchor: { x: number; y: number; z: number }; keys: readonly string[] }>;
+        };
+      };
+      if (plugin.renderMode === 'three3d' && typeof plugin.getDirect3DTargetOracle === 'function') {
+        const params = resolvePluginParams(plugin.paramSchema, plugin.presets[0]?.params);
+        const oracle = plugin.getDirect3DTargetOracle(params);
+        expect(oracle.targets.length, `${modelId} 3D direct-target oracle returned no targets`).toBeGreaterThan(0);
+        for (const target of oracle.targets) {
+          expect(target.keys.length, `${modelId} 3D target missing keys`).toBeGreaterThan(0);
+          expect(Number.isFinite(target.anchor.x) && Number.isFinite(target.anchor.y) && Number.isFinite(target.anchor.z)).toBe(true);
+        }
+        continue;
+      }
       expect(typeof plugin.getControlHandles, `${modelId} missing getControlHandles`).toBe('function');
 
       const presets = plugin.presets.length > 0 ? plugin.presets : [null];
