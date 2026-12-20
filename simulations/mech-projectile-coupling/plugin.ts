@@ -159,10 +159,8 @@ export const mechProjectileCouplingPlugin = Object.assign(defineSimulationPlugin
     return [];
   },
   getControlHandles: (s, params) => {
-    // This package deliberately covers only ordinary horizontal textbook cases.
-    // Oblique safety-envelope and escape-rim presets are left untouched/HOLD.
-    const approved=params.mode==='incline-flat'||(params.mode==='semicircle-trough'&&params.launchAngleDeg===0);
-    if(!approved||!Number.isFinite(s.t)||s.t>1e-12||s.termination)return [];
+    if(!Number.isFinite(s.t)||s.t>1e-12||s.termination)return [];
+    const horizontalCase=params.mode==='incline-flat'||(params.mode==='semicircle-trough'&&params.launchAngleDeg===0);
     const a = params.mode === 'incline-flat' ? 0 : degToRad(params.launchAngleDeg);
     const k=projectileVelocityScale(s,params);
     const handles:ControlHandle[]=[
@@ -175,12 +173,14 @@ export const mechProjectileCouplingPlugin = Object.assign(defineSimulationPlugin
         requiredLayer:'construction',
         color: '#4ade80',
         showWhenIdle:false,
-        onDrag: (wp:{x:number;y:number}) => ({
-          // These classroom cases are horizontal throws: vertical pointer motion cannot change the initial direction.
-          v0:Number.isFinite(wp.x)?Math.max(1,Math.min(14,Math.round(Math.max(0,wp.x)/k*2)/2)):params.v0
-        })
+        onDrag: (wp:{x:number;y:number}) => {
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {v0:params.v0};
+          const speed=horizontalCase?Math.max(0,wp.x)/k:Math.hypot(wp.x,wp.y)/k;
+          return {v0:Math.max(1,Math.min(14,Math.round(speed*2)/2))};
+        }
       }
     ];
+    if(!horizontalCase)return handles;
     if(params.mode==='incline-flat'){
       const tan=Math.tan(degToRad(params.inclineDeg));
       const endX=Math.max(2*params.v0*params.v0*tan/CLASSROOM_GRAVITY,s.x);

@@ -52,7 +52,7 @@ const paramSchema: readonly ParamFieldSpec<Magnetic3dParams>[] = [
   { key: 'currentI', kind: 'number', label: '线圈/导线电流 I', unit: 'A', min: -5, max: 5, step: 0.5, defaultValue: 2.0 },
   { key: 'radiusR', kind: 'number', label: '线圈半径 R', unit: 'm', min: 0.4, max: 1.6, step: 0.1, defaultValue: 1.0 },
   { key: 'solenoidTurns', kind: 'number', label: '螺线管匝数 N', unit: '匝', min: 4, max: 16, step: 2, defaultValue: 10 },
-  { key: 'qOverM', kind: 'number', label: '有向荷质比参数', unit: '', min: -4, max: 4, step: INITIAL_PARTICLE_STEP, defaultValue: 1.5 },
+  { key: 'qOverM', kind: 'number', label: '有向荷质比参数', unit: 'C/kg', min: -4, max: 4, step: INITIAL_PARTICLE_STEP, defaultValue: 1.5 },
   { key: 'vPerp', kind: 'number', label: '垂直初速度 v⊥', unit: 'm/s', min: 0, max: 3, step: INITIAL_PARTICLE_STEP, defaultValue: 1.2 },
   { key: 'vParallel', kind: 'number', label: '轴向初速度 v∥', unit: 'm/s', min: -2, max: 2, step: INITIAL_PARTICLE_STEP, defaultValue: 0.7 },
   { key: 'uniformBz', kind: 'number', label: '匀强模式磁感应强度 Bz', unit: 'T', min: -4, max: 4, step: 0.5, defaultValue: 2.0 }
@@ -411,6 +411,39 @@ export const em3dMagneticFieldsPlugin = Object.assign(defineSimulationPlugin<Mag
   ],
   telemetryChannels:magneticChannels,
   getTelemetryChannels:p=>(p.geometryType==='uniform-helix'?['vx','vy','vz','speed','bMagT','z','ke','vDotF']:['speed','bMagMicroT','vx','vy','vz','z','ke','vDotF']).flatMap(k=>magneticChannels.filter(c=>c.key===k)),
+  getControlHandles:(_s,p)=>{
+    if(p.geometryType==='uniform-helix'){
+      return [{
+        id:'v-perp',
+        label:`v⊥=${p.vPerp.toFixed(1)} m/s`,
+        position:{x:0,y:p.vPerp*0.5},
+        origin:{x:0,y:0},
+        handleKind:'vector',
+        requiredLayer:'handednessTriad',
+        showWhenIdle:false,
+        color:'#4ade80',
+        onDrag:wp=>{
+          if(!Number.isFinite(wp.y))return {vPerp:p.vPerp};
+          return {vPerp:Number(Math.max(0,Math.min(3,Math.round(Math.abs(wp.y)*20)/10)).toFixed(1))};
+        }
+      }];
+    }
+    return [{
+      id:'conductor-radius',
+      label:`R=${p.radiusR.toFixed(1)} m`,
+      position:{x:0,y:p.radiusR},
+      origin:{x:0,y:0},
+      handleKind:'radius',
+      requiredLayer:'conductors',
+      showWhenIdle:false,
+      color:'#38bdf8',
+      onDrag:wp=>{
+        if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {radiusR:p.radiusR};
+        const r=Math.hypot(wp.x,wp.y);
+        return {radiusR:Number(Math.max(0.4,Math.min(1.6,Math.round(r*10)/10)).toFixed(1))};
+      }
+    }];
+  },
   sceneSerializer: {
     exportScene: (_s, params) => ({
       schemaVersion: '2.0',

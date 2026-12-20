@@ -247,7 +247,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "Ω",
         "min": 0,
         "max": 10000,
-        "step": 0.2,
+        "step": 0.1,
         "precision": 2
       }
     ],
@@ -290,7 +290,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "Ω",
         "min": 0,
         "max": 10000,
-        "step": 0.2,
+        "step": 0.1,
         "precision": 2
       }
     ],
@@ -387,7 +387,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "Ω",
         "min": 0,
         "max": 10000,
-        "step": 0.2,
+        "step": 0.1,
         "precision": 2
       },
       {

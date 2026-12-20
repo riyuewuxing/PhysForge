@@ -50,7 +50,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m",
         "min": 0.8,
         "max": 2.5,
-        "step": 0.2,
+        "step": 0.1,
         "precision": 2
       }
     ],
@@ -92,7 +92,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m/s",
         "min": 0,
         "max": 12,
-        "step": 0.2,
+        "step": 0.01,
         "precision": 2
       },
       {
@@ -102,7 +102,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m",
         "min": 0.8,
         "max": 2.5,
-        "step": 0.2,
+        "step": 0.1,
         "precision": 2
       }
     ],
@@ -134,7 +134,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m",
         "min": 0.8,
         "max": 2.5,
-        "step": 0.2,
+        "step": 0.1,
         "precision": 2
       }
     ],

@@ -61,7 +61,7 @@ describe('L3 frozen M11/B2 physics subset (not natural-language extraction)',()=
     const extended=resolvePluginParams(plugin.paramSchema,r.scene.params);
     const oldFields=plugin.getParamFields!(old),newFields=plugin.getParamFields!(extended);
     expect(oldFields.find(f=>f.key==='r1')).toMatchObject({max:20,step:1});
-    expect(oldFields.find(f=>f.key==='internalR')).toMatchObject({max:5,step:.2});
+    expect(oldFields.find(f=>f.key==='internalR')).toMatchObject({max:5,step:.1});
     expect(oldFields.find(f=>f.key==='capacitance')).toMatchObject({min:.01,max:.5,step:.01});
     expect(newFields.find(f=>f.key==='r1')).toMatchObject({max:10000});
     expect(newFields.find(f=>f.key==='capacitance')).toMatchObject({min:1e-6,max:.01});

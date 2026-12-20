@@ -418,6 +418,60 @@ export const emTransformerGridPlugin=Object.assign(defineSimulationPlugin<Transf
   engine:{createInitialState,step:stepTransformerGrid,computeObservables,checkInvariants},
   layers:[{id:'topology',label:'实际场景拓扑',defaultVisible:true},{id:'powerWaterfall',label:'电源功率分配',defaultVisible:true}],
   telemetryChannels:channels,
+  getControlHandles:(_state,params)=>{
+    if(params.mode==='long-distance-grid'){
+      const x=0.39+(Math.max(0,Math.min(50,params.lineResistanceR))/50)*0.54;
+      return [{
+        id:'line-r',
+        label:`R线=${params.lineResistanceR} Ω`,
+        position:{x,y:0.66},
+        hitSegment:{from:{x:0.39,y:0.66},to:{x:0.93,y:0.66}},
+        handleKind:'point',
+        requiredLayer:'topology',
+        showWhenIdle:false,
+        color:'#fb7185',
+        onDrag:(wp:{x:number;y:number})=>{
+          if(!Number.isFinite(wp.x))return {lineResistanceR:params.lineResistanceR};
+          const raw=((wp.x-0.39)/0.54)*50;
+          return {lineResistanceR:Math.max(0,Math.min(50,Math.round(raw/2)*2))};
+        }
+      }];
+    }
+    const r0x=-2.25+(Math.max(0,Math.min(30,params.primaryR0))/30)*0.58;
+    const r2y=0.43+((Math.max(10,Math.min(100,params.loadR2))-10)/90)*0.29;
+    return [
+      {
+        id:'primary-r0',
+        label:`R₀=${params.primaryR0} Ω`,
+        position:{x:r0x,y:1.10},
+        hitSegment:{from:{x:-2.25,y:1.10},to:{x:-1.67,y:1.10}},
+        handleKind:'point',
+        requiredLayer:'topology',
+        showWhenIdle:false,
+        color:'#fb7185',
+        onDrag:(wp:{x:number;y:number})=>{
+          if(!Number.isFinite(wp.x))return {primaryR0:params.primaryR0};
+          const raw=((wp.x+2.25)/0.58)*30;
+          return {primaryR0:Math.max(0,Math.min(30,Math.round(raw/2)*2))};
+        }
+      },
+      {
+        id:'load-r2',
+        label:`R₂=${params.loadR2} Ω`,
+        position:{x:2.75,y:r2y},
+        hitSegment:{from:{x:2.75,y:0.43},to:{x:2.75,y:0.72}},
+        handleKind:'point',
+        requiredLayer:'topology',
+        showWhenIdle:false,
+        color:'#4ade80',
+        onDrag:(wp:{x:number;y:number})=>{
+          if(!Number.isFinite(wp.y))return {loadR2:params.loadR2};
+          const raw=10+((wp.y-0.43)/0.29)*90;
+          return {loadR2:Math.max(10,Math.min(100,Math.round(raw/5)*5))};
+        }
+      }
+    ];
+  },
   sceneSerializer:{exportScene:(_s,p)=>({schemaVersion:'2.0',modelId:'em-transformer-grid',title:'理想变压器与高压输电',params:p}),importScene:dsl=>dsl.params as Partial<TransformerGridParams>},
   exportDiagramIR:(s,p)=>({width:940,height:510,viewBox:bounds,title:p.mode==='long-distance-grid'?'高压输电稳态功率流':'一原双副线圈稳态电路',
     primitives:transformerScene(s,p,new Set(['topology','powerWaterfall'])).map(m=>m.primitive)}),

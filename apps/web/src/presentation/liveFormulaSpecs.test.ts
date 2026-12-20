@@ -128,7 +128,7 @@ describe('crossed field display geometry uses the actual drift-relative velocity
 
 describe('expanded SI domains retain the classroom formula scrubber range',()=>{
   it.each([
-    ['builder-circuit-mna','closed-power','topology','closed-power','internalR',1,0,5,.2],
+    ['builder-circuit-mna','closed-power','topology','closed-power','internalR',1,0,5,.1],
     ['builder-circuit-mna','closed-power','topology','closed-power','internalR',200,0,10000,1],
     ['builder-circuit-mna','resistor-network','topology','series-parallel-dynamic','r1',9,1,20,1],
     ['builder-circuit-mna','resistor-network','topology','series-parallel-dynamic','r1',1000,1,10000,1],

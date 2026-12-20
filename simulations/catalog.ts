@@ -161,7 +161,7 @@ export const simulationCatalog: readonly SimulationCatalogEntry[] = [
   {
     meta: {
       id: 'mech-conical-turntable',
-      title: '圆锥摆、水平圆盘双物块临界滑移 (M07)',
+      title: '圆盘与摆',
       textbookRef: '人教版 必修第二册 第六章 第2–3节',
       curriculumTags: ['物理观念', '科学思维'],
       difficulty: '压轴专题',
@@ -401,7 +401,7 @@ export const simulationCatalog: readonly SimulationCatalogEntry[] = [
   {
     meta: {
       id: 'stse-gravity-assist-rendezvous',
-      title: '深空引力弹弓与空间站交会对接 (S04)',
+      title: '深空引力弹弓与圆轨相位比较 (S04)',
       textbookRef: '人教版 必修第二册 第七章 · 天体变轨与深空探测 STSE',
       curriculumTags: ['物理观念', '科学思维', '科学态度与责任'],
       difficulty: '压轴专题',

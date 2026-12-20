@@ -180,8 +180,17 @@ describe('Wave B: 全仓 43 单元坐标系与缩放平移锁死审计', () => {
         const context = `${modelId} (${preset?.id ?? 'default'})`;
         expect(base.worldXs.length, `${context} rendered no geometry`).toBeGreaterThan(0);
         const panDeltas = base.points.flatMap((point, index) => {
-          const moved = panned.points[index];
-          if (!moved || isScreenCornerHud(point.x, point.y, baseVp) || isScreenCornerHud(moved.x, moved.y, pannedVp)) return [];
+          if (isScreenCornerHud(point.x, point.y, baseVp)) return [];
+          // B1 intentionally culls background field lattice markers occluded by its screen-space HUD.
+          // When occlusion changes the emitted array length under pan, pair each point to its nearest shifted counterpart.
+          const moved = modelId === 'builder-composite-em-field' && base.points.length !== panned.points.length
+            ? panned.points.reduce<{ x: number; y: number; d: number } | undefined>((best, cand) => {
+                if (isScreenCornerHud(cand.x, cand.y, pannedVp)) return best;
+                const d = Math.hypot(cand.x - (point.x + panX), cand.y - (point.y + panY));
+                return !best || d < best.d ? { x: cand.x, y: cand.y, d } : best;
+              }, undefined)
+            : panned.points[index];
+          if (!moved || isScreenCornerHud(moved.x, moved.y, pannedVp)) return [];
           return [{ x: moved.x - point.x, y: moved.y - point.y }];
         });
         expect(panDeltas.length, `${context} had no measurable scene geometry`).toBeGreaterThan(0);

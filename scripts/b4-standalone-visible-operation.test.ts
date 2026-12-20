@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { embedB4StandaloneHan } from '../apps/singlefile-exporter/b4-standalone-han.mjs';
+import { finalizeB4Html } from '../apps/singlefile-exporter/b4-compression.mjs';
+import { assertB4StandaloneHanHtmlLimit, embedB4StandaloneHan } from '../apps/singlefile-exporter/b4-standalone-han.mjs';
 
 const read = (extension: string) => fs.readFileSync(
   new URL('../apps/singlefile-exporter/typography/b4-standalone-han' + extension, import.meta.url));
@@ -55,10 +56,20 @@ describe('B4 standalone visible workbench operation inventory', () => {
     expect(output).toContain('[data-testid="singlefile-shell"][data-model-id="builder-mechanics-lab"]');
     expect(output).not.toContain('PhysForge B4 Classroom Han');
     expect(hash(read('.OFL.txt'))).toBe('6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2');
-    const full = Buffer.byteLength(output,'utf8');
-    const maxValid = base.replace('</body>', 'x'.repeat(totalLimit-full-1)+'</body>');
-    expect(Buffer.byteLength(embedB4StandaloneHan(maxValid),'utf8')).toBe(totalLimit-1);
-    const invalid = maxValid.replace('</body>','x</body>');
-    expect(() => embedB4StandaloneHan(invalid)).toThrow(/must be <2,500,000 bytes/);
+    const katexFaces = Array.from({ length: 20 }, (_, index) => {
+      const fakeWoff2 = Buffer.from([0x77, 0x4f, 0x46, 0x32, index, 0, 1, 2]).toString('base64');
+      return '@font-face{font-family:KaTeX_Test_' + index +
+        ';src:url(data:font/woff2;base64,' + fakeWoff2 + ')format("woff2"),' +
+        'url(data:font/woff;base64,' + fakeWoff2 + ')format("woff"),' +
+        'url(data:font/ttf;base64,' + fakeWoff2 + ')format("truetype");' +
+        'font-style:normal;font-weight:400}';
+    }).join('');
+    const withKatex = base.replace('</head>', '<style rel="stylesheet" crossorigin>/*! tailwindcss v4 */@layer base{}' + katexFaces + '</style></head>');
+    const packed = finalizeB4Html(embedB4StandaloneHan(withKatex));
+    const full = Buffer.byteLength(packed, 'utf8');
+    const maxValid = withKatex.replace('</body>', 'x'.repeat(totalLimit - full - 1) + '</body>');
+    expect(Buffer.byteLength(assertB4StandaloneHanHtmlLimit(finalizeB4Html(embedB4StandaloneHan(maxValid))), 'utf8')).toBe(totalLimit - 1);
+    const invalid = maxValid.replace('</body>', 'x</body>');
+    expect(() => assertB4StandaloneHanHtmlLimit(finalizeB4Html(embedB4StandaloneHan(invalid)))).toThrow(/must be <2,500,000 bytes/);
   });
 });

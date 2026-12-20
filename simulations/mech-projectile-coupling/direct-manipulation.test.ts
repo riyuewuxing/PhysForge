@@ -31,8 +31,8 @@ describe('M04 safe classroom direct-manipulation candidate',()=>{
       expect(plugin.getControlHandles!(advanced,p)).toEqual([]);
     }
     for(const index of [2,3]){
-      const p=preset(index),s=createInitialState(preset(0));
-      expect(plugin.getControlHandles!(s,p)).toEqual([]);
+      const p=preset(index),s=createInitialState(p);
+      expect(plugin.getControlHandles!(s,p).map(h=>h.id)).toEqual(['launch-vec']);
       expect(plugin.getDirectScalarGroups?.(p)??[]).toEqual([]);
     }
   });
