@@ -27,10 +27,10 @@ function dragMagneticField(params: EmDevicesParams): EmDevicesParams {
 
   const update = handle.onDrag({ x: handle.position.x, y: handle.position.y + 0.24 });
   if (params.device === 'mass-spectrometer') {
-    if (update.bDeflectT === undefined) throw new Error('Mass spectrometer control did not update B₂');
+    if (typeof update.bDeflectT !== 'number') throw new Error('Mass spectrometer control did not update B₂');
     return { ...params, bDeflectT: update.bDeflectT };
   }
-  if (update.bFieldT === undefined) throw new Error(`${params.device} control did not update B`);
+  if (typeof update.bFieldT !== 'number') throw new Error(`${params.device} control did not update B`);
   return { ...params, bFieldT: update.bFieldT };
 }
 
@@ -84,7 +84,7 @@ describe('stse-em-devices-suite P06 classroom controls', () => {
     if (!electric) throw new Error('Missing selector electric-field control');
 
     const electricUpdate = electric.onDrag({ x: electric.position.x, y: electric.position.y + 0.24 });
-    if (electricUpdate.eFieldVPerM === undefined) throw new Error('Selector control did not update E');
+    if (typeof electricUpdate.eFieldVPerM !== 'number') throw new Error('Selector control did not update E');
     const fasterSelector = createInitialState({ ...selector, eFieldVPerM: electricUpdate.eFieldVPerM });
     expect(fasterSelector.selectedSpeed).toBeGreaterThan(createInitialState(selector).selectedSpeed);
 

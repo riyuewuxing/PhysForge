@@ -1,7 +1,8 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle, type ParamFieldSpec, type ParamValue, type Viewport } from '@physforge/sim-sdk';
 import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
-import { incline,world,blockCenter,contactDiagram,contactInitialView,contactBoundsFit,fitContactViewport,drawRelativeVelocityBand,type ContactRole } from './diagram.js';
+import { incline,world,blockCenter,contactSupport,contactDiagram,contactInitialView,contactBoundsFit,fitContactViewport,drawRelativeVelocityBand,type ContactRole } from './diagram.js';
+import { chooseNiceMeterStep } from '../motionCameraKit.js';
 import {
   checkInvariants,
   computeObservables,
@@ -201,7 +202,7 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
     // strokes. Otherwise v₁ appearing one step later displaces f₁ onto its
     // own arrow. Auto FBD continues to supply its pre-existing shared list.
     const localStrokes=sharedObstacles??(p.systemMode==='conveyor'&&incline(p)===0?[]:undefined);
-    const d=contactDiagram(s,p,covered),m=createWorldMapper(vp),paper=vp.theme==='projector';
+    const d=contactDiagram(s,p,covered),sup=contactSupport(s,p),m=createWorldMapper(vp),paper=vp.theme==='projector';
     const colors:Record<ContactRole,string>=paper?{support:'#334155',block:'#0369a1',trace:'#9d174d',velocity:'#166534',friction:'#9d174d',ink:'#0f172a',event:'#b91c1c'}:{support:'#94a3b8',block:'#38bdf8',trace:'#f472b6',velocity:'#4ade80',friction:'#fbbf24',ink:'#e2e8f0',event:'#fb7185'};
     // CSS viewport scale, not device pixel ratio: projector and UHD need readable marks.
     const mark=classroomMarkScale(vp.width,vp.height);
@@ -209,6 +210,61 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
     const labels:CanvasLabel[]=[];
     const normal=incline(p),nx=-Math.sin(normal),ny=-Math.cos(normal);
     const clearance=(text:string,bold=false)=>{ctx.font=`${bold?'bold ':''}${fontPx}px sans-serif`;return (Math.abs(nx)*ctx.measureText(text).width+Math.abs(ny)*fontPx)/2+5*mark;};
+    // Open-ended parallax reference layer & meter ticks for infinite support mode
+    if(!sup.finite&&layers.has('carrier')){
+      const beltDepth=p.systemMode==='conveyor'?.52:.3;
+      const stepM=chooseNiceMeterStep(sup.right-sup.left,5);
+      const farStep=stepM*2;
+      const farShift=s.xBlock*0.35;
+      const farStart=Math.floor((sup.left-s.xBlock+farShift)/farStep)*farStep;
+      ctx.save();
+      for(let fm=farStart;fm<=sup.right-s.xBlock+farShift+farStep*0.5;fm+=farStep){
+        const wx=s.xBlock+(fm-farShift);
+        if(wx<=sup.left+0.25||wx>=sup.right-0.25)continue;
+        const edgeFade=Math.min(1,Math.min(wx-sup.left,sup.right-wx)/0.9);
+        const pTop=m.toScreen(world(p,wx,0.85).x,world(p,wx,0.85).y);
+        const pBot=m.toScreen(world(p,wx,0.02).x,world(p,wx,0.02).y);
+        ctx.strokeStyle=paper?`rgba(100,116,139,${(0.18*edgeFade).toFixed(3)})`:`rgba(148,163,184,${(0.16*edgeFade).toFixed(3)})`;
+        ctx.lineWidth=1*mark;ctx.setLineDash([4,5]);
+        ctx.beginPath();ctx.moveTo(pTop.x,pTop.y);ctx.lineTo(pBot.x,pBot.y);ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      // 1.0x world-space meter scale & origin flag scrolling past as the block advances
+      const firstTick=Math.ceil(sup.left/stepM)*stepM;
+      ctx.font=`600 ${Math.round(10.5*mark)}px ui-monospace, SFMono-Regular, monospace`;
+      ctx.textAlign='center';ctx.textBaseline='top';
+      for(let xm=firstTick;xm<=sup.right+1e-6;xm+=stepM){
+        const cleanX=Math.abs(xm)<1e-6?0:xm;
+        const edgeFade=Math.min(1,Math.min(cleanX-sup.left,sup.right-cleanX)/0.7);
+        if(edgeFade<=0.08)continue;
+        const isZero=cleanX===0;
+        const tA=m.toScreen(world(p,cleanX,-beltDepth).x,world(p,cleanX,-beltDepth).y);
+        const tB=m.toScreen(world(p,cleanX,-beltDepth-(isZero?.22:.13)).x,world(p,cleanX,-beltDepth-(isZero?.22:.13)).y);
+        ctx.globalAlpha=edgeFade;
+        ctx.strokeStyle=isZero?(paper?'#b45309':'#fbbf24'):(paper?'#64748b':'rgba(148,163,184,0.65)');
+        ctx.lineWidth=(isZero?2.2:1.3)*mark;
+        ctx.beginPath();ctx.moveTo(tA.x,tA.y);ctx.lineTo(tB.x,tB.y);ctx.stroke();
+        ctx.fillStyle=isZero?(paper?'#b45309':'#fbbf24'):(paper?'#475569':'#94a3b8');
+        ctx.fillText(isZero?'0 m':`${Math.round(cleanX)} m`,tB.x,tB.y+3*mark);
+      }
+      // Subtle follow-camera indicator anchored cleanly in the stage upper-left safe zone
+      if(Math.abs(s.xBlock)>0.4){
+        const txt=`▸ 镜头随动 · x = ${s.xBlock.toFixed(1)} m`;
+        ctx.globalAlpha=1;
+        ctx.font=`700 ${Math.round(10.5*mark)}px sans-serif`;
+        const tw=ctx.measureText(txt).width+14*mark,th=20*mark;
+        const bx=16*mark;
+        const by=14*mark;
+        ctx.fillStyle=paper?'rgba(224,242,254,0.92)':'rgba(15,23,42,0.82)';
+        ctx.strokeStyle=paper?'rgba(3,105,161,0.45)':'rgba(56,189,248,0.48)';
+        ctx.lineWidth=1.1*mark;
+        ctx.beginPath();ctx.roundRect(bx,by,tw,th,th/2);ctx.fill();ctx.stroke();
+        ctx.fillStyle=paper?'#0369a1':'#38bdf8';
+        ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText(txt,bx+tw/2,by+th/2+0.5);
+      }
+      ctx.restore();
+    }
     for(const [i,{primitive:q,role,layer}] of d.items.entries()){
       if(!layers.has(layer))continue;
       const color=colors[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=(role==='trace'?5:2)*mark;
@@ -243,10 +299,26 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
             :(paper?['#f4dfbd','#d4b58a','#b58a58']:['#b18b55','#725331','#9a7546']);
           body.addColorStop(0,stops[0]);body.addColorStop(.45,stops[1]);body.addColorStop(1,stops[2]);
           ctx.beginPath();points.forEach((c,j)=>{if(j===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});ctx.closePath();
-          ctx.fillStyle=body;ctx.fill();ctx.fillStyle=color;
+          if(!sup.finite){
+            // Fade both ends softly so infinite support reads as open-ended, not a sliding bar
+            const leftP=m.toScreen(world(p,sup.left,-0.25).x,world(p,sup.left,-0.25).y);
+            const rightP=m.toScreen(world(p,sup.right,-0.25).x,world(p,sup.right,-0.25).y);
+            const fade=ctx.createLinearGradient(leftP.x,leftP.y,rightP.x,rightP.y);
+            fade.addColorStop(0,'rgba(38,52,66,0)');
+            fade.addColorStop(0.12,belt?(paper?'#b0becb':'#334155'):(paper?'#d4b58a':'#8a6539'));
+            fade.addColorStop(0.88,belt?(paper?'#b0becb':'#334155'):(paper?'#d4b58a':'#8a6539'));
+            fade.addColorStop(1,'rgba(38,52,66,0)');
+            ctx.fillStyle=fade;
+          }else{
+            ctx.fillStyle=body;
+          }
+          ctx.fill();ctx.fillStyle=color;
           }
         }
-        ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();q.points.forEach((p,i)=>{const c=m.toScreen(p.x,p.y);if(i===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});if(q.closed)ctx.closePath();ctx.stroke();
+        if(sup.finite){
+          ctx.setLineDash([]);
+          ctx.beginPath();q.points.forEach((p,i)=>{const c=m.toScreen(p.x,p.y);if(i===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});if(q.closed)ctx.closePath();ctx.stroke();
+        }
       }else if(q.kind==='circle'){
         const c=m.toScreen(q.cx,q.cy);ctx.beginPath();ctx.arc(c.x,c.y,Math.max(2*mark,m.len(q.r)),0,Math.PI*2);if(q.fill)ctx.fill();else ctx.stroke();
       }else if(q.kind==='block'){

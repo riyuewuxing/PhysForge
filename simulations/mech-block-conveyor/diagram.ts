@@ -37,9 +37,10 @@ export function contactDiagram(s:BlockConveyorState,p:BlockConveyorParams,hideBl
   // only its intersection with this visible, unwrapped support is drawn.
   const left=Math.max(sup.left,s.xCarrier+s.scratchMinM),right=Math.min(sup.right,s.xCarrier+s.scratchMaxM);
   if(right>left+1e-10)line(world(p,left,.035),world(p,right,.035),'trace','scratchTrack');
-  const vK=.3,fK=.55/Math.max(1,Math.abs(s.frictionOnBlockN),Math.abs(s.groundFrictionN));
-  if(Math.abs(s.vBlock)>1e-10)arrow(world(p,s.xBlock,.63),world(p,s.xBlock+vK*s.vBlock,.63),'v₁='+s.vBlock.toFixed(2),'velocity');
-  if(Math.abs(s.vCarrier)>1e-10)arrow(world(p,sup.center,-depth-.62),world(p,sup.center+vK*s.vCarrier,-depth-.62),'v₂='+s.vCarrier.toFixed(2),'velocity');
+  const vK=.3,vCap=2.1,fK=.55/Math.max(1,Math.abs(s.frictionOnBlockN),Math.abs(s.groundFrictionN));
+  const clampedV=(v:number)=>Math.sign(v)*Math.min(vCap,Math.abs(vK*v));
+  if(Math.abs(s.vBlock)>1e-10)arrow(world(p,s.xBlock,.63),world(p,s.xBlock+clampedV(s.vBlock),.63),'v₁='+s.vBlock.toFixed(2),'velocity');
+  if(Math.abs(s.vCarrier)>1e-10)arrow(world(p,sup.center,-depth-.62),world(p,sup.center+clampedV(s.vCarrier),-depth-.62),'v₂='+s.vCarrier.toFixed(2),'velocity');
   if(!hideBlockFriction&&Math.abs(s.frictionOnBlockN)>1e-10)arrow(B,world(p,s.xBlock+fK*s.frictionOnBlockN,.21),'f₁='+s.frictionOnBlockN.toFixed(2)+' N','friction');
   if(p.systemMode==='plank'&&Math.abs(s.groundFrictionN)>1e-10)arrow(world(p,sup.center,-depth),world(p,sup.center+fK*s.groundFrictionN,-depth),'f地='+s.groundFrictionN.toFixed(2)+' N','friction');
   if(s.terminal)label(world(p,s.xBlock,1.0),'边界 · 接触段结束','event','eventPins');
