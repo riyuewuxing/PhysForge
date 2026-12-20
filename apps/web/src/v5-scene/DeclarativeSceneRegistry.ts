@@ -37,6 +37,10 @@ const DECLARATIVE_MODEL_LOADERS: Readonly<Record<string, () => Promise<AnyDeclar
     (await import('./scenes/ThreeStageComboFieldScene.js')).threeStageComboFieldScene as unknown as AnyDeclarativeScene,
   'gk-mech-collision-spring-energy': async () =>
     (await import('./scenes/CollisionSpringEnergyScene.js')).collisionSpringEnergyScene as unknown as AnyDeclarativeScene,
+  'mech-block-conveyor': async () =>
+    (await import('./scenes/BlockConveyorScene.js')).blockConveyorScene as unknown as AnyDeclarativeScene,
+  'gk-em-particle-magnetic-boundary': async () =>
+    (await import('./scenes/MagneticBoundaryDynamicCircleScene.js')).magneticBoundaryDynamicCircleScene as unknown as AnyDeclarativeScene,
 };
 
 export function hasDeclarativeScene(modelId: string): boolean {

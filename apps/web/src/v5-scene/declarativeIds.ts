@@ -6,6 +6,8 @@ export const DECLARATIVE_SVG_MODEL_IDS: ReadonlySet<string> = new Set([
   'gk-mech-instant-cut-acceleration',
   'gk-em-three-stage-combo-field',
   'gk-mech-collision-spring-energy',
+  'mech-block-conveyor',
+  'gk-em-particle-magnetic-boundary',
 ]);
 
 export function isDeclarativeSvgModel(modelId: string): boolean {

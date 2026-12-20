@@ -240,7 +240,16 @@ async function auditConveyorAllPresets(page, baseUrl) {
     await ensurePaused(page);
 
     const safeCheck = (s) => {
-      if (!s || s.kind !== '2d') return { ok: false, reason: 'missing canvas' };
+      if (!s) return { ok: false, reason: 'missing stage' };
+      if (s.kind === 'svg') {
+        const ok = s.svgPrimitives >= 6 && s.bodyCount >= 1 && s.outOfBounds.length === 0;
+        const primary = s.bodyBoxes[0] ?? { cx: 0, cy: 0 };
+        return {
+          ok,
+          reason: `svg prims=${s.svgPrimitives} bodies=${s.bodyCount} m1=(${primary.cx},${primary.cy}) oob=${s.outOfBounds.length}`,
+        };
+      }
+      if (s.kind !== '2d') return { ok: false, reason: 'missing canvas' };
       const maxX = s.width - 320;
       const maxY = s.height - 180;
       if (s.fgSafe < 25) return { ok: false, reason: `fgSafe dropped to ${s.fgSafe}` };
@@ -253,12 +262,14 @@ async function auditConveyorAllPresets(page, baseUrl) {
     const c0 = safeCheck(t0);
     const c2 = safeCheck(t2);
     const c6 = safeCheck(t6);
-    const moved = diffThumbs(t0, t2) > 5 || diffThumbs(t2, t6) > 5;
+    const moved = t0.kind === 'svg'
+      ? t0.signature !== t2.signature || t2.signature !== t6.signature
+      : diffThumbs(t0, t2) > 5 || diffThumbs(t2, t6) > 5;
     const noBadNum = !t0.hasBadNum && !t2.hasBadNum && !t6.hasBadNum;
     const ok = c0.ok && c2.ok && c6.ok && moved && noBadNum;
     const detail = `t0:${c0.reason} | t2:${c2.reason} | t6:${c6.reason} | moved=${moved} | badNum=${!noBadNum}`;
     console.log(`${ok ? 'PASS' : 'FAIL'} | conveyor/${opt.value} | ${detail}`);
-    results.push({ preset: opt.value, ok, detail, t0: { fgSafe: t0.fgSafe, blue: t0.blueCentroid }, t2: { fgSafe: t2.fgSafe, blue: t2.blueCentroid }, t6: { fgSafe: t6.fgSafe, blue: t6.blueCentroid }, moved, noBadNum });
+    results.push({ preset: opt.value, ok, detail, t0: { fgSafe: t0.fgSafe ?? t0.svgPrimitives, blue: t0.blueCentroid ?? t0.bodyBoxes?.[0] }, t2: { fgSafe: t2.fgSafe ?? t2.svgPrimitives, blue: t2.blueCentroid ?? t2.bodyBoxes?.[0] }, t6: { fgSafe: t6.fgSafe ?? t6.svgPrimitives, blue: t6.blueCentroid ?? t6.bodyBoxes?.[0] }, moved, noBadNum });
   }
   return results;
 }
