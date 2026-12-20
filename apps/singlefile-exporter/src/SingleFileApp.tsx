@@ -11,6 +11,8 @@ import katex from 'katex';
 import uPlot from 'uplot';
 import { Play, Pause, RotateCcw, StepForward, Eye, EyeOff, SunMoon, Sparkles, Maximize2, Minimize2 } from 'lucide-react';
 import targetPlugin from '@physforge/target-plugin';
+import targetV5Scene from 'virtual:physforge-target-v5-scene';
+import { V5SingleFileStage } from './V5SingleFileStage.js';
 import type {ThermoCycleMdState} from '../../../simulations/thermo-cycles-kinetic-md/engine.js';
 import type {ThermoGasState} from '../../../simulations/thermo-piston-gas-laws/engine.js';
 import type {OpticsParams} from '../../../simulations/optics-ray-studio/engine.js';
@@ -300,6 +302,13 @@ function findClosestSnapshot(snapshots: readonly SnapshotFrame[], targetT: numbe
 }
 
 export const SingleFileApp: React.FC = () => {
+  if (__PF_IS_V5_SVG__ && targetV5Scene) {
+    return <V5SingleFileStage plugin={targetPlugin} scene={targetV5Scene} />;
+  }
+  return <LegacySingleFileApp />;
+};
+
+const LegacySingleFileApp: React.FC = () => {
   const initialPreset = useMemo(() => {
     if (__INITIAL_PRESET_ID__) {
       const found = targetPlugin.presets.find((p) => p.id === __INITIAL_PRESET_ID__);

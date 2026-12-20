@@ -39,12 +39,57 @@ const MODEL_ALIAS_TO_DIR = {
   'builder-mechanics-lab': 'mech-free-sandbox'
 };
 
+const V5_SVG_SCENE_MAP = {
+  'gk-mech-instant-cut-acceleration': {
+    file: path.resolve(repoRoot, 'apps/web/src/v5-scene/scenes/InstantCutAccelerationScene.tsx'),
+    exportName: 'instantCutAccelerationScene',
+  },
+  'gk-em-three-stage-combo-field': {
+    file: path.resolve(repoRoot, 'apps/web/src/v5-scene/scenes/ThreeStageComboFieldScene.tsx'),
+    exportName: 'threeStageComboFieldScene',
+  },
+  'gk-mech-collision-spring-energy': {
+    file: path.resolve(repoRoot, 'apps/web/src/v5-scene/scenes/CollisionSpringEnergyScene.tsx'),
+    exportName: 'collisionSpringEnergyScene',
+  },
+  'mech-block-conveyor': {
+    file: path.resolve(repoRoot, 'apps/web/src/v5-scene/scenes/BlockConveyorScene.tsx'),
+    exportName: 'blockConveyorScene',
+  },
+  'gk-em-particle-magnetic-boundary': {
+    file: path.resolve(repoRoot, 'apps/web/src/v5-scene/scenes/MagneticBoundaryDynamicCircleScene.tsx'),
+    exportName: 'magneticBoundaryDynamicCircleScene',
+  },
+};
+
+function v5TargetScenePlugin(sceneSpec) {
+  const virtualId = 'virtual:physforge-target-v5-scene';
+  const resolvedId = '\0' + virtualId;
+  return {
+    name: 'physforge-v5-target-scene',
+    resolveId(id) {
+      if (id === virtualId) return resolvedId;
+      return null;
+    },
+    load(id) {
+      if (id !== resolvedId) return null;
+      if (!sceneSpec) return 'export default undefined;\n';
+      const normalized = sceneSpec.file.replace(/\\/g, '/');
+      return `import { ${sceneSpec.exportName} } from ${JSON.stringify(normalized)};\nexport default ${sceneSpec.exportName};\n`;
+    },
+  };
+}
+
 const KNOWN_MODELS = [
   'em-bounded-magnetic-field',
   'builder-composite-em-field',
   'wave-vibration-coupling',
   'em-induction-double-rod',
   'mech-block-conveyor',
+  'gk-mech-instant-cut-acceleration',
+  'gk-em-three-stage-combo-field',
+  'gk-mech-collision-spring-energy',
+  'gk-em-particle-magnetic-boundary',
   'optics-ray-studio',
   'builder-optics-ray',
   'mech-free-sandbox',
@@ -134,6 +179,7 @@ async function main() {
   }
 
   const pluginDirName = MODEL_ALIAS_TO_DIR[model] ?? model;
+  const v5SceneSpec = V5_SVG_SCENE_MAP[pluginDirName] ?? null;
   const pluginEntry = path.resolve(repoRoot, 'simulations', pluginDirName, 'plugin.ts');
   if (!fs.existsSync(pluginEntry)) {
     throw new Error(`Target simulation plugin not found: ${pluginEntry}`);
@@ -147,6 +193,7 @@ async function main() {
     configFile: false,
     logLevel: 'warn',
     plugins: [
+      v5TargetScenePlugin(v5SceneSpec),
       ...wavePupilProjectionPlugin(pluginDirName),
       ...licensedPupilProjectionPlugin(pluginDirName,preset,Boolean(presetData)),
       ...(pluginDirName === "mech-free-sandbox" ? [b4CompressionPlugin()] : []),
@@ -172,6 +219,7 @@ async function main() {
       }
     },
     define: {
+      __PF_IS_V5_SVG__: JSON.stringify(Boolean(v5SceneSpec)),
       __PF_NATIVE_FAMILY__: JSON.stringify(nativeFamily(pluginDirName)),
       // Only these engines use verified seconds-based channels in the interval tool.
       __PF_INTERVAL_LENS__: JSON.stringify(["em-induction-double-rod","mech-shm-resonance","mech-kinematics-chase","mech-block-conveyor","mech-conical-turntable","mech-spring-separation","mech-vertical-circular","comp-rigid-rolling-slip","em-ac-generator-rms","em-lc-rlc-oscillation","em-wireframe-rotation","wave-vibration-coupling"].includes(pluginDirName)),
@@ -205,8 +253,18 @@ async function main() {
     if (!head.test(builtHtml)) throw new Error('Missing standalone document head/body boundary');
     builtHtml = builtHtml.replace(head, '<style data-pupil-readable-plot>'+rule+'</style></head>');
   }
-  const html = pluginDirName === 'mech-free-sandbox'
+  let html = pluginDirName === 'mech-free-sandbox'
     ? assertB4StandaloneHanHtmlLimit(finalizeB4Html(embedB4StandaloneHan(builtHtml))) : builtHtml;
+  if (v5SceneSpec) {
+    // Keep 100% lossless KaTeX WOFF2 fonts inline while dropping duplicate woff/ttf fallbacks
+    // so V5 declarative SVG slices stay comfortably under the 1.8 MB offline PPT budget.
+    html = html.replace(/@font-face\{[^}]*\}/g, (face) => {
+      if (!face.includes('font-family:KaTeX_') || !face.includes('data:font/woff2;base64,')) return face;
+      const woff2 = face.match(/url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)\s*format\(["']woff2["']\)/);
+      if (!woff2) return face;
+      return face.replace(/src:url\([\s\S]*?(?=;font-|\})/, `src:${woff2[0]}`);
+    });
+  }
   const distDir = path.resolve(__dirname, 'dist');
   fs.mkdirSync(distDir, { recursive: true });
   const finalOutPath = out
