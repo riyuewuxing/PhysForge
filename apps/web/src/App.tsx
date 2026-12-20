@@ -1332,6 +1332,7 @@ const ClassroomApp: React.FC = () => {
         >
           <LazyModelGuideDrawer
             plugin={plugin}
+            params={store.params}
             activePresetId={store.activePresetId}
             storyDeckCount={decks.length}
             onApplyPreset={(presetId) => store.applyPreset(presetId)}
