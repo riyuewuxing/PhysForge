@@ -79,6 +79,10 @@ const LazyPresenterView = React.lazy(() => import('./presentation/PresenterView.
 
 const LazyStoryStageHud = React.lazy(() => import('./presentation/StoryStageHud.js').then((m) => ({ default: m.StoryStageHud })));
 
+const LazyExternalSimStage = React.lazy(() =>
+  import('./components/ExternalSimStage.js').then((m) => ({ default: m.ExternalSimStage }))
+);
+
 const SPEED_OPTIONS = [0.1, 0.25, 0.5, 1, 2] as const;
 const WORKBENCH_TITLES: Readonly<Record<string, string>> = {
   'em-induction-double-rod': '电磁感应·单杆切割',
@@ -143,18 +147,32 @@ const ClassroomApp: React.FC = () => {
   const formulaWidget = useWidgetTransform('fullscreen-formula', 'top right');
   const stageControlsWidget = useWidgetTransform('fullscreen-controls', 'bottom center');
   const lastRoute = useRef([store.selectedPluginId, store.activePresetId] as const);
-  useEffect(()=>{
+  const lastExtRoute = useRef<string | null>(store.activeExternalSimId);
+  useEffect(() => {
+    if (store.activeExternalSimId) {
+      if (lastExtRoute.current === store.activeExternalSimId) return;
+      const next = new URL(window.location.href);
+      next.searchParams.set('ext', store.activeExternalSimId);
+      next.searchParams.delete('model');
+      next.searchParams.delete('preset');
+      window.history.replaceState(window.history.state, '', next);
+      lastExtRoute.current = store.activeExternalSimId;
+      return;
+    }
+    const returningFromExternal = lastExtRoute.current !== null;
+    lastExtRoute.current = null;
     // Follow committed built-in lessons only, never serialize parameter overrides,
     // imported scene contents, presentation beats, or private lesson identifiers.
     if(store.appMode!=='studio'||store.isLessonTransitioning||store.lessonPresentation||!store.activePresetId)return;
     const [model,preset]=lastRoute.current;
-    if(model===store.selectedPluginId&&preset===store.activePresetId)return;
+    if(!returningFromExternal&&model===store.selectedPluginId&&preset===store.activePresetId)return;
     const next=new URL(window.location.href);
+    next.searchParams.delete('ext');
     next.searchParams.set('model',store.selectedPluginId);
     next.searchParams.set('preset',store.activePresetId);
     window.history.replaceState(window.history.state,'',next);
     lastRoute.current=[store.selectedPluginId,store.activePresetId];
-  },[store.selectedPluginId,store.activePresetId,store.appMode,store.lessonPresentation,store.isLessonTransitioning]);
+  },[store.activeExternalSimId,store.selectedPluginId,store.activePresetId,store.appMode,store.lessonPresentation,store.isLessonTransitioning]);
   // A compact workbench opens on the experiment, not on a covering inspector.
   // This is an initial layout choice only; subsequent rotation and model changes
   // must not override the teacher's explicit panel preference.
@@ -474,6 +492,7 @@ const ClassroomApp: React.FC = () => {
         setCommandPaletteOpen((v) => !v);
         return;
       }
+      if (store.activeExternalSimId) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         e.preventDefault();
         if (e.shiftKey) store.redoParam();
@@ -514,7 +533,7 @@ const ClassroomApp: React.FC = () => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [plugin, store.appMode, store.annotationOpen, commandPaletteOpen, teachingPackOpen, analysisLabOpen, exportStudioOpen, aiCopilotOpen, modelGuideOpen, has3dView, decks]);
+  }, [plugin, store.activeExternalSimId, store.appMode, store.annotationOpen, commandPaletteOpen, teachingPackOpen, analysisLabOpen, exportStudioOpen, aiCopilotOpen, modelGuideOpen, has3dView, decks]);
 
   const toggleMeasureTool = (tool: Exclude<MeasureToolKind, 'none'>) => {
     store.setMeasureTool(store.measureTool === tool ? 'none' : tool);
@@ -549,7 +568,8 @@ const ClassroomApp: React.FC = () => {
         color: 'var(--pf-text)'
       }}
     >
-      {/* 顶部课堂控制工具栏 */}
+      {/* 顶部课堂控制工具栏（外部模型由 ExternalSimStage 自带 48px 专属顶栏接管） */}
+      {!store.activeExternalSimId && (
       <header
         data-testid="topbar"
         className={`relative z-40 flex h-12 shrink-0 items-center justify-between border-b pl-[68px] pr-4 ${store.fullscreenPresentation ? 'hidden' : ''}`}
@@ -575,7 +595,7 @@ const ClassroomApp: React.FC = () => {
               className="shrink-0"
             >
               <Info className="h-3 w-3" aria-hidden="true" />
-              <span>简介</span>
+              <span>模型详解</span>
             </button>
           </div>
         </div>
@@ -953,6 +973,7 @@ const ClassroomApp: React.FC = () => {
           </div>
         )}
       </header>
+      )}
 
       {store.selectionFailure&&!store.fullscreenPresentation&&(
         <div role="alert" className="pf-lesson-warning">
@@ -966,12 +987,14 @@ const ClassroomApp: React.FC = () => {
         {!store.fullscreenPresentation && (
           <LeftCatalogSidebar
             selectedPluginId={store.selectedPluginId}
+            activeExternalSimId={store.activeExternalSimId}
             isOpen={store.leftSidebarOpen}
             theme={store.theme}
             bigScreenMode={store.bigScreenMode}
             rightSidebarOpen={store.rightSidebarOpen}
             onToggleRightSidebar={toggleWorkbenchInspector}
             onSelectPlugin={(model,preset)=>void store.applyExternalState(model,preset)}
+            onSelectExternalSim={(extId)=>store.selectExternalSim(extId)}
             onOpen={() => store.setLeftSidebarOpen(true)}
             onClose={() => store.setLeftSidebarOpen(false)}
             onOpenCommandPalette={() => setCommandPaletteOpen(true)}
@@ -988,6 +1011,49 @@ const ClassroomApp: React.FC = () => {
         )}
 
         <section className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+          {store.activeExternalSimId ? (
+            <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+              <Suspense
+                fallback={
+                  <div className="flex h-full w-full items-center justify-center bg-slate-950 text-sm text-sky-300">
+                    正在按需加载外部开源仿真舞台…
+                  </div>
+                }
+              >
+                <LazyExternalSimStage
+                  externalSimId={store.activeExternalSimId}
+                  annotationOpen={store.annotationOpen}
+                  fullscreenPresentation={store.fullscreenPresentation}
+                  onToggleAnnotation={store.toggleAnnotation}
+                  onToggleFullscreen={() => {
+                    surface.request();
+                    store.toggleFullscreenPresentation();
+                  }}
+                  onSwitchToNativeFallback={(nativeId) => void store.applyExternalState(nativeId)}
+                  onSelectExternalSim={(extId) => store.selectExternalSim(extId)}
+                />
+              </Suspense>
+              {store.annotationOpen && (
+                <div className={`pointer-events-auto absolute inset-x-0 bottom-0 z-30 ${store.fullscreenPresentation ? 'top-0' : 'top-12'}`}>
+                  <Suspense
+                    fallback={
+                      <div className="flex h-full w-full items-center justify-center bg-slate-950/70 text-amber-300 font-semibold">
+                        正在加载离线 Excalidraw 板书层...
+                      </div>
+                    }
+                  >
+                    <LazyExcalidrawOverlay
+                      modelId={store.activeExternalSimId.replace(/[:/]/g, '-')}
+                      theme={store.theme}
+                      simCanvasRef={{ current: null }}
+                      onClose={store.toggleAnnotation}
+                    />
+                  </Suspense>
+                </div>
+              )}
+            </div>
+          ) : (
+          <>
           <div data-testid="presentation-stage-layout" data-w01-stock-story={dockWaveSlopeStory ? "true" : undefined} inert={store.isBlackout} className={`relative flex min-h-0 min-w-0 flex-1 ${dockPresentationFormula ? "flex-row max-sm:flex-col portrait:flex-col" : "flex-col"}`}>
           <div data-testid="presentation-stage-area" className="relative flex min-h-0 min-w-0 flex-1 flex-col">
           <SimulationStage
@@ -1180,9 +1246,11 @@ const ClassroomApp: React.FC = () => {
                 />
               </div>
           </>}
+          </>
+          )}
         </section>
 
-        {store.rightSidebarOpen && !store.fullscreenPresentation && (
+        {!store.activeExternalSimId && store.rightSidebarOpen && !store.fullscreenPresentation && (
           <Instrument>{sample => <RightControlPanel
             plugin={plugin}
             activePresetId={store.activePresetId}
@@ -1265,9 +1333,13 @@ const ClassroomApp: React.FC = () => {
             currentFrameId={store.activeFrameId}
             currentPresetId={store.activePresetId}
             onCaptureStoryCamera={(modelId, frameId) => storyCameraCaptureRef.current?.(modelId, frameId) ?? null}
-            onSelectModelPreset={(modelId, presetId, overrideParams) =>
-              store.applyExternalState(modelId, presetId, overrideParams)
-            }
+            onSelectModelPreset={(modelId, presetId, overrideParams) => {
+              if (modelId.startsWith('ext:')) {
+                store.selectExternalSim(modelId);
+                return;
+              }
+              void store.applyExternalState(modelId, presetId, overrideParams);
+            }}
             onOpenExperiment={id=>{setLabFrames(snapshotsGetterRef.current());setLabExperimentId(id);setLabIntentBaseline(null);setAnalysisLabOpen(true);}}
             onOpenIntentEvidence={text=>{setAiEvidenceText(text);setAiEvidenceRevision(n=>n+1);setAiCopilotOpen(true);}}
             onLaunchLesson={async (document, previewSegmentId) => {
@@ -1374,6 +1446,13 @@ function RequestedClassroom({model,preset}:{model:string; preset:string|undefine
     </div>:'正在打开所选实验…'}</div>;
 }
 
+function RequestedExternalClassroom({ extId }: { extId: string }) {
+  useLayoutEffect(() => {
+    useClassroomStore.getState().selectExternalSim(extId);
+  }, [extId]);
+  return <ClassroomApp />;
+}
+
 export const App: React.FC = () => {
   const query = new URLSearchParams(window.location.search);
   if (query.get('mode') === 'presenter') {
@@ -1382,8 +1461,11 @@ export const App: React.FC = () => {
     </Suspense>;
   }
   const model=query.get('model'),preset=query.get('preset')??undefined;
+  const ext=query.get('ext');
   if(!model&&(query.has('model')||query.has('preset')))return <div role="alert" className="grid h-screen place-items-center"><p>课堂链接缺少模型。<a href={location.pathname}>返回工作台</a></p></div>;
-  return model?<RequestedClassroom key={model+'|'+(preset??'')} model={model} preset={preset}/>:<ClassroomApp />;
+  if(model)return <RequestedClassroom key={model+'|'+(preset??'')} model={model} preset={preset}/>;
+  if(ext)return <RequestedExternalClassroom key={ext} extId={ext}/>;
+  return <ClassroomApp />;
 };
 
 export default App;

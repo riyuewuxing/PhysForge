@@ -331,27 +331,31 @@
 [data-testid="topbar"] [data-testid="btn-model-guide"] {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  height: 18px;
-  padding: 0 7px;
+  gap: 4px;
+  height: 20px;
+  padding: 0 9px;
   border-radius: 9999px;
   font-size: 11px;
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  background: rgba(56, 189, 248, 0.12);
-  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.58);
+  background: rgba(56, 189, 248, 0.2);
+  color: #e0f2fe;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
   cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 [data-testid="topbar"] [data-testid="btn-model-guide"]:hover {
-  background: rgba(56, 189, 248, 0.22);
-  border-color: rgba(56, 189, 248, 0.6);
-  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.32);
+  border-color: rgba(125, 211, 252, 0.85);
+  color: #ffffff;
 }
 [data-theme="projector"] [data-testid="topbar"] [data-testid="btn-model-guide"] {
-  border-color: rgba(2, 132, 199, 0.4);
-  background: rgba(2, 132, 199, 0.1);
-  color: #0369a1;
+  border-color: rgba(2, 132, 199, 0.6);
+  background: rgba(2, 132, 199, 0.14);
+  color: #075985;
+  box-shadow: none;
 }
 [data-testid="topbar"] [data-testid="btn-model-guide"] > svg:first-child {
   width: 11px !important;

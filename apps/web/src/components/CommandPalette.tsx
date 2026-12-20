@@ -7,6 +7,13 @@ import { LessonEditorPanel } from '../lessons/LessonEditorPanel.js';
 import { createDemoLesson, lessonDemoCatalog } from '../lessons/lessonDemos.js';
 import { applyLessonEdit, emptyLessonHistory, recordLessonEdit, lessonHistoryStep, type LessonEdit } from '../lessons/lessonEditing.js';
 import { simulationCatalog } from '@physforge/simulations/catalog';
+import {
+  EDUCATION_STAGE_LABELS,
+  EXTERNAL_SIMS_CATALOG,
+  EXTERNAL_SOURCES,
+  PHYSICS_DOMAIN_LABELS,
+  isNativeOverridden,
+} from '../external/externalSimsCatalog.js';
 import type { StoryCameraCapture } from '../presentation/storyCamera.js';
 import type { ParamRecord, SceneDSL } from '@physforge/sim-sdk';
 import '../secondary-reference.css';
@@ -80,16 +87,37 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const searchEntries: GlobalSearchEntry[] = useMemo(() => {
     const list: GlobalSearchEntry[] = [];
     for (const p of simulationCatalog) {
+      if (isNativeOverridden(p.meta.id)) continue;
       list.push({
         kind: 'model',
         id: `model:${p.meta.id}`,
         modelId: p.meta.id,
         title: p.meta.title,
-        subtitle: `${p.meta.textbookRef} · ${p.meta.difficulty}`,
-        keywords: [...p.meta.curriculumTags, p.meta.id]
+        subtitle: `PhysForge 原生独家 · ${p.meta.textbookRef} · ${p.meta.difficulty}`,
+        keywords: [...p.meta.curriculumTags, p.meta.id, '原生', 'physforge']
+      });
+    }
+    for (const ext of EXTERNAL_SIMS_CATALOG) {
+      const sourceMeta = EXTERNAL_SOURCES[ext.source];
+      list.push({
+        kind: 'model',
+        id: `model:${ext.id}`,
+        modelId: ext.id,
+        title: ext.titleZh,
+        subtitle: `${sourceMeta.shortName} · ${ext.language === 'zh-CN' ? '中文' : 'EN'} · ${ext.textbookRef}${ext.replacesNativeIds?.length ? ' · 已升级替换' : ''}`,
+        keywords: [
+          ...ext.keywords,
+          ext.titleEn,
+          ext.license,
+          sourceMeta.name,
+          sourceMeta.shortName,
+          EDUCATION_STAGE_LABELS[ext.stage],
+          PHYSICS_DOMAIN_LABELS[ext.domain],
+        ]
       });
     }
     for (const [modelId,presetId,title] of lessonIndex) {
+      if (isNativeOverridden(modelId)) continue;
       list.push({kind:'preset',id:'preset:'+modelId+'/'+presetId,modelId,presetId,title,
         subtitle:'课堂预设 · '+(simulationCatalog.find(p=>p.meta.id===modelId)?.meta.title??modelId),
         keywords:[presetId]});

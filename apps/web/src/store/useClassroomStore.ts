@@ -84,6 +84,8 @@ export interface LessonPresentation {
 }
 interface ClassroomStore {
   selectedPluginId: string;
+  activeExternalSimId: string | null;
+  rightSidebarBeforeExternal: boolean | null;
   loadedPlugin: AnySimulationPlugin;
   isLoadingPlugin: boolean;
   selectionFailure: {kind:'unavailable'|'missing'|'stale'; retry:()=>void} | null;
@@ -128,6 +130,7 @@ interface ClassroomStore {
   startLesson: (document: LessonDocumentV1, previewSegmentId?: string) => Promise<boolean>;
   navigateLesson: (delta: -1 | 1) => Promise<boolean>;
   selectPlugin: (pluginId: string) => Promise<void> | void;
+  selectExternalSim: (externalSimId: string | null) => void;
   applyPreset: (presetId: string) => void;
   applyExternalState: (
     pluginId: string,
@@ -246,6 +249,9 @@ function applyLoadedPluginState(
   liveFormulaGesture = null;
   set((s) => ({
     selectedPluginId: plugin.meta.id,
+    activeExternalSimId: null,
+    rightSidebarOpen: s.activeExternalSimId !== null ? (s.rightSidebarBeforeExternal ?? true) : s.rightSidebarOpen,
+    rightSidebarBeforeExternal: null,
     loadedPlugin: plugin,
     isLoadingPlugin: false,
     selectionFailure: null,
@@ -318,6 +324,8 @@ async function activateLessonSegment(set: ClassroomSet, document: LessonDocument
 
 export const useClassroomStore = create<ClassroomStore>((set, get) => ({
   selectedPluginId: initialPlugin.meta.id,
+  activeExternalSimId: null,
+  rightSidebarBeforeExternal: null,
   loadedPlugin: initialPlugin,
   isLoadingPlugin: false,
   selectionFailure: null,
@@ -402,6 +410,36 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
   },
 
   selectPlugin: pluginId => get().applyExternalState(pluginId),
+
+  selectExternalSim: (externalSimId) => {
+    if (!externalSimId) {
+      set((s) => ({
+        activeExternalSimId: null,
+        rightSidebarOpen: s.rightSidebarBeforeExternal ?? true,
+        rightSidebarBeforeExternal: null,
+        annotationOpen: false,
+      }));
+      return;
+    }
+    ++pluginSelectionSeq;
+    set((s) => ({
+      activeExternalSimId: externalSimId,
+      rightSidebarBeforeExternal: s.activeExternalSimId === null ? s.rightSidebarOpen : s.rightSidebarBeforeExternal,
+      rightSidebarOpen: false,
+      leftSidebarOpen: false,
+      isPlaying: false,
+      isLoadingPlugin: false,
+      selectionFailure: null,
+      lessonPresentation: null,
+      isLessonTransitioning: false,
+      lessonError: null,
+      activeDeckId: null,
+      storyBeatIndex: -1,
+      appMode: s.fullscreenPresentation ? 'stage' : 'studio',
+      annotationOpen: false,
+      isBlackout: false,
+    }));
+  },
 
   applyPreset: (presetId) => {
     const cur = get();

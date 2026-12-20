@@ -24,7 +24,11 @@ export const ExcalidrawOverlay: React.FC<ExcalidrawOverlayProps> = ({
 
   const handleExportMergedPng = async () => {
     const simCanvas = simCanvasRef.current;
-    if (!simCanvas || !api) return;
+    if (!api) return;
+    if (!simCanvas) {
+      setExportStatus('外部仿真暂不支持画布合成 PNG，请使用系统截图');
+      return;
+    }
 
     const merged = document.createElement('canvas');
     merged.width = simCanvas.width;

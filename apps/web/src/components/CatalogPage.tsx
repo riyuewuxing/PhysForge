@@ -1,25 +1,45 @@
 import { matchLesson } from './classroomIndex.js';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { simulationCatalog, type SimulationCatalogEntry } from '@physforge/simulations/catalog';
 import {
-  TRACK_LABELS,
   getModelTrackInfo,
   type CurriculumTrack,
 } from '@physforge/simulations/model-tracks';
 import type { CurriculumTag, DifficultyLevel } from '@physforge/sim-sdk';
+import {
+  EDUCATION_STAGE_LABELS,
+  EXTERNAL_SIMS_CATALOG,
+  EXTERNAL_SOURCES,
+  EXTERNAL_SOURCE_ORDER,
+  OVERRIDDEN_NATIVE_COUNT,
+  PHYSICS_DOMAIN_LABELS,
+  PHYSICS_DOMAIN_ORDER,
+  getExternalSourceCounts,
+  getNativePhysicsDomain,
+  isNativeOverridden,
+  type EducationStage,
+  type ExternalSimEntry,
+  type ExternalSourceId,
+  type PhysicsDomain,
+} from '../external/externalSimsCatalog.js';
 
-const TRACK_TABS: readonly { value: 'all' | CurriculumTrack; label: string }[] = [
-  { value: 'all', label: '全部' },
-  { value: 'textbook', label: '同步新课' },
-  { value: 'gaokao', label: '高考专题' },
-  { value: 'university', label: '大学/强基' },
+export type CatalogStageFilter = 'all' | EducationStage;
+export type CatalogSourceFilter = 'all' | 'native' | ExternalSourceId;
+
+const STAGE_TABS: readonly { value: CatalogStageFilter; label: string; fullLabel: string }[] = [
+  { value: 'all', label: '全部', fullLabel: '全部学段' },
+  { value: 'junior', label: '初中', fullLabel: '初中启蒙' },
+  { value: 'textbook', label: '课本', fullLabel: '高中课本' },
+  { value: 'gaokao', label: '高考', fullLabel: '高考专题' },
+  { value: 'university', label: '竞赛', fullLabel: '大学·竞赛' },
 ];
 
-const TRACK_RANK: Readonly<Record<CurriculumTrack, number>> = {
-  textbook: 0,
-  gaokao: 1,
-  university: 2,
+const STAGE_RANK: Readonly<Record<EducationStage, number>> = {
+  junior: 0,
+  textbook: 1,
+  gaokao: 2,
+  university: 3,
 };
 
 const TEXTBOOKS = [
@@ -29,73 +49,224 @@ const TEXTBOOKS = [
   '必修第三册',
   '选择性必修一',
   '选择性必修二',
-  '选择性必修三'
+  '选择性必修三',
 ] as const;
+
 const TAGS: readonly ('全部素养' | CurriculumTag)[] = [
   '全部素养',
   '物理观念',
   '科学思维',
   '科学探究',
-  '科学态度与责任'
+  '科学态度与责任',
 ];
+
 const DIFFICULTIES: readonly ('全部难度' | DifficultyLevel)[] = [
   '全部难度',
   '基础新授',
   '高三一轮',
-  '压轴专题'
+  '压轴专题',
 ];
 
+type NativeRow = {
+  readonly kind: 'native';
+  readonly key: string;
+  readonly plugin: SimulationCatalogEntry;
+  readonly preset?: string;
+  readonly title?: string;
+  readonly stage: EducationStage;
+  readonly domain: PhysicsDomain;
+  readonly bookOrder: number;
+  readonly chapterOrder: number;
+  readonly overridden: boolean;
+};
+
+type ExternalRow = {
+  readonly kind: 'external';
+  readonly key: string;
+  readonly entry: ExternalSimEntry;
+  readonly stage: EducationStage;
+  readonly domain: PhysicsDomain;
+  readonly bookOrder: number;
+  readonly chapterOrder: number;
+};
+
+type CatalogRow = NativeRow | ExternalRow;
 
 interface CatalogPageProps {
   selectedPluginId: string;
-  onSelectPlugin(id:string,preset?:string):void;
-  onClose():void;
-  search:string;
-  setSearch(value:string):void;
-  trackFilter:'all'|CurriculumTrack;
-  setTrackFilter(value:'all'|CurriculumTrack):void;
-  textbookFilter:string;
-  setTextbookFilter(value:string):void;
-  tagFilter:'全部素养'|CurriculumTag;
-  setTagFilter(value:'全部素养'|CurriculumTag):void;
-  diffFilter:'全部难度'|DifficultyLevel;
-  setDiffFilter(value:'全部难度'|DifficultyLevel):void;
+  activeExternalSimId: string | null;
+  onSelectPlugin(id: string, preset?: string): void;
+  onSelectExternalSim(id: string): void;
+  onClose(): void;
+  search: string;
+  setSearch(value: string): void;
+  trackFilter: 'all' | CurriculumTrack | 'junior';
+  setTrackFilter(value: 'all' | CurriculumTrack | 'junior'): void;
+  textbookFilter: string;
+  setTextbookFilter(value: string): void;
+  tagFilter: '全部素养' | CurriculumTag;
+  setTagFilter(value: '全部素养' | CurriculumTag): void;
+  diffFilter: '全部难度' | DifficultyLevel;
+  setDiffFilter(value: '全部难度' | DifficultyLevel): void;
 }
 
 export default function CatalogPage({
-  selectedPluginId,onSelectPlugin,onClose,search,setSearch,
-  trackFilter,setTrackFilter,textbookFilter,setTextbookFilter,tagFilter,setTagFilter,diffFilter,setDiffFilter
-}:CatalogPageProps){
-  const trackCounts = useMemo(() => {
-    const counts = { all: simulationCatalog.length, textbook: 0, gaokao: 0, university: 0 };
+  selectedPluginId,
+  activeExternalSimId,
+  onSelectPlugin,
+  onSelectExternalSim,
+  onClose,
+  search,
+  setSearch,
+  trackFilter,
+  setTrackFilter,
+  textbookFilter,
+  setTextbookFilter,
+  tagFilter,
+  setTagFilter,
+  diffFilter,
+  setDiffFilter,
+}: CatalogPageProps) {
+  const [sourceFilter, setSourceFilter] = useState<CatalogSourceFilter>('all');
+  const [domainFilter, setDomainFilter] = useState<'all' | PhysicsDomain>('all');
+  const [showOverridden, setShowOverridden] = useState(false);
+
+  const sourceCounts = useMemo(() => getExternalSourceCounts(), []);
+  const retainedNativeCount = useMemo(
+    () => simulationCatalog.filter((entry) => !isNativeOverridden(entry.meta.id)).length,
+    []
+  );
+
+  const stageCounts = useMemo(() => {
+    const counts: Record<CatalogStageFilter, number> = {
+      all: 0,
+      junior: 0,
+      textbook: 0,
+      gaokao: 0,
+      university: 0,
+    };
     for (const entry of simulationCatalog) {
-      counts[getModelTrackInfo(entry.meta).track] += 1;
+      if (!showOverridden && isNativeOverridden(entry.meta.id)) continue;
+      const stage = getModelTrackInfo(entry.meta).track;
+      counts.all += 1;
+      counts[stage] += 1;
+    }
+    for (const ext of EXTERNAL_SIMS_CATALOG) {
+      counts.all += 1;
+      counts[ext.stage] += 1;
     }
     return counts;
-  }, []);
+  }, [showOverridden]);
 
-  const filtered = useMemo(() => {
-    const rows: {plugin: SimulationCatalogEntry; preset?:string; title?:string; trackInfo: ReturnType<typeof getModelTrackInfo>}[]=[];
-    for (const plugin of simulationCatalog) {
-      const m=plugin.meta;
-      const trackInfo = getModelTrackInfo(m);
-      if (trackFilter !== 'all' && trackInfo.track !== trackFilter) continue;
-      if (textbookFilter !== '全部教材' && !m.textbookRef.includes(textbookFilter)) continue;
-      if (tagFilter !== '全部素养' && !m.curriculumTags.includes(tagFilter)) continue;
-      if (diffFilter !== '全部难度' && m.difficulty !== diffFilter) continue;
-      const result=matchLesson(m.id,[m.title,m.id,m.textbookRef,m.difficulty,TRACK_LABELS[trackInfo.track],...m.curriculumTags].join(' '),search);
-      if (result.match) rows.push({plugin,...result,trackInfo});
+  const filtered = useMemo<CatalogRow[]>(() => {
+    const rows: CatalogRow[] = [];
+    const tokens = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+    // 1. Native PhysForge models (default: hide the 33 superseded legacy entries)
+    if (sourceFilter === 'all' || sourceFilter === 'native') {
+      for (const plugin of simulationCatalog) {
+        const m = plugin.meta;
+        const overridden = isNativeOverridden(m.id);
+        if (overridden && !showOverridden) continue;
+
+        const trackInfo = getModelTrackInfo(m);
+        const stage: EducationStage = trackInfo.track;
+        const domain = getNativePhysicsDomain(m.id);
+
+        if (trackFilter !== 'all' && stage !== trackFilter) continue;
+        if (domainFilter !== 'all' && domain !== domainFilter) continue;
+        if (textbookFilter !== '全部教材' && !m.textbookRef.includes(textbookFilter)) continue;
+        if (tagFilter !== '全部素养' && !m.curriculumTags.includes(tagFilter)) continue;
+        if (diffFilter !== '全部难度' && m.difficulty !== diffFilter) continue;
+
+        const result = matchLesson(
+          m.id,
+          [
+            m.title,
+            m.id,
+            m.textbookRef,
+            m.difficulty,
+            EDUCATION_STAGE_LABELS[stage],
+            PHYSICS_DOMAIN_LABELS[domain],
+            'physforge',
+            '原生',
+            ...m.curriculumTags,
+          ].join(' '),
+          search
+        );
+        if (result.match) {
+          rows.push({
+            kind: 'native',
+            key: `native:${m.id}`,
+            plugin,
+            ...result,
+            stage,
+            domain,
+            bookOrder: trackInfo.bookOrder,
+            chapterOrder: trackInfo.chapterOrder,
+            overridden,
+          });
+        }
+      }
     }
-    if (trackFilter !== 'all' || textbookFilter !== '全部教材') {
-      rows.sort((a, b) =>
-        TRACK_RANK[a.trackInfo.track] - TRACK_RANK[b.trackInfo.track]
-        || a.trackInfo.bookOrder - b.trackInfo.bookOrder
-        || a.trackInfo.chapterOrder - b.trackInfo.chapterOrder
-      );
+
+    // 2. External mature open-source HTML5 simulations
+    if (sourceFilter !== 'native') {
+      for (const entry of EXTERNAL_SIMS_CATALOG) {
+        if (sourceFilter !== 'all' && entry.source !== sourceFilter) continue;
+        if (trackFilter !== 'all' && entry.stage !== trackFilter) continue;
+        if (domainFilter !== 'all' && entry.domain !== domainFilter) continue;
+        if (textbookFilter !== '全部教材' && !entry.textbookRef.includes(textbookFilter)) continue;
+        if (tagFilter !== '全部素养') continue;
+        if (diffFilter !== '全部难度' && entry.difficulty !== diffFilter) continue;
+
+        if (tokens.length > 0) {
+          const sourceMeta = EXTERNAL_SOURCES[entry.source];
+          const haystack = [
+            entry.id,
+            entry.titleZh,
+            entry.titleEn,
+            entry.textbookRef,
+            entry.summary,
+            entry.difficulty,
+            entry.license,
+            sourceMeta.name,
+            sourceMeta.shortName,
+            EDUCATION_STAGE_LABELS[entry.stage],
+            PHYSICS_DOMAIN_LABELS[entry.domain],
+            entry.language === 'zh-CN' ? '中文' : 'english',
+            ...entry.keywords,
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (!tokens.every((t) => haystack.includes(t))) continue;
+        }
+
+        rows.push({
+          kind: 'external',
+          key: entry.id,
+          entry,
+          stage: entry.stage,
+          domain: entry.domain,
+          bookOrder: entry.bookOrder,
+          chapterOrder: entry.chapterOrder,
+        });
+      }
     }
+
+    rows.sort(
+      (a, b) =>
+        STAGE_RANK[a.stage] - STAGE_RANK[b.stage] ||
+        a.bookOrder - b.bookOrder ||
+        a.chapterOrder - b.chapterOrder ||
+        (a.kind === 'native' && b.kind === 'external' ? -1 : a.kind === 'external' && b.kind === 'native' ? 1 : 0)
+    );
+
     return rows;
-  }, [search, trackFilter, textbookFilter, tagFilter, diffFilter]);
+  }, [search, trackFilter, textbookFilter, tagFilter, diffFilter, sourceFilter, domainFilter, showOverridden]);
 
+  const nativeShown = useMemo(() => filtered.filter((r) => r.kind === 'native').length, [filtered]);
+  const externalShown = filtered.length - nativeShown;
 
   return (
     <>
@@ -108,26 +279,34 @@ export default function CatalogPage({
       />
       <aside
         data-testid="left-catalog-sidebar"
-        className="pf-floating-glass fixed bottom-0 left-12 top-12 z-40 flex w-80 max-w-[calc(100vw-48px)] flex-col overflow-hidden border-r border-white/10 bg-slate-900/85 text-slate-100 shadow-2xl backdrop-blur-xl"
+        className="pf-floating-glass fixed bottom-0 left-12 top-12 z-40 flex w-80 max-w-[calc(100vw-48px)] flex-col overflow-hidden border-r border-white/10 bg-slate-900/90 text-slate-100 shadow-2xl backdrop-blur-xl"
       >
         <div className="flex h-12 shrink-0 items-center justify-between border-b border-white/10 px-4">
-          <div>
-            <div className="text-sm font-semibold">物理仿真目录</div>
-            <div className="text-[10px] text-slate-500">2025 修订课标 · {filtered.length} 个模型</div>
+          <div className="min-w-0">
+            <div className="text-sm font-semibold">全学段物理仿真目录</div>
+            <div data-testid="catalog-summary-count" className="text-[10px] text-slate-400">
+              共 {filtered.length} 台 · 原生独家 {nativeShown} + 开源聚合 {externalShown}
+            </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="收起模型目录"
-            className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white"
+            className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="space-y-2 border-b border-white/10 p-3">
-          <div data-testid="catalog-track-tabs" className="grid grid-cols-4 gap-1" role="tablist" aria-label="按教学阶段分轨筛选">
-            {TRACK_TABS.map((tab) => {
+          {/* 5-level education stage tabs */}
+          <div
+            data-testid="catalog-track-tabs"
+            className="grid grid-cols-5 gap-1"
+            role="tablist"
+            aria-label="按教学阶段分轨筛选"
+          >
+            {STAGE_TABS.map((tab) => {
               const active = trackFilter === tab.value;
               return (
                 <button
@@ -135,77 +314,243 @@ export default function CatalogPage({
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  aria-label={`${tab.fullLabel} (${stageCounts[tab.value]})`}
+                  title={tab.fullLabel}
                   data-testid={`catalog-track-${tab.value}`}
                   onClick={() => setTrackFilter(tab.value)}
-                  className={`rounded-lg border px-1 py-1 text-[11px] font-medium transition cursor-pointer ${
+                  className={`rounded-lg border px-1 py-1 text-[11px] font-medium leading-tight transition cursor-pointer ${
                     active
                       ? 'border-sky-400/70 bg-sky-400/20 text-sky-200'
                       : 'border-white/10 bg-slate-950/35 text-slate-300 hover:border-white/20 hover:bg-white/10'
                   }`}
                 >
-                  {tab.label}({trackCounts[tab.value]})
+                  <div>{tab.label}</div>
+                  <div className="font-mono text-[9px] opacity-80">{stageCounts[tab.value]}</div>
                 </button>
               );
             })}
           </div>
+
           <input
             type="search"
             aria-label="搜索物理模型"
-            placeholder="模型、章节或预设，如：单杆 反电动势"
+            placeholder="搜中英文名、章节、来源，如：单杆 PhET 折射"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-10 w-full rounded-xl border border-white/10 bg-slate-950/55 px-3 text-sm text-slate-100 outline-none placeholder:text-slate-600 focus:border-sky-400/70"
+            className="h-9 w-full rounded-xl border border-white/10 bg-slate-950/55 px-3 text-xs text-slate-100 outline-none placeholder:text-slate-500 focus:border-sky-400/70"
           />
-          <select aria-label="按教材分册筛选" value={textbookFilter} onChange={(e) => setTextbookFilter(e.target.value)} className="h-9 w-full rounded-lg border border-white/10 bg-slate-950/45 px-2 text-xs text-slate-200">
-            {TEXTBOOKS.map((textbook) => <option key={textbook}>{textbook}</option>)}
-          </select>
-          <div className="grid grid-cols-2 gap-2">
-            <select aria-label="按核心素养筛选" value={tagFilter} onChange={(e) => setTagFilter(e.target.value as '全部素养' | CurriculumTag)} className="h-9 min-w-0 rounded-lg border border-white/10 bg-slate-950/45 px-2 text-[11px] text-slate-200">
-              {TAGS.map((tag) => <option key={tag}>{tag}</option>)}
+
+          <div className="grid grid-cols-2 gap-1.5">
+            <select
+              data-testid="catalog-source-filter"
+              aria-label="按来源筛选"
+              value={sourceFilter}
+              onChange={(e) => setSourceFilter(e.target.value as CatalogSourceFilter)}
+              className="h-8 min-w-0 rounded-lg border border-white/10 bg-slate-950/45 px-2 text-[11px] text-slate-200"
+            >
+              <option value="all">全部来源</option>
+              <option value="native">
+                PhysForge 原生 ({showOverridden ? simulationCatalog.length : retainedNativeCount})
+              </option>
+              {EXTERNAL_SOURCE_ORDER.map((src) => (
+                <option key={src} value={src}>
+                  {EXTERNAL_SOURCES[src].shortName} ({sourceCounts[src]})
+                </option>
+              ))}
             </select>
-            <select aria-label="按教学难度筛选" value={diffFilter} onChange={(e) => setDiffFilter(e.target.value as '全部难度' | DifficultyLevel)} className="h-9 min-w-0 rounded-lg border border-white/10 bg-slate-950/45 px-2 text-[11px] text-slate-200">
-              {DIFFICULTIES.map((difficulty) => <option key={difficulty}>{difficulty}</option>)}
+
+            <select
+              data-testid="catalog-domain-filter"
+              aria-label="按物理学科筛选"
+              value={domainFilter}
+              onChange={(e) => setDomainFilter(e.target.value as 'all' | PhysicsDomain)}
+              className="h-8 min-w-0 rounded-lg border border-white/10 bg-slate-950/45 px-2 text-[11px] text-slate-200"
+            >
+              <option value="all">全部学科 (8)</option>
+              {PHYSICS_DOMAIN_ORDER.map((dom) => (
+                <option key={dom} value={dom}>
+                  {PHYSICS_DOMAIN_LABELS[dom]}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <select
+            aria-label="按教材分册筛选"
+            value={textbookFilter}
+            onChange={(e) => setTextbookFilter(e.target.value)}
+            className="h-8 w-full rounded-lg border border-white/10 bg-slate-950/45 px-2 text-[11px] text-slate-200"
+          >
+            {TEXTBOOKS.map((textbook) => (
+              <option key={textbook}>{textbook}</option>
+            ))}
+          </select>
+
+          <div className="grid grid-cols-2 gap-1.5">
+            <select
+              aria-label="按核心素养筛选"
+              value={tagFilter}
+              onChange={(e) => setTagFilter(e.target.value as '全部素养' | CurriculumTag)}
+              className="h-8 min-w-0 rounded-lg border border-white/10 bg-slate-950/45 px-2 text-[11px] text-slate-200"
+            >
+              {TAGS.map((tag) => (
+                <option key={tag}>{tag}</option>
+              ))}
+            </select>
+            <select
+              aria-label="按教学难度筛选"
+              value={diffFilter}
+              onChange={(e) => setDiffFilter(e.target.value as '全部难度' | DifficultyLevel)}
+              className="h-8 min-w-0 rounded-lg border border-white/10 bg-slate-950/45 px-2 text-[11px] text-slate-200"
+            >
+              {DIFFICULTIES.map((difficulty) => (
+                <option key={difficulty}>{difficulty}</option>
+              ))}
             </select>
           </div>
         </div>
 
         <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-2.5">
-          {filtered.map(({plugin,preset,title,trackInfo}) => {
-            const active = plugin.meta.id === selectedPluginId;
-            const trackBadgeCls =
-              trackInfo.track === 'textbook'
-                ? 'bg-emerald-500/20 text-emerald-300'
-                : trackInfo.track === 'university'
-                  ? 'bg-amber-400/20 text-amber-200'
-                  : 'bg-sky-400/15 text-sky-200';
+          {filtered.map((row) => {
+            if (row.kind === 'native') {
+              const { plugin, preset, title, stage, domain, overridden } = row;
+              const active = !activeExternalSimId && plugin.meta.id === selectedPluginId;
+              const stageBadgeCls =
+                stage === 'textbook'
+                  ? 'bg-emerald-500/20 text-emerald-300'
+                  : stage === 'university'
+                    ? 'bg-amber-400/20 text-amber-200'
+                    : 'bg-sky-400/15 text-sky-200';
+              return (
+                <button
+                  key={row.key}
+                  type="button"
+                  data-testid={`model-card-${plugin.meta.id}`}
+                  aria-current={active ? 'true' : undefined}
+                  onClick={() => onSelectPlugin(plugin.meta.id, preset)}
+                  className={`w-full rounded-xl border p-2.5 text-left transition cursor-pointer ${
+                    active
+                      ? 'border-sky-400/70 bg-sky-400/10'
+                      : 'border-white/10 bg-slate-950/30 hover:border-white/25 hover:bg-white/5'
+                  }`}
+                >
+                  <div className="mb-1 flex items-start justify-between gap-2">
+                    <span className="text-[13px] font-semibold leading-snug text-slate-100">
+                      {plugin.meta.title}
+                    </span>
+                    <span
+                      className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-semibold ${
+                        overridden
+                          ? 'bg-slate-600/30 text-slate-300'
+                          : 'bg-cyan-500/15 text-cyan-200 border border-cyan-400/25'
+                      }`}
+                    >
+                      {overridden ? '旧版离线' : '原生独家'}
+                    </span>
+                  </div>
+                  {title && (
+                    <div className="mb-1.5 text-[11px] leading-relaxed text-sky-300" data-testid="matched-lesson">
+                      直接打开：{title}
+                    </div>
+                  )}
+                  <div className="mb-1.5 text-[10px] text-slate-400">{plugin.meta.textbookRef}</div>
+                  <div className="flex flex-wrap gap-1">
+                    <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${stageBadgeCls}`}>
+                      {EDUCATION_STAGE_LABELS[stage]}
+                    </span>
+                    <span className="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-300">
+                      {PHYSICS_DOMAIN_LABELS[domain]}
+                    </span>
+                    <span className="rounded bg-sky-400/10 px-1.5 py-0.5 text-[10px] text-sky-200">
+                      {plugin.meta.difficulty}
+                    </span>
+                  </div>
+                </button>
+              );
+            }
+
+            const { entry, stage, domain } = row;
+            const sourceMeta = EXTERNAL_SOURCES[entry.source];
+            const active = activeExternalSimId === entry.id;
+            const isReplacement = Boolean(entry.replacesNativeIds?.length);
             return (
               <button
-                key={plugin.meta.id}
+                key={row.key}
                 type="button"
-                data-testid={`model-card-${plugin.meta.id}`}
-                aria-current={active ? "true" : undefined}
-                onClick={() => onSelectPlugin(plugin.meta.id,preset)}
-                className={`w-full rounded-xl border p-3 text-left transition ${active ? 'border-sky-400/70 bg-sky-400/10' : 'border-white/10 bg-slate-950/25 hover:border-white/20 hover:bg-white/5'}`}
+                data-testid={`external-card-${entry.id}`}
+                aria-current={active ? 'true' : undefined}
+                onClick={() => onSelectExternalSim(entry.id)}
+                className={`w-full rounded-xl border p-2.5 text-left transition cursor-pointer ${
+                  active
+                    ? 'border-sky-400/80 bg-sky-400/15'
+                    : 'border-white/10 bg-slate-950/25 hover:border-white/25 hover:bg-white/5'
+                }`}
               >
-                <div className="mb-1 text-sm font-semibold leading-snug">{plugin.meta.title}</div>
-                {title&&<div className="mb-2 text-xs leading-relaxed" data-testid="matched-lesson">直接打开：{title}</div>}
-                <div className="mb-2 text-[10px] text-slate-500">{plugin.meta.textbookRef}</div>
+                <div className="mb-1 flex items-start justify-between gap-2">
+                  <span className="text-[13px] font-semibold leading-snug text-slate-100">
+                    {entry.titleZh}
+                  </span>
+                  <span className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-semibold ${sourceMeta.badgeClass}`}>
+                    {sourceMeta.shortName}
+                  </span>
+                </div>
+                <div className="mb-1 truncate text-[10px] text-slate-500">{entry.titleEn}</div>
+                <div className="mb-1.5 text-[10px] text-slate-400">{entry.textbookRef}</div>
                 <div className="flex flex-wrap gap-1">
-                  <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${trackBadgeCls}`}>{TRACK_LABELS[trackInfo.track]}</span>
-                  <span className="rounded bg-sky-400/10 px-1.5 py-0.5 text-[10px] text-sky-200">{plugin.meta.difficulty}</span>
-                  {plugin.meta.curriculumTags.map((tag) => (
-                    <span key={tag} className="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400">{tag}</span>
-                  ))}
+                  <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-medium text-slate-200">
+                    {EDUCATION_STAGE_LABELS[stage]}
+                  </span>
+                  <span className="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-300">
+                    {PHYSICS_DOMAIN_LABELS[domain]}
+                  </span>
+                  <span className="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-300">
+                    {entry.language === 'zh-CN' ? '中文' : 'EN'}
+                  </span>
+                  {isReplacement && (
+                    <span className="rounded border border-emerald-400/30 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">
+                      已升级替换
+                    </span>
+                  )}
                 </div>
               </button>
             );
           })}
-          {filtered.length === 0 && <div className="p-4 text-center text-sm">
-            <p role="status">当前筛选条件下暂无匹配模型</p>
-            <button type="button" style={{minHeight:44}} className="mt-3 rounded-xl border px-5 font-medium" onClick={()=>{
-              setSearch('');setTrackFilter('all');setTagFilter('全部素养');setTextbookFilter('全部教材');setDiffFilter('全部难度');
-            }}>清除筛选</button>
-          </div>}
+
+          {filtered.length === 0 && (
+            <div className="p-4 text-center text-xs text-slate-300">
+              <p role="status">当前筛选条件下暂无匹配模型</p>
+              <button
+                type="button"
+                style={{ minHeight: 40 }}
+                className="mt-3 rounded-xl border border-white/20 px-4 font-medium hover:bg-white/10 cursor-pointer"
+                onClick={() => {
+                  setSearch('');
+                  setTrackFilter('all');
+                  setSourceFilter('all');
+                  setDomainFilter('all');
+                  setTagFilter('全部素养');
+                  setTextbookFilter('全部教材');
+                  setDiffFilter('全部难度');
+                }}
+              >
+                清除筛选
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Bottom minimal toggle for legacy overridden native engines (default OFF -> zero duplicates) */}
+        <div className="shrink-0 border-t border-white/10 bg-slate-950/50 px-3 py-2">
+          <label className="flex cursor-pointer items-center gap-2 text-[11px] text-slate-400 hover:text-slate-200">
+            <input
+              type="checkbox"
+              data-testid="catalog-show-overridden"
+              checked={showOverridden}
+              onChange={(e) => setShowOverridden(e.target.checked)}
+              className="h-3.5 w-3.5 accent-sky-400"
+            />
+            <span>显示已替换的 {OVERRIDDEN_NATIVE_COUNT} 台旧版原生引擎</span>
+          </label>
         </div>
       </aside>
     </>
