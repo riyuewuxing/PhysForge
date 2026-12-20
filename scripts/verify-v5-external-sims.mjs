@@ -62,7 +62,7 @@ try {
   const guideBtnText = await page.getByTestId('btn-model-guide').innerText();
   record('Native topbar model guide button prominent', guideBtnText.includes('模型详解'), guideBtnText);
 
-  // 2. Open catalog and verify default deduplication (48 native + 146 external = 194)
+  // 2. Open catalog and verify default deduplication (51 native + 146 external = 197)
   await page.getByTestId('rail-btn-catalog').click();
   const sidebar = page.getByTestId('left-catalog-sidebar');
   await sidebar.waitFor({ state: 'visible' });
@@ -73,8 +73,8 @@ try {
   const nativeCount = match ? Number(match[2]) : 0;
   const externalCount = match ? Number(match[3]) : 0;
   record(
-    'Default catalog deduplication (48 native + >=135 external)',
-    nativeCount === 48 && externalCount >= 135 && totalCount === nativeCount + externalCount,
+    'Default catalog deduplication (51 native + 146 external = 197)',
+    nativeCount === 51 && externalCount >= 135 && totalCount === nativeCount + externalCount,
     summaryText
   );
 
@@ -90,17 +90,40 @@ try {
   const polarVisible = await page.getByTestId('model-card-tb-x1-polarization-fiber').count();
   record('Retained native polarization model visible (tb-x1-polarization-fiber)', polarVisible === 1);
 
-  // Toggle "show overridden" checkbox -> count becomes 81 native
+  // Toggle "show overridden" checkbox -> count becomes 84 native
   await page.getByTestId('catalog-show-overridden').check();
   const afterToggleText = await page.getByTestId('catalog-summary-count').innerText();
   const overriddenNowVisible = await page.getByTestId('model-card-builder-optics-ray').count();
   record(
-    'Show-overridden toggle reveals all 81 native models',
-    overriddenNowVisible === 1 && /原生独家\s*81/.test(afterToggleText),
+    'Show-overridden toggle reveals all 84 native models',
+    overriddenNowVisible === 1 && /原生独家\s*84/.test(afterToggleText),
     afterToggleText
   );
   // Turn toggle back OFF
   await page.getByTestId('catalog-show-overridden').uncheck();
+
+  // Test Favorites star & Recent filter
+  await page.getByTestId('fav-btn-gk-mech-instant-cut-acceleration').click();
+  await page.getByTestId('catalog-filter-favorites').click();
+  const favCardCount = await page.getByTestId('model-card-gk-mech-instant-cut-acceleration').count();
+  record('Favorites star filter shows starred model', favCardCount === 1, `count=${favCardCount}`);
+  await page.getByTestId('catalog-filter-favorites').click();
+
+  // Test custom local HTML import modal
+  await page.getByTestId('btn-open-custom-import').click();
+  await page.getByTestId('custom-sim-import-modal').waitFor({ state: 'visible' });
+  await page.getByTestId('custom-sim-file-input').setInputFiles({
+    name: 'v5-demo-pendulum.html',
+    mimeType: 'text/html',
+    buffer: Buffer.from('<!doctype html><html><body><h1 id="ok">Local HTML5 Sim OK</h1></body></html>'),
+  });
+  await page.getByTestId('external-sim-stage').waitFor({ state: 'visible' });
+  const customSource = await page.getByTestId('external-sim-stage').getAttribute('data-external-source');
+  record('Local HTML import runs in isolated external stage', customSource === 'custom', `source=${customSource}`);
+
+  // Re-open catalog for track/source checks
+  await page.getByTestId('rail-btn-catalog').click();
+  await sidebar.waitFor({ state: 'visible' });
 
   // Screenshot of catalog showing 5-level stage tabs & filters
   await page.screenshot({ path: path.join(OUT_DIR, 'v5-catalog-deduped.png') });
@@ -220,6 +243,27 @@ try {
   await page.getByTestId('external-sim-stage').waitFor({ state: 'visible' });
   const directStageId = await page.getByTestId('external-sim-stage').getAttribute('data-external-id');
   record('Direct ?ext= URL opens external stage', directStageId === 'ext:ray-optics:internal-reflection', directStageId ?? '');
+
+  // 9. Verify all 3 new V5 Declarative SVG models load cleanly and interactive cut button works
+  const svgModels = [
+    { id: 'gk-mech-instant-cut-acceleration', shot: 'v5-svg-instant-cut.png' },
+    { id: 'gk-em-three-stage-combo-field', shot: 'v5-svg-three-stage.png' },
+    { id: 'gk-mech-collision-spring-energy', shot: 'v5-svg-collision-spring.png' },
+  ];
+  for (const m of svgModels) {
+    await page.goto(`${baseUrl}?model=${encodeURIComponent(m.id)}`, { waitUntil: 'domcontentloaded' });
+    await page.getByTestId('declarative-svg-stage').waitFor({ state: 'visible' });
+    await page.waitForTimeout(250);
+    const prims = await page.locator('[data-testid="v5-svg-canvas"] path, [data-testid="v5-svg-canvas"] rect, [data-testid="v5-svg-canvas"] circle, [data-testid="v5-svg-canvas"] line').count();
+    if (m.id === 'gk-mech-instant-cut-acceleration') {
+      await page.getByTestId('v5-btn-cut-toggle').click();
+      await page.waitForTimeout(250);
+      const cutLabel = (await page.getByTestId('v5-btn-cut-toggle').textContent()) ?? '';
+      record('V5 SVG instant-cut button toggles t=0+/0-', cutLabel.includes('恢复'), cutLabel);
+    }
+    record(`V5 Declarative SVG model loads [${m.id}]`, prims >= 10, `primitives=${prims}`);
+    await page.screenshot({ path: path.join(OUT_DIR, m.shot) });
+  }
 
   // Host error checks
   record('Zero host pageerrors', report.pageErrors.length === 0, report.pageErrors.join(' | '));

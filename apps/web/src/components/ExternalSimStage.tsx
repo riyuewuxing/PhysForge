@@ -18,6 +18,8 @@ import {
   resolveExternalSimUrl,
   type ExternalSimEntry,
 } from '../external/externalSimsCatalog.js';
+import { listAllCustomSims } from '../external/customSimStore.js';
+import { getOfflineMirrorUrl, loadOfflineMirrorManifest } from '../external/offlineMirror.js';
 import '../secondary-reference.css';
 
 export interface ExternalSimStageProps {
@@ -48,12 +50,27 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
   onSwitchToNativeFallback,
   onSelectExternalSim,
 }) => {
+  const customEntry = useMemo(() => {
+    if (!externalSimId.startsWith('ext:custom:')) return undefined;
+    return listAllCustomSims().find((item) => item.id === externalSimId);
+  }, [externalSimId]);
   const entry = useMemo(() => getExternalSimById(externalSimId), [externalSimId]);
+  const [mirrorEntries, setMirrorEntries] = useState<Record<string, { path: string; source: string; bytes: number }> | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const timeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void loadOfflineMirrorManifest().then((entries) => {
+      if (active) setMirrorEntries(entries);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     setLoaded(false);
@@ -95,6 +112,78 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
     }
   };
 
+  if (!entry && customEntry) {
+    return (
+      <div
+        data-testid="external-sim-stage"
+        data-external-id={customEntry.id}
+        data-external-source="custom"
+        className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-slate-950"
+      >
+        {!fullscreenPresentation && (
+          <header
+            data-testid="external-sim-topbar"
+            className="relative z-30 flex h-12 shrink-0 items-center justify-between gap-3 border-b pl-[16px] pr-4"
+            style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-topbar-bg)' }}
+          >
+            <div className="flex min-w-0 items-center gap-2">
+              <h1 className="truncate text-[14px] font-semibold tracking-tight text-slate-100">
+                {customEntry.title}
+              </h1>
+              <span className="shrink-0 rounded-full border border-emerald-400/35 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200">
+                {customEntry.kind === 'local-html' ? '本地离线导入' : '自定义链接'}
+              </span>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                data-testid="btn-external-reload"
+                onClick={() => setReloadNonce((n) => n + 1)}
+                className="inline-flex h-8 items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 text-xs text-slate-200 hover:bg-white/10 cursor-pointer"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                <span>重载</span>
+              </button>
+              <button
+                type="button"
+                data-testid="btn-external-annotation"
+                aria-pressed={annotationOpen}
+                onClick={onToggleAnnotation}
+                className={`inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs font-medium cursor-pointer ${
+                  annotationOpen ? 'border-amber-400/70 bg-amber-500/25 text-amber-200' : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
+                }`}
+              >
+                <PenTool className="h-3.5 w-3.5" />
+                <span>{annotationOpen ? '退出批注' : '白板批注'}</span>
+              </button>
+              <button
+                type="button"
+                data-testid="btn-external-fullscreen"
+                onClick={onToggleFullscreen}
+                className="pf-top-pill pf-top-pill-primary h-8"
+              >
+                <Maximize2 className="h-3.5 w-3.5" />
+                <span>全屏演说</span>
+              </button>
+            </div>
+          </header>
+        )}
+        <div className="relative min-h-0 flex-1 bg-slate-950">
+          <iframe
+            key={`${customEntry.id}:${reloadNonce}`}
+            data-testid="external-sim-iframe"
+            src={customEntry.url}
+            title={customEntry.title}
+            sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads"
+            allow="fullscreen; autoplay"
+            allowFullScreen
+            className={`h-full w-full border-0 bg-white ${annotationOpen ? 'pointer-events-none' : 'pointer-events-auto'}`}
+          />
+        </div>
+      </div>
+    );
+  }
+
   if (!entry) {
     return (
       <div
@@ -116,7 +205,8 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
   }
 
   const sourceMeta = EXTERNAL_SOURCES[entry.source];
-  const embedUrl = computeEmbedUrl(entry);
+  const localMirrorUrl = getOfflineMirrorUrl(mirrorEntries, entry.id);
+  const embedUrl = localMirrorUrl ?? computeEmbedUrl(entry);
   const fallbackNativeId = entry.replacesNativeIds?.[0];
 
   return (
@@ -149,6 +239,14 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
             <span className="hidden shrink-0 rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-slate-400 md:inline-block">
               {entry.license}
             </span>
+            {localMirrorUrl && (
+              <span
+                data-testid="external-offline-mirror-badge"
+                className="shrink-0 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200"
+              >
+                本地离线镜像
+              </span>
+            )}
             {fallbackNativeId && (
               <span className="hidden shrink-0 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300 lg:inline-block">
                 已升级替换
@@ -263,7 +361,15 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
               >
                 新窗口打开
               </a>
-              {fallbackNativeId && (
+              {localMirrorUrl && (
+              <span
+                data-testid="external-offline-mirror-badge"
+                className="shrink-0 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200"
+              >
+                本地离线镜像
+              </span>
+            )}
+            {fallbackNativeId && (
                 <button
                   type="button"
                   data-testid="btn-external-native-fallback"
@@ -448,7 +554,15 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
                     <span>{entry.license} 协议</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
-                  {fallbackNativeId && (
+                  {localMirrorUrl && (
+              <span
+                data-testid="external-offline-mirror-badge"
+                className="shrink-0 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200"
+              >
+                本地离线镜像
+              </span>
+            )}
+            {fallbackNativeId && (
                     <button
                       type="button"
                       onClick={() => {

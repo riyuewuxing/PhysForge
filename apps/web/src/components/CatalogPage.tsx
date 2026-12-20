@@ -1,6 +1,6 @@
 import { matchLesson } from './classroomIndex.js';
 import { useMemo, useState } from 'react';
-import { X } from 'lucide-react';
+import { Clock, Plus, Star, Trash2, X } from 'lucide-react';
 import { simulationCatalog, type SimulationCatalogEntry } from '@physforge/simulations/catalog';
 import {
   getModelTrackInfo,
@@ -23,6 +23,16 @@ import {
   type ExternalSourceId,
   type PhysicsDomain,
 } from '../external/externalSimsCatalog.js';
+import {
+  getFavoriteSimIds,
+  getRecentSimIds,
+  listAllCustomSims,
+  recordRecentSimId,
+  removeCustomSim,
+  toggleFavoriteSimId,
+  type CustomSimEntry,
+} from '../external/customSimStore.js';
+import { CustomSimImportModal } from '../external/CustomSimImportModal.js';
 
 export type CatalogStageFilter = 'all' | EducationStage;
 export type CatalogSourceFilter = 'all' | 'native' | ExternalSourceId;
@@ -90,7 +100,17 @@ type ExternalRow = {
   readonly chapterOrder: number;
 };
 
-type CatalogRow = NativeRow | ExternalRow;
+type CustomRow = {
+  readonly kind: 'custom';
+  readonly key: string;
+  readonly entry: CustomSimEntry;
+  readonly stage: EducationStage;
+  readonly domain: PhysicsDomain;
+  readonly bookOrder: number;
+  readonly chapterOrder: number;
+};
+
+type CatalogRow = NativeRow | ExternalRow | CustomRow;
 
 interface CatalogPageProps {
   selectedPluginId: string;
@@ -130,6 +150,26 @@ export default function CatalogPage({
   const [sourceFilter, setSourceFilter] = useState<CatalogSourceFilter>('all');
   const [domainFilter, setDomainFilter] = useState<'all' | PhysicsDomain>('all');
   const [showOverridden, setShowOverridden] = useState(false);
+  const [quickFilter, setQuickFilter] = useState<'none' | 'favorites' | 'recent'>('none');
+  const [favoriteIds, setFavoriteIds] = useState<Set<string>>(() => getFavoriteSimIds());
+  const [recentIds, setRecentIds] = useState<string[]>(() => getRecentSimIds());
+  const [customSims, setCustomSims] = useState<CustomSimEntry[]>(() => listAllCustomSims());
+  const [importOpen, setImportOpen] = useState(false);
+
+  const handleToggleFavorite = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setFavoriteIds(new Set(toggleFavoriteSimId(id)));
+  };
+
+  const handleOpenNative = (id: string, preset?: string) => {
+    setRecentIds(recordRecentSimId(id));
+    onSelectPlugin(id, preset);
+  };
+
+  const handleOpenExternal = (id: string) => {
+    setRecentIds(recordRecentSimId(id));
+    onSelectExternalSim(id);
+  };
 
   const sourceCounts = useMemo(() => getExternalSourceCounts(), []);
   const retainedNativeCount = useMemo(
@@ -262,11 +302,52 @@ export default function CatalogPage({
         (a.kind === 'native' && b.kind === 'external' ? -1 : a.kind === 'external' && b.kind === 'native' ? 1 : 0)
     );
 
+    // 3. Teacher custom imported local HTML / HTTPS sims
+    if (sourceFilter === 'all') {
+      for (const custom of customSims) {
+        if (trackFilter !== 'all' && custom.stage !== trackFilter) continue;
+        if (domainFilter !== 'all' && custom.domain !== domainFilter) continue;
+        if (tokens.length > 0) {
+          const hay = `${custom.title} ${custom.fileName ?? ''} 自定义 本地 导入`.toLowerCase();
+          if (!tokens.every((t) => hay.includes(t))) continue;
+        }
+        rows.unshift({
+          kind: 'custom',
+          key: custom.id,
+          entry: custom,
+          stage: custom.stage,
+          domain: custom.domain,
+          bookOrder: 0,
+          chapterOrder: 0,
+        });
+      }
+    }
+
+    if (quickFilter === 'favorites') {
+      return rows.filter((r) => {
+        const id = r.kind === 'native' ? r.plugin.meta.id : r.entry.id;
+        return favoriteIds.has(id);
+      });
+    }
+    if (quickFilter === 'recent') {
+      const order = new Map(recentIds.map((id, idx) => [id, idx]));
+      return rows
+        .filter((r) => {
+          const id = r.kind === 'native' ? r.plugin.meta.id : r.entry.id;
+          return order.has(id);
+        })
+        .sort((a, b) => {
+          const ia = order.get(a.kind === 'native' ? a.plugin.meta.id : a.entry.id) ?? 999;
+          const ib = order.get(b.kind === 'native' ? b.plugin.meta.id : b.entry.id) ?? 999;
+          return ia - ib;
+        });
+    }
+
     return rows;
-  }, [search, trackFilter, textbookFilter, tagFilter, diffFilter, sourceFilter, domainFilter, showOverridden]);
+  }, [search, trackFilter, textbookFilter, tagFilter, diffFilter, sourceFilter, domainFilter, showOverridden, quickFilter, favoriteIds, recentIds, customSims]);
 
   const nativeShown = useMemo(() => filtered.filter((r) => r.kind === 'native').length, [filtered]);
-  const externalShown = filtered.length - nativeShown;
+  const externalShown = useMemo(() => filtered.filter((r) => r.kind === 'external').length, [filtered]);
 
   return (
     <>
@@ -408,6 +489,37 @@ export default function CatalogPage({
               ))}
             </select>
           </div>
+
+          <div className="grid grid-cols-2 gap-1.5">
+            <button
+              type="button"
+              data-testid="catalog-filter-favorites"
+              aria-pressed={quickFilter === 'favorites'}
+              onClick={() => setQuickFilter((q) => (q === 'favorites' ? 'none' : 'favorites'))}
+              className={`inline-flex h-7 items-center justify-center gap-1 rounded-lg border text-[11px] font-medium transition cursor-pointer ${
+                quickFilter === 'favorites'
+                  ? 'border-amber-400/70 bg-amber-400/20 text-amber-200'
+                  : 'border-white/10 bg-slate-950/35 text-slate-300 hover:bg-white/10'
+              }`}
+            >
+              <Star className={`h-3 w-3 ${quickFilter === 'favorites' ? 'fill-amber-300 text-amber-300' : ''}`} />
+              <span>我的收藏 ({favoriteIds.size})</span>
+            </button>
+            <button
+              type="button"
+              data-testid="catalog-filter-recent"
+              aria-pressed={quickFilter === 'recent'}
+              onClick={() => setQuickFilter((q) => (q === 'recent' ? 'none' : 'recent'))}
+              className={`inline-flex h-7 items-center justify-center gap-1 rounded-lg border text-[11px] font-medium transition cursor-pointer ${
+                quickFilter === 'recent'
+                  ? 'border-sky-400/70 bg-sky-400/20 text-sky-200'
+                  : 'border-white/10 bg-slate-950/35 text-slate-300 hover:bg-white/10'
+              }`}
+            >
+              <Clock className="h-3 w-3" />
+              <span>最近打开 ({recentIds.length})</span>
+            </button>
+          </div>
         </div>
 
         <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-2.5">
@@ -421,13 +533,21 @@ export default function CatalogPage({
                   : stage === 'university'
                     ? 'bg-amber-400/20 text-amber-200'
                     : 'bg-sky-400/15 text-sky-200';
+              const isFav = favoriteIds.has(plugin.meta.id);
               return (
-                <button
+                <div
                   key={row.key}
-                  type="button"
                   data-testid={`model-card-${plugin.meta.id}`}
                   aria-current={active ? 'true' : undefined}
-                  onClick={() => onSelectPlugin(plugin.meta.id, preset)}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleOpenNative(plugin.meta.id, preset)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleOpenNative(plugin.meta.id, preset);
+                    }
+                  }}
                   className={`w-full rounded-xl border p-2.5 text-left transition cursor-pointer ${
                     active
                       ? 'border-sky-400/70 bg-sky-400/10'
@@ -438,15 +558,26 @@ export default function CatalogPage({
                     <span className="text-[13px] font-semibold leading-snug text-slate-100">
                       {plugin.meta.title}
                     </span>
-                    <span
-                      className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-semibold ${
-                        overridden
-                          ? 'bg-slate-600/30 text-slate-300'
-                          : 'bg-cyan-500/15 text-cyan-200 border border-cyan-400/25'
-                      }`}
-                    >
-                      {overridden ? '旧版离线' : '原生独家'}
-                    </span>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <span
+                        className={`rounded px-1.5 py-0.5 text-[9px] font-semibold ${
+                          overridden
+                            ? 'bg-slate-600/30 text-slate-300'
+                            : 'bg-cyan-500/15 text-cyan-200 border border-cyan-400/25'
+                        }`}
+                      >
+                        {overridden ? '旧版离线' : '原生独家'}
+                      </span>
+                      <button
+                        type="button"
+                        data-testid={`fav-btn-${plugin.meta.id}`}
+                        aria-label={isFav ? '取消收藏' : '收藏'}
+                        onClick={(e) => handleToggleFavorite(plugin.meta.id, e)}
+                        className="rounded p-0.5 text-slate-400 hover:bg-white/10 hover:text-amber-300 cursor-pointer"
+                      >
+                        <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-amber-400 text-amber-400' : ''}`} />
+                      </button>
+                    </div>
                   </div>
                   {title && (
                     <div className="mb-1.5 text-[11px] leading-relaxed text-sky-300" data-testid="matched-lesson">
@@ -465,7 +596,65 @@ export default function CatalogPage({
                       {plugin.meta.difficulty}
                     </span>
                   </div>
-                </button>
+                </div>
+              );
+            }
+
+            if (row.kind === 'custom') {
+              const { entry, stage, domain } = row;
+              const active = activeExternalSimId === entry.id;
+              const isFav = favoriteIds.has(entry.id);
+              return (
+                <div
+                  key={row.key}
+                  data-testid={`external-card-${entry.id}`}
+                  aria-current={active ? 'true' : undefined}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleOpenExternal(entry.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleOpenExternal(entry.id);
+                    }
+                  }}
+                  className={`w-full rounded-xl border p-2.5 text-left transition cursor-pointer ${
+                    active ? 'border-emerald-400/80 bg-emerald-400/10' : 'border-emerald-400/20 bg-emerald-950/20 hover:border-emerald-400/50'
+                  }`}
+                >
+                  <div className="mb-1 flex items-start justify-between gap-2">
+                    <span className="text-[13px] font-semibold leading-snug text-slate-100">{entry.title}</span>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <span className="rounded border border-emerald-400/30 bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-200">
+                        {entry.kind === 'local-html' ? '本地导入' : '自定义'}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={isFav ? '取消收藏' : '收藏'}
+                        onClick={(e) => handleToggleFavorite(entry.id, e)}
+                        className="rounded p-0.5 text-slate-400 hover:bg-white/10 hover:text-amber-300 cursor-pointer"
+                      >
+                        <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-amber-400 text-amber-400' : ''}`} />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`删除 ${entry.title}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          removeCustomSim(entry.id);
+                          setCustomSims(listAllCustomSims());
+                        }}
+                        className="rounded p-0.5 text-slate-400 hover:bg-rose-500/20 hover:text-rose-300 cursor-pointer"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-200">{EDUCATION_STAGE_LABELS[stage]}</span>
+                    <span className="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-300">{PHYSICS_DOMAIN_LABELS[domain]}</span>
+                  </div>
+                </div>
               );
             }
 
@@ -473,13 +662,21 @@ export default function CatalogPage({
             const sourceMeta = EXTERNAL_SOURCES[entry.source];
             const active = activeExternalSimId === entry.id;
             const isReplacement = Boolean(entry.replacesNativeIds?.length);
+            const isFav = favoriteIds.has(entry.id);
             return (
-              <button
+              <div
                 key={row.key}
-                type="button"
                 data-testid={`external-card-${entry.id}`}
                 aria-current={active ? 'true' : undefined}
-                onClick={() => onSelectExternalSim(entry.id)}
+                role="button"
+                tabIndex={0}
+                onClick={() => handleOpenExternal(entry.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleOpenExternal(entry.id);
+                  }
+                }}
                 className={`w-full rounded-xl border p-2.5 text-left transition cursor-pointer ${
                   active
                     ? 'border-sky-400/80 bg-sky-400/15'
@@ -490,9 +687,20 @@ export default function CatalogPage({
                   <span className="text-[13px] font-semibold leading-snug text-slate-100">
                     {entry.titleZh}
                   </span>
-                  <span className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-semibold ${sourceMeta.badgeClass}`}>
-                    {sourceMeta.shortName}
-                  </span>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <span className={`rounded px-1.5 py-0.5 text-[9px] font-semibold ${sourceMeta.badgeClass}`}>
+                      {sourceMeta.shortName}
+                    </span>
+                    <button
+                      type="button"
+                      data-testid={`fav-btn-${entry.id}`}
+                      aria-label={isFav ? '取消收藏' : '收藏'}
+                      onClick={(e) => handleToggleFavorite(entry.id, e)}
+                      className="rounded p-0.5 text-slate-400 hover:bg-white/10 hover:text-amber-300 cursor-pointer"
+                    >
+                      <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-amber-400 text-amber-400' : ''}`} />
+                    </button>
+                  </div>
                 </div>
                 <div className="mb-1 truncate text-[10px] text-slate-500">{entry.titleEn}</div>
                 <div className="mb-1.5 text-[10px] text-slate-400">{entry.textbookRef}</div>
@@ -512,7 +720,7 @@ export default function CatalogPage({
                     </span>
                   )}
                 </div>
-              </button>
+              </div>
             );
           })}
 
@@ -539,8 +747,17 @@ export default function CatalogPage({
           )}
         </div>
 
-        {/* Bottom minimal toggle for legacy overridden native engines (default OFF -> zero duplicates) */}
-        <div className="shrink-0 border-t border-white/10 bg-slate-950/50 px-3 py-2">
+        {/* Bottom actions: local import + overridden toggle */}
+        <div className="shrink-0 space-y-1.5 border-t border-white/10 bg-slate-950/50 px-3 py-2">
+          <button
+            type="button"
+            data-testid="btn-open-custom-import"
+            onClick={() => setImportOpen(true)}
+            className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-sky-400/40 bg-sky-500/15 text-xs font-medium text-sky-200 hover:bg-sky-500/25 cursor-pointer"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>导入本地仿真</span>
+          </button>
           <label className="flex cursor-pointer items-center gap-2 text-[11px] text-slate-400 hover:text-slate-200">
             <input
               type="checkbox"
@@ -553,6 +770,17 @@ export default function CatalogPage({
           </label>
         </div>
       </aside>
+      {importOpen && (
+        <CustomSimImportModal
+          onClose={() => setImportOpen(false)}
+          onChanged={() => setCustomSims(listAllCustomSims())}
+          onImported={(entry) => {
+            setCustomSims(listAllCustomSims());
+            setImportOpen(false);
+            handleOpenExternal(entry.id);
+          }}
+        />
+      )}
     </>
   );
 }

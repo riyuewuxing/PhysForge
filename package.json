@@ -20,7 +20,8 @@
     "export:release": "node ./scripts/export-release-bundle.mjs",
     "verify:packs": "node ./scripts/run-verify-packs.mjs",
     "verify:scenes": "node ./scripts/run-verify-scenes.mjs",
-    "verify:vault": "node ./scripts/run-verify-vault.mjs"
+    "verify:vault": "node ./scripts/run-verify-vault.mjs",
+    "sync:offline-sims": "node ./scripts/sync-offline-vendor-sims.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
