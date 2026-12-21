@@ -64,8 +64,8 @@ export interface ExternalSimEntry {
 }
 
 export const EDUCATION_STAGE_LABELS: Readonly<Record<EducationStage, string>> = {
-  junior: '初中启蒙',
-  textbook: '高中课本',
+  junior: '初中物理',
+  textbook: '高中同步',
   gaokao: '高考专题',
   university: '大学·竞赛',
 };

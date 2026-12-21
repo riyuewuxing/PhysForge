@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Activity, BookOpen, Bot, Layers, Maximize2, Menu, Search, Settings, SlidersHorizontal, SunMoon } from 'lucide-react';
-import type { CurriculumTag, DifficultyLevel } from '@physforge/sim-sdk';
+import type { CurriculumTag } from '@physforge/sim-sdk';
 import type { CurriculumTrack } from '@physforge/simulations/model-tracks';
 import type { ClassroomTheme } from '../store/useClassroomStore.js';
+import type { CatalogDifficultyFilter } from './catalogModel.js';
 
 interface LeftCatalogSidebarProps {
   selectedPluginId: string;
@@ -51,7 +52,7 @@ export const LeftCatalogSidebar: React.FC<LeftCatalogSidebarProps> = ({
   const [trackFilter, setTrackFilter] = useState<'all' | CurriculumTrack | 'junior'>('all');
   const [textbookFilter, setTextbookFilter] = useState<string>('全部教材');
   const [tagFilter, setTagFilter] = useState<'全部素养' | CurriculumTag>('全部素养');
-  const [diffFilter, setDiffFilter] = useState<'全部难度' | DifficultyLevel>('全部难度');
+  const [diffFilter, setDiffFilter] = useState<CatalogDifficultyFilter>('全部难度');
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const settings=React.useRef<HTMLDivElement>(null);
