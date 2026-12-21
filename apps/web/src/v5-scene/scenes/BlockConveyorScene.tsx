@@ -159,11 +159,15 @@ export const blockConveyorScene: DeclarativeSceneDefinition<BlockConveyorParams,
         });
       }
       if (Math.abs(state.frictionOnBlockN) > 0.05) {
-        const fTip = slopeWorld(params, state.xBlock + clampVec(state.frictionOnBlockN * fScale, 1.5), 0.14);
+        const fDir = state.frictionOnBlockN >= 0 ? 1 : -1;
+        const fStartS = state.xBlock + fDir * (blockW * 0.5 + 0.05);
+        const fLen = Math.max(0.45, Math.min(1.35, Math.abs(state.frictionOnBlockN * fScale)));
+        const fEndS = fStartS + fDir * fLen;
+        const fTip = slopeWorld(params, fEndS, 0.14);
         labels.push({
           id: 'f1',
-          x: fTip.x,
-          y: fTip.y + (state.frictionOnBlockN >= 0 ? 0.28 : 0.28),
+          x: fTip.x + fDir * 0.52 * cosA,
+          y: fTip.y + fDir * 0.52 * sinA + 0.24,
           text: `f₁=${state.frictionOnBlockN.toFixed(2)} N (${state.coMovingLocked ? '静' : '滑'})`,
           color: palette.force,
           bold: true,
@@ -224,8 +228,12 @@ export const blockConveyorScene: DeclarativeSceneDefinition<BlockConveyorParams,
     const beltBodyGradId = `${idPrefix}-belt-body`;
     const plankGradId = `${idPrefix}-plank-body`;
 
-    const plankLeft = finite ? -plankHalfLen : state.xCarrier - plankHalfLen;
-    const plankRight = finite ? plankHalfLen : state.xCarrier + plankHalfLen;
+    const plankLeft = finite
+      ? -plankHalfLen
+      : Math.min(state.xCarrier - plankHalfLen, state.xBlock - 1.4, scratchStartS - 0.6);
+    const plankRight = finite
+      ? plankHalfLen
+      : Math.max(state.xCarrier + plankHalfLen, state.xBlock + 1.4, scratchEndS + 0.6);
     const rollerPositions: number[] = [];
     if (isBelt) {
       const rStep = 1.6;
@@ -486,16 +494,21 @@ export const blockConveyorScene: DeclarativeSceneDefinition<BlockConveyorParams,
                 palette={palette}
               />
             )}
-            {Math.abs(state.frictionOnBlockN) > 0.05 && (
-              <VectorArrow
-                idPrefix={idPrefix}
-                from={slopeWorld(params, state.xBlock, 0.14)}
-                to={slopeWorld(params, state.xBlock + clampVec(state.frictionOnBlockN * fScale, 1.5), 0.14)}
-                kind="force"
-                strokeWidth={sw * 1.15}
-                palette={palette}
-              />
-            )}
+            {Math.abs(state.frictionOnBlockN) > 0.05 && (() => {
+              const fDir = state.frictionOnBlockN >= 0 ? 1 : -1;
+              const fStartS = state.xBlock + fDir * (blockW * 0.5 + 0.05);
+              const fLen = Math.max(0.45, Math.min(1.35, Math.abs(state.frictionOnBlockN * fScale)));
+              return (
+                <VectorArrow
+                  idPrefix={idPrefix}
+                  from={slopeWorld(params, fStartS, 0.14)}
+                  to={slopeWorld(params, fStartS + fDir * fLen, 0.14)}
+                  kind="force"
+                  strokeWidth={sw * 1.15}
+                  palette={palette}
+                />
+              );
+            })()}
             {!isBelt && Math.abs(state.groundFrictionN) > 0.05 && (
               <VectorArrow
                 idPrefix={idPrefix}
@@ -548,23 +561,23 @@ export const blockConveyorScene: DeclarativeSceneDefinition<BlockConveyorParams,
 
         {/* Compact heat/energy status badge in top-left of view */}
         {(() => {
-          const p = toSvgPoint({ x: viewBox.minX + viewBox.width * 0.03, y: -(viewBox.minY + viewBox.height * 0.11) });
+          const p = toSvgPoint({ x: viewBox.minX + viewBox.width * 0.03, y: -(viewBox.minY + viewBox.height * 0.10) });
           return (
             <g transform={`translate(${p.x}, ${p.y})`} style={{ pointerEvents: 'none', userSelect: 'none' }}>
               <rect
                 x={0}
                 y={0}
-                width={fs * 17.5}
-                height={fs * 3.15}
-                rx={fs * 0.45}
+                width={fs * 17.6}
+                height={fs * 3.55}
+                rx={fs * 0.48}
                 fill={palette.labelBg}
                 stroke={palette.badgeBorder}
-                strokeWidth={sw * 1.1}
+                strokeWidth={sw * 1.2}
               />
-              <text x={fs * 0.65} y={fs * 1.05} fontSize={fs * 0.8} fontWeight={700} fill={palette.ink}>
+              <text x={fs * 0.72} y={fs * 1.22} fontSize={fs * 0.94} fontWeight={700} fill={palette.ink}>
                 {`${isBelt ? '传送带' : '木块—木板'} · ${state.coMovingLocked ? '共速锁定' : '相对滑动'}`}
               </text>
-              <text x={fs * 0.65} y={fs * 2.25} fontSize={fs * 0.76} fontFamily="ui-monospace, SFMono-Regular, monospace" fill={palette.muted}>
+              <text x={fs * 0.72} y={fs * 2.62} fontSize={fs * 0.86} fontFamily="ui-monospace, SFMono-Regular, monospace" fill={paper ? '#334155' : '#cbd5e1'}>
                 {`Q₁=${state.frictionHeat.toFixed(2)} J · s_rel=${state.relativeScratch.toFixed(2)} m`}
               </text>
             </g>

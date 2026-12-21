@@ -442,21 +442,21 @@ export const magneticBoundaryDynamicCircleScene: DeclarativeSceneDefinition<
         />
 
         {/* Compact geometry readout pill inside top-left safe zone */}
-        <g transform={`translate(-2.42, -1.86)`} style={{ pointerEvents: 'none', userSelect: 'none' }}>
+        <g transform={`translate(${viewBox.minX + viewBox.width * 0.025}, ${viewBox.minY + viewBox.height * 0.09})`} style={{ pointerEvents: 'none', userSelect: 'none' }}>
           <rect
             x={0}
             y={0}
-            width={fs * 16.5}
-            height={fs * 3.1}
-            rx={fs * 0.42}
+            width={fs * 17.6}
+            height={fs * 3.45}
+            rx={fs * 0.46}
             fill={palette.labelBg}
             stroke={palette.badgeBorder}
-            strokeWidth={sw * 1.1}
+            strokeWidth={sw * 1.15}
           />
-          <text x={fs * 0.6} y={fs * 1.02} fontSize={fs * 0.78} fontWeight={700} fill={palette.ink}>
+          <text x={fs * 0.68} y={fs * 1.18} fontSize={fs * 0.88} fontWeight={700} fill={palette.ink}>
             {`${statusBadge} · B=${params.bFieldT.toFixed(1)}T`}
           </text>
-          <text x={fs * 0.6} y={fs * 2.22} fontSize={fs * 0.74} fontFamily="ui-monospace, SFMono-Regular, monospace" fill={palette.muted}>
+          <text x={fs * 0.68} y={fs * 2.52} fontSize={fs * 0.82} fontFamily="ui-monospace, SFMono-Regular, monospace" fill={paper ? '#334155' : '#cbd5e1'}>
             {`R=${R.toFixed(2)}m · α=${state.deflectionDeg.toFixed(1)}° · t=${state.flightTimeUs.toFixed(2)}μs`}
           </text>
         </g>

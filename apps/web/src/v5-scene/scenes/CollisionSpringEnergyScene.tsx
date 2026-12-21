@@ -75,7 +75,7 @@ export const collisionSpringEnergyScene: DeclarativeSceneDefinition<CollisionSpr
     }
 
     const barMaxE = Math.max(1, state.initialEnergy);
-    const barOrigin = toSvgPoint({ x: Math.max(2.65, state.x2 + 0.45), y: 2.38 });
+    const barOrigin = { x: viewBox.minX + viewBox.width * 0.035, y: viewBox.minY + viewBox.height * 0.11 };
     const barH = 1.05;
     const barW = 0.28;
     const bars = [

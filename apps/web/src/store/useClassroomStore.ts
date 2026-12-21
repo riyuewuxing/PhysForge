@@ -198,7 +198,9 @@ const NON_TIME_SERIES_MODEL_IDS = new Set([
   'mech-dynamic-equilibrium',
   'mech-constrained-velocity',
   'exp-electrical-error-lab',
-  'em-transformer-grid'
+  'em-transformer-grid',
+  'gk-em-particle-magnetic-boundary',
+  'gk-mech-instant-cut-acceleration'
 ]);
 
 export function isNonTimeSeriesModel(modelId: string, params: ParamRecord): boolean {

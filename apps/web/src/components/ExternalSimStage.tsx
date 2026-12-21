@@ -26,6 +26,7 @@ import '../secondary-reference.css';
 
 export interface ExternalSimStageProps {
   externalSimId: string;
+  theme?: 'chalkboard' | 'projector';
   annotationOpen: boolean;
   fullscreenPresentation: boolean;
   onToggleAnnotation: () => void;
@@ -34,7 +35,7 @@ export interface ExternalSimStageProps {
   onSelectExternalSim: (externalId: string) => void;
 }
 
-const LOAD_TIMEOUT_MS = 12_000;
+const LOAD_TIMEOUT_MS = 20_000;
 
 function computeEmbedUrl(entry: ExternalSimEntry): string {
   if (entry.renderMode === 'geogebra-embed' && entry.geogebraMaterialId && !entry.localPath) {
@@ -45,6 +46,7 @@ function computeEmbedUrl(entry: ExternalSimEntry): string {
 
 export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
   externalSimId,
+  theme = 'chalkboard',
   annotationOpen,
   fullscreenPresentation,
   onToggleAnnotation,
@@ -52,6 +54,7 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
   onSwitchToNativeFallback,
   onSelectExternalSim,
 }) => {
+  const isProj = theme === 'projector';
   const customEntry = useMemo(() => {
     if (!externalSimId.startsWith('ext:custom:')) return undefined;
     return listAllCustomSims().find((item) => item.id === externalSimId);
@@ -61,6 +64,7 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
   const [reloadNonce, setReloadNonce] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
+  const [timeoutDismissed, setTimeoutDismissed] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const timeoutRef = useRef<number | null>(null);
@@ -78,6 +82,7 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
   useEffect(() => {
     setLoaded(false);
     setTimedOut(false);
+    setTimeoutDismissed(false);
     setGuideOpen(false);
     setGlossaryOpen(false);
     if (timeoutRef.current !== null) {
@@ -123,7 +128,7 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
         data-testid="external-sim-stage"
         data-external-id={customEntry.id}
         data-external-source="custom"
-        className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-slate-950"
+        className={`relative flex min-h-0 flex-1 flex-col overflow-hidden ${isProj ? 'bg-slate-100' : 'bg-slate-950'}`}
       >
         {!fullscreenPresentation && (
           <header
@@ -132,10 +137,14 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
             style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-topbar-bg)' }}
           >
             <div className="flex min-w-0 items-center gap-2">
-              <h1 className="truncate text-[14px] font-semibold tracking-tight text-slate-100">
+              <h1 className={`truncate text-[14px] font-semibold tracking-tight ${isProj ? 'text-slate-900' : 'text-slate-100'}`}>
                 {customEntry.title}
               </h1>
-              <span className="shrink-0 rounded-full border border-emerald-400/35 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200">
+              <span
+                className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                  isProj ? 'border-emerald-600/35 bg-emerald-50 text-emerald-900' : 'border-emerald-400/35 bg-emerald-500/20 text-emerald-200'
+                }`}
+              >
                 {customEntry.kind === 'local-html' ? '本地离线导入' : '自定义链接'}
               </span>
             </div>
@@ -144,7 +153,9 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
                 type="button"
                 data-testid="btn-external-reload"
                 onClick={() => setReloadNonce((n) => n + 1)}
-                className="inline-flex h-8 items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 text-xs text-slate-200 hover:bg-white/10 cursor-pointer"
+                className={`inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs cursor-pointer ${
+                  isProj ? 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100' : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
+                }`}
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>重载</span>
@@ -155,7 +166,13 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
                 aria-pressed={annotationOpen}
                 onClick={onToggleAnnotation}
                 className={`inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs font-medium cursor-pointer ${
-                  annotationOpen ? 'border-amber-400/70 bg-amber-500/25 text-amber-200' : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
+                  annotationOpen
+                    ? isProj
+                      ? 'border-amber-600 bg-amber-100 text-amber-950'
+                      : 'border-amber-400/70 bg-amber-500/25 text-amber-200'
+                    : isProj
+                      ? 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
+                      : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
                 }`}
               >
                 <PenTool className="h-3.5 w-3.5" />
@@ -214,13 +231,14 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
   const localMirrorUrl = getOfflineMirrorUrl(mirrorEntries, entry.id);
   const embedUrl = localMirrorUrl ?? computeEmbedUrl(entry);
   const fallbackNativeId = entry.replacesNativeIds?.[0];
+  const useLightIframeBg = entry.source === 'myphysicslab' || entry.source === 'falstad';
 
   return (
     <div
       data-testid="external-sim-stage"
       data-external-id={entry.id}
       data-external-source={entry.source}
-      className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-slate-950"
+      className={`relative flex min-h-0 flex-1 flex-col overflow-hidden ${isProj ? 'bg-slate-100' : 'bg-slate-950'}`}
     >
       {/* 紧凑 48px 外部课堂顶栏（与主外壳共享视觉高度与风格） */}
       {!fullscreenPresentation && (
@@ -233,28 +251,46 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
           }}
         >
           <div className="flex min-w-0 items-center gap-2">
-            <h1 className="truncate text-[14px] font-semibold tracking-tight text-slate-100">
+            <h1 className={`truncate text-[14px] font-semibold tracking-tight ${isProj ? 'text-slate-900' : 'text-slate-100'}`}>
               {entry.titleZh}
             </h1>
-            <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${sourceMeta.badgeClass}`}>
+            <span
+              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                isProj ? 'border border-sky-600/30 bg-sky-100 text-sky-900' : sourceMeta.badgeClass
+              }`}
+            >
               {sourceMeta.shortName}
             </span>
-            <span className="hidden shrink-0 rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-300 sm:inline-block">
+            <span
+              className={`hidden shrink-0 rounded-full border px-1.5 py-0.5 text-[10px] sm:inline-block ${
+                isProj ? 'border-slate-300 bg-slate-100 text-slate-700' : 'border-white/10 bg-white/5 text-slate-300'
+              }`}
+            >
               {entry.language === 'zh-CN' ? '简体中文' : 'English'}
             </span>
-            <span className="hidden shrink-0 rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-slate-400 md:inline-block">
+            <span
+              className={`hidden shrink-0 rounded-full border px-1.5 py-0.5 font-mono text-[10px] md:inline-block ${
+                isProj ? 'border-slate-300 bg-slate-100 text-slate-600' : 'border-white/10 bg-white/5 text-slate-400'
+              }`}
+            >
               {entry.license}
             </span>
             {localMirrorUrl && (
               <span
                 data-testid="external-offline-mirror-badge"
-                className="shrink-0 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200"
+                className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                  isProj ? 'border-emerald-600/40 bg-emerald-100 text-emerald-900' : 'border-emerald-400/40 bg-emerald-500/20 text-emerald-200'
+                }`}
               >
                 本地离线镜像
               </span>
             )}
             {fallbackNativeId && (
-              <span className="hidden shrink-0 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300 lg:inline-block">
+              <span
+                className={`hidden shrink-0 rounded-full border px-1.5 py-0.5 text-[10px] font-medium lg:inline-block ${
+                  isProj ? 'border-emerald-600/30 bg-emerald-50 text-emerald-800' : 'border-emerald-400/30 bg-emerald-500/15 text-emerald-300'
+                }`}
+              >
                 已升级替换
               </span>
             )}
@@ -265,7 +301,11 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
               type="button"
               data-testid="btn-external-guide"
               onClick={() => setGuideOpen(true)}
-              className="inline-flex h-8 items-center gap-1 rounded-full border border-sky-400/40 bg-sky-500/15 px-2.5 text-xs font-medium text-sky-200 transition hover:bg-sky-500/25 cursor-pointer"
+              className={`inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition cursor-pointer ${
+                isProj
+                  ? 'border-sky-600/40 bg-sky-50 text-sky-900 hover:bg-sky-100'
+                  : 'border-sky-400/40 bg-sky-500/15 text-sky-200 hover:bg-sky-500/25'
+              }`}
               title="查看中文导读、教材定位与开源署名"
             >
               <Info className="h-3.5 w-3.5" />
@@ -279,8 +319,12 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
                 onClick={() => setGlossaryOpen((open) => !open)}
                 className={`inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition cursor-pointer ${
                   glossaryOpen
-                    ? 'border-violet-400/70 bg-violet-500/25 text-violet-100'
-                    : 'border-violet-400/35 bg-violet-500/15 text-violet-200 hover:bg-violet-500/25'
+                    ? isProj
+                      ? 'border-violet-600 bg-violet-100 text-violet-950'
+                      : 'border-violet-400/70 bg-violet-500/25 text-violet-100'
+                    : isProj
+                      ? 'border-violet-500/40 bg-violet-50 text-violet-900 hover:bg-violet-100'
+                      : 'border-violet-400/35 bg-violet-500/15 text-violet-200 hover:bg-violet-500/25'
                 }`}
                 title="展开英文界面高频控件中英速查卡"
               >
@@ -292,7 +336,11 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
               type="button"
               data-testid="btn-external-reload"
               onClick={() => setReloadNonce((n) => n + 1)}
-              className="inline-flex h-8 items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 text-xs text-slate-200 transition hover:bg-white/10 cursor-pointer"
+              className={`inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs transition cursor-pointer ${
+                isProj
+                  ? 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
+                  : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
+              }`}
               title="重新加载外部仿真"
             >
               <RefreshCw className="h-3.5 w-3.5" />
@@ -303,7 +351,11 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
               href={entry.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 text-xs text-slate-200 transition hover:bg-white/10"
+              className={`inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs transition ${
+                isProj
+                  ? 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
+                  : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
+              }`}
               title="在新浏览器标签页打开原页面"
             >
               <ExternalLink className="h-3.5 w-3.5" />
@@ -316,8 +368,12 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
               onClick={onToggleAnnotation}
               className={`inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition cursor-pointer ${
                 annotationOpen
-                  ? 'border-amber-400/70 bg-amber-500/25 text-amber-200'
-                  : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
+                  ? isProj
+                    ? 'border-amber-600 bg-amber-100 text-amber-950'
+                    : 'border-amber-400/70 bg-amber-500/25 text-amber-200'
+                  : isProj
+                    ? 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
+                    : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
               }`}
               title="开启或退出透明白板批注"
             >
@@ -339,30 +395,42 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
       )}
 
       {/* 主 iframe 沙箱舞台 */}
-      <div className="relative min-h-0 flex-1 bg-slate-950">
+      <div className={`relative min-h-0 flex-1 ${useLightIframeBg ? 'bg-white' : isProj ? 'bg-slate-100' : 'bg-slate-950'}`}>
         {!loaded && !timedOut && (
           <div
             data-testid="external-sim-loading"
             className="pointer-events-none absolute inset-x-0 top-3 z-10 flex justify-center"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-slate-900/90 px-3.5 py-1.5 text-xs text-sky-200 shadow-lg backdrop-blur">
+            <div
+              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs shadow-lg backdrop-blur ${
+                isProj
+                  ? 'border-sky-600/35 bg-white/95 text-sky-900'
+                  : 'border-sky-400/30 bg-slate-900/90 text-sky-200'
+              }`}
+            >
               <RefreshCw className="h-3.5 w-3.5 animate-spin" />
               <span>正在连接 {sourceMeta.shortName}：{entry.titleZh}…</span>
             </div>
           </div>
         )}
 
-        {timedOut && !loaded && (
+        {timedOut && !loaded && !timeoutDismissed && (
           <div
             role="status"
             data-testid="external-sim-timeout-banner"
-            className="absolute inset-x-4 top-4 z-20 mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-400/40 bg-slate-900/95 px-4 py-3 text-xs text-slate-200 shadow-2xl backdrop-blur"
+            className={`absolute inset-x-4 top-4 z-20 mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs shadow-2xl backdrop-blur ${
+              isProj
+                ? 'border-amber-500/50 bg-white/95 text-slate-800'
+                : 'border-amber-400/40 bg-slate-900/95 text-slate-200'
+            }`}
           >
             <div className="flex items-start gap-2.5">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
               <div>
-                <div className="font-semibold text-amber-200">外部仿真加载超过 12 秒，可能因网络或教室离线导致</div>
-                <div className="mt-0.5 text-slate-400">
+                <div className={`font-semibold ${isProj ? 'text-amber-900' : 'text-amber-200'}`}>
+                  外部仿真加载超过 20 秒，可能因网络或教室离线导致
+                </div>
+                <div className={`mt-0.5 ${isProj ? 'text-slate-600' : 'text-slate-400'}`}>
                   {sourceMeta.name}（{entry.license}）· 可尝试重载、新窗口打开
                   {fallbackNativeId ? '，或一键切换至内置离线自研版。' : '。'}
                 </div>
@@ -372,7 +440,9 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
               <button
                 type="button"
                 onClick={() => setReloadNonce((n) => n + 1)}
-                className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-medium hover:bg-white/10 cursor-pointer"
+                className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
+                  isProj ? 'border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100' : 'border-white/15 bg-white/5 hover:bg-white/10'
+                }`}
               >
                 重新加载
               </button>
@@ -380,28 +450,36 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
                 href={entry.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-medium hover:bg-white/10"
+                className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
+                  isProj ? 'border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100' : 'border-white/15 bg-white/5 hover:bg-white/10'
+                }`}
               >
                 新窗口打开
               </a>
-              {localMirrorUrl && (
-              <span
-                data-testid="external-offline-mirror-badge"
-                className="shrink-0 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200"
-              >
-                本地离线镜像
-              </span>
-            )}
-            {fallbackNativeId && (
+              {fallbackNativeId && (
                 <button
                   type="button"
                   data-testid="btn-external-native-fallback"
                   onClick={() => onSwitchToNativeFallback(fallbackNativeId)}
-                  className="rounded-lg border border-emerald-400/60 bg-emerald-500/20 px-3 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/30 cursor-pointer"
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                    isProj
+                      ? 'border-emerald-600/50 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
+                      : 'border-emerald-400/60 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30'
+                  }`}
                 >
                   临时切换内置离线版
                 </button>
               )}
+              <button
+                type="button"
+                aria-label="关闭超时提示"
+                onClick={() => setTimeoutDismissed(true)}
+                className={`grid h-7 w-7 place-items-center rounded-lg cursor-pointer ${
+                  isProj ? 'text-slate-500 hover:bg-slate-200/70' : 'text-slate-400 hover:bg-white/10'
+                }`}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
             </div>
           </div>
         )}
@@ -412,10 +490,14 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
             data-testid="external-glossary-popover"
             role="region"
             aria-label={glossary.title}
-            className="absolute right-3 top-3 z-30 flex max-h-[calc(100%-24px)] w-[320px] flex-col overflow-hidden rounded-2xl border border-violet-400/35 bg-slate-950/96 text-slate-100 shadow-2xl"
+            className={`absolute right-3 top-3 z-30 flex max-h-[calc(100%-24px)] w-[320px] flex-col overflow-hidden rounded-2xl border shadow-2xl ${
+              isProj
+                ? 'border-violet-400/50 bg-white/97 text-slate-900'
+                : 'border-violet-400/35 bg-slate-950/96 text-slate-100'
+            }`}
           >
-            <header className="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-2.5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-violet-200">
+            <header className={`flex items-center justify-between gap-2 border-b px-3.5 py-2.5 ${isProj ? 'border-slate-200' : 'border-white/10'}`}>
+              <div className={`flex items-center gap-1.5 text-xs font-semibold ${isProj ? 'text-violet-800' : 'text-violet-200'}`}>
                 <Languages className="h-3.5 w-3.5" />
                 <span>中英对照速查</span>
               </div>
@@ -423,7 +505,9 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
                 type="button"
                 aria-label="关闭中英对照"
                 onClick={() => setGlossaryOpen(false)}
-                className="grid h-6 w-6 cursor-pointer place-items-center rounded-md text-slate-400 hover:bg-white/10 hover:text-slate-100"
+                className={`grid h-6 w-6 cursor-pointer place-items-center rounded-md ${
+                  isProj ? 'text-slate-500 hover:bg-slate-100 hover:text-slate-900' : 'text-slate-400 hover:bg-white/10 hover:text-slate-100'
+                }`}
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -433,20 +517,24 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
                 {glossary.items.map((item) => (
                   <div
                     key={item.en}
-                    className="flex items-baseline justify-between gap-2 rounded-lg border border-white/8 bg-white/[0.04] px-2.5 py-1.5"
+                    className={`flex items-baseline justify-between gap-2 rounded-lg border px-2.5 py-1.5 ${
+                      isProj
+                        ? 'border-slate-200 bg-slate-50'
+                        : 'border-white/8 bg-white/[0.04]'
+                    }`}
                   >
-                    <span className="font-mono font-semibold text-violet-200">{item.en}</span>
-                    <span className="text-right text-slate-200">{item.zh}</span>
+                    <span className={`font-mono font-semibold ${isProj ? 'text-violet-800' : 'text-violet-200'}`}>{item.en}</span>
+                    <span className={`text-right ${isProj ? 'text-slate-800' : 'text-slate-200'}`}>{item.zh}</span>
                   </div>
                 ))}
               </div>
-              <div className="space-y-1 border-t border-white/10 pt-2 text-[10.5px] leading-relaxed text-slate-400">
+              <div className={`space-y-1 border-t pt-2 text-[10.5px] leading-relaxed ${isProj ? 'border-slate-200 text-slate-600' : 'border-white/10 text-slate-400'}`}>
                 {glossary.tips.map((tip) => (
                   <p key={tip}>• {tip}</p>
                 ))}
               </div>
             </div>
-            <footer className="border-t border-white/10 px-3.5 py-1.5 text-right text-[10px] text-slate-500">
+            <footer className={`border-t px-3.5 py-1.5 text-right text-[10px] ${isProj ? 'border-slate-200 text-slate-500' : 'border-white/10 text-slate-500'}`}>
               按 Esc 或再次点击关闭
             </footer>
           </aside>
@@ -462,7 +550,7 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
           allowFullScreen
           referrerPolicy="no-referrer-when-downgrade"
           onLoad={handleIframeLoad}
-          className={`h-full w-full border-0 bg-slate-950 ${annotationOpen ? 'pointer-events-none' : 'pointer-events-auto'}`}
+          className={`h-full w-full border-0 ${useLightIframeBg ? 'bg-white' : 'bg-slate-950'} ${annotationOpen ? 'pointer-events-none' : 'pointer-events-auto'}`}
         />
 
         {/* 全屏演说模式下的极简悬浮退出/批注条 */}
@@ -521,20 +609,24 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
             <header className="pf-sec-divider flex items-start justify-between gap-3 border-b px-5 py-4">
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${sourceMeta.badgeClass}`}>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                      isProj ? 'border border-sky-600/30 bg-sky-100 text-sky-900' : sourceMeta.badgeClass
+                    }`}
+                  >
                     {sourceMeta.name}
                   </span>
-                  <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-slate-200">
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] ${isProj ? 'bg-slate-200/80 text-slate-800' : 'bg-white/10 text-slate-200'}`}>
                     {EDUCATION_STAGE_LABELS[entry.stage]} · {PHYSICS_DOMAIN_LABELS[entry.domain]}
                   </span>
-                  <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] text-slate-300">
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] ${isProj ? 'bg-slate-100 text-slate-700' : 'bg-white/5 text-slate-300'}`}>
                     {entry.language === 'zh-CN' ? '简体中文' : 'English'}
                   </span>
                 </div>
-                <h2 id="pf-ext-guide-title" className="text-lg font-semibold text-slate-100">
+                <h2 id="pf-ext-guide-title" className={`text-lg font-semibold ${isProj ? 'text-slate-900' : 'text-slate-100'}`}>
                   {entry.titleZh}
                 </h2>
-                <div className="text-xs text-slate-400">
+                <div className={`text-xs ${isProj ? 'text-slate-600' : 'text-slate-400'}`}>
                   {entry.titleEn} · {entry.textbookRef}
                 </div>
               </div>
@@ -548,24 +640,24 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
               </button>
             </header>
 
-            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4 text-sm text-slate-200">
+            <div className={`min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4 text-sm ${isProj ? 'text-slate-800' : 'text-slate-200'}`}>
               <section className="pf-sec-card space-y-1.5 p-3.5">
-                <div className="text-xs font-semibold text-sky-300">中文导读与物理建模简介</div>
-                <p className="text-[13px] leading-relaxed text-slate-300">{entry.summary}</p>
+                <div className={`text-xs font-semibold ${isProj ? 'text-sky-800' : 'text-sky-300'}`}>中文导读与物理建模简介</div>
+                <p className={`text-[13px] leading-relaxed ${isProj ? 'text-slate-700' : 'text-slate-300'}`}>{entry.summary}</p>
               </section>
 
               <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="pf-sec-card space-y-1.5 p-3.5">
-                  <div className="text-xs font-semibold text-emerald-300">核心亮点</div>
-                  <ul className="list-disc space-y-1 pl-4 text-xs text-slate-300">
+                  <div className={`text-xs font-semibold ${isProj ? 'text-emerald-800' : 'text-emerald-300'}`}>核心亮点</div>
+                  <ul className={`list-disc space-y-1 pl-4 text-xs ${isProj ? 'text-slate-700' : 'text-slate-300'}`}>
                     {entry.highlights.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
                 </div>
                 <div className="pf-sec-card space-y-1.5 p-3.5">
-                  <div className="text-xs font-semibold text-amber-300">课堂演示建议</div>
-                  <ul className="list-disc space-y-1 pl-4 text-xs text-slate-300">
+                  <div className={`text-xs font-semibold ${isProj ? 'text-amber-800' : 'text-amber-300'}`}>课堂演示建议</div>
+                  <ul className={`list-disc space-y-1 pl-4 text-xs ${isProj ? 'text-slate-700' : 'text-slate-300'}`}>
                     {entry.teachingTips.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -575,7 +667,7 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
 
               {glossary && (
                 <section data-testid="external-guide-glossary" className="pf-sec-card space-y-2.5 p-3.5">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-violet-300">
+                  <div className={`flex items-center gap-1.5 text-xs font-semibold ${isProj ? 'text-violet-800' : 'text-violet-300'}`}>
                     <Languages className="h-3.5 w-3.5" />
                     <span>英文界面高频控件速查对照</span>
                   </div>
@@ -583,14 +675,18 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
                     {glossary.items.map((item) => (
                       <div
                         key={item.en}
-                        className="flex items-baseline justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs"
+                        className={`flex items-baseline justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-xs ${
+                          isProj
+                            ? 'border-slate-200 bg-slate-50'
+                            : 'border-white/10 bg-white/[0.04]'
+                        }`}
                       >
-                        <span className="font-mono font-semibold text-violet-200">{item.en}</span>
-                        <span className="text-right text-slate-200">{item.zh}</span>
+                        <span className={`font-mono font-semibold ${isProj ? 'text-violet-800' : 'text-violet-200'}`}>{item.en}</span>
+                        <span className={`text-right ${isProj ? 'text-slate-800' : 'text-slate-200'}`}>{item.zh}</span>
                       </div>
                     ))}
                   </div>
-                  <div className="space-y-1 border-t border-white/10 pt-2 text-[11px] leading-relaxed text-slate-400">
+                  <div className={`space-y-1 border-t pt-2 text-[11px] leading-relaxed ${isProj ? 'border-slate-200 text-slate-600' : 'border-white/10 text-slate-400'}`}>
                     {glossary.tips.map((tip) => (
                       <p key={tip}>• {tip}</p>
                     ))}
@@ -600,7 +696,7 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
 
               {entry.relatedExternalIds && entry.relatedExternalIds.length > 0 && (
                 <section className="pf-sec-card space-y-2 p-3.5">
-                  <div className="text-xs font-semibold text-sky-300">关联推荐实验</div>
+                  <div className={`text-xs font-semibold ${isProj ? 'text-sky-800' : 'text-sky-300'}`}>关联推荐实验</div>
                   <div className="flex flex-wrap gap-2">
                     {entry.relatedExternalIds.map((relId) => {
                       const rel = getExternalSimById(relId);
@@ -613,7 +709,11 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
                             setGuideOpen(false);
                             onSelectExternalSim(relId);
                           }}
-                          className="rounded-lg border border-sky-400/40 bg-sky-500/10 px-2.5 py-1 text-xs text-sky-200 hover:bg-sky-500/20 cursor-pointer"
+                          className={`rounded-lg border px-2.5 py-1 text-xs cursor-pointer ${
+                            isProj
+                              ? 'border-sky-600/35 bg-sky-50 text-sky-900 hover:bg-sky-100'
+                              : 'border-sky-400/40 bg-sky-500/10 text-sky-200 hover:bg-sky-500/20'
+                          }`}
                         >
                           切换到：{rel.titleZh}
                         </button>
@@ -624,17 +724,17 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
               )}
 
               <section className="pf-sec-card space-y-2 p-3.5">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                <div className={`flex items-center gap-1.5 text-xs font-semibold ${isProj ? 'text-slate-800' : 'text-slate-300'}`}>
+                  <ShieldCheck className={`h-3.5 w-3.5 ${isProj ? 'text-emerald-600' : 'text-emerald-400'}`} />
                   <span>开源协议与版权署名（合规沙箱隔离）</span>
                 </div>
-                <p className="text-xs leading-relaxed text-slate-400">{sourceMeta.attribution}</p>
+                <p className={`text-xs leading-relaxed ${isProj ? 'text-slate-600' : 'text-slate-400'}`}>{sourceMeta.attribution}</p>
                 <div className="flex flex-wrap items-center gap-3 text-xs">
                   <a
                     href={entry.attributionUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sky-300 underline hover:text-sky-200"
+                    className={`inline-flex items-center gap-1 underline ${isProj ? 'text-sky-700 hover:text-sky-900' : 'text-sky-300 hover:text-sky-200'}`}
                   >
                     <span>项目原页</span>
                     <ExternalLink className="h-3 w-3" />
@@ -643,27 +743,35 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
                     href={sourceMeta.licenseUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-slate-300 underline hover:text-white"
+                    className={`inline-flex items-center gap-1 underline ${isProj ? 'text-slate-700 hover:text-slate-950' : 'text-slate-300 hover:text-white'}`}
                   >
                     <span>{entry.license} 协议</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
                   {localMirrorUrl && (
-              <span
-                data-testid="external-offline-mirror-badge"
-                className="shrink-0 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200"
-              >
-                本地离线镜像
-              </span>
-            )}
-            {fallbackNativeId && (
+                    <span
+                      data-testid="external-offline-mirror-badge"
+                      className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                        isProj
+                          ? 'border-emerald-600/40 bg-emerald-100 text-emerald-900'
+                          : 'border-emerald-400/40 bg-emerald-500/20 text-emerald-200'
+                      }`}
+                    >
+                      本地离线镜像
+                    </span>
+                  )}
+                  {fallbackNativeId && (
                     <button
                       type="button"
                       onClick={() => {
                         setGuideOpen(false);
                         onSwitchToNativeFallback(fallbackNativeId);
                       }}
-                      className="ml-auto rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-slate-300 hover:bg-white/10 cursor-pointer"
+                      className={`ml-auto rounded-lg border px-2.5 py-1 text-xs cursor-pointer ${
+                        isProj
+                          ? 'border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100'
+                          : 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
+                      }`}
                     >
                       离线应急：打开原内置版 ({fallbackNativeId})
                     </button>
@@ -672,7 +780,7 @@ export const ExternalSimStage: React.FC<ExternalSimStageProps> = ({
               </section>
             </div>
 
-            <footer className="pf-sec-divider flex items-center justify-between border-t px-5 py-2.5 text-[11px] text-slate-400">
+            <footer className={`pf-sec-divider flex items-center justify-between border-t px-5 py-2.5 text-[11px] ${isProj ? 'text-slate-600' : 'text-slate-400'}`}>
               <span>按 Esc 或点击空白处关闭</span>
               <button
                 type="button"

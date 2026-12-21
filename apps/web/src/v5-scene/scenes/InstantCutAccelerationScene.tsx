@@ -154,8 +154,8 @@ export const instantCutAccelerationScene: DeclarativeSceneDefinition<InstantCutP
       );
     };
 
-    const cardPos = toSvgPoint({ x: 1.65, y: 2.0 });
-    const btnPos = toSvgPoint({ x: -0.6, y: -2.45 });
+    const cardPos = toSvgPoint({ x: 1.95, y: 2.05 });
+    const btnPos = toSvgPoint({ x: 3.5, y: -1.32 });
 
     return (
       <g>
@@ -176,9 +176,9 @@ export const instantCutAccelerationScene: DeclarativeSceneDefinition<InstantCutP
             <rect x={0} y={0} width={3.1} height={2.85} rx={0.18} fill={palette.labelBg} stroke={palette.badgeBorder} strokeWidth={sw * 1.4} />
             <text x={0.22} y={0.42} fontSize={fs * 0.92} fontWeight={700} fill={palette.ink}>t = 0⁻ vs t = 0⁺ 瞬时突变对比</text>
             <line x1={0.18} y1={0.62} x2={2.92} y2={0.62} stroke={palette.badgeBorder} strokeWidth={sw} />
-            <text x={0.22} y={0.98} fontSize={fs * 0.78} fill={palette.muted}>剪断前 (t = 0⁻ 静力平衡)</text>
-            <text x={0.22} y={1.32} fontSize={fs * 0.8} fontFamily="monospace" fill={palette.ink}>F弹={state.springForceMinus.toFixed(1)}N · T绳={state.ropeTensionMinus.toFixed(1)}N</text>
-            <text x={0.22} y={1.62} fontSize={fs * 0.78} fontFamily="monospace" fill={palette.muted}>a_A = 0.00 · a_B = 0.00 m/s²</text>
+            <text x={0.22} y={0.98} fontSize={fs * 0.8} fill={theme === 'projector' ? '#334155' : palette.muted}>剪断前 (t = 0⁻ 静力平衡)</text>
+            <text x={0.22} y={1.32} fontSize={fs * 0.82} fontFamily="monospace" fill={palette.ink}>F弹={state.springForceMinus.toFixed(1)}N · T绳={state.ropeTensionMinus.toFixed(1)}N</text>
+            <text x={0.22} y={1.62} fontSize={fs * 0.8} fontFamily="monospace" fill={theme === 'projector' ? '#334155' : palette.muted}>a_A = 0.00 · a_B = 0.00 m/s²</text>
             <line x1={0.18} y1={1.82} x2={2.92} y2={1.82} stroke={palette.badgeBorder} strokeWidth={sw} strokeDasharray={`${sw * 3} ${sw * 3}`} />
             <text x={0.22} y={2.12} fontSize={fs * 0.78} fontWeight={700} fill={cut ? palette.force : palette.accel}>剪断瞬间 (t = 0⁺)</text>
             <text x={0.22} y={2.48} fontSize={fs * 0.82} fontWeight={700} fontFamily="monospace" fill={palette.accel}>a_A={state.aAPlus.toFixed(2)} · a_B={state.aBPlus.toFixed(2)} m/s²</text>

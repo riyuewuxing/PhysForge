@@ -1027,6 +1027,7 @@ const ClassroomApp: React.FC = () => {
               >
                 <LazyExternalSimStage
                   externalSimId={store.activeExternalSimId}
+                  theme={store.theme}
                   annotationOpen={store.annotationOpen}
                   fullscreenPresentation={store.fullscreenPresentation}
                   onToggleAnnotation={store.toggleAnnotation}

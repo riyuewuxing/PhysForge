@@ -175,16 +175,16 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
 
   getControlHandles(state, params): ControlHandle[] {
     const carX = getVehicleCamera(state).bodyWorld;
-    const pTip = { x: 0.75 + (params.ratedPowerKw / 160) * 1.4, y: 1.1 };
-    const fOrigin = { x: carX - 0.5, y: ROAD_Y + 0.16 };
+    const pTip = { x: 0.75 + (params.ratedPowerKw / 160) * 1.4, y: 0.96 };
+    const fOrigin = { x: carX - 0.54, y: ROAD_Y + 0.44 };
     const fTip = { x: Math.max(-2.62, fOrigin.x - (params.dragForceN / 5000) * 0.72), y: fOrigin.y };
     return [
       {
         id: 'rated-power-handle',
         label: `左右拖功率条调 P_额 = ${params.ratedPowerKw.toFixed(0)} kW`,
         position: pTip,
-        origin: { x: 0.75, y: 1.1 },
-        hitSegment: { from: { x: 0.75, y: 1.1 }, to: pTip },
+        origin: { x: 0.75, y: 0.96 },
+        hitSegment: { from: { x: 0.75, y: 0.96 }, to: pTip },
         showLabelWhenIdle: false,
         handleKind: 'vector',
         color: '#fbbf24',
@@ -459,10 +459,10 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
       const forceScale = 0.0001;
       const pFStart = worldToScreen(carWorldX + 0.54, ROAD_Y + 0.32, viewport);
       const pFTip = worldToScreen(Math.min(0.46, carWorldX + 0.54 + clamp(state.tractionForceN * forceScale, 0.2, 0.85)), ROAD_Y + 0.32, viewport);
-      const pDStart = worldToScreen(carWorldX - 0.54, ROAD_Y + 0.22, viewport);
-      const pDTip = worldToScreen(Math.max(-2.6, carWorldX - 0.54 - clamp(params.dragForceN * forceScale, 0.2, 0.75)), ROAD_Y + 0.22, viewport);
-      drawCrispVector(ctx, pFStart.x, pFStart.y, pFTip.x, pFTip.y, accentGreen, `F=${(state.tractionForceN / 1000).toFixed(2)}kN`, isPaper, viewport, -16);
-      drawCrispVector(ctx, pDStart.x, pDStart.y, pDTip.x, pDTip.y, accentRose, `f=${(params.dragForceN / 1000).toFixed(2)}kN`, isPaper, viewport, -16);
+      const pDStart = worldToScreen(carWorldX - 0.54, ROAD_Y + 0.44, viewport);
+      const pDTip = worldToScreen(Math.max(-2.6, carWorldX - 0.54 - clamp(params.dragForceN * forceScale, 0.2, 0.75)), ROAD_Y + 0.44, viewport);
+      drawCrispVector(ctx, pFStart.x, pFStart.y, pFTip.x, pFTip.y, accentGreen, `F=${(state.tractionForceN / 1000).toFixed(2)}kN`, isPaper, viewport, -18);
+      drawCrispVector(ctx, pDStart.x, pDStart.y, pDTip.x, pDTip.y, accentRose, `f=${(params.dragForceN / 1000).toFixed(2)}kN`, isPaper, viewport, -20);
     }
 
     // 4. 右侧仪器级驾驶舱仪表盘（功率条、速度条含 v₁/v_m 转折标尺、大字号清晰读数）

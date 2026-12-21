@@ -149,10 +149,12 @@ try {
   record('Domain filter (optics)', !/共\s*0\s*台/.test(optText), optText);
   await page.getByTestId('catalog-domain-filter').selectOption('all');
 
+  await page.getByTestId('catalog-toggle-advanced').click();
   await sidebar.getByLabel('按教材分册筛选').selectOption('选择性必修一');
   const bookText = await page.getByTestId('catalog-summary-count').innerText();
   record('Textbook 6-volume联动 filter (选择性必修一)', !/共\s*0\s*台/.test(bookText), bookText);
   await sidebar.getByLabel('按教材分册筛选').selectOption('全部教材');
+  await page.getByTestId('catalog-toggle-advanced').click();
 
   // 5. Open 1 sim from EACH of the 4 active sources + verify ?ext= URL sync + hidden right panel
   const samples = [

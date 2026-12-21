@@ -139,6 +139,7 @@ export const LeftCatalogSidebar: React.FC<LeftCatalogSidebarProps> = ({
       {isOpen && (
         <React.Suspense fallback={<button type="button" className="pf-floating-glass fixed left-14 top-16 z-40 rounded-lg p-3" onClick={onClose}>正在打开目录 · 取消</button>}>
           <CatalogPage selectedPluginId={selectedPluginId} activeExternalSimId={activeExternalSimId}
+            theme={theme}
             onSelectPlugin={onSelectPlugin} onSelectExternalSim={onSelectExternalSim} onClose={onClose}
             search={search} setSearch={setSearch} trackFilter={trackFilter} setTrackFilter={setTrackFilter}
             textbookFilter={textbookFilter} setTextbookFilter={setTextbookFilter}

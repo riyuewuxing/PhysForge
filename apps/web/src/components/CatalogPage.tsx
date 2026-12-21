@@ -1,6 +1,6 @@
 import { matchLesson } from './classroomIndex.js';
 import { useMemo, useState } from 'react';
-import { Clock, Plus, Star, Trash2, X } from 'lucide-react';
+import { ChevronDown, Clock, Plus, SlidersHorizontal, Star, Trash2, X } from 'lucide-react';
 import { simulationCatalog, type SimulationCatalogEntry } from '@physforge/simulations/catalog';
 import {
   getModelTrackInfo,
@@ -115,6 +115,7 @@ type CatalogRow = NativeRow | ExternalRow | CustomRow;
 interface CatalogPageProps {
   selectedPluginId: string;
   activeExternalSimId: string | null;
+  theme?: 'chalkboard' | 'projector';
   onSelectPlugin(id: string, preset?: string): void;
   onSelectExternalSim(id: string): void;
   onClose(): void;
@@ -133,6 +134,7 @@ interface CatalogPageProps {
 export default function CatalogPage({
   selectedPluginId,
   activeExternalSimId,
+  theme = 'chalkboard',
   onSelectPlugin,
   onSelectExternalSim,
   onClose,
@@ -147,14 +149,20 @@ export default function CatalogPage({
   diffFilter,
   setDiffFilter,
 }: CatalogPageProps) {
+  const isProj = theme === 'projector';
   const [sourceFilter, setSourceFilter] = useState<CatalogSourceFilter>('all');
   const [domainFilter, setDomainFilter] = useState<'all' | PhysicsDomain>('all');
   const [showOverridden, setShowOverridden] = useState(false);
   const [quickFilter, setQuickFilter] = useState<'none' | 'favorites' | 'recent'>('none');
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(() => getFavoriteSimIds());
   const [recentIds, setRecentIds] = useState<string[]>(() => getRecentSimIds());
   const [customSims, setCustomSims] = useState<CustomSimEntry[]>(() => listAllCustomSims());
   const [importOpen, setImportOpen] = useState(false);
+  const activeAdvancedCount =
+    (textbookFilter !== '全部教材' ? 1 : 0) +
+    (tagFilter !== '全部素养' ? 1 : 0) +
+    (diffFilter !== '全部难度' ? 1 : 0);
 
   const handleToggleFavorite = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -360,12 +368,22 @@ export default function CatalogPage({
       />
       <aside
         data-testid="left-catalog-sidebar"
-        className="pf-floating-glass fixed bottom-0 left-12 top-12 z-40 flex w-80 max-w-[calc(100vw-48px)] flex-col overflow-hidden border-r border-white/10 bg-slate-900/90 text-slate-100 shadow-2xl backdrop-blur-xl"
+        className={`pf-floating-glass fixed bottom-0 left-12 top-12 z-40 flex w-80 max-w-[calc(100vw-48px)] flex-col overflow-hidden border-r shadow-2xl backdrop-blur-xl ${
+          isProj
+            ? 'border-slate-300/80 bg-white/95 text-slate-900'
+            : 'border-white/10 bg-slate-900/90 text-slate-100'
+        }`}
       >
-        <div className="flex h-12 shrink-0 items-center justify-between border-b border-white/10 px-4">
+        <div
+          className={`flex h-9 shrink-0 items-center justify-between border-b px-3 ${
+            isProj ? 'border-slate-200' : 'border-white/10'
+          }`}
+        >
           <div className="min-w-0">
-            <div className="text-sm font-semibold">全学段物理仿真目录</div>
-            <div data-testid="catalog-summary-count" className="text-[10px] text-slate-400">
+            <div className={`text-[13px] font-semibold leading-tight ${isProj ? 'text-slate-900' : 'text-slate-100'}`}>
+              全学段物理仿真目录
+            </div>
+            <div data-testid="catalog-summary-count" className={`text-[10px] ${isProj ? 'text-slate-600' : 'text-slate-400'}`}>
               共 {filtered.length} 台 · 原生独家 {nativeShown} + 开源聚合 {externalShown}
             </div>
           </div>
@@ -373,13 +391,15 @@ export default function CatalogPage({
             type="button"
             onClick={onClose}
             aria-label="收起模型目录"
-            className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
+            className={`grid h-7 w-7 place-items-center rounded-lg cursor-pointer ${
+              isProj ? 'text-slate-500 hover:bg-slate-200/70 hover:text-slate-900' : 'text-slate-400 hover:bg-white/10 hover:text-white'
+            }`}
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="space-y-2 border-b border-white/10 p-3">
+        <div className={`shrink-0 space-y-1 border-b px-2.5 py-1.5 ${isProj ? 'border-slate-200 bg-slate-50/70' : 'border-white/10'}`}>
           {/* 5-level education stage tabs */}
           <div
             data-testid="catalog-track-tabs"
@@ -399,14 +419,18 @@ export default function CatalogPage({
                   title={tab.fullLabel}
                   data-testid={`catalog-track-${tab.value}`}
                   onClick={() => setTrackFilter(tab.value)}
-                  className={`rounded-lg border px-1 py-1 text-[11px] font-medium leading-tight transition cursor-pointer ${
+                  className={`flex items-baseline justify-center gap-0.5 rounded-lg border px-0.5 py-1 text-[10.5px] font-medium leading-none transition cursor-pointer ${
                     active
-                      ? 'border-sky-400/70 bg-sky-400/20 text-sky-200'
-                      : 'border-white/10 bg-slate-950/35 text-slate-300 hover:border-white/20 hover:bg-white/10'
+                      ? isProj
+                        ? 'border-sky-600 bg-sky-100 text-sky-900'
+                        : 'border-sky-400/70 bg-sky-400/20 text-sky-200'
+                      : isProj
+                        ? 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-100'
+                        : 'border-white/10 bg-slate-950/35 text-slate-300 hover:border-white/20 hover:bg-white/10'
                   }`}
                 >
-                  <div>{tab.label}</div>
-                  <div className="font-mono text-[9px] opacity-80">{stageCounts[tab.value]}</div>
+                  <span>{tab.label}</span>
+                  <span className="font-mono text-[9px] opacity-75">{stageCounts[tab.value]}</span>
                 </button>
               );
             })}
@@ -415,19 +439,25 @@ export default function CatalogPage({
           <input
             type="search"
             aria-label="搜索物理模型"
-            placeholder="搜中英文名、章节、来源，如：单杆 PhET 折射"
+            placeholder="搜中英文名、章节、来源，如：单杆 PhET"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-9 w-full rounded-xl border border-white/10 bg-slate-950/55 px-3 text-xs text-slate-100 outline-none placeholder:text-slate-500 focus:border-sky-400/70"
+            className={`h-7 w-full rounded-lg border px-2.5 text-xs outline-none focus:border-sky-500 ${
+              isProj
+                ? 'border-slate-300 bg-white text-slate-900 placeholder:text-slate-400'
+                : 'border-white/10 bg-slate-950/55 text-slate-100 placeholder:text-slate-500'
+            }`}
           />
 
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-2 gap-1">
             <select
               data-testid="catalog-source-filter"
               aria-label="按来源筛选"
               value={sourceFilter}
               onChange={(e) => setSourceFilter(e.target.value as CatalogSourceFilter)}
-              className="h-8 min-w-0 rounded-lg border border-white/10 bg-slate-950/45 px-2 text-[11px] text-slate-200"
+              className={`h-7 min-w-0 rounded-lg border px-1.5 text-[11px] ${
+                isProj ? 'border-slate-300 bg-white text-slate-800' : 'border-white/10 bg-slate-950/45 text-slate-200'
+              }`}
             >
               <option value="all">全部来源</option>
               <option value="native">
@@ -445,7 +475,9 @@ export default function CatalogPage({
               aria-label="按物理学科筛选"
               value={domainFilter}
               onChange={(e) => setDomainFilter(e.target.value as 'all' | PhysicsDomain)}
-              className="h-8 min-w-0 rounded-lg border border-white/10 bg-slate-950/45 px-2 text-[11px] text-slate-200"
+              className={`h-7 min-w-0 rounded-lg border px-1.5 text-[11px] ${
+                isProj ? 'border-slate-300 bg-white text-slate-800' : 'border-white/10 bg-slate-950/45 text-slate-200'
+              }`}
             >
               <option value="all">全部学科 (8)</option>
               {PHYSICS_DOMAIN_ORDER.map((dom) => (
@@ -456,73 +488,110 @@ export default function CatalogPage({
             </select>
           </div>
 
-          <select
-            aria-label="按教材分册筛选"
-            value={textbookFilter}
-            onChange={(e) => setTextbookFilter(e.target.value)}
-            className="h-8 w-full rounded-lg border border-white/10 bg-slate-950/45 px-2 text-[11px] text-slate-200"
-          >
-            {TEXTBOOKS.map((textbook) => (
-              <option key={textbook}>{textbook}</option>
-            ))}
-          </select>
-
-          <div className="grid grid-cols-2 gap-1.5">
-            <select
-              aria-label="按核心素养筛选"
-              value={tagFilter}
-              onChange={(e) => setTagFilter(e.target.value as '全部素养' | CurriculumTag)}
-              className="h-8 min-w-0 rounded-lg border border-white/10 bg-slate-950/45 px-2 text-[11px] text-slate-200"
-            >
-              {TAGS.map((tag) => (
-                <option key={tag}>{tag}</option>
-              ))}
-            </select>
-            <select
-              aria-label="按教学难度筛选"
-              value={diffFilter}
-              onChange={(e) => setDiffFilter(e.target.value as '全部难度' | DifficultyLevel)}
-              className="h-8 min-w-0 rounded-lg border border-white/10 bg-slate-950/45 px-2 text-[11px] text-slate-200"
-            >
-              {DIFFICULTIES.map((difficulty) => (
-                <option key={difficulty}>{difficulty}</option>
-              ))}
-            </select>
-          </div>
-
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-3 gap-1">
             <button
               type="button"
               data-testid="catalog-filter-favorites"
               aria-pressed={quickFilter === 'favorites'}
               onClick={() => setQuickFilter((q) => (q === 'favorites' ? 'none' : 'favorites'))}
-              className={`inline-flex h-7 items-center justify-center gap-1 rounded-lg border text-[11px] font-medium transition cursor-pointer ${
+              className={`inline-flex h-6.5 items-center justify-center gap-1 rounded-lg border text-[10.5px] font-medium transition cursor-pointer ${
                 quickFilter === 'favorites'
-                  ? 'border-amber-400/70 bg-amber-400/20 text-amber-200'
-                  : 'border-white/10 bg-slate-950/35 text-slate-300 hover:bg-white/10'
+                  ? isProj
+                    ? 'border-amber-500 bg-amber-100 text-amber-900'
+                    : 'border-amber-400/70 bg-amber-400/20 text-amber-200'
+                  : isProj
+                    ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    : 'border-white/10 bg-slate-950/35 text-slate-300 hover:bg-white/10'
               }`}
             >
-              <Star className={`h-3 w-3 ${quickFilter === 'favorites' ? 'fill-amber-300 text-amber-300' : ''}`} />
-              <span>我的收藏 ({favoriteIds.size})</span>
+              <Star className={`h-3 w-3 ${quickFilter === 'favorites' ? 'fill-amber-400 text-amber-500' : ''}`} />
+              <span>收藏 {favoriteIds.size}</span>
             </button>
             <button
               type="button"
               data-testid="catalog-filter-recent"
               aria-pressed={quickFilter === 'recent'}
               onClick={() => setQuickFilter((q) => (q === 'recent' ? 'none' : 'recent'))}
-              className={`inline-flex h-7 items-center justify-center gap-1 rounded-lg border text-[11px] font-medium transition cursor-pointer ${
+              className={`inline-flex h-6.5 items-center justify-center gap-1 rounded-lg border text-[10.5px] font-medium transition cursor-pointer ${
                 quickFilter === 'recent'
-                  ? 'border-sky-400/70 bg-sky-400/20 text-sky-200'
-                  : 'border-white/10 bg-slate-950/35 text-slate-300 hover:bg-white/10'
+                  ? isProj
+                    ? 'border-sky-600 bg-sky-100 text-sky-900'
+                    : 'border-sky-400/70 bg-sky-400/20 text-sky-200'
+                  : isProj
+                    ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    : 'border-white/10 bg-slate-950/35 text-slate-300 hover:bg-white/10'
               }`}
             >
               <Clock className="h-3 w-3" />
-              <span>最近打开 ({recentIds.length})</span>
+              <span>最近 {recentIds.length}</span>
+            </button>
+            <button
+              type="button"
+              data-testid="catalog-toggle-advanced"
+              aria-expanded={advancedOpen}
+              onClick={() => setAdvancedOpen((v) => !v)}
+              className={`inline-flex h-6.5 items-center justify-center gap-1 rounded-lg border text-[10.5px] font-medium transition cursor-pointer ${
+                advancedOpen || activeAdvancedCount > 0
+                  ? isProj
+                    ? 'border-sky-600 bg-sky-50 text-sky-900'
+                    : 'border-sky-400/60 bg-sky-500/15 text-sky-200'
+                  : isProj
+                    ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    : 'border-white/10 bg-slate-950/35 text-slate-300 hover:bg-white/10'
+              }`}
+            >
+              <SlidersHorizontal className="h-2.5 w-2.5" />
+              <span>筛选{activeAdvancedCount > 0 ? `(${activeAdvancedCount})` : ''}</span>
+              <ChevronDown className={`h-2.5 w-2.5 transition ${advancedOpen ? 'rotate-180' : ''}`} />
             </button>
           </div>
+
+          {advancedOpen && (
+            <div className="space-y-1 pt-0.5">
+              <select
+                aria-label="按教材分册筛选"
+                value={textbookFilter}
+                onChange={(e) => setTextbookFilter(e.target.value)}
+                className={`h-7 w-full rounded-lg border px-2 text-[11px] ${
+                  isProj ? 'border-slate-300 bg-white text-slate-800' : 'border-white/10 bg-slate-950/45 text-slate-200'
+                }`}
+              >
+                {TEXTBOOKS.map((textbook) => (
+                  <option key={textbook}>{textbook}</option>
+                ))}
+              </select>
+
+              <div className="grid grid-cols-2 gap-1">
+                <select
+                  aria-label="按核心素养筛选"
+                  value={tagFilter}
+                  onChange={(e) => setTagFilter(e.target.value as '全部素养' | CurriculumTag)}
+                  className={`h-7 min-w-0 rounded-lg border px-1.5 text-[11px] ${
+                    isProj ? 'border-slate-300 bg-white text-slate-800' : 'border-white/10 bg-slate-950/45 text-slate-200'
+                  }`}
+                >
+                  {TAGS.map((tag) => (
+                    <option key={tag}>{tag}</option>
+                  ))}
+                </select>
+                <select
+                  aria-label="按教学难度筛选"
+                  value={diffFilter}
+                  onChange={(e) => setDiffFilter(e.target.value as '全部难度' | DifficultyLevel)}
+                  className={`h-7 min-w-0 rounded-lg border px-1.5 text-[11px] ${
+                    isProj ? 'border-slate-300 bg-white text-slate-800' : 'border-white/10 bg-slate-950/45 text-slate-200'
+                  }`}
+                >
+                  {DIFFICULTIES.map((difficulty) => (
+                    <option key={difficulty}>{difficulty}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          )}
         </div>
 
-        <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-2.5">
+        <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto p-2">
           {filtered.map((row) => {
             if (row.kind === 'native') {
               const { plugin, preset, title, stage, domain, overridden } = row;
@@ -548,22 +617,30 @@ export default function CatalogPage({
                       handleOpenNative(plugin.meta.id, preset);
                     }
                   }}
-                  className={`w-full rounded-xl border p-2.5 text-left transition cursor-pointer ${
+                  className={`w-full rounded-xl border p-2 text-left transition cursor-pointer ${
                     active
-                      ? 'border-sky-400/70 bg-sky-400/10'
-                      : 'border-white/10 bg-slate-950/30 hover:border-white/25 hover:bg-white/5'
+                      ? isProj
+                        ? 'border-sky-500 bg-sky-50'
+                        : 'border-sky-400/70 bg-sky-400/10'
+                      : isProj
+                        ? 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+                        : 'border-white/10 bg-slate-950/30 hover:border-white/25 hover:bg-white/5'
                   }`}
                 >
                   <div className="mb-1 flex items-start justify-between gap-2">
-                    <span className="text-[13px] font-semibold leading-snug text-slate-100">
+                    <span className={`text-[12.5px] font-semibold leading-snug ${isProj ? 'text-slate-900' : 'text-slate-100'}`}>
                       {plugin.meta.title}
                     </span>
                     <div className="flex shrink-0 items-center gap-1">
                       <span
                         className={`rounded px-1.5 py-0.5 text-[9px] font-semibold ${
                           overridden
-                            ? 'bg-slate-600/30 text-slate-300'
-                            : 'bg-cyan-500/15 text-cyan-200 border border-cyan-400/25'
+                            ? isProj
+                              ? 'bg-slate-200 text-slate-700'
+                              : 'bg-slate-600/30 text-slate-300'
+                            : isProj
+                              ? 'border border-cyan-600/30 bg-cyan-50 text-cyan-800'
+                              : 'border border-cyan-400/25 bg-cyan-500/15 text-cyan-200'
                         }`}
                       >
                         {overridden ? '旧版离线' : '原生独家'}
@@ -573,26 +650,28 @@ export default function CatalogPage({
                         data-testid={`fav-btn-${plugin.meta.id}`}
                         aria-label={isFav ? '取消收藏' : '收藏'}
                         onClick={(e) => handleToggleFavorite(plugin.meta.id, e)}
-                        className="rounded p-0.5 text-slate-400 hover:bg-white/10 hover:text-amber-300 cursor-pointer"
+                        className={`rounded p-0.5 cursor-pointer ${
+                          isProj ? 'text-slate-400 hover:bg-slate-200/70 hover:text-amber-500' : 'text-slate-400 hover:bg-white/10 hover:text-amber-300'
+                        }`}
                       >
                         <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-amber-400 text-amber-400' : ''}`} />
                       </button>
                     </div>
                   </div>
                   {title && (
-                    <div className="mb-1.5 text-[11px] leading-relaxed text-sky-300" data-testid="matched-lesson">
+                    <div className={`mb-1 text-[10.5px] leading-relaxed ${isProj ? 'text-sky-700' : 'text-sky-300'}`} data-testid="matched-lesson">
                       直接打开：{title}
                     </div>
                   )}
-                  <div className="mb-1.5 text-[10px] text-slate-400">{plugin.meta.textbookRef}</div>
+                  <div className={`mb-1 text-[10px] ${isProj ? 'text-slate-600' : 'text-slate-400'}`}>{plugin.meta.textbookRef}</div>
                   <div className="flex flex-wrap gap-1">
-                    <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${stageBadgeCls}`}>
+                    <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${isProj ? 'bg-slate-100 text-slate-700' : stageBadgeCls}`}>
                       {EDUCATION_STAGE_LABELS[stage]}
                     </span>
-                    <span className="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-300">
+                    <span className={`rounded px-1.5 py-0.5 text-[10px] ${isProj ? 'bg-slate-100 text-slate-600' : 'bg-white/5 text-slate-300'}`}>
                       {PHYSICS_DOMAIN_LABELS[domain]}
                     </span>
-                    <span className="rounded bg-sky-400/10 px-1.5 py-0.5 text-[10px] text-sky-200">
+                    <span className={`rounded px-1.5 py-0.5 text-[10px] ${isProj ? 'bg-sky-50 text-sky-800' : 'bg-sky-400/10 text-sky-200'}`}>
                       {plugin.meta.difficulty}
                     </span>
                   </div>
@@ -677,18 +756,26 @@ export default function CatalogPage({
                     handleOpenExternal(entry.id);
                   }
                 }}
-                className={`w-full rounded-xl border p-2.5 text-left transition cursor-pointer ${
+                className={`w-full rounded-xl border p-2 text-left transition cursor-pointer ${
                   active
-                    ? 'border-sky-400/80 bg-sky-400/15'
-                    : 'border-white/10 bg-slate-950/25 hover:border-white/25 hover:bg-white/5'
+                    ? isProj
+                      ? 'border-sky-500 bg-sky-50'
+                      : 'border-sky-400/80 bg-sky-400/15'
+                    : isProj
+                      ? 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+                      : 'border-white/10 bg-slate-950/25 hover:border-white/25 hover:bg-white/5'
                 }`}
               >
                 <div className="mb-1 flex items-start justify-between gap-2">
-                  <span className="text-[13px] font-semibold leading-snug text-slate-100">
+                  <span className={`text-[12.5px] font-semibold leading-snug ${isProj ? 'text-slate-900' : 'text-slate-100'}`}>
                     {entry.titleZh}
                   </span>
                   <div className="flex shrink-0 items-center gap-1">
-                    <span className={`rounded px-1.5 py-0.5 text-[9px] font-semibold ${sourceMeta.badgeClass}`}>
+                    <span
+                      className={`rounded px-1.5 py-0.5 text-[9px] font-semibold ${
+                        isProj ? 'border border-sky-600/25 bg-sky-50 text-sky-800' : sourceMeta.badgeClass
+                      }`}
+                    >
                       {sourceMeta.shortName}
                     </span>
                     <button
@@ -696,26 +783,32 @@ export default function CatalogPage({
                       data-testid={`fav-btn-${entry.id}`}
                       aria-label={isFav ? '取消收藏' : '收藏'}
                       onClick={(e) => handleToggleFavorite(entry.id, e)}
-                      className="rounded p-0.5 text-slate-400 hover:bg-white/10 hover:text-amber-300 cursor-pointer"
+                      className={`rounded p-0.5 cursor-pointer ${
+                        isProj ? 'text-slate-400 hover:bg-slate-200/70 hover:text-amber-500' : 'text-slate-400 hover:bg-white/10 hover:text-amber-300'
+                      }`}
                     >
                       <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-amber-400 text-amber-400' : ''}`} />
                     </button>
                   </div>
                 </div>
-                <div className="mb-1 truncate text-[10px] text-slate-500">{entry.titleEn}</div>
-                <div className="mb-1.5 text-[10px] text-slate-400">{entry.textbookRef}</div>
+                <div className={`mb-0.5 truncate text-[10px] ${isProj ? 'text-slate-500' : 'text-slate-500'}`}>{entry.titleEn}</div>
+                <div className={`mb-1 text-[10px] ${isProj ? 'text-slate-600' : 'text-slate-400'}`}>{entry.textbookRef}</div>
                 <div className="flex flex-wrap gap-1">
-                  <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-medium text-slate-200">
+                  <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${isProj ? 'bg-slate-100 text-slate-700' : 'bg-white/10 text-slate-200'}`}>
                     {EDUCATION_STAGE_LABELS[stage]}
                   </span>
-                  <span className="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-300">
+                  <span className={`rounded px-1.5 py-0.5 text-[10px] ${isProj ? 'bg-slate-100 text-slate-600' : 'bg-white/5 text-slate-300'}`}>
                     {PHYSICS_DOMAIN_LABELS[domain]}
                   </span>
-                  <span className="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-300">
+                  <span className={`rounded px-1.5 py-0.5 text-[10px] ${isProj ? 'bg-slate-100 text-slate-600' : 'bg-white/5 text-slate-300'}`}>
                     {entry.language === 'zh-CN' ? '中文' : 'EN'}
                   </span>
                   {isReplacement && (
-                    <span className="rounded border border-emerald-400/30 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">
+                    <span
+                      className={`rounded border px-1.5 py-0.5 text-[10px] font-medium ${
+                        isProj ? 'border-emerald-600/30 bg-emerald-50 text-emerald-800' : 'border-emerald-400/30 bg-emerald-500/15 text-emerald-300'
+                      }`}
+                    >
                       已升级替换
                     </span>
                   )}
@@ -748,23 +841,35 @@ export default function CatalogPage({
         </div>
 
         {/* Bottom actions: local import + overridden toggle */}
-        <div className="shrink-0 space-y-1.5 border-t border-white/10 bg-slate-950/50 px-3 py-2">
+        <div
+          className={`shrink-0 space-y-1 border-t px-2.5 py-1.5 ${
+            isProj ? 'border-slate-200 bg-slate-50/90' : 'border-white/10 bg-slate-950/50'
+          }`}
+        >
           <button
             type="button"
             data-testid="btn-open-custom-import"
             onClick={() => setImportOpen(true)}
-            className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-sky-400/40 bg-sky-500/15 text-xs font-medium text-sky-200 hover:bg-sky-500/25 cursor-pointer"
+            className={`flex h-7 w-full items-center justify-center gap-1.5 rounded-lg border text-[11.5px] font-medium cursor-pointer ${
+              isProj
+                ? 'border-sky-600/40 bg-sky-50 text-sky-800 hover:bg-sky-100'
+                : 'border-sky-400/40 bg-sky-500/15 text-sky-200 hover:bg-sky-500/25'
+            }`}
           >
             <Plus className="h-3.5 w-3.5" />
             <span>导入本地仿真</span>
           </button>
-          <label className="flex cursor-pointer items-center gap-2 text-[11px] text-slate-400 hover:text-slate-200">
+          <label
+            className={`flex cursor-pointer items-center gap-1.5 text-[10.5px] ${
+              isProj ? 'text-slate-700 hover:text-slate-950' : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
             <input
               type="checkbox"
               data-testid="catalog-show-overridden"
               checked={showOverridden}
               onChange={(e) => setShowOverridden(e.target.checked)}
-              className="h-3.5 w-3.5 accent-sky-400"
+              className="h-3.5 w-3.5 accent-sky-600"
             />
             <span>显示已替换的 {OVERRIDDEN_NATIVE_COUNT} 台旧版原生引擎</span>
           </label>
@@ -772,6 +877,7 @@ export default function CatalogPage({
       </aside>
       {importOpen && (
         <CustomSimImportModal
+          theme={theme}
           onClose={() => setImportOpen(false)}
           onChanged={() => setCustomSims(listAllCustomSims())}
           onImported={(entry) => {

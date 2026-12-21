@@ -607,18 +607,18 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
       ctx.restore();
     }
 
-    // 6. 清晰带胶囊标签的物体受力矢量（重力 mg 固定不变 vs 支持力 N 随 a 线性变化）
+    // 6. 清晰带胶囊标签的物体受力矢量（重力 mg 固定不变 vs 支持力 N 随 a 线性变化，避开中央质量屏）
     if (activeLayers.has('forces')) {
       const mg = params.massKg * params.gravityG;
       const fScale = 0.00145;
-      const cPt = worldToScreen(bodyX, bodyCenterY, viewport);
-      const mgEnd = worldToScreen(bodyX, bodyCenterY - mg * fScale, viewport);
-      drawCrispVector(ctx, cPt.x - 10, cPt.y, mgEnd.x - 10, mgEnd.y, isPaper ? '#b45309' : '#fbbf24', `mg=${mg.toFixed(0)}N`, isPaper, viewport, 18);
+      const mgStart = worldToScreen(bodyX - bodyW * 0.5 - 0.08, bodyCenterY, viewport);
+      const mgEnd = worldToScreen(bodyX - bodyW * 0.5 - 0.08, bodyCenterY - mg * fScale, viewport);
+      drawCrispVector(ctx, mgStart.x, mgStart.y, mgEnd.x, mgEnd.y, isPaper ? '#b45309' : '#fbbf24', `mg=${mg.toFixed(0)}N`, isPaper, viewport, -20);
 
       if (state.normalForceN > 1e-3) {
-        const nStart = worldToScreen(bodyX, bodyBottom, viewport);
-        const nEnd = worldToScreen(bodyX, bodyBottom + state.normalForceN * fScale, viewport);
-        drawCrispVector(ctx, nStart.x + 10, nStart.y, nEnd.x + 10, nEnd.y, isPaper ? '#0369a1' : '#38bdf8', `N=${state.normalForceN.toFixed(0)}N`, isPaper, viewport, -18);
+        const nStart = worldToScreen(bodyX, bodyBottom + bodyH + 0.02, viewport);
+        const nEnd = worldToScreen(bodyX, bodyBottom + bodyH + 0.02 + state.normalForceN * fScale, viewport);
+        drawCrispVector(ctx, nStart.x, nStart.y, nEnd.x, nEnd.y, isPaper ? '#0369a1' : '#38bdf8', `N=${state.normalForceN.toFixed(0)}N`, isPaper, viewport, -18);
       }
     }
 
