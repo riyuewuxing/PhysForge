@@ -3,7 +3,7 @@ import { Activity, BookOpen, Bot, Layers, Maximize2, Menu, Search, Settings, Sli
 import type { CurriculumTag } from '@physforge/sim-sdk';
 import type { CurriculumTrack } from '@physforge/simulations/model-tracks';
 import type { ClassroomTheme } from '../store/useClassroomStore.js';
-import type { CatalogDifficultyFilter } from './catalogModel.js';
+import type { CatalogDifficultyFilter, CatalogSourceFilter } from './catalogModel.js';
 
 interface LeftCatalogSidebarProps {
   selectedPluginId: string;
@@ -12,8 +12,11 @@ interface LeftCatalogSidebarProps {
   theme: ClassroomTheme;
   bigScreenMode: boolean;
   rightSidebarOpen: boolean;
+  catalogSourceFilter?: CatalogSourceFilter;
+  onCatalogSourceFilterChange?: (value: CatalogSourceFilter) => void;
   onToggleRightSidebar: () => void;
   onSelectPlugin: (id: string, preset?: string) => void;
+  onSelectExperiment?: (experimentId: string) => void;
   onSelectExternalSim: (id: string) => void;
   onOpen: () => void;
   onClose: () => void;
@@ -36,8 +39,11 @@ export const LeftCatalogSidebar: React.FC<LeftCatalogSidebarProps> = ({
   theme,
   bigScreenMode,
   rightSidebarOpen,
+  catalogSourceFilter,
+  onCatalogSourceFilterChange,
   onToggleRightSidebar,
   onSelectPlugin,
+  onSelectExperiment,
   onSelectExternalSim,
   onOpen,
   onClose,
@@ -141,7 +147,9 @@ export const LeftCatalogSidebar: React.FC<LeftCatalogSidebarProps> = ({
         <React.Suspense fallback={<button type="button" className="pf-floating-glass fixed left-14 top-16 z-40 rounded-lg p-3" onClick={onClose}>正在打开目录 · 取消</button>}>
           <CatalogPage selectedPluginId={selectedPluginId} activeExternalSimId={activeExternalSimId}
             theme={theme}
-            onSelectPlugin={onSelectPlugin} onSelectExternalSim={onSelectExternalSim} onClose={onClose}
+            sourceFilter={catalogSourceFilter}
+            onSourceFilterChange={onCatalogSourceFilterChange}
+            onSelectPlugin={onSelectPlugin} onSelectExperiment={onSelectExperiment} onSelectExternalSim={onSelectExternalSim} onClose={onClose}
             search={search} setSearch={setSearch} trackFilter={trackFilter} setTrackFilter={setTrackFilter}
             textbookFilter={textbookFilter} setTextbookFilter={setTextbookFilter}
             tagFilter={tagFilter} setTagFilter={setTagFilter} diffFilter={diffFilter} setDiffFilter={setDiffFilter} />

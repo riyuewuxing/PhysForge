@@ -681,14 +681,14 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
         {
           id: 'nonlinear-lamp-law',
           label: '小灯泡伏安特性（幂律近似）',
-          latex: '\\begin{gathered}I_L \\approx 0.25 U_L^{0.65}\\\\ P_L = U_L I_L\\end{gathered}',
-          substitutedLatex: `\\begin{gathered}U_L=${state.terminalVoltage.toFixed(2)}\\text{ V}\\\\ I_L=${state.branchCurrent2.toFixed(2)}\\text{ A}\\\\ P_L=${state.outputPower.toFixed(2)}\\text{ W}\\end{gathered}`
+          latex: 'I_L \\approx 0.25 U_L^{0.65},\\; P_L = U_L I_L',
+          substitutedLatex: `U_L=${state.terminalVoltage.toFixed(2)}\\text{ V},\\; I_L=${state.branchCurrent2.toFixed(2)}\\text{ A},\\; P_L=${state.outputPower.toFixed(2)}\\text{ W}`
         },
         {
           id:'divider-balance',
           label:'电源路端与分压节点',
-          latex:'\\begin{gathered}U_s=E-I_s r\\\\ I_s=I_{\\text{下}}+I_L\\end{gathered}',
-          substitutedLatex:`\\begin{gathered}U_s=${(state.divider?.sourceTerminalVoltage??0).toFixed(2)}\\text{ V}\\\\ I_s=${state.totalCurrent.toFixed(2)}\\text{ A}\\end{gathered}`
+          latex:'U_s=E-I_s r,\\; I_s=I_{\\text{下}}+I_L',
+          substitutedLatex:`U_s=${(state.divider?.sourceTerminalVoltage??0).toFixed(2)}\\text{ V},\\; I_s=${state.totalCurrent.toFixed(2)}\\text{ A}`
         }
       ];
     }

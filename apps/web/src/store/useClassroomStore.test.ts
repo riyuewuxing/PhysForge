@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { resolvePluginParams } from '@physforge/sim-sdk';
 import { loadSimulationById } from '@physforge/simulations/catalog';
 import type { LessonDocumentV1 } from '@physforge/workspace-vault';
-import { useClassroomStore } from './useClassroomStore.js';
+import { isNonTimeSeriesModel, useClassroomStore } from './useClassroomStore.js';
 
 describe('external scene preset identity', () => {
   const get = useClassroomStore.getState;
@@ -182,6 +182,35 @@ describe('W01 native mode core-layer transition', () => {
     get().updateParam('mode','doppler');
     expect(get().activeLayers).toEqual([...layers,'interferenceField','dopplerFronts']);
   });
+  it('tracks lastParamEdit provenance with matching modelId and resetNonce', async () => {
+    await get().applyExternalState('junior-ohms-law', 'manual-blank-10ohm');
+    expect(get().lastParamEdit?.source).toBe('load');
+    expect(get().lastParamEdit?.modelId).toBe('junior-ohms-law');
+    expect(get().lastParamEdit?.resetNonce).toBe(get().resetNonce);
+
+    get().updateParam('voltageV', 3.5);
+    expect(get().lastParamEdit?.source).toBe('edit');
+    expect(get().lastParamEdit?.changedKeys).toEqual(['voltageV']);
+    expect(get().lastParamEdit?.resetNonce).toBe(get().resetNonce);
+
+    get().undoParam();
+    expect(get().lastParamEdit?.source).toBe('undo');
+    expect(get().lastParamEdit?.changedKeys).toEqual(['voltageV']);
+    expect(get().lastParamEdit?.resetNonce).toBe(get().resetNonce);
+
+    get().redoParam();
+    expect(get().lastParamEdit?.source).toBe('redo');
+    expect(get().lastParamEdit?.changedKeys).toEqual(['voltageV']);
+    expect(get().lastParamEdit?.resetNonce).toBe(get().resetNonce);
+
+    get().applyPreset('fixed-20ohm-compare');
+    expect(get().lastParamEdit?.source).toBe('preset');
+    expect(get().lastParamEdit?.resetNonce).toBe(get().resetNonce);
+
+    get().triggerReset();
+    expect(get().lastParamEdit?.source).toBe('reset');
+    expect(get().lastParamEdit?.resetNonce).toBe(get().resetNonce);
+  });
   it('does not re-enable a hidden layer on unrelated edits or within the same mode family',async()=>{
     await get().applyExternalState('wave-vibration-coupling','transverse-slope-rule');
     useClassroomStore.setState({activeLayers:['probeParticle']});
@@ -197,5 +226,31 @@ describe('W01 native mode core-layer transition', () => {
     get().redoParam();
     expect(get().params.mode).toBe('interference');
     expect(get().activeLayers).toEqual(['probeParticle','interferenceField','waveform']);
+  });
+});
+
+describe('builder-circuit-mna static vs transient scope policy', () => {
+  const get = useClassroomStore.getState;
+  const initial = get();
+  afterEach(() => useClassroomStore.setState(initial));
+
+  it('collapses oscilloscope by default for static series-parallel-branches while keeping RC presets dynamic', async () => {
+    await get().applyExternalState('builder-circuit-mna', 'series-parallel-branches');
+    expect(isNonTimeSeriesModel('builder-circuit-mna', get().params)).toBe(true);
+    expect(get().oscilloscopeCollapsed).toBe(true);
+
+    // Switching from RC transient back to series-parallel-branches MUST collapse again
+    get().applyPreset('rc-charging-curve');
+    expect(isNonTimeSeriesModel('builder-circuit-mna', get().params)).toBe(false);
+    expect(get().oscilloscopeCollapsed).toBe(false);
+
+    get().applyPreset('series-parallel-branches');
+    expect(isNonTimeSeriesModel('builder-circuit-mna', get().params)).toBe(true);
+    expect(get().oscilloscopeCollapsed).toBe(true);
+
+    // Bridge capacitor polarity remains dynamic
+    get().applyPreset('bridge-capacitor-polarity');
+    expect(isNonTimeSeriesModel('builder-circuit-mna', get().params)).toBe(false);
+    expect(get().oscilloscopeCollapsed).toBe(false);
   });
 });

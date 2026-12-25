@@ -133,7 +133,7 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
       unit: 'm/s²',
       min: -9.8,
       max: 8.0,
-      step: 0.2,
+      step: 0.1,
       defaultValue: 2.5,
     },
     {
@@ -462,10 +462,10 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
       ctx.roundRect(pTL.x + 1, pTL.y + 1, cabWpx - 2, 26, [9, 9, 0, 0]);
       ctx.fill();
       ctx.fillStyle = accent;
-      ctx.font = labFont(12, viewport, 700, false);
+      ctx.font = labFont(10, viewport, 700, false);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(regime.text, (pTL.x + pBR.x) / 2, pTL.y + 14);
+      ctx.fillText(regime.text, (pTL.x + pBR.x) / 2, pTL.y + 14, cabWpx - 10);
 
       // 底部厚钢轿厢地板
       ctx.fillStyle = isPaper ? '#64748b' : '#334155';
@@ -607,18 +607,20 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
       ctx.restore();
     }
 
-    // 6. 清晰带胶囊标签的物体受力矢量（重力 mg 固定不变 vs 支持力 N 随 a 线性变化，避开中央质量屏）
+    // 6. 清晰带胶囊标签的物体受力矢量（重力 mg 固定不变 vs 支持力 N 随 a 线性变化，避开状态栏与井道边框）
     if (activeLayers.has('forces')) {
       const mg = params.massKg * params.gravityG;
-      const fScale = 0.00145;
-      const mgStart = worldToScreen(bodyX - bodyW * 0.5 - 0.08, bodyCenterY, viewport);
-      const mgEnd = worldToScreen(bodyX - bodyW * 0.5 - 0.08, bodyCenterY - mg * fScale, viewport);
-      drawCrispVector(ctx, mgStart.x, mgStart.y, mgEnd.x, mgEnd.y, isPaper ? '#b45309' : '#fbbf24', `mg=${mg.toFixed(0)}N`, isPaper, viewport, -20);
+      const fScale = 0.00088;
+      const cabTopScreen = worldToScreen(cabinLeft, cabinTop, viewport).y;
+      const mgStart = worldToScreen(bodyX - bodyW * 0.5 - 0.06, bodyCenterY, viewport);
+      const mgEnd = worldToScreen(bodyX - bodyW * 0.5 - 0.06, bodyCenterY - Math.min(0.62, mg * fScale), viewport);
+      drawCrispVector(ctx, mgStart.x, mgStart.y, mgEnd.x, mgEnd.y, isPaper ? '#b45309' : '#fbbf24', `mg=${mg.toFixed(0)}N`, isPaper, viewport, 28);
 
       if (state.normalForceN > 1e-3) {
-        const nStart = worldToScreen(bodyX, bodyBottom + bodyH + 0.02, viewport);
-        const nEnd = worldToScreen(bodyX, bodyBottom + bodyH + 0.02 + state.normalForceN * fScale, viewport);
-        drawCrispVector(ctx, nStart.x, nStart.y, nEnd.x, nEnd.y, isPaper ? '#0369a1' : '#38bdf8', `N=${state.normalForceN.toFixed(0)}N`, isPaper, viewport, -18);
+        const nStart = worldToScreen(bodyX + 0.04, bodyBottom + bodyH + 0.02, viewport);
+        const rawEndY = worldToScreen(bodyX + 0.04, bodyBottom + bodyH + 0.02 + Math.min(0.68, state.normalForceN * fScale), viewport).y;
+        const safeEndY = Math.max(cabTopScreen + 36, rawEndY);
+        drawCrispVector(ctx, nStart.x, nStart.y, nStart.x, safeEndY, isPaper ? '#0369a1' : '#38bdf8', `N=${state.normalForceN.toFixed(0)}N`, isPaper, viewport, 34);
       }
     }
 
@@ -720,3 +722,4 @@ export const apparentWeightPlugin: SimulationPluginV2<ApparentWeightParams, Appa
     }
   },
 };
+export default apparentWeightPlugin;

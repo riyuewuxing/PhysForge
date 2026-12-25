@@ -80,4 +80,28 @@ describe('gk-mech-collision-spring-energy engine', () => {
       expect(Number.isFinite(v)).toBe(true);
     }
   });
+
+  it('V6 S2: preserves exact substep remainder time across all 4 presets over 480 quanta (2.0 s)', () => {
+    const presets: readonly { id: string; params: CollisionSpringParams }[] = [
+      { id: 'elastic-free-epmax', params: { mode: 'elastic-free', m1: 2, m2: 2, v10: 6, v20: 0, stiffnessK: 60, springRestLength: 1.6 } },
+      { id: 'wall-spring-rebound', params: { mode: 'wall-spring-rebound', m1: 2, m2: 2, v10: 4, v20: 0, stiffnessK: 50, springRestLength: 1.6 } },
+      { id: 'inelastic-stick-compare', params: { mode: 'inelastic-stick', m1: 2, m2: 4, v10: 6, v20: 0, stiffnessK: 60, springRestLength: 1.6 } },
+      { id: 'light-hits-heavy-rebound', params: { mode: 'mass-ratio-rebound', m1: 1, m2: 5, v10: 6, v20: 0, stiffnessK: 60, springRestLength: 1.6 } },
+    ];
+    for (const preset of presets) {
+      let s = createInitialState(preset.params);
+      let reported = 0;
+      for (let i = 1; i <= 480; i++) {
+        const prevT = s.t;
+        const step = stepCollisionSpring(s, preset.params, 1 / 240);
+        const adv = step.advancedTime ?? 1 / 240;
+        const dtState = step.nextState.t - prevT;
+        expect(Math.abs(dtState - adv), `${preset.id} step ${i}`).toBeLessThanOrEqual(1e-10);
+        reported += adv;
+        s = step.nextState;
+      }
+      expect(Math.abs(s.t - 2), `${preset.id} final state.t`).toBeLessThanOrEqual(1e-9);
+      expect(Math.abs(reported - 2), `${preset.id} reported total`).toBeLessThanOrEqual(1e-9);
+    }
+  });
 });

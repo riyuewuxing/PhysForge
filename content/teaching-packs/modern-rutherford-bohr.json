@@ -1,0 +1,97 @@
+{
+  "id": "pack-modern-rutherford-bohr",
+  "title": "卢瑟福散射与玻尔氢原子能级跃迁",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修三",
+    "chapter": "第四章 原子结构和波粒二象性",
+    "section": "原子的核式结构模型与氢原子光谱",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握玻尔组合谱线条数 C(n,2) 与单原子跃迁最多 n−1 条的区别",
+      "掌握光子共振吸收与电子非弹性碰撞激发的差异"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-n02-bohr",
+      "title": "氢原子系综谱线数与单原子级联跃迁对比",
+      "modelId": "modern-rutherford-bohr",
+      "presetId": "bohr-balmer-ensemble-vs-single",
+      "predictPrompt": "大量处于 n=6 的氢原子与单个处于 n=4 的氢原子跃迁回基态，分别最多辐射几种不同频率光子？",
+      "observeSteps": [
+        "查看 n=6 系综预设的 totalCombinationLines 与 maxSingleAtomLines",
+        "切换 bohr-photon-vs-electron-excitation 验证 12.5 eV 电子激发"
+      ],
+      "explainPrompt": "为什么 12.5 eV 电子可以激发基态氢原子至 n=3 并残留 0.411 eV？",
+      "conclusionSummary": "系综谱线条数 C(n,2) = n(n−1)/2；单原子最多 n−1 条；电子可转移部分动能。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-n02-ensemble",
+      "tier": "母题",
+      "stem": "大量处于 n=6 激发态的氢原子向低能级跃迁，求最多发射的不同谱线条数 totalCombinationLines 及从 n=1 到 n=3 吸收能量 absorbedEnergyEv。",
+      "options": [
+        "15 条, 12.089 eV",
+        "5 条, 12.089 eV",
+        "15 条, 13.600 eV",
+        "6 条, 10.200 eV"
+      ],
+      "answer": "A",
+      "analysis": "C(6,2) = 6×5/2 = 15 条；E₃ − E₁ = 13.6×(1 − 1/9) = 12.088889 eV。",
+      "modelId": "modern-rutherford-bohr",
+      "presetId": "bohr-balmer-ensemble-vs-single",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "totalCombinationLines": 15,
+          "maxSingleAtomLines": 5,
+          "absorbedEnergyEv": 12.088888888888889
+        }
+      }
+    },
+    {
+      "id": "q-n02-electron",
+      "tier": "进阶",
+      "stem": "能量 12.5 eV 的自由电子碰撞基态氢原子，氢原子最多跃迁至 n=3 激发态，求电子剩余动能 residualElectronEv。",
+      "options": [
+        "0.411 eV",
+        "0 eV",
+        "2.300 eV",
+        "12.089 eV"
+      ],
+      "answer": "A",
+      "analysis": "ΔE = 13.6×(1−1/9) = 12.088889 eV，电子可将部分动能传给原子，残留 12.5 − 12.088889 = 0.411111 eV。",
+      "modelId": "modern-rutherford-bohr",
+      "presetId": "bohr-photon-vs-electron-excitation",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "reachedLevel": 3,
+          "residualElectronEv": 0.4111111111111114
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-n02-electron-photon-same",
+      "title": "误认为自由电子和光子激发原子都需要能量恰好等于能级差",
+      "misconception": "12.5 eV 的电子因为不等于任意能级差，所以不能激发基态氢原子。",
+      "scientificConcept": "光子必须共振全吸收；电子只需动能 E ≥ ΔE 即可激发并带走多余动能。",
+      "counterExampleModelId": "modern-rutherford-bohr",
+      "counterExamplePresetId": "bohr-photon-vs-electron-excitation"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "pack-mech-vertical-circular",
+  "title": "竖直面圆周运动与单边脱轨模态切换",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修二",
+    "chapter": "第六章 圆周运动",
+    "section": "生活中的圆周运动（竖直圆周）",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握内轨最低点支持力公式 N = mg + mv²/R",
+      "理解轻杆与轻绳最高点临界速度差异"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-m06-loop",
+      "title": "竖直内圆轨道与轻杆最低点受力",
+      "modelId": "mech-vertical-circular",
+      "presetId": "inner-loop-subcritical",
+      "predictPrompt": "m=1 kg 小球在 R=1.4 m 的内圆最低点速度 6.8 m/s，此时轨道支持力是重力的多少倍？",
+      "observeSteps": [
+        "查看 inner-loop-subcritical 初态支持力 N 与能量 E",
+        "对比 light-rod-full-loop 是否能通过最高点"
+      ],
+      "explainPrompt": "为什么绳/内轨最高点临界速度是 √(gR) 而轻杆是 0？",
+      "conclusionSummary": "单边约束要求法向力 N ≥ 0（脱轨条件 N = 0）；双边轻杆可拉可压，最高点临界速度为零。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-m06-inner-bottom",
+      "tier": "母题",
+      "stem": "m=1 kg 小球沿 R=1.4 m 竖直光滑内圆轨道最低点以 v₀=6.8 m/s 运动（g=9.8 m/s²），求最低点支持力 N 与总机械能 E（以圆心为零势能面）。",
+      "options": [
+        "N≈42.83 N, E=9.40 J",
+        "N=33.03 N, E=23.12 J",
+        "N≈42.83 N, E=23.12 J",
+        "N=9.80 N, E=9.40 J"
+      ],
+      "answer": "A",
+      "analysis": "N = mg + mv₀²/R = 9.8 + 46.24/1.4 = 42.82857 N；E = ½mv₀² − mgR = 23.12 − 13.72 = 9.40 J。",
+      "modelId": "mech-vertical-circular",
+      "presetId": "inner-loop-subcritical",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "normalForceN": 42.82857142857142,
+          "energy": 9.399999999999997
+        }
+      }
+    },
+    {
+      "id": "q-m06-rod-bottom",
+      "tier": "进阶",
+      "stem": "轻杆模型 R=1.4 m, m=1 kg, 最低点 v₀=7.6 m/s，求最低点杆拉力 N 与运行 0.5 s 后的机械能 E。",
+      "options": [
+        "N≈51.06 N, E=15.16 J",
+        "N=41.26 N, E=15.16 J",
+        "N≈51.06 N, E=28.88 J",
+        "N=9.80 N, E=15.16 J"
+      ],
+      "answer": "A",
+      "analysis": "N = mg + mv₀²/R = 9.8 + 57.76/1.4 = 51.05714 N；机械能守恒 E = ½×7.6² − 9.8×1.4 = 15.16 J。",
+      "modelId": "mech-vertical-circular",
+      "presetId": "light-rod-full-loop",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "energy": 15.159999999999998
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-m06-centripetal-weight",
+      "title": "误认为最低点轨道支持力仅等于重力",
+      "misconception": "小球在最低点竖直方向速度为零，所以支持力等于 mg。",
+      "scientificConcept": "最低点存在竖直向上的向心加速度 v²/R，故 N = mg + mv²/R > mg。",
+      "counterExampleModelId": "mech-vertical-circular",
+      "counterExamplePresetId": "inner-loop-subcritical"
+    }
+  ]
+}

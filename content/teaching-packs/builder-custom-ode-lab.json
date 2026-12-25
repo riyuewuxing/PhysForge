@@ -1,0 +1,97 @@
+{
+  "id": "pack-builder-custom-ode-lab",
+  "title": "通用微分方程与拉格朗日系统守恒分析",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修一",
+    "chapter": "第二章 机械振动",
+    "section": "简谐运动与数值微分方程",
+    "curriculumTags": [
+      "科学思维",
+      "科学探究"
+    ],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "理解无阻尼简谐振子能量守恒 E = ½kx₀² + ½mv₀²",
+      "用中心引力开普勒模型验证角动量与机械能双重守恒"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b5-harmonic-kepler",
+      "title": "无阻尼振子与开普勒轨道守恒量检验",
+      "modelId": "builder-custom-ode-lab",
+      "presetId": "harmonic-undamped",
+      "predictPrompt": "当 m=1 kg、k=16 N/m、x₀=1.5 m、v₀=0 时，振动角频率 ω 和 t=0.5 s 时位移 x 是多少？",
+      "observeSteps": [
+        "运行无阻尼简谐振子预设 0.5 s",
+        "核对位移 x、速度 v 与总能量 E 是否恒为 18 J"
+      ],
+      "explainPrompt": "为何 VelocityVerlet / RK4 能够长期保持能量与角动量守恒？",
+      "conclusionSummary": "x(t) = A cos(ωt)，ω = √(k/m) = 4 rad/s，总机械能严格等于 ½kA²。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b5-harmonic-05",
+      "tier": "母题",
+      "stem": "m=1 kg、k=16 N/m 的无阻尼振子由 x₀=1.5 m 静止释放，求 t=0.5 s 时的位移 x、速度 v 与总机械能 E。",
+      "options": [
+        "x≈−0.624 m, v≈−5.456 m/s, E=18 J",
+        "x≈0.624 m, v≈5.456 m/s, E=18 J",
+        "x=0, v=−6 m/s, E=18 J",
+        "x=−1.5 m, v=0, E=18 J"
+      ],
+      "answer": "A",
+      "analysis": "ω = √(k/m) = 4 rad/s，ωt = 2 rad。解析解 x = 1.5 cos(2) = −0.624220 m，v = −6 sin(2) = −5.455785 m/s，E = ½×16×1.5² = 18 J。",
+      "modelId": "builder-custom-ode-lab",
+      "presetId": "harmonic-undamped",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "x": -0.6242202548207136,
+          "v": -5.45578456095409,
+          "energy": 18
+        }
+      }
+    },
+    {
+      "id": "q-b5-kepler-conserve",
+      "tier": "压轴",
+      "stem": "归一化中心引力参数 μ=6，质点自 (1.4, 0) 以 (0, 1.7) 发射，求 0.5 s 后比角动量 L 与比机械能 E。",
+      "options": [
+        "L=2.38, E≈−2.8407",
+        "L=1.70, E≈−2.8407",
+        "L=2.38, E≈+1.445",
+        "L=0, E≈−4.286"
+      ],
+      "answer": "A",
+      "analysis": "中心引力力矩为零，L = r₀v₀ = 1.4×1.7 = 2.38；比机械能 E = ½v₀² − μ/r₀ = 1.445 − 6/1.4 = −2.840714。",
+      "modelId": "builder-custom-ode-lab",
+      "presetId": "kepler-elliptical-orbit",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "angularMomentum": 2.38,
+          "energy": -2.8407142857142857
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b5-energy-decay",
+      "title": "误认为数值积分的周期运动必随时间自然耗散",
+      "misconception": "无阻尼理想振子在计算机模拟中振幅变小说明物理上存在摩擦。",
+      "scientificConcept": "无阻尼哈密顿系统机械能严格守恒，误差来源仅是截断误差，需选用辛积分或高阶 RK4 控制。",
+      "counterExampleModelId": "builder-custom-ode-lab",
+      "counterExamplePresetId": "harmonic-undamped"
+    }
+  ]
+}

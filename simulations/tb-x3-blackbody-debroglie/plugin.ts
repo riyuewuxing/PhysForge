@@ -126,7 +126,7 @@ export const blackbodyDebrogliePlugin: SimulationPluginV2<BlackbodyDebrogliePara
       unit: 'eV',
       min: 1,
       max: 500,
-      step: 5,
+      step: 1,
       defaultValue: 100,
     },
   ],
@@ -148,6 +148,8 @@ export const blackbodyDebrogliePlugin: SimulationPluginV2<BlackbodyDebrogliePara
   defaultView: createSafeDefaultView({ minX: -2.85, maxX: 2.8, minY: -1.62, maxY: 1.85 }),
 
   engine: blackbodyDebroglieEngine,
+
+  classroomStatic: (params) => params.mode === 'blackbody',
 
   getDirectScalarGroups(params): readonly DirectScalarGroup[] {
     if (params.mode === 'blackbody') {
@@ -736,3 +738,4 @@ export const blackbodyDebrogliePlugin: SimulationPluginV2<BlackbodyDebrogliePara
     }
   },
 };
+export default blackbodyDebrogliePlugin;

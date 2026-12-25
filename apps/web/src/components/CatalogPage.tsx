@@ -7,11 +7,9 @@ import {
   EDUCATION_STAGE_LABELS,
   EXTERNAL_SIMS_CATALOG,
   EXTERNAL_SOURCES,
-  OVERRIDDEN_NATIVE_COUNT,
   PHYSICS_DOMAIN_LABELS,
   PHYSICS_DOMAIN_ORDER,
   getExternalSourceCounts,
-  isNativeOverridden,
   type PhysicsDomain,
 } from '../external/externalSimsCatalog.js';
 import {
@@ -24,6 +22,7 @@ import {
   type CustomSimEntry,
 } from '../external/customSimStore.js';
 import { CustomSimImportModal } from '../external/CustomSimImportModal.js';
+import { EXPERIMENT_CATALOG } from '../experiments/experimentCatalog.js';
 import {
   DIFFICULTIES,
   STAGE_TABS,
@@ -49,7 +48,10 @@ interface CatalogPageProps {
   selectedPluginId: string;
   activeExternalSimId: string | null;
   theme?: 'chalkboard' | 'projector';
+  sourceFilter?: CatalogSourceFilter;
+  onSourceFilterChange?: (value: CatalogSourceFilter) => void;
   onSelectPlugin(id: string, preset?: string): void;
+  onSelectExperiment?(experimentId: string): void;
   onSelectExternalSim(id: string): void;
   onClose(): void;
   search: string;
@@ -84,7 +86,7 @@ function CatalogCard({
   onDeleteCustom,
 }: CatalogCardProps) {
   if (row.kind === 'native') {
-    const { plugin, preset, title, stage, domain, overridden } = row;
+    const { plugin, preset, title, stage, domain } = row;
     const id = plugin.meta.id;
     return (
       <div
@@ -104,9 +106,7 @@ function CatalogCard({
         <div className="pf-cat-card-head">
           <span className="pf-cat-card-title">{plugin.meta.title}</span>
           <div className="pf-cat-card-actions">
-            <span className={`pf-cat-source-badge ${overridden ? 'is-legacy' : 'is-native'}`}>
-              {overridden ? '旧版离线' : '原生独家'}
-            </span>
+            <span className="pf-cat-source-badge is-native">原生</span>
             <button
               type="button"
               data-testid={`fav-btn-${id}`}
@@ -185,7 +185,6 @@ function CatalogCard({
 
   const { entry, stage, domain } = row;
   const sourceMeta = EXTERNAL_SOURCES[entry.source];
-  const isReplacement = Boolean(entry.replacesNativeIds?.length);
   return (
     <div
       data-testid={`external-card-${entry.id}`}
@@ -222,7 +221,7 @@ function CatalogCard({
         <span className="pf-cat-tag">{EDUCATION_STAGE_LABELS[stage]}</span>
         <span className="pf-cat-tag">{PHYSICS_DOMAIN_LABELS[domain]}</span>
         <span className="pf-cat-tag">{entry.language === 'zh-CN' ? '中文' : 'EN'}</span>
-        {isReplacement && <span className="pf-cat-tag is-replaced">已升级替换</span>}
+        <span className="pf-cat-tag">参考</span>
       </div>
     </div>
   );
@@ -232,7 +231,10 @@ export default function CatalogPage({
   selectedPluginId,
   activeExternalSimId,
   theme = 'chalkboard',
+  sourceFilter: controlledSourceFilter,
+  onSourceFilterChange,
   onSelectPlugin,
+  onSelectExperiment,
   onSelectExternalSim,
   onClose,
   search,
@@ -247,9 +249,10 @@ export default function CatalogPage({
   setDiffFilter,
 }: CatalogPageProps) {
   const isProj = theme === 'projector';
-  const [sourceFilter, setSourceFilter] = useState<CatalogSourceFilter>('all');
+  const [localSourceFilter, setLocalSourceFilter] = useState<CatalogSourceFilter>('all');
+  const sourceFilter = controlledSourceFilter ?? localSourceFilter;
+  const setSourceFilter = onSourceFilterChange ?? setLocalSourceFilter;
   const [domainFilter, setDomainFilter] = useState<'all' | PhysicsDomain>('all');
-  const [showOverridden, setShowOverridden] = useState(false);
   const [quickFilter, setQuickFilter] = useState<CatalogQuickFilter>('none');
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const [collapsedSections, setCollapsedSections] = useState<Record<string, boolean>>({});
@@ -315,10 +318,8 @@ export default function CatalogPage({
   const sourceCounts = useMemo(() => getExternalSourceCounts(), []);
   const activeExternalSources = useMemo(() => getActiveExternalSources(sourceCounts), [sourceCounts]);
 
-  const retainedNativeCount = useMemo(
-    () => simulationCatalog.filter((entry) => !isNativeOverridden(entry.meta.id)).length,
-    []
-  );
+  const includeExternalInCounts =
+    sourceFilter === 'reference' || (sourceFilter !== 'all' && sourceFilter !== 'native');
 
   const stageCounts = useMemo(
     () =>
@@ -326,9 +327,9 @@ export default function CatalogPage({
         nativeCatalog: simulationCatalog,
         externalCatalog: EXTERNAL_SIMS_CATALOG,
         customSims,
-        showOverridden,
+        includeExternal: includeExternalInCounts,
       }),
-    [customSims, showOverridden]
+    [customSims, includeExternalInCounts]
   );
 
   const domainCounts = useMemo(
@@ -339,9 +340,8 @@ export default function CatalogPage({
         customSims,
         trackFilter,
         sourceFilter,
-        showOverridden,
       }),
-    [customSims, trackFilter, sourceFilter, showOverridden]
+    [customSims, trackFilter, sourceFilter]
   );
 
   const filtered = useMemo(
@@ -357,7 +357,6 @@ export default function CatalogPage({
         textbookFilter,
         tagFilter,
         diffFilter,
-        showOverridden,
         quickFilter,
         favoriteIds,
         recentIds,
@@ -371,7 +370,6 @@ export default function CatalogPage({
       textbookFilter,
       tagFilter,
       diffFilter,
-      showOverridden,
       quickFilter,
       favoriteIds,
       recentIds,
@@ -386,6 +384,18 @@ export default function CatalogPage({
   const nativeShown = useMemo(() => filtered.filter((r) => r.kind === 'native').length, [filtered]);
   const externalShown = useMemo(() => filtered.filter((r) => r.kind === 'external').length, [filtered]);
   const customShown = useMemo(() => filtered.filter((r) => r.kind === 'custom').length, [filtered]);
+
+  const matchingExperiments = useMemo(() => {
+    if (sourceFilter !== 'all' && sourceFilter !== 'native') return [];
+    const q = search.trim().toLowerCase();
+    return EXPERIMENT_CATALOG.filter((exp) => {
+      if (trackFilter === 'junior' && exp.track !== 'junior') return false;
+      if (trackFilter === 'university' && exp.track !== 'competition') return false;
+      if (trackFilter === 'textbook' || trackFilter === 'gaokao') return false;
+      if (!q) return true;
+      return `${exp.code} ${exp.id} ${exp.title} ${exp.question} ${exp.modelId}`.toLowerCase().includes(q);
+    });
+  }, [sourceFilter, trackFilter, search]);
 
   const toggleSection = (id: string) => {
     setCollapsedSections((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -410,10 +420,11 @@ export default function CatalogPage({
       >
         <div className="pf-cat-header">
           <div>
-            <div>物理仿真目录</div>
+            <div>{sourceFilter === 'reference' || (sourceFilter !== 'all' && sourceFilter !== 'native') ? '外部参考库' : '物理仿真目录'}</div>
             <div data-testid="catalog-summary-count">
-              共 {filtered.length} 台 · 原生独家 {nativeShown} + 开源聚合 {externalShown}
-              {customShown > 0 ? ` + 自定义 ${customShown}` : ''}
+              {sourceFilter === 'reference' || (sourceFilter !== 'all' && sourceFilter !== 'native')
+                ? `参考资源 ${externalShown} 条`
+                : `共 ${filtered.length} 项 · 原生 ${nativeShown}${externalShown > 0 ? ` · 扩展参考 ${externalShown}` : ''}${customShown > 0 ? ` · 自定义 ${customShown}` : ''}`}
             </div>
           </div>
           <button
@@ -499,10 +510,8 @@ export default function CatalogPage({
               onChange={(e) => setSourceFilter(e.target.value as CatalogSourceFilter)}
               className="pf-cat-select"
             >
-              <option value="all">全部来源</option>
-              <option value="native">
-                PhysForge 原生 ({showOverridden ? simulationCatalog.length : retainedNativeCount})
-              </option>
+              <option value="all">原生主目录 ({simulationCatalog.length})</option>
+              <option value="reference">外部参考库 ({EXTERNAL_SIMS_CATALOG.length})</option>
               {activeExternalSources.map((src) => (
                 <option key={src} value={src}>
                   {EXTERNAL_SOURCES[src].shortName} ({sourceCounts[src]})
@@ -601,6 +610,50 @@ export default function CatalogPage({
         </div>
 
         <div className="pf-cat-list">
+          {matchingExperiments.length > 0 && onSelectExperiment && (
+            <section className="pf-cat-section" aria-label="V6 教学实验入口">
+              <button
+                type="button"
+                aria-expanded={!collapsedSections['v6-experiments']}
+                onClick={() => toggleSection('v6-experiments')}
+                className="pf-cat-section-header"
+              >
+                <span className="pf-cat-section-title">
+                  <ChevronDown
+                    className={`pf-cat-section-chevron ${collapsedSections['v6-experiments'] ? 'is-collapsed' : ''}`}
+                  />
+                  <span>教学实验（初中 / 竞赛）</span>
+                </span>
+                <span className="pf-cat-section-count">{matchingExperiments.length}</span>
+              </button>
+              {!collapsedSections['v6-experiments'] && (
+                <div className="pf-cat-section-body">
+                  {matchingExperiments.map((exp) => (
+                    <div
+                      key={exp.id}
+                      data-testid={`experiment-card-${exp.id}`}
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => onSelectExperiment(exp.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onSelectExperiment(exp.id);
+                        }
+                      }}
+                      className="pf-cat-card"
+                    >
+                      <div className="pf-cat-card-head">
+                        <span className="pf-cat-card-title">{exp.code} · {exp.title}</span>
+                        <span className="pf-cat-source-badge is-native">{exp.track === 'junior' ? '初中实验' : '竞赛实验'}</span>
+                      </div>
+                      <div className="pf-cat-card-ref">{exp.question}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
           {sections.map((section) => {
             const collapsed = Boolean(collapsedSections[section.id]);
             return (
@@ -670,15 +723,18 @@ export default function CatalogPage({
             <Plus />
             <span>导入本地仿真</span>
           </button>
-          <label className="pf-cat-overridden-label">
-            <input
-              type="checkbox"
-              data-testid="catalog-show-overridden"
-              checked={showOverridden}
-              onChange={(e) => setShowOverridden(e.target.checked)}
-            />
-            <span>显示已替换的 {OVERRIDDEN_NATIVE_COUNT} 台旧版原生引擎</span>
-          </label>
+          <button
+            type="button"
+            data-testid="catalog-toggle-reference-lib"
+            onClick={() => setSourceFilter(sourceFilter === 'reference' ? 'all' : 'reference')}
+            className="pf-cat-overridden-label cursor-pointer border-0 bg-transparent p-0 text-left"
+          >
+            <span>
+              {sourceFilter === 'reference'
+                ? `← 返回原生主目录 (${simulationCatalog.length})`
+                : `查看外部参考库 (${EXTERNAL_SIMS_CATALOG.length} · 需联网)`}
+            </span>
+          </button>
         </div>
       </aside>
       {importOpen && (

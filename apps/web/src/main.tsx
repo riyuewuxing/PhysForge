@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { App } from './App.js';
 import './index.css';
 import './compact-workbench.css';
+import './v6-workbench-layout.css';
 import './widget-controls.css';
 import './fonts/b4-classroom-han.css';
 

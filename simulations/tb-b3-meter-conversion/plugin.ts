@@ -102,6 +102,8 @@ export const meterConversionPlugin: SimulationPluginV2<MeterConversionParams, Me
     { key: 'equivalentROhm', label: '整表内阻 R_eq', unit: 'Ω', color: '#a78bfa' },
   ],
 
+  classroomStatic: () => true,
+
   defaultView: createSafeDefaultView({ minX: -2.77, maxX: 2.77, minY: -1.79, maxY: 1.67 }),
 
   engine: meterConversionEngine,
@@ -493,3 +495,4 @@ export const meterConversionPlugin: SimulationPluginV2<MeterConversionParams, Me
     ctx.restore();
   },
 };
+export default meterConversionPlugin;

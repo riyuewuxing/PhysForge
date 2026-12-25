@@ -147,7 +147,7 @@ export const inductorCapacitorAcPlugin: SimulationPluginV2<
       unit: 'Hz',
       min: 10,
       max: 400,
-      step: 5,
+      step: 1,
       defaultValue: 63,
     },
     {
@@ -200,10 +200,10 @@ export const inductorCapacitorAcPlugin: SimulationPluginV2<
   ],
 
   telemetryChannels: [
-    { key: 'currentRA', label: '电阻支路 I_R', unit: 'A', color: '#94a3b8' },
-    { key: 'currentLA', label: '电感支路 I_L', unit: 'A', color: '#38bdf8' },
-    { key: 'currentCA', label: '电容支路 I_C', unit: 'A', color: '#4ade80' },
-    { key: 'xlOhm', label: '感抗 X_L', unit: 'Ω', color: '#fbbf24' },
+    { key: 'currentRA', label: '电阻支路有效值 I_R', unit: 'A', color: '#94a3b8' },
+    { key: 'currentLA', label: '电感支路有效值 I_L', unit: 'A', color: '#38bdf8' },
+    { key: 'currentCA', label: '电容支路有效值 I_C', unit: 'A', color: '#4ade80' },
+    { key: 'xlOhm', label: '感抗 X_L（稳态）', unit: 'Ω', color: '#fbbf24' },
   ],
 
   defaultView: createSafeDefaultView({ minX: -2.72, maxX: 2.72, minY: -1.65, maxY: 1.67 }),
@@ -273,7 +273,7 @@ export const inductorCapacitorAcPlugin: SimulationPluginV2<
       },
       {
         id: 'branch-currents',
-        label: '三支路电流有效值对比',
+        label: '三支路电流有效值对比（慢放动画仅演示相位，非物理秒制瞬时量）',
         latex: 'I_L = \\frac{U}{\\sqrt{R^2 + X_L^2}},\\quad I_C = \\frac{U}{\\sqrt{R^2 + X_C^2}}',
         substitutedLatex: `I_R=${state.currentRA.toFixed(2)}\\,\\text{A},\\quad I_L=${state.currentLA.toFixed(2)}\\,\\text{A},\\quad I_C=${state.currentCA.toFixed(2)}\\,\\text{A}`,
       },
@@ -683,3 +683,4 @@ export const inductorCapacitorAcPlugin: SimulationPluginV2<
     ctx.restore();
   },
 };
+export default inductorCapacitorAcPlugin;

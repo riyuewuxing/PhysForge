@@ -550,3 +550,4 @@ export const springOscillatorPlugin: SimulationPluginV2<SpringOscillatorParams, 
     }
   },
 };
+export default springOscillatorPlugin;

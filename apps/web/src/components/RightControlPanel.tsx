@@ -6,6 +6,7 @@ import { classroomCompressionStep } from '../../../../simulations/mech-spring-se
 import { mToMm } from '@physforge/physics-core';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { ParamRecord } from '@physforge/sim-sdk';
+import { resolveParamControl } from '@physforge/sim-sdk';
 import type { TelemetrySummary } from '../store/useClassroomStore.js';
 import { B4_CLASSROOM_HAN_FAMILY, B4_CLASSROOM_HAN_MODEL } from '../stage/b4ClassroomHan.js';
 import { KatexFormulaCard } from './KatexFormulaCard.js';
@@ -26,6 +27,7 @@ interface RightControlPanelProps {
   onApplyPreset: (presetId: string) => void;
   onUpdateParam: (key: string, value: number | boolean | string) => void;
   onToggleLayer: (layerId: string) => void;
+  onTriggerAction?: (actionId: string) => void;
   onClose: () => void;
 }
 
@@ -62,6 +64,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   onApplyPreset,
   onUpdateParam,
   onToggleLayer,
+  onTriggerAction,
   onClose
 }) => {
   const [showLiveSubstituted, setShowLiveSubstituted] = useState(false);
@@ -93,7 +96,15 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
     const induction=plugin.meta.id==='em-induction-double-rod';
     const inductionSingle=params.rodMode==='single';
     const inductionLoad=params.circuitLoad;
-    if(!circuit&&!x01Legacy&&!induction&&plugin.getParamFields){const fields=plugin.getParamFields(params);const core=[...fields.filter(f=>f.kind!=='number'),...fields.filter(f=>f.kind==='number').slice(0,plugin.meta.id==='modern-photoelectric-compton'?4:plugin.meta.id==='thermo-cycles-kinetic-md'?4:plugin.meta.id==='thermo-piston-gas-laws'?5:plugin.meta.id==='optics-wave-interference'?4:3)];const keys=new Set(core.map(f=>f.key));return {coreFields:core,extraFields:fields.filter(f=>!keys.has(f.key))};}
+    if(!circuit&&!x01Legacy&&!induction&&plugin.getParamFields){
+      const fields=plugin.getParamFields(params);
+      const isWaveOptics=plugin.meta.id==='optics-wave-interference';
+      const maxNumbers=plugin.meta.id==='modern-photoelectric-compton'?3:plugin.meta.id==='thermo-cycles-kinetic-md'?4:plugin.meta.id==='thermo-piston-gas-laws'?5:isWaveOptics?4:3;
+      const nonNumbers=isWaveOptics?fields.filter(f=>f.key==='mode'):fields.filter(f=>f.kind!=='number');
+      const core=[...nonNumbers,...fields.filter(f=>f.kind==='number').slice(0,maxNumbers)];
+      const keys=new Set(core.map(f=>f.key));
+      return {coreFields:core,extraFields:fields.filter(f=>!keys.has(f.key))};
+    }
     const displayFields=circuit||x01Legacy||induction?(plugin.getParamFields?.(params)??plugin.paramSchema):plugin.paramSchema;
     const inductionPreferred=!induction?undefined:!inductionSingle?['magneticB','resistorR','externalForce']
       :inductionLoad==='battery'?['batteryEmf','magneticB','resistorR']
@@ -150,42 +161,70 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
       const max = field.max ?? 100;
       const progress = max > min ? Math.max(0, Math.min(100, ((numberValue - min) / (max - min)) * 100)) : 0;
       const effectiveStep = classroomCompressionStep(plugin.meta.id==='mech-spring-separation',field.key,params,numberValue,field.step);
-      // S02 stock physical constants are not multiples of the coarse editing step.
-      // Native range 'any' preserves their actual value instead of silently rounding it.
-      const s02ExactConstant=plugin.meta.id==='stse-em-devices-suite'&&['massKg','chargeC'].includes(field.key);
-      const s02Scientific=s02ExactConstant||(plugin.meta.id==='stse-em-devices-suite'&&field.key==='hallDensityPerM3');
-      const decimals = String(effectiveStep ?? '').split('.')[1]?.length ?? 1;
-      const showForcedDriveFrequency=plugin.meta.id==='mech-shm-resonance'&&params.mode==='forced-resonance'&&field.key==='driveOmega';
       const showHallThicknessMm = plugin.meta.id === 'stse-em-devices-suite' &&
         params.device === 'hall-sensor' && field.key === 'hallThicknessM';
+      const control = resolveParamControl(field, params, numberValue, {
+        stepOverride: effectiveStep,
+        ...(showHallThicknessMm ? { transform: mToMm, displayUnit: 'mm', fixedDecimals: 2 } : {}),
+      });
       const interfaceIndex=plugin.meta.id==='builder-optics-ray'&&params.sceneMode==='tir-interface'&&
         (field.key==='n1' || field.key==='n2');
       const shortLabel = interfaceIndex ? (field.key==='n1'?'折射率 n₁':'折射率 n₂') :
-        plugin.meta.id==='builder-circuit-mna' && params.topology==='divider-lamp' && field.key==='sliderR' ? '滑片下段 Rₚ' : field.label.replace(/（[^）]*）/g, '');
+        plugin.meta.id==='builder-circuit-mna' && params.topology==='divider-lamp' && field.key==='sliderR' ? '滑片下段 Rₚ' : control.label.replace(/（[^）]*）/g, '');
       return (
         <div key={field.key} className="space-y-0.5">
           <div className="flex items-baseline justify-between gap-2 text-[11px] font-medium">
-            <label htmlFor={`param-${field.key}`} title={field.label} className="min-w-0 truncate text-slate-300">{shortLabel}</label>
+            <label htmlFor={`param-${field.key}`} title={control.label} className="min-w-0 truncate text-slate-300">{shortLabel}</label>
             <span data-testid={`param-value-${field.key}`} className="shrink-0 font-mono tabular-nums text-slate-100">
-              {showHallThicknessMm
-                ? `${mToMm(numberValue).toFixed(2)} mm`
-                : s02Scientific ? `${numberValue.toPrecision(s02ExactConstant?12:6)} ${field.unit ?? ''}`
-                : showForcedDriveFrequency ? `${numberValue.toFixed(3)} ${field.unit ?? ''}`
-                : <>{plugin.meta.id==='builder-circuit-mna'&&field.key==='capacitance'&&numberValue<.01?numberValue.toPrecision(6):numberValue.toFixed(plugin.meta.id==='modern-nuclear-recoil-decay'&&field.key==='massDefectU'?6:Math.min(Math.max(decimals, 1), ['xrayWavelengthNm','targetVernierMm','targetMicrometerMm'].includes(field.key) ? 3 : 2))} {field.unit ?? ''}</>}
+              {control.formattedValue}
             </span>
           </div>
           <input
             id={`param-${field.key}`}
             type="range"
             data-testid={`param-slider-${field.key}`}
-            min={field.min}
-            max={field.max}
-            step={s02ExactConstant?'any':effectiveStep}
-            value={numberValue}
+            min={control.min}
+            max={control.max}
+            step={control.step}
+            value={control.value}
             onChange={(event) => onUpdateParam(field.key, Number(event.target.value))}
             className="pf-slider pf-touch-target"
             style={{ '--pf-progress': `${progress}%` } as React.CSSProperties}
           />
+          {control.criticalStatus && (
+            <div
+              data-testid={`param-critical-${field.key}`}
+              data-critical-kind={control.criticalStatus.kind}
+              className="flex flex-wrap items-center justify-between gap-1 text-[10px] leading-tight"
+              style={{
+                color:
+                  control.criticalStatus.kind === 'exact'
+                    ? '#4ade80'
+                    : control.criticalStatus.kind === 'near-below'
+                      ? '#fb7185'
+                      : '#fbbf24',
+              }}
+            >
+              <span>{control.criticalStatus.badge}</span>
+              <span className="font-mono tabular-nums opacity-90">{control.criticalStatus.deltaText}</span>
+            </div>
+          )}
+          {control.exactActions && control.exactActions.length > 0 && (
+            <div className="flex flex-wrap gap-1 pt-0.5">
+              {control.exactActions.map((act) => (
+                <button
+                  key={act.id}
+                  type="button"
+                  data-testid={`btn-exact-${field.key}-${act.id}`}
+                  title={act.description}
+                  onClick={() => onUpdateParam(field.key, act.value)}
+                  className="rounded border border-sky-400/40 bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-medium text-sky-300 hover:bg-sky-500/25 cursor-pointer"
+                >
+                  {act.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       );
     }
@@ -201,9 +240,9 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
     const selected = typeof value === 'string' ? value : field.defaultValue;
     if(field.customTextMaxLength!==undefined)return <div key={field.key} className="space-y-1"><label htmlFor={'param-'+field.key} className="block text-[10px] text-slate-400">{field.label}</label><select aria-label="示例方程" value={field.options.some(o=>o.value===selected)?selected:''} onChange={e=>{if(e.target.value)onUpdateParam(field.key,e.target.value);}} className="w-full rounded border px-2 py-1 text-xs" style={{background:'var(--pf-surface-elevated)'}}><option value="">自定义表达式</option>{field.options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select><form key={selected} onSubmit={e=>{e.preventDefault();onUpdateParam(field.key,String(new FormData(e.currentTarget).get('expression')??''));}} className="space-y-1"><textarea id={'param-'+field.key} data-testid="ode-expression-input" name="expression" defaultValue={selected} maxLength={field.customTextMaxLength} rows={3} className="w-full rounded border p-2 font-mono text-xs" style={{background:'var(--pf-surface-elevated)'}}/><button type="submit" data-testid="ode-expression-apply" className="w-full rounded bg-sky-500/20 px-2 py-1 text-xs text-sky-300">应用方程并复位</button></form><div className="text-[10px] text-slate-400">显式乘法 *；变量 x,v,t,k,m,g,A,w,gamma；最多256字符，量纲由建模者指定。</div></div>;
     return (
-      <div key={field.key} className="space-y-1">
-        <label htmlFor={`param-${field.key}`} className="block text-[10px] text-slate-400">{field.label}</label>
-        <select id={`param-${field.key}`} value={selected} onChange={(event) => onUpdateParam(field.key, event.target.value)} className="h-8 w-full rounded-lg border border-white/10 bg-slate-950/60 px-2 text-xs text-slate-100">
+      <div key={field.key} className="pf-parameter-select-row flex items-center gap-2">
+        <label htmlFor={`param-${field.key}`} title={field.label} className="max-w-[78px] shrink-0 truncate text-[11px] text-slate-400">{field.label}</label>
+        <select id={`param-${field.key}`} value={selected} onChange={(event) => onUpdateParam(field.key, event.target.value)} className="h-7 min-w-0 flex-1 truncate rounded-lg border border-white/10 bg-slate-950/60 px-2 text-xs text-slate-100">
           {field.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
         </select>
       </div>
@@ -354,16 +393,18 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
         </section>
 
         {isCircuit ? (
-          <div className="space-y-2 pt-0.5">
-            {divider && <section data-testid="b2-divider-readouts" className="space-y-1.5" style={{color:'var(--pf-text-muted)'}}>
-              {([{key:'sourceTerminalVoltage',label:'电源路端 Uₛ',unit:'V'},{key:'lampVoltage',label:'灯泡电压 Uₗ',unit:'V'},{key:'lampCurrent',label:'灯泡电流 Iₗ',unit:'A'},{key:'outputPower',label:'灯泡功率 Pₗ',unit:'W'}] as const).map(({key,label,unit})=>{
+          <div className="space-y-1">
+            {divider && <section data-testid="b2-divider-readouts" className="grid grid-cols-2 gap-x-2 gap-y-0.5" style={{color:'var(--pf-text-muted)'}}>
+              {([{key:'sourceTerminalVoltage',label:'路端 Uₛ',unit:'V'},{key:'lampVoltage',label:'灯泡 Uₗ',unit:'V'},{key:'lampCurrent',label:'灯泡 Iₗ',unit:'A'},{key:'outputPower',label:'功率 Pₗ',unit:'W'}] as const).map(({key,label,unit})=>{
                 const value=telemetry.observables[key];
-                return <div key={key} className="flex justify-between gap-2 text-xs"><span>{label}</span><span data-testid={'b2-'+key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof value==='number'&&Number.isFinite(value)?value.toFixed(3)+' '+unit:'—'}</span></div>;
+                return <div key={key} className="flex min-w-0 items-baseline justify-between gap-1 text-[11px]"><span className="truncate">{label}</span><span data-testid={'b2-'+key} className="shrink-0 tabular-nums" style={{color:'var(--pf-text)'}}>{typeof value==='number'&&Number.isFinite(value)?value.toFixed(3)+' '+unit:'—'}</span></div>;
               })}
             </section>}
-            {!divider&&<section data-testid="b2-topology-readouts" data-sample-time={telemetry.t} className="space-y-1.5" style={{color:'var(--pf-text-muted)'}}>
+            {!divider&&<section data-testid="b2-topology-readouts" data-sample-time={telemetry.t} className="space-y-1" style={{color:'var(--pf-text-muted)'}}>
               {telemetry.observables.solutionDefined===0&&<div data-testid="b2-invalid" className="text-xs text-rose-400">{params.topology==='nonlinear-lamp-diode'?'超出模型适用范围':emf===0?'理想零阻回路：电流不唯一':'理想短路：无有限解'}</div>}
-              {(circuitReadouts[String(params.topology)]??[]).map(({key,label,unit})=>{const value=telemetry.observables[key];return <div key={key} className="flex justify-between gap-2 text-xs"><span>{label}</span><span data-testid={'b2-'+key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{telemetry.observables.solutionDefined!==0&&typeof value==='number'&&Number.isFinite(value)?((Number(params.capacitance)<.01||Number(params.r1)>20||Number(params.internalR)>5)&&key==='capCurrent'?(value*1000).toPrecision(4)+' mA':(Number(params.capacitance)<.01||Number(params.r1)>20||Number(params.internalR)>5)&&key==='capCharge'?(value*1e6).toPrecision(4)+' µC':value.toFixed(3)+' '+unit):'—'}</span></div>;})}
+              <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">
+              {(circuitReadouts[String(params.topology)]??[]).map(({key,label,unit})=>{const value=telemetry.observables[key];return <div key={key} className="flex min-w-0 items-baseline justify-between gap-1 text-[11px]"><span className="truncate">{label}</span><span data-testid={'b2-'+key} className="shrink-0 tabular-nums" style={{color:'var(--pf-text)'}}>{telemetry.observables.solutionDefined!==0&&typeof value==='number'&&Number.isFinite(value)?((Number(params.capacitance)<.01||Number(params.r1)>20||Number(params.internalR)>5)&&key==='capCurrent'?(value*1000).toPrecision(4)+' mA':(Number(params.capacitance)<.01||Number(params.r1)>20||Number(params.internalR)>5)&&key==='capCharge'?(value*1e6).toPrecision(4)+' µC':value.toFixed(3)+' '+unit):'—'}</span></div>;})}
+              </div>
             </section>}
             <div className="flex justify-between font-mono text-[10px]" style={{color:'var(--pf-text-muted)'}}><span>0V</span><span>电势分布</span><span>{emf.toFixed(0)}V</span></div>
             <div data-testid="b2-inspector-potential" data-divider-palette={divider?(emf===0?'zero':'range'):undefined} className="h-1.5 w-full rounded-full bg-gradient-to-r from-sky-400 via-amber-300 to-rose-400 shadow-[0_0_8px_rgba(56,189,248,0.4)]" />
@@ -410,10 +451,17 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
         ) : plugin.meta.id==='mech-collision-recoil' ? (
           <section data-testid="collision-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}><div className="font-semibold">{params.mode==='boat-recoil'?(telemetry.observables.phase===2?'到达右端 · 平滑静止':'人船 · 内部驱动'):params.mode==='bullet-block'?(['入靶前','穿行 · 恒定内力','共速 · 阻力停止','穿出 · 阻力停止'][telemetry.observables.phase??0]??'—'):(telemetry.observables.collided===1?'冲量后 · 自由运动':'碰撞前 / 未命中')}</div>{([...[ ['px','总动量 pₓ','kg·m/s'],['py','总动量 pᵧ','kg·m/s'],['xCm','质心 x','m'],['yCm','质心 y','m'],['ek','总动能 K','J'] ],...(params.mode==='boat-recoil'?[ ['relativePosition','人相对船位置','m'],['relativeSpeed','相对速度','m/s'],['vx1','人的地面速度','m/s'],['vx2','船的地面速度','m/s'],['walkDuration','行走总时长','s'] ]:params.mode==='bullet-block'?[ ['relativeSpeed','沿 x 相对速度','m/s'],['penetrationDist','实际穿行深度','m'],['heatLostJ','内能损耗 Q','J'],['entryTime','入靶时刻','s'],['phaseEndTime','结束时刻','s'] ]:[ ['vx1','v₁ₓ','m/s'],['vy1','v₁ᵧ','m/s'],['vx2','v₂ₓ','m/s'],['vy2','v₂ᵧ','m/s'],['heatLostJ','内能损耗 Q','J'],['impactTime','碰撞时刻','s'],['normalImpulse','法向冲量 Jₙ','N·s'],['gap','实际球间隙','m'] ])] as readonly (readonly string[])[]).filter(([key])=>key!==undefined&&typeof telemetry.observables[key]==='number').map(([key,label,unit])=>{const v=telemetry.observables[key!];return <div key={key} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'collision-'+key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?v.toFixed(3)+' '+unit:'—'}</span></div>;})}<div className="text-[10px]">{params.mode==='boat-recoil'?'水平质心固定；机械动能由内部驱动改变，不作守恒报告。':params.mode==='bullet-block'?'理想质点，标记半径不参与接触；Q=f d。':'真实瞄准距与球半径；擦边无法向冲量；动量矢量采用地面系。'}</div></section>
         ) : plugin.meta.id==='modern-photoelectric-compton' ? (
-          <section data-testid="f03-readouts" className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>
-  <div data-testid="f03-status" className="font-semibold">{params.mode==='compton'?telemetry.observables.recoilAngleDefined===0?'正向散射 · 无反冲':'静止自由电子 · 相对论解析':telemetry.observables.thresholdPassed===0?'未超过阈频 · 无光电子':params.intensityRel===0?'无入射光 · 无光电流':telemetry.observables.currentMa===0?'有逸出 · 未收集':'有逸出 · 有收集电流'}</div>
-  {((params.mode==='compton'?[['incidentWavelengthNm','入射 λ','nm'],['scatteredWavelengthNm','散射 λ′','nm'],['deltaLambdaPm','波长偏移 Δλ','pm'],['incidentEnergyKev','入射光子能量','keV'],['scatteredEnergyKev','散射光子能量','keV'],['electronKineticKev','电子动能','keV'],['recoilAngleDeg','电子反冲角 φ','°'],['pElectron','电子动量大小','kg·m/s'],['pElectronX','电子动量 pₓ','kg·m/s'],['pElectronY','电子动量 pᵧ','kg·m/s'],['momentumResidualRel','相对动量残差',''],['massShellResidualRel','相对质壳残差','']]:[['photonEnergyEv','单光子能量 hν','eV'],['workFunctionEv','逸出功 W₀','eV'],['cutoffFreqHz','阈频 ν₀','Hz'],['cutoffWavelengthNm','阈波长 λ₀','nm'],['maxKineticEv','许可最大初动能','eV'],['anodeVoltageV','实际电压 U_AK','V'],['stoppingVoltageV','遏止电压幅值','V'],['currentMa','实际经验光电流','mA'],['saturationCurrentMa','饱和渐近电流','mA']]) as readonly (readonly string[])[]).map(([key,label,unit])=>{const v=telemetry.observables[key!];return <div key={key} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'f03-'+key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?(key==='cutoffFreqHz'||key==='pElectron'||key==='pElectronX'||key==='pElectronY'||key?.endsWith('ResidualRel')?v.toExponential(5):v.toFixed(6))+(unit?' '+unit:''):key==='recoilAngleDeg'?'未定义':key==='stoppingVoltageV'?'未测得':'不适用'}</span></div>;})}
-  <div className="text-[10px]">{params.mode==='compton'?'能量、动量为解析单次散射结果，不含束缚电子、截面或散射概率；箭长按共同动量标尺。':'I–U 为经验响应；虚线为同材料参考，强度只改变固定频率的电流尺度；无光时不测得遏止电压。装置电子符号为示意。'}</div>
+          <section data-testid="f03-readouts" className="space-y-0.5 text-xs" style={{color:'var(--pf-text-muted)'}}>
+  <details className="group">
+    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 select-none">
+      <span data-testid="f03-status" className="min-w-0 truncate font-semibold">{params.mode==='compton'?telemetry.observables.recoilAngleDefined===0?'正向散射 · 无反冲':'静止自由电子 · 相对论解析':telemetry.observables.thresholdPassed===0?'未超过阈频 · 无光电子':params.intensityRel===0?'无入射光 · 无光电流':telemetry.observables.currentMa===0?'有逸出 · 未收集':'有逸出 · 有收集电流'}</span>
+      <span className="shrink-0 text-[10px] opacity-80 group-hover:opacity-100">详细 ▾</span>
+    </summary>
+    <p className="pt-0.5 text-[10px] leading-snug">{params.mode==='compton'?'能量、动量为解析单次散射结果，不含束缚电子、截面或散射概率；箭长按共同动量标尺。':'I–U 为经验响应；虚线为同材料参考，强度只改变固定频率的电流尺度；无光时不测得遏止电压。装置电子符号为示意。'}</p>
+    <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 pt-0.5">
+    {((params.mode==='compton'?[['incidentWavelengthNm','入射 λ','nm'],['scatteredWavelengthNm','散射 λ′','nm'],['deltaLambdaPm','Δλ','pm'],['incidentEnergyKev','E₀','keV'],['scatteredEnergyKev','E′','keV'],['electronKineticKev','Kₑ','keV'],['recoilAngleDeg','反冲 φ','°'],['pElectron','|pₑ|','kg·m/s'],['pElectronX','pₓ','kg·m/s'],['pElectronY','pᵧ','kg·m/s'],['momentumResidualRel','动量残差',''],['massShellResidualRel','质壳残差','']]:[['photonEnergyEv','hν','eV'],['workFunctionEv','W₀','eV'],['cutoffFreqHz','ν₀','Hz'],['cutoffWavelengthNm','λ₀','nm'],['maxKineticEv','Eₖₘ','eV'],['anodeVoltageV','U_AK','V'],['stoppingVoltageV','U_c','V'],['currentMa','I','mA'],['saturationCurrentMa','Iₛ','mA']]) as readonly (readonly string[])[]).map(([key,label,unit])=>{const v=telemetry.observables[key!];return <div key={key} className="flex min-w-0 items-baseline justify-between gap-1 text-[11px]"><span className="truncate">{label}</span><span data-testid={'f03-'+key} className="shrink-0 tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?(key==='cutoffFreqHz'||key==='pElectron'||key==='pElectronX'||key==='pElectronY'||key?.endsWith('ResidualRel')?v.toExponential(2):v.toFixed(3))+(unit?' '+unit:''):key==='recoilAngleDeg'?'未定义':key==='stoppingVoltageV'?'未测得':'不适用'}</span></div>;})}
+    </div>
+  </details>
 </section>
         ) : fieldInstruments.has(plugin.meta.id) ? (
           <React.Suspense fallback={<div role="status">正在载入课堂读数…</div>}>
@@ -449,7 +497,27 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
         ) : plugin.meta.id==='mech-shm-resonance' ? (
           <section data-testid="shm-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}><div className="font-semibold">实测角运动与功—能账本</div>{([['thetaDeg','实际摆角 θ','°'],['thetaLinearDeg','线性摆 θlin','°'],['omega','角速度 ω','rad/s'],['tensionN','杆反力 R（向内正）','N'],['mechanicalEnergy','机械能 E','J'],['heatLostJ','累计耗散 Q','J'],['driveWorkJ','有符号外功 W','J'],['energyResidual','功—能残差','J'],['measuredPeriod','相邻向上穿零间隔','s'],['linearResponseAmplitude','线性特解振幅','rad']] as const).filter(([k])=>k==='heatLostJ'?params.mode!=='pendulum-compare':k==='driveWorkJ'?params.mode==='forced-resonance':k==='measuredPeriod'?(telemetry.observables.measuredPeriod??0)>0:k==='linearResponseAmplitude'?params.mode==='forced-resonance'&&telemetry.observables.linearResponseDefined===1:true).map(([k,label,unit])=>{const v=telemetry.observables[k];return <div key={k} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'shm-'+k} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?(k==='energyResidual'?v.toExponential(2):v.toFixed(3))+' '+unit:'—'}</span></div>;})}{params.mode==='forced-resonance'&&telemetry.observables.linearResponseDefined===0&&<div data-testid="shm-unbounded">线性理论无有限周期特解</div>}<div className="text-[10px]">理想刚性杆；参考圆与幅频曲线均属线性理论，不是非线性摆的实测曲线。</div></section>
         ) : plugin.meta.id==='comp-relativity-quantum-tunneling' && plugin.getTelemetryChannels ? (
-          <section data-testid="f12-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>{plugin.getTelemetryChannels(params).map(c=>{const v=telemetry.observables[c.key];return <div key={c.key} className="flex justify-between gap-2"><span>{c.label}</span><span data-testid={'f12-'+c.key} className="tabular-nums">{typeof v==='number'&&Number.isFinite(v)?(Math.abs(v)>0&&Math.abs(v)<.001?v.toExponential(3):v.toFixed(3))+(c.unit?' '+c.unit:''):'—'}</span></div>;})}<div className="text-[10px]">{params.mode==='minkowski-relativity'?'等比例时空坐标；理想瞬时折返；无运行时钟。':'有限反射盒；左中右占据概率，不是即时 R/T。'}</div></section>
+          <section data-testid="f12-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>
+            {params.mode==='minkowski-relativity' ? (
+              <>
+                <details className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2 select-none">
+                    <span className="min-w-0 truncate font-semibold">闵可夫斯基时空读数</span>
+                    <span className="shrink-0 text-[10px] opacity-80 group-hover:opacity-100">说明 ▾</span>
+                  </summary>
+                  <p className="pt-0.5 text-[10px] leading-snug">等比例时空坐标；理想瞬时折返；无运行时钟。</p>
+                </details>
+                <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">
+                  {plugin.getTelemetryChannels(params).map(c=>{const v=telemetry.observables[c.key];const short:Record<string,string>={gammaFactor:'γ',eventXPrime:'x′',eventCtPrime:'ct′',intervalS2:'s²',intervalPrimeS2:'s′²',intervalError:'δ',twinStayProperTime:'留守',twinTravelerProperTime:'远行'};return <div key={c.key} title={c.label} aria-label={c.label} className="flex min-w-0 items-baseline justify-between gap-1"><span className="shrink-0">{short[c.key]??c.label}</span><span data-testid={'f12-'+c.key} className="shrink-0 tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?(Math.abs(v)>0&&Math.abs(v)<.001?v.toExponential(2):v.toFixed(3))+(c.unit?' '+c.unit:''):'—'}</span></div>;})}
+                </div>
+              </>
+            ) : (
+              <>
+                {plugin.getTelemetryChannels(params).map(c=>{const v=telemetry.observables[c.key];return <div key={c.key} className="flex justify-between gap-2"><span>{c.label}</span><span data-testid={'f12-'+c.key} className="tabular-nums">{typeof v==='number'&&Number.isFinite(v)?(Math.abs(v)>0&&Math.abs(v)<.001?v.toExponential(3):v.toFixed(3))+(c.unit?' '+c.unit:''):'—'}</span></div>;})}
+                <div className="text-[10px]">有限反射盒；左中右占据概率，不是即时 R/T。</div>
+              </>
+            )}
+          </section>
         ) : plugin.meta.id==='comp-chaos-normal-coriolis' && plugin.getTelemetryChannels ? (
           <section data-testid="f11-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>{plugin.getTelemetryChannels(params).map(c=>{const v=telemetry.observables[c.key];return <div key={c.key} className="flex justify-between gap-2"><span>{c.label}</span><span data-testid={'f11-'+c.key} className="tabular-nums">{typeof v==='number'&&Number.isFinite(v)?(Math.abs(v)>0&&Math.abs(v)<.001?v.toExponential(3):v.toFixed(3))+(c.unit?' '+c.unit:''):'—'}</span></div>;})}<div className="text-[10px]">{params.mode==='normal-modes'?'等质量；独立本征模能量守恒。':params.mode==='coriolis-disk'?'无界自由平面，参考圆不代表碰撞边界。':'独立邻近轨线；主值角距不是李雅普诺夫指数。'}</div></section>
         ) : plugin.meta.id==='stse-gravity-assist-rendezvous' && plugin.getTelemetryChannels ? (
@@ -457,7 +525,18 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
         ) : plugin.meta.id==='stse-em-launch-regen-brake' && params.mode==='regen-brake' && plugin.getTelemetryChannels ? (
           <section data-testid="f06-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}><div className="font-semibold">等效再生制动 · 能量分账</div>{plugin.getTelemetryChannels(params).map(c=>{const v=telemetry.observables[c.key];return <div key={c.key} className="flex justify-between gap-2"><span>{c.label}</span><span data-testid={'f06-'+c.key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?(c.key==='ledgerResidualJ'?v.toExponential(3):v.toFixed(3))+(c.unit?' '+c.unit:''):'—'}</span></div>;})}<div className="text-[10px]">等效负载能量不等于真实电池储能；纯电磁阻尼仅渐近趋零。</div></section>
         ) : plugin.meta.id==='modern-nuclear-recoil-decay' && plugin.getTelemetryChannels ? (
-          <section data-testid="f05-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>{plugin.getTelemetryChannels(params).map(c=>{const v=telemetry.observables[c.key];return <div key={c.key} className="flex justify-between gap-2"><span>{c.label}</span><span data-testid={'f05-'+c.key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?(Math.abs(v)>0&&Math.abs(v)<.001?v.toExponential(4):v.toFixed(3))+(c.unit?' '+c.unit:''):'—'}</span></div>;})}<div className="text-[10px]">{params.mode==='cloud-chamber-recoil'?(params.decayKind==='beta-minus'?'β⁻：反中微子能量趋零的端点理想化。':'α：理想静止母核二体运动。')+' 半径为数值拟合；示意标记不按实物尺寸。':params.mode==='half-life-mc'?'样本数与理论期望不同；固定种子可复现。':'仅抽象期望示意。'}</div></section>
+          <section data-testid="f05-readouts" data-sample-time={telemetry.t} className="space-y-0.5 text-xs" style={{color:'var(--pf-text-muted)'}}>
+            <details className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 select-none">
+                <span className="truncate font-semibold">核反应与云室读数</span>
+                <span className="shrink-0 text-[10px] opacity-80 group-hover:opacity-100">说明 ▾</span>
+              </summary>
+              <p className="pt-0.5 text-[10px] leading-snug">{params.mode==='cloud-chamber-recoil'?(params.decayKind==='beta-minus'?'β⁻：反中微子能量趋零的端点理想化。':'α：理想静止母核二体运动。')+' 半径为数值拟合；示意标记不按实物尺寸。':params.mode==='half-life-mc'?'样本数与理论期望不同；固定种子可复现。':'仅抽象期望示意。'}</p>
+            </details>
+            <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">
+              {plugin.getTelemetryChannels(params).map(c=>{const v=telemetry.observables[c.key];return <div key={c.key} className="flex min-w-0 items-baseline justify-between gap-1 text-[11px]"><span className="truncate" title={c.label}>{c.label}</span><span data-testid={'f05-'+c.key} className="shrink-0 tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?(Math.abs(v)>0&&Math.abs(v)<.001?v.toExponential(2):v.toFixed(3))+(c.unit?' '+c.unit:''):'—'}</span></div>;})}
+            </div>
+          </section>
         ) : plugin.getTelemetryChannels&&plugin.meta.id!=='stse-em-launch-regen-brake'&&!(plugin.meta.id==='exp-mechanics-error-lab'&&params.scenario!=='synthetic-tape') ? (
           <section data-testid="ode-readouts" className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>{telemetry.observables.solverValid===0&&<div data-testid="ode-invalid" className="text-rose-400">方程未定义或积分失败 · 已停止</div>}{plugin.getTelemetryChannels(params).map(c=>{const v=telemetry.observables[c.key];return <div key={c.key} className="flex justify-between gap-2"><span>{c.label}</span><span className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?v.toFixed(3)+' '+c.unit:'—'}</span></div>;})}</section>
         ) : hasEnergyMetrics ? (
@@ -472,6 +551,27 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
             </div>
           </div>
         ) : null}
+
+        {(plugin.actions?.length ?? 0) > 0 && onTriggerAction && (
+          <div className="flex flex-wrap gap-1.5 pt-1" data-testid="panel-runtime-actions">
+            {plugin.actions!.map((act) => (
+              <button
+                key={act.id}
+                type="button"
+                data-testid={`btn-action-${act.id}`}
+                title={act.description}
+                onClick={() => onTriggerAction(act.id)}
+                className="flex-1 cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white transition hover:brightness-110"
+                style={{
+                  backgroundColor:
+                    act.variant === 'danger' ? '#e11d48' : act.variant === 'primary' ? '#0284c7' : '#334155',
+                }}
+              >
+                {act.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         {(extraFields.length > 0 || telemetry.invariants.length > 0 || visibleLayers.length > 0 || Boolean(activePreset&&compactPicker.has(activePreset.id))) && (
           <details className="rounded-xl border border-white/10 bg-slate-950/35 px-2.5">

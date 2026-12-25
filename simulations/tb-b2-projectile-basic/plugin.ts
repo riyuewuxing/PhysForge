@@ -476,3 +476,4 @@ export const projectileBasicPlugin: SimulationPluginV2<ProjectileBasicParams, Pr
     ctx.restore();
   },
 };
+export default projectileBasicPlugin;

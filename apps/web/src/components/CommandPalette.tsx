@@ -7,12 +7,12 @@ import { LessonEditorPanel } from '../lessons/LessonEditorPanel.js';
 import { createDemoLesson, lessonDemoCatalog } from '../lessons/lessonDemos.js';
 import { applyLessonEdit, emptyLessonHistory, recordLessonEdit, lessonHistoryStep, type LessonEdit } from '../lessons/lessonEditing.js';
 import { simulationCatalog } from '@physforge/simulations/catalog';
+import { EXPERIMENT_CATALOG } from '../experiments/experimentCatalog.js';
 import {
   EDUCATION_STAGE_LABELS,
   EXTERNAL_SIMS_CATALOG,
   EXTERNAL_SOURCES,
   PHYSICS_DOMAIN_LABELS,
-  isNativeOverridden,
 } from '../external/externalSimsCatalog.js';
 import type { StoryCameraCapture } from '../presentation/storyCamera.js';
 import type { ParamRecord, SceneDSL } from '@physforge/sim-sdk';
@@ -42,6 +42,7 @@ interface CommandPaletteProps {
   ) => void;
   readonly onLaunchLesson: (lesson: LessonDocumentV1, previewSegmentId?: string) => Promise<boolean>;
   readonly onOpenExperiment: (id:string) => void;
+  readonly onOpenCatalogExperiment?: (experimentId: string) => void;
   readonly onOpenIntentEvidence:(text:string)=>void;
   readonly onClose: () => void;
 }
@@ -57,6 +58,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onSelectModelPreset,
   onLaunchLesson,
   onOpenExperiment,
+  onOpenCatalogExperiment,
   onOpenIntentEvidence,
   onClose
 }) => {
@@ -86,15 +88,36 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   const searchEntries: GlobalSearchEntry[] = useMemo(() => {
     const list: GlobalSearchEntry[] = [];
+    for (const exp of EXPERIMENT_CATALOG) {
+      list.push({
+        kind: 'preset',
+        id: `experiment:${exp.id}`,
+        modelId: exp.modelId,
+        presetId: exp.presetId,
+        title: `${exp.code} · ${exp.title}`,
+        subtitle: `教学实验 · ${exp.track === 'junior' ? '初中' : '竞赛'} · ${exp.question}`,
+        keywords: [exp.id, exp.code, exp.track === 'junior' ? '初中' : '竞赛', '实验', ...exp.variables]
+      });
+    }
     for (const p of simulationCatalog) {
-      if (isNativeOverridden(p.meta.id)) continue;
       list.push({
         kind: 'model',
         id: `model:${p.meta.id}`,
         modelId: p.meta.id,
         title: p.meta.title,
-        subtitle: `PhysForge 原生独家 · ${p.meta.textbookRef} · ${p.meta.difficulty}`,
+        subtitle: `PhysForge 原生 · ${p.meta.textbookRef} · ${p.meta.difficulty}`,
         keywords: [...p.meta.curriculumTags, p.meta.id, '原生', 'physforge']
+      });
+    }
+    for (const [modelId, presetId, title, shortTitle] of lessonIndex) {
+      list.push({
+        kind: 'preset',
+        id: 'preset:' + modelId + '/' + presetId,
+        modelId,
+        presetId,
+        title,
+        subtitle: '课堂预设 · ' + (simulationCatalog.find((p) => p.meta.id === modelId)?.meta.title ?? modelId),
+        keywords: [presetId, shortTitle]
       });
     }
     for (const ext of EXTERNAL_SIMS_CATALOG) {
@@ -104,7 +127,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: `model:${ext.id}`,
         modelId: ext.id,
         title: ext.titleZh,
-        subtitle: `${sourceMeta.shortName} · ${ext.language === 'zh-CN' ? '中文' : 'EN'} · ${ext.textbookRef}${ext.replacesNativeIds?.length ? ' · 已升级替换' : ''}`,
+        subtitle: `扩展参考（D级） · ${sourceMeta.shortName} · ${ext.language === 'zh-CN' ? '中文' : 'EN'} · ${ext.textbookRef}`,
         keywords: [
           ...ext.keywords,
           ext.titleEn,
@@ -113,14 +136,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           sourceMeta.shortName,
           EDUCATION_STAGE_LABELS[ext.stage],
           PHYSICS_DOMAIN_LABELS[ext.domain],
+          '参考',
+          '外部',
         ]
       });
-    }
-    for (const [modelId,presetId,title] of lessonIndex) {
-      if (isNativeOverridden(modelId)) continue;
-      list.push({kind:'preset',id:'preset:'+modelId+'/'+presetId,modelId,presetId,title,
-        subtitle:'课堂预设 · '+(simulationCatalog.find(p=>p.meta.id===modelId)?.meta.title??modelId),
-        keywords:[presetId]});
     }
     for (const rec of vaultRecords) {
       list.push({
@@ -434,6 +453,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 if (entry.kind === 'vault' && entry.record.kind === 'experiment') {
                   const id=entry.record.payload.experiment?.id;
                   if(id){onOpenExperiment(id);onClose();}else setErrorMsg('实验记录损坏。');
+                  return;
+                }
+                if (entry.kind === 'preset' && entry.id.startsWith('experiment:') && onOpenCatalogExperiment) {
+                  onOpenCatalogExperiment(entry.id.slice('experiment:'.length));
+                  onClose();
                   return;
                 }
                 if (entry.kind === 'model') {

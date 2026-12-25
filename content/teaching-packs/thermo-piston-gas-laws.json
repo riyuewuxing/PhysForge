@@ -1,0 +1,96 @@
+{
+  "id": "pack-thermo-piston-gas-laws",
+  "title": "汽缸活塞卡口、水银柱与变质量抽气",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修三",
+    "chapter": "第二章 气体、固体和液体",
+    "section": "气体实验定律与理想气体状态方程",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握活塞脱离卡口等容→等压临界温度求解",
+      "掌握多次等温抽气 n_k = n₀ (V/(V+ΔV))^k"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-t01-pin",
+      "title": "汽缸卡口临界脱离与等温抽气",
+      "modelId": "thermo-piston-gas-laws",
+      "presetId": "cylinder-pin-detach",
+      "predictPrompt": "大气压 101.325 kPa、活塞 m=10 kg、S=50 cm² 时，平衡气压 P_eq 是多少？多次抽气 5 次后剩余比例是多少？",
+      "observeSteps": [
+        "查看 cylinder-pin-detach 的 equilibriumPressureKPa 与 criticalTempK",
+        "切换 vacuum-pump-boyle-strokes 核对 molesN / initialMolesN"
+      ],
+      "explainPrompt": "为什么等温抽气每次按比例减少而非每次减去固定摩尔数？",
+      "conclusionSummary": "脱离卡口前等容升压至 P₀+mg/S；每次等温抽气气压乘以 V/(V+ΔV)。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-t01-pin",
+      "tier": "母题",
+      "stem": "汽缸卡口体积 V=5 L、n=0.25 mol、活塞 m=10 kg、面积 S=50 cm²（g=9.8 m/s²，p₀=101.325 kPa），求活塞刚浮起时的气压 P_eq 与临界温度 T_c。",
+      "options": [
+        "Peq=120.925 kPa, Tc≈290.88 K",
+        "Peq=101.325 kPa, Tc≈243.73 K",
+        "Peq=120.925 kPa, Tc≈320.00 K",
+        "Peq=111.125 kPa, Tc≈267.30 K"
+      ],
+      "answer": "A",
+      "analysis": "P_eq = 101.325 + 10×9.8/(50e-4×1000) = 120.925 kPa；由理想气体状态方程 T_c = P_eq V/(nR) = 120925×0.005/(0.25×8.3144626) = 290.8787 K。",
+      "modelId": "thermo-piston-gas-laws",
+      "presetId": "cylinder-pin-detach",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "equilibriumPressureKPa": 120.925,
+          "criticalTempK": 290.87869067083295
+        }
+      }
+    },
+    {
+      "id": "q-t01-pump",
+      "tier": "进阶",
+      "stem": "容积 V=10 L 的刚性罐等温抽气，每筒有效容积 ΔV=2.5 L，连续抽 5 次，求最终压强与初压之比（及 pvOverNrt）。",
+      "options": [
+        "p₅/p₀=(10/12.5)⁵=0.32768",
+        "p₅/p₀=1−5×0.25=0",
+        "p₅/p₀=(7.5/10)⁵=0.2373",
+        "p₅/p₀=0.5"
+      ],
+      "answer": "A",
+      "analysis": "每次等温膨胀至 V+ΔV 后排出 ΔV：n_k/n₀ = (V/(V+ΔV))^k = 0.8⁵ = 0.32768；故 p₅ = 101.325×0.32768 = 33.202176 kPa。",
+      "modelId": "thermo-piston-gas-laws",
+      "presetId": "vacuum-pump-boyle-strokes",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "pressureKPa": 33.20217600000001,
+          "pvOverNrt": 1
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-t01-pump-linear",
+      "title": "误认为抽气 4 次（4×2.5 L = 10 L）即可抽成绝对真空",
+      "misconception": "罐体容积 10 L，每筒抽走 2.5 L，抽满 4 次就一点气体不剩。",
+      "scientificConcept": "每次抽气后气罐压强下降，排出的气体摩尔数越来越少，按等比数列 (V/(V+ΔV))^k 衰减。",
+      "counterExampleModelId": "thermo-piston-gas-laws",
+      "counterExamplePresetId": "vacuum-pump-boyle-strokes"
+    }
+  ]
+}

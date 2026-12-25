@@ -4,8 +4,8 @@ import type { NuclearFissionFusionParams } from './engine.js';
 export const nuclearFissionFusionPresets: readonly PresetSpec<NuclearFissionFusionParams>[] = [
   {
     id: 'binding-energy-curve-overview',
-    name: '1. 比结合能曲线全景（56Fe ≈ 8.8 MeV 最稳定峰）',
-    description: '观察中等质量核 ⁵⁶Fe 位于比结合能最高峰，而 ⁴He 出现明显凸起；轻核聚变与重核裂变均向铁峰聚拢，必然释放巨大核能。',
+    name: '1. 比结合能曲线全景（A=56 近似峰 / ⁵⁶Fe参考 8.79 MeV）',
+    description: '连续曲线采用 SEMF β稳定谷近似（A=56 约 8.89 MeV/核子）；特定核素 ⁵⁶Fe 实验参考值为 8.79 MeV/核子。轻核聚变与重核裂变均向铁峰聚拢释能。',
     params: {
       mode: 'binding-curve',
       probeMassA: 56,

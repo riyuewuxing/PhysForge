@@ -7,6 +7,7 @@ import {
   type ForceVectorItem,
   type FormulaDisplayItem,
   type SimulationPluginV2,
+  type Viewport,
 } from '@physforge/sim-sdk';
 import { createSafeDefaultView } from '../textbookFraming.js';
 import {
@@ -36,6 +37,184 @@ function rotPt(cx: number, cy: number, lx: number, ly: number, cosA: number, sin
     x: cx + lx * cosA - ly * sinA,
     y: cy + lx * sinA + ly * cosA,
   };
+}
+
+interface LabelRect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+function rectsOverlap(a: LabelRect, b: LabelRect, gap = 0): boolean {
+  return !(
+    a.x + a.w + gap <= b.x ||
+    b.x + b.w + gap <= a.x ||
+    a.y + a.h + gap <= b.y ||
+    b.y + b.h + gap <= a.y
+  );
+}
+
+function pointToSegmentDist(px: number, py: number, x1: number, y1: number, x2: number, y2: number): number {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len2 = dx * dx + dy * dy;
+  if (len2 < 1e-9) return Math.hypot(px - x1, py - y1);
+  const t = clamp(((px - x1) * dx + (py - y1) * dy) / len2, 0, 1);
+  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+}
+
+function rectToSegmentPenalty(r: LabelRect, x1: number, y1: number, x2: number, y2: number): number {
+  const cx = r.x + r.w * 0.5;
+  const cy = r.y + r.h * 0.5;
+  const d = pointToSegmentDist(cx, cy, x1, y1, x2, y2);
+  const halfDiag = Math.hypot(r.w, r.h) * 0.34;
+  return d < halfDiag ? (halfDiag - d) * 40 : 0;
+}
+
+interface VectorLabelSpec {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  color: string;
+  label: string;
+  preferFrac?: number;
+  preferOffsetX?: number;
+  preferOffsetY?: number;
+}
+
+function drawPlacedVectorLabel(
+  ctx: CanvasRenderingContext2D,
+  spec: VectorLabelSpec,
+  obstacles: LabelRect[],
+  shafts: readonly { x1: number; y1: number; x2: number; y2: number }[],
+  bounds: LabelRect,
+  isPaper: boolean,
+  viewport: Pick<Viewport, 'width' | 'height'>
+): void {
+  const dx = spec.x2 - spec.x1;
+  const dy = spec.y2 - spec.y1;
+  const len = Math.hypot(dx, dy);
+  if (len < 5) return;
+
+  ctx.save();
+  ctx.font = labFont(11.5, viewport, 700, true);
+  const tw = ctx.measureText(spec.label).width;
+  const padX = 6;
+  const bw = tw + padX * 2;
+  const bh = Math.round(18 * labFontScale(viewport));
+
+  const ux = dx / len;
+  const uy = dy / len;
+  const nx = -uy;
+  const ny = ux;
+  const pf = spec.preferFrac ?? 0.5;
+  const ax = spec.x1 + dx * pf;
+  const ay = spec.y1 + dy * pf;
+  const idealX = ax + (spec.preferOffsetX ?? 0);
+  const idealY = ay + (spec.preferOffsetY ?? -18);
+
+  const candidates: Array<{ cx: number; cy: number }> = [
+    { cx: idealX, cy: idealY },
+  ];
+  const fracs = [0.5, 0.72, 0.32, 0.88, 0.62, 0.4];
+  const dists = [20, -20, 36, -36, 54, -54, 72, -72];
+  for (const f of fracs) {
+    const px = spec.x1 + dx * f;
+    const py = spec.y1 + dy * f;
+    for (const d of dists) {
+      candidates.push({ cx: px + nx * d, cy: py + ny * d });
+    }
+    // Also try pure vertical/horizontal nudges for near-zero/horizontal vectors
+    candidates.push(
+      { cx: px, cy: py - 24 },
+      { cx: px, cy: py + 24 },
+      { cx: px, cy: py - 44 },
+      { cx: px, cy: py + 44 },
+      { cx: px + 44, cy: py - 20 },
+      { cx: px - 44, cy: py - 20 },
+      { cx: px + 44, cy: py + 20 },
+      { cx: px - 44, cy: py + 20 }
+    );
+  }
+  // Tip-extension candidates
+  for (const ext of [28, 52]) {
+    const tx = spec.x2 + ux * ext;
+    const ty = spec.y2 + uy * ext;
+    candidates.push(
+      { cx: tx, cy: ty - 16 },
+      { cx: tx, cy: ty + 16 },
+      { cx: tx + nx * 24, cy: ty + ny * 24 },
+      { cx: tx - nx * 24, cy: ty - ny * 24 }
+    );
+  }
+
+  let best: { cx: number; cy: number; rect: LabelRect; score: number } | null = null;
+  for (const cand of candidates) {
+    const rect: LabelRect = {
+      x: clamp(cand.cx - bw * 0.5, bounds.x, bounds.x + bounds.w - bw),
+      y: clamp(cand.cy - bh * 0.5, bounds.y, bounds.y + bounds.h - bh),
+      w: bw,
+      h: bh,
+    };
+    const rcx = rect.x + rect.w * 0.5;
+    const rcy = rect.y + rect.h * 0.5;
+    let score = Math.hypot(rcx - idealX, rcy - idealY) * 1.2;
+
+    for (const obs of obstacles) {
+      if (rectsOverlap(rect, obs, 6)) {
+        score += 100000;
+      } else if (rectsOverlap(rect, obs, 10)) {
+        score += 400;
+      }
+    }
+    for (const sh of shafts) {
+      score += rectToSegmentPenalty(rect, sh.x1, sh.y1, sh.x2, sh.y2);
+    }
+    // Slight preference to stay inside the horizontal bounds cleanly
+    if (cand.cx - bw * 0.5 < bounds.x || cand.cx + bw * 0.5 > bounds.x + bounds.w) score += 200;
+    if (cand.cy - bh * 0.5 < bounds.y || cand.cy + bh * 0.5 > bounds.y + bounds.h) score += 200;
+
+    if (!best || score < best.score) {
+      best = { cx: rcx, cy: rcy, rect, score };
+    }
+  }
+
+  if (!best) {
+    ctx.restore();
+    return;
+  }
+
+  obstacles.push(best.rect);
+
+  // Subtle dashed leader line when label had to move significantly away from shaft midpoint
+  const anchorDist = pointToSegmentDist(best.cx, best.cy, spec.x1, spec.y1, spec.x2, spec.y2);
+  if (anchorDist > 26) {
+    ctx.strokeStyle = spec.color;
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.lineTo(best.cx, best.cy);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+  }
+
+  ctx.fillStyle = isPaper ? 'rgba(255,255,255,0.94)' : 'rgba(15,23,42,0.88)';
+  ctx.strokeStyle = spec.color;
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.roundRect(best.rect.x, best.rect.y, best.rect.w, best.rect.h, 5);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = spec.color;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(spec.label, best.cx, best.cy + 0.5);
+  ctx.restore();
 }
 
 /**
@@ -213,6 +392,9 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
 
   defaultView: createSafeDefaultView({ minX: -2.75, maxX: 2.75, minY: -1.52, maxY: 1.95 }),
 
+  timeSemantics: 'static-analytic',
+  classroomStatic: () => true,
+
   engine: forceCompositionEngine,
 
   getDirectScalarGroups(params): readonly DirectScalarGroup[] {
@@ -367,7 +549,9 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
       },
       {
         id: 'force-net',
-        label: `F_合 = ${state.resultantN.toFixed(1)} N`,
+        label: state.resultantDirectionDefined
+          ? `F_合 = ${state.resultantN.toFixed(1)} N`
+          : `F_合 = ${state.resultantN.toFixed(1)} N（方向无定义）`,
         origin: COMP_ORIGIN,
         force: { x: state.fx, y: state.fy },
         color: '#fb7185',
@@ -396,12 +580,15 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
 
     const minF = Math.abs(params.f1N - params.f2N);
     const maxF = params.f1N + params.f2N;
+    const dirNote = state.resultantDirectionDefined
+      ? `\\alpha = ${state.resultantAngleDeg.toFixed(1)}^\\circ`
+      : '\\alpha\\;\\text{无定义（零合力）}';
     return [
       {
         id: 'parallelogram-law',
         label: '平行四边形定则合力公式',
-        latex: 'F = \\sqrt{F_1^2 + F_2^2 + 2 F_1 F_2 \\cos\\theta}',
-        substitutedLatex: `F = \\sqrt{${params.f1N.toFixed(1)}^2 + ${params.f2N.toFixed(1)}^2 + 2\\times${params.f1N.toFixed(1)}\\times${params.f2N.toFixed(1)}\\cos ${params.angleDeg.toFixed(0)}^\\circ} = ${state.resultantN.toFixed(2)}\\,\\text{N}`,
+        latex: '\\begin{gathered}F = \\sqrt{F_1^2 + F_2^2 + 2 F_1 F_2 \\cos\\theta}\\end{gathered}',
+        substitutedLatex: `\\begin{gathered}F_1=${params.f1N.toFixed(1)}\\,\\text{N},\\;F_2=${params.f2N.toFixed(1)}\\,\\text{N}\\\\\\theta=${params.angleDeg.toFixed(0)}^\\circ,\\;F=${state.resultantN.toFixed(2)}\\,\\text{N}\\\\${dirNote}\\end{gathered}`,
       },
       {
         id: 'force-range',
@@ -687,9 +874,27 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
         ctx.stroke();
       }
 
-      drawCrispVector(ctx, blockC.x, blockC.y, pGEnd.x, pGEnd.y, accentRose, `G = ${state.gravityN.toFixed(1)} N`, isPaper, viewport, 14);
-      drawCrispVector(ctx, blockC.x, blockC.y, pG1End.x, pG1End.y, accentBlue, `G₁ = ${state.gParallelN.toFixed(1)} N`, isPaper, viewport, -12);
-      drawCrispVector(ctx, blockC.x, blockC.y, pG2End.x, pG2End.y, accentGreen, `G₂ = ${state.gPerpN.toFixed(1)} N`, isPaper, viewport, 16);
+      drawCrispVector(ctx, blockC.x, blockC.y, pGEnd.x, pGEnd.y, accentRose, undefined, isPaper, viewport);
+      drawCrispVector(ctx, blockC.x, blockC.y, pG1End.x, pG1End.y, accentBlue, undefined, isPaper, viewport);
+      drawCrispVector(ctx, blockC.x, blockC.y, pG2End.x, pG2End.y, accentGreen, undefined, isPaper, viewport);
+
+      const incObstacles: LabelRect[] = [
+        { x: labelPos.x - 42, y: labelPos.y - 10, w: 84, h: 20 },
+      ];
+      const incShafts = [
+        { x1: blockC.x, y1: blockC.y, x2: pGEnd.x, y2: pGEnd.y },
+        { x1: blockC.x, y1: blockC.y, x2: pG1End.x, y2: pG1End.y },
+        { x1: blockC.x, y1: blockC.y, x2: pG2End.x, y2: pG2End.y },
+      ];
+      const incBounds: LabelRect = {
+        x: 12,
+        y: 12,
+        w: Math.max(200, worldToScreen(1.16, 0, viewport).x - 16),
+        h: Math.max(200, viewport.height - 24),
+      };
+      drawPlacedVectorLabel(ctx, { x1: blockC.x, y1: blockC.y, x2: pGEnd.x, y2: pGEnd.y, color: accentRose, label: `G = ${state.gravityN.toFixed(1)} N`, preferFrac: 0.68, preferOffsetX: 36, preferOffsetY: 6 }, incObstacles, incShafts, incBounds, isPaper, viewport);
+      drawPlacedVectorLabel(ctx, { x1: blockC.x, y1: blockC.y, x2: pG1End.x, y2: pG1End.y, color: accentBlue, label: `G₁ = ${state.gParallelN.toFixed(1)} N`, preferFrac: 0.6, preferOffsetY: -18 }, incObstacles, incShafts, incBounds, isPaper, viewport);
+      drawPlacedVectorLabel(ctx, { x1: blockC.x, y1: blockC.y, x2: pG2End.x, y2: pG2End.y, color: accentGreen, label: `G₂ = ${state.gPerpN.toFixed(1)} N`, preferFrac: 0.62, preferOffsetX: -36, preferOffsetY: 16 }, incObstacles, incShafts, incBounds, isPaper, viewport);
 
       // 5. 右侧精密玻璃仪器分解对账面板
       const pTL = worldToScreen(1.22, 1.72, viewport);
@@ -803,50 +1008,63 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
       ctx.fill();
     }
 
-    // 实验板左上标尺与直拖引导提示
-    ctx.fillStyle = muted;
-    ctx.font = labFont(11, viewport, 600, false);
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.fillText('木板方格纸（1 格 = 5 N）· 直接拖动 F₁/F₂ 箭杆或测力计拉环', sheetX + 22, sheetY + 8);
+    // 实验板左上标尺与直拖引导提示（若被全屏演说标题浮层遮挡则隐藏，避免文字重叠）
+    const hintOccluded = Boolean(
+      viewport.overlayOcclusions?.some(
+        (oc) => oc.right > sheetX + 16 && oc.left < sheetX + 340 && oc.bottom > sheetY && oc.top < sheetY + 30
+      )
+    );
+    if (!hintOccluded) {
+      ctx.fillStyle = muted;
+      ctx.font = labFont(11, viewport, 600, false);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('木板方格纸（1 格 = 5 N）· 直接拖动 F₁/F₂ 箭杆或测力计拉环', sheetX + 22, sheetY + 8);
+    }
 
-    // 2. 固定钉 A 与拉伸橡皮筋（沿合力反方向固定在钉 A 上）
+    // 2. 固定钉 A 与拉伸橡皮筋（沿合力反方向固定在钉 A 上；零合力时 A 与 O 重合，合并标识避免重叠）
+    const isZeroResultant = !state.resultantDirectionDefined || state.resultantN <= 0.05;
     const resMag = Math.max(0.1, state.resultantN);
     const anchorDist = clamp(0.45 + state.resultantN * 0.015, 0.5, 0.78);
-    const anchorW = {
-      x: clamp(COMP_ORIGIN.x - (state.fx / resMag) * anchorDist, -2.42, 0.95),
-      y: clamp(COMP_ORIGIN.y - (state.fy / resMag) * anchorDist, -1.18, 1.5),
-    };
+    const anchorW = isZeroResultant
+      ? { x: COMP_ORIGIN.x, y: COMP_ORIGIN.y }
+      : {
+          x: clamp(COMP_ORIGIN.x - (state.fx / resMag) * anchorDist, -2.42, 0.95),
+          y: clamp(COMP_ORIGIN.y - (state.fy / resMag) * anchorDist, -1.18, 1.5),
+        };
     const pAnchor = worldToScreen(anchorW.x, anchorW.y, viewport);
+    const anchorMerged = isZeroResultant || Math.hypot(pAnchor.x - pO.x, pAnchor.y - pO.y) < 36;
 
-    // 琥珀色半透明橡皮筋（双股）
-    ctx.strokeStyle = isPaper ? '#d97706' : '#fbbf24';
-    ctx.lineWidth = 4.2;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(pAnchor.x, pAnchor.y);
-    ctx.lineTo(pO.x, pO.y);
-    ctx.stroke();
-    ctx.strokeStyle = isPaper ? '#fef3c7' : 'rgba(254,243,199,0.55)';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(pAnchor.x, pAnchor.y);
-    ctx.lineTo(pO.x, pO.y);
-    ctx.stroke();
+    if (!anchorMerged) {
+      // 琥珀色半透明橡皮筋（双股）
+      ctx.strokeStyle = isPaper ? '#d97706' : '#fbbf24';
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(pAnchor.x, pAnchor.y);
+      ctx.lineTo(pO.x, pO.y);
+      ctx.stroke();
+      ctx.strokeStyle = isPaper ? '#fef3c7' : 'rgba(254,243,199,0.55)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(pAnchor.x, pAnchor.y);
+      ctx.lineTo(pO.x, pO.y);
+      ctx.stroke();
 
-    // 固定图钉 A
-    ctx.fillStyle = isPaper ? '#b45309' : '#f59e0b';
-    ctx.strokeStyle = isPaper ? '#451a03' : '#fef3c7';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.arc(pAnchor.x, pAnchor.y, 6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = ink;
-    ctx.font = labFont(11, viewport, 700, true);
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'top';
-    ctx.fillText('固定钉 A', pAnchor.x - 8, pAnchor.y + 4);
+      // 固定图钉 A
+      ctx.fillStyle = isPaper ? '#b45309' : '#f59e0b';
+      ctx.strokeStyle = isPaper ? '#451a03' : '#fef3c7';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(pAnchor.x, pAnchor.y, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = ink;
+      ctx.font = labFont(11, viewport, 700, true);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillText('固定钉 A', pAnchor.x - 8, pAnchor.y + 4);
+    }
 
     // 3. 平行四边形辅助虚线与半透明填充
     if (activeLayers.has('parallelogram')) {
@@ -871,42 +1089,127 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
       ctx.setLineDash([]);
     }
 
-    // 4. 夹角 θ 弧线
-    if (activeLayers.has('angles') && params.angleDeg > 1) {
-      const arcR = Math.max(26, ppm * 0.36);
+    // 4. 夹角 θ 弧线（文字位置稍后按所有箭杆与标注避让后绘制）
+    const showAngleArc = activeLayers.has('angles') && params.angleDeg > 1;
+    const arcR = Math.max(26, ppm * 0.36);
+    if (showAngleArc) {
       ctx.strokeStyle = accentAmber;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(pO.x, pO.y, arcR, -thetaRad, 0, false);
       ctx.stroke();
-      const midA = -thetaRad * 0.5;
-      ctx.fillStyle = accentAmber;
-      ctx.font = labFont(11.5, viewport, 700, true);
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(`θ=${params.angleDeg.toFixed(0)}°`, pO.x + Math.cos(midA) * (arcR + 12), pO.y + Math.sin(midA) * (arcR + 12));
     }
 
     // 5. 沿 F₁ 与 F₂ 方向延伸的实体透明圆筒测力计
     drawAngledSpringScale(ctx, p1.x, p1.y, p1.x - pO.x, p1.y - pO.y, params.f1N, 20, accentBlue, isPaper);
     drawAngledSpringScale(ctx, p2.x, p2.y, p2.x - pO.x, p2.y - pO.y, params.f2N, 20, accentGreen, isPaper);
 
-    // 6. 三条发光高清矢量箭头（F₁、F₂、F_合）
-    drawCrispVector(ctx, pO.x, pO.y, p1.x, p1.y, accentBlue, `F₁=${params.f1N.toFixed(1)}N`, isPaper, viewport, 18);
-    drawCrispVector(
-      ctx,
-      pO.x,
-      pO.y,
-      p2.x,
-      p2.y,
-      accentGreen,
-      `F₂=${params.f2N.toFixed(1)}N`,
-      isPaper,
-      viewport,
-      params.angleDeg > 90 ? -16 : -14
-    );
-    if (state.resultantN > 0.05) {
-      drawCrispVector(ctx, pO.x, pO.y, pR.x, pR.y, accentRose, `F_合=${state.resultantN.toFixed(2)}N`, isPaper, viewport, -16);
+    // 6. 三条发光高清矢量箭头（F₁、F₂、F_合）与统一防重叠标牌
+    drawCrispVector(ctx, pO.x, pO.y, p1.x, p1.y, accentBlue, undefined, isPaper, viewport);
+    drawCrispVector(ctx, pO.x, pO.y, p2.x, p2.y, accentGreen, undefined, isPaper, viewport);
+    if (!isZeroResultant) {
+      drawCrispVector(ctx, pO.x, pO.y, pR.x, pR.y, accentRose, undefined, isPaper, viewport);
+    }
+
+    const compShafts: Array<{ x1: number; y1: number; x2: number; y2: number }> = [
+      { x1: pO.x, y1: pO.y, x2: p1.x, y2: p1.y },
+      { x1: pO.x, y1: pO.y, x2: p2.x, y2: p2.y },
+    ];
+    if (!isZeroResultant) {
+      compShafts.push({ x1: pO.x, y1: pO.y, x2: pR.x, y2: pR.y });
+    }
+    const compBounds: LabelRect = {
+      x: sheetX + 6,
+      y: sheetY + 26,
+      w: Math.max(120, sheetW - 12),
+      h: Math.max(120, sheetH - 32),
+    };
+    const originLabelText = anchorMerged ? 'O / 固定钉 A' : 'O';
+    const originLabelW = anchorMerged ? 76 : 16;
+    const compObstacles: LabelRect[] = [
+      // 木板顶部提示条
+      { x: sheetX + 18, y: sheetY + 4, w: Math.min(sheetW - 36, 360), h: 20 },
+      // 结点 O 圆环与文字（或合并后的 O / 固定钉 A）
+      {
+        x: anchorMerged ? pO.x - originLabelW * 0.5 : pO.x - 24,
+        y: anchorMerged ? pO.y + 8 : pO.y - 8,
+        w: anchorMerged ? originLabelW : 32,
+        h: anchorMerged ? 22 : 32,
+      },
+    ];
+    if (anchorMerged) {
+      compObstacles.push({ x: pO.x - 10, y: pO.y - 10, w: 20, h: 20 });
+    } else {
+      // 固定钉 A 文字
+      compObstacles.push({ x: pAnchor.x - 68, y: pAnchor.y + 2, w: 62, h: 18 });
+    }
+
+    // 避让所有箭杆与既有障碍后放置 θ 角标
+    if (showAngleArc) {
+      const angleText = `θ=${params.angleDeg.toFixed(0)}°`;
+      ctx.font = labFont(11.5, viewport, 700, true);
+      const atw = ctx.measureText(angleText).width + 6;
+      const ath = Math.round(16 * fs);
+      const midA = -thetaRad * 0.5;
+      const angleCandidates: Array<{ cx: number; cy: number }> = [];
+      for (const radOff of [arcR + 18, arcR + 34, arcR - 12, arcR + 50]) {
+        for (const deltaA of [0, -0.35, 0.35, -0.7, 0.7, -1.05, 1.05]) {
+          const a = clamp(midA + deltaA, -Math.PI + 0.08, -0.08);
+          angleCandidates.push({
+            cx: pO.x + Math.cos(a) * radOff,
+            cy: pO.y + Math.sin(a) * radOff,
+          });
+        }
+      }
+      // 额外提供正上方/左上方候选避免 90°/180° 共线
+      angleCandidates.push(
+        { cx: pO.x, cy: pO.y - arcR - 22 },
+        { cx: pO.x + 28, cy: pO.y - arcR - 18 },
+        { cx: pO.x - 28, cy: pO.y - arcR - 18 }
+      );
+      let bestAngle: { cx: number; cy: number; rect: LabelRect; score: number } | null = null;
+      const idealAx = pO.x + Math.cos(midA) * (arcR + 18);
+      const idealAy = pO.y + Math.sin(midA) * (arcR + 18);
+      for (const cand of angleCandidates) {
+        const rect: LabelRect = {
+          x: clamp(cand.cx - atw * 0.5, compBounds.x, compBounds.x + compBounds.w - atw),
+          y: clamp(cand.cy - ath * 0.5, compBounds.y, compBounds.y + compBounds.h - ath),
+          w: atw,
+          h: ath,
+        };
+        const rcx = rect.x + rect.w * 0.5;
+        const rcy = rect.y + rect.h * 0.5;
+        let score = Math.hypot(rcx - idealAx, rcy - idealAy) * 1.1;
+        for (const obs of compObstacles) {
+          if (rectsOverlap(rect, obs, 5)) score += 100000;
+        }
+        for (const sh of compShafts) {
+          score += rectToSegmentPenalty(rect, sh.x1, sh.y1, sh.x2, sh.y2);
+          // 强惩罚角标文字盒直接穿过任何箭杆
+          const dCenter = pointToSegmentDist(rcx, rcy, sh.x1, sh.y1, sh.x2, sh.y2);
+          if (dCenter < Math.max(rect.w, rect.h) * 0.48 + 3) score += 12000;
+        }
+        if (!bestAngle || score < bestAngle.score) {
+          bestAngle = { cx: rcx, cy: rcy, rect, score };
+        }
+      }
+      if (bestAngle) {
+        compObstacles.push(bestAngle.rect);
+        ctx.fillStyle = isPaper ? 'rgba(255,255,255,0.88)' : 'rgba(15,23,42,0.8)';
+        ctx.beginPath();
+        ctx.roundRect(bestAngle.rect.x, bestAngle.rect.y, bestAngle.rect.w, bestAngle.rect.h, 4);
+        ctx.fill();
+        ctx.fillStyle = accentAmber;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(angleText, bestAngle.cx, bestAngle.cy + 0.5);
+      }
+    }
+
+    drawPlacedVectorLabel(ctx, { x1: pO.x, y1: pO.y, x2: p1.x, y2: p1.y, color: accentBlue, label: `F₁=${params.f1N.toFixed(1)}N`, preferFrac: 0.52, preferOffsetY: 22 }, compObstacles, compShafts, compBounds, isPaper, viewport);
+    drawPlacedVectorLabel(ctx, { x1: pO.x, y1: pO.y, x2: p2.x, y2: p2.y, color: accentGreen, label: `F₂=${params.f2N.toFixed(1)}N`, preferFrac: 0.58, preferOffsetX: params.angleDeg > 90 ? -24 : -18, preferOffsetY: -22 }, compObstacles, compShafts, compBounds, isPaper, viewport);
+    if (!isZeroResultant) {
+      drawPlacedVectorLabel(ctx, { x1: pO.x, y1: pO.y, x2: pR.x, y2: pR.y, color: accentRose, label: `F_合=${state.resultantN.toFixed(2)}N`, preferFrac: 0.68, preferOffsetX: params.angleDeg > 90 ? 28 : 26, preferOffsetY: -18 }, compObstacles, compShafts, compBounds, isPaper, viewport);
     }
 
     // 结点 O 黄铜金属套环
@@ -922,10 +1225,10 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
     ctx.arc(pO.x, pO.y, 2.8, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = ink;
-    ctx.font = labFont(12, viewport, 700, true);
-    ctx.textAlign = 'right';
+    ctx.font = labFont(anchorMerged ? 11 : 12, viewport, 700, true);
+    ctx.textAlign = anchorMerged ? 'center' : 'right';
     ctx.textBaseline = 'top';
-    ctx.fillText('O', pO.x - 10, pO.y + 8);
+    ctx.fillText(originLabelText, anchorMerged ? pO.x : pO.x - 10, anchorMerged ? pO.y + 10 : pO.y + 8);
 
     // 7. 右侧精密玻璃仪器合力校验仪
     const cardTL = worldToScreen(1.32, 1.84, viewport);
@@ -962,7 +1265,13 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
     cy += stepY;
     ctx.fillStyle = accentAmber;
     ctx.font = labFont(11.5, viewport, 600, false);
-    ctx.fillText(`合力偏角 α: ${state.resultantAngleDeg.toFixed(1)}°`, cx, cy);
+    ctx.fillText(
+      state.resultantDirectionDefined
+        ? `合力偏角 α: ${state.resultantAngleDeg.toFixed(1)}°`
+        : '合力偏角 α: 无定义（零合力）',
+      cx,
+      cy
+    );
     cy += stepY + 6;
 
     // 合力在区间内的可视化滑动指示槽
@@ -983,3 +1292,4 @@ export const forceCompositionPlugin: SimulationPluginV2<ForceCompositionParams, 
     ctx.restore();
   },
 };
+export default forceCompositionPlugin;

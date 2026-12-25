@@ -548,3 +548,4 @@ export const workPowerVehiclePlugin: SimulationPluginV2<WorkPowerVehicleParams, 
     ctx.restore();
   },
 };
+export default workPowerVehiclePlugin;

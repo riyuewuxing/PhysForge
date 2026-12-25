@@ -1,0 +1,101 @@
+{
+  "id": "pack-builder-mechanics-lab",
+  "title": "自由力学约束与多刚体建模（碰撞与阿特伍德机）",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修一",
+    "chapter": "第一章 动量守恒定律",
+    "section": "碰撞与解析约束力学",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维",
+      "科学探究"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握等质量弹性碰撞的动量与动能双重守恒规律",
+      "用解析牛顿法 / Udwadia-Kalaba 方程求解阿特伍德机轻绳张力与加速度"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-b4-collision-atwood",
+      "title": "等质量弹性碰撞与阿特伍德机约束张力",
+      "modelId": "builder-mechanics-lab",
+      "presetId": "elastic-equal-mass",
+      "predictPrompt": "等质量滑块在光滑导轨发生完全弹性碰撞后，两滑块速度如何交换？在质量比 1:2 的阿特伍德机中绳张力是否等于较重物体的重力？",
+      "observeSteps": [
+        "运行等质量完全弹性碰撞预设，观察撞前总动量与撞后速度交换",
+        "切换到阿特伍德机预设，记录轻绳张力读数并与两物块重力对比"
+      ],
+      "dataTableHeaders": [
+        "工况",
+        "总动量 / 张力理论值",
+        "仿真读数"
+      ],
+      "explainPrompt": "为什么阿特伍德机下落时绳张力 T 严格小于 m₂g 且大于 m₁g？",
+      "conclusionSummary": "完全弹性等质量碰撞实现速度交换；阿特伍德机张力 T = 2m₁m₂g/(m₁+m₂)。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-b4-elastic-init",
+      "tier": "母题",
+      "stem": "质量 m₁ = m₂ = 1 kg 的两滑块在光滑水平面上，左滑块以 v₁ = 2.6 m/s 向右撞向静止右滑块，求系统总动量 pₓ 与总动能 Eₖ。",
+      "options": [
+        "2.6 kg·m/s, 3.38 J",
+        "2.6 kg·m/s, 6.76 J",
+        "1.3 kg·m/s, 1.69 J",
+        "5.2 kg·m/s, 3.38 J"
+      ],
+      "answer": "A",
+      "analysis": "pₓ = m₁v₁ + 0 = 1×2.6 = 2.6 kg·m/s；Eₖ = ½m₁v₁² = 0.5×1×2.6² = 3.38 J。",
+      "modelId": "builder-mechanics-lab",
+      "presetId": "elastic-equal-mass",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "totalMomentumX": 2.6,
+          "kineticEnergy": 3.38
+        }
+      }
+    },
+    {
+      "id": "q-b4-atwood-tension",
+      "tier": "进阶",
+      "stem": "阿特伍德机两物块 m₁ = 1 kg、m₂ = 2 kg（g = 9.8 m/s²），忽略滑轮质量与摩擦，求释放瞬间及 0.5 s 内轻绳张力 T。",
+      "options": [
+        "13.07 N",
+        "19.60 N",
+        "9.80 N",
+        "14.70 N"
+      ],
+      "answer": "A",
+      "analysis": "由整体与隔离法得 a = (m₂−m₁)g/(m₁+m₂) = g/3，张力 T = m₁(g+a) = 2m₁m₂g/(m₁+m₂) = 4×9.8/3 = 13.066667 N。",
+      "modelId": "builder-mechanics-lab",
+      "presetId": "atwood-udwadia-analytical",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "constraintTensionN": 13.066666666666668
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-b4-tension-weight",
+      "title": "误认为滑轮两侧物体绳张力等于重力",
+      "misconception": "加速运动的阿特伍德机中，轻绳拉力始终等于挂钩物块重力 m₂g。",
+      "scientificConcept": "仅平衡态 T = mg；加速下降物体失重 T < m₂g，加速上升物体超重 T > m₁g。",
+      "counterExampleModelId": "builder-mechanics-lab",
+      "counterExamplePresetId": "atwood-udwadia-analytical"
+    }
+  ]
+}

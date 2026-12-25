@@ -1,0 +1,98 @@
+{
+  "id": "pack-mech-projectile-coupling",
+  "title": "抛体运动与斜面/圆弧耦合及阻力包络",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修二",
+    "chapter": "第五章 抛体运动",
+    "section": "平抛运动与斜抛安全包络",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握平抛运动的独立性原理 x=v₀t, y=−½gt²",
+      "验证无阻抛体机械能守恒"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-m04-flat",
+      "title": "平抛轨迹独立性与能量守恒验证",
+      "modelId": "mech-projectile-coupling",
+      "presetId": "flat-throw-onto-37deg",
+      "predictPrompt": "以 v₀=6 m/s 水平抛出，t=0.5 s 时质点坐标、竖直分速度与总机械能分别是多少？",
+      "observeSteps": [
+        "运行 flat-throw-onto-37deg 至 0.5 s",
+        "核对 x、y、vy 与机械能 E"
+      ],
+      "explainPrompt": "为什么水平速度不受重力影响而竖直分运动为自由落体？",
+      "conclusionSummary": "平抛可分解为水平匀速与竖直自由落体；无阻力时总机械能严格守恒。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-m04-flat-05",
+      "tier": "基础",
+      "stem": "质量 1 kg 质点以 v₀=6 m/s 从原点水平抛出（g=9.8 m/s²），求 t=0.5 s 时位置 (x, y)、竖直速度 vᵧ 与机械能。",
+      "options": [
+        "x=3.0 m, y=−1.225 m, vy=−4.9 m/s, E=18 J",
+        "x=3.0 m, y=−2.45 m, vy=−9.8 m/s, E=18 J",
+        "x=6.0 m, y=−1.225 m, vy=−4.9 m/s, E=30 J",
+        "x=3.0 m, y=−1.225 m, vy=−4.9 m/s, E=30 J"
+      ],
+      "answer": "A",
+      "analysis": "x = 6×0.5 = 3.0 m，y = −½×9.8×0.25 = −1.225 m，vᵧ = −9.8×0.5 = −4.9 m/s，E = ½×1×6² = 18 J。",
+      "modelId": "mech-projectile-coupling",
+      "presetId": "flat-throw-onto-37deg",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "x": 3,
+          "y": -1.225,
+          "vy": -4.9,
+          "totalMechanicalEnergy": 18
+        }
+      }
+    },
+    {
+      "id": "q-m04-trough-05",
+      "tier": "进阶",
+      "stem": "质点以 v₀=4 m/s 水平抛向半圆槽，t=0.5 s 尚未落地，求动能 Eₖ 与总机械能 E。",
+      "options": [
+        "Ek=20.005 J, E=8 J",
+        "Ek=8.000 J, E=8 J",
+        "Ek=12.005 J, E=8 J",
+        "Ek=20.005 J, E=20.005 J"
+      ],
+      "answer": "A",
+      "analysis": "vᵧ = −4.9 m/s，v² = 16 + 24.01 = 40.01，Eₖ = ½mv² = 20.005 J；总机械能（以 y=0 为零势能面）恒为 ½×1×16 = 8 J。",
+      "modelId": "mech-projectile-coupling",
+      "presetId": "semicircle-trough-hit",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "kineticEnergy": 20.005,
+          "totalMechanicalEnergy": 8
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-m04-speed-horizontal",
+      "title": "混淆空气阻力下水平分速度不变的结论",
+      "misconception": "任何斜抛运动水平分速度都始终保持不变。",
+      "scientificConcept": "仅忽略空气阻力时水平合力为零；有阻力时水平速度与机械能均单调衰减。",
+      "counterExampleModelId": "mech-projectile-coupling",
+      "counterExamplePresetId": "oblique-safety-envelope"
+    }
+  ]
+}

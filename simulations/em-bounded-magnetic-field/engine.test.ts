@@ -132,6 +132,59 @@ describe('em-bounded-magnetic-field engine', () => {
     expect(obs.vDriftX).toBeCloseTo(vd, 10);
   });
 
+  it('passes crossed-eb-cycloid work-energy audit across 240/480/960 Hz for 10 s, full periods, zero field, and rejects perturbations', () => {
+    const cycloid: BoundedMagneticParams = {
+      ...baseParams,
+      mode: 'crossed-eb',
+      family: 'single',
+      mass: 1,
+      charge: 1,
+      magneticFieldZ: 2,
+      electricFieldY: 3,
+      initialSpeed: 0
+    };
+    const omega = (cycloid.charge * cycloid.magneticFieldZ) / cycloid.mass;
+    const period = (2 * Math.PI) / omega;
+
+    for (const hz of [240, 480, 960]) {
+      const init = createInitialState(cycloid);
+      let s = init;
+      const dt = 1 / hz;
+      const steps = Math.round(10 / dt);
+      let maxErr = 0;
+      for (let i = 0; i < steps; i++) {
+        s = stepBoundedMagnetic(s, cycloid, dt).nextState;
+        const [rep] = checkInvariants(s, init, cycloid);
+        expect(rep?.tolerance).toBe(1e-8);
+        expect(rep?.passed).toBe(true);
+        maxErr = Math.max(maxErr, rep!.measuredError);
+      }
+      expect(maxErr).toBeLessThan(1e-8);
+    }
+
+    // Exact full period returns to cusp (K ≈ 0, W ≈ 0)
+    const init = createInitialState(cycloid);
+    const cusp = stepBoundedMagnetic(init, cycloid, period).nextState;
+    expect(checkInvariants(cusp, init, cycloid)[0]?.passed).toBe(true);
+
+    // Zero-field degeneration stays valid and finite
+    const zeroField: BoundedMagneticParams = { ...cycloid, magneticFieldZ: 0, electricFieldY: 0, initialSpeed: 0 };
+    const zInit = createInitialState(zeroField);
+    const zEnd = stepBoundedMagnetic(zInit, zeroField, 1).nextState;
+    expect(checkInvariants(zEnd, zInit, zeroField)[0]?.passed).toBe(true);
+
+    // Negative control: 1e-6 J velocity perturbation right at the cusp must FAIL (< 1e-8)
+    const p0 = cusp.particles[0]!;
+    const vBad = Math.sqrt((2 * 1e-6) / cycloid.mass);
+    const perturbed = {
+      ...cusp,
+      particles: [{ ...p0, state: { ...p0.state, velocity: { x: p0.state.velocity.x + vBad, y: p0.state.velocity.y, z: 0 } } }]
+    };
+    const [badRep] = checkInvariants(perturbed, init, cycloid);
+    expect(badRep?.passed).toBe(false);
+    expect(badRep?.measuredError).toBeGreaterThan(1e-8);
+  });
+
   it('captures half-space entry and exit times via bisectEvent within < 1e-6 s', () => {
     const params: BoundedMagneticParams = {
       ...baseParams,

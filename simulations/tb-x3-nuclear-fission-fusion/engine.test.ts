@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { resolvePluginParams } from '@physforge/sim-sdk';
 import {
   bindingEnergyPerNucleonMev,
+  FE56_REF_BINDING_MEV,
   nuclearFissionFusionEngine,
   type NuclearFissionFusionParams,
 } from './engine.js';
@@ -50,5 +51,27 @@ describe('tb-x3-nuclear-fission-fusion (比结合能与裂/聚变) physics engin
     const reports = nuclearFissionFusionEngine.checkInvariants!(stepped, init, params);
     expect(reports.length).toBeGreaterThanOrEqual(3);
     expect(reports.every((r) => r.passed)).toBe(true);
+  });
+
+  it('keeps SEMF value and 56Fe experimental reference distinct and consistent across formulas and IR', () => {
+    const p = makeParams({ mode: 'binding-curve', probeMassA: 56 });
+    const s = nuclearFissionFusionEngine.createInitialState(p);
+    const semf = bindingEnergyPerNucleonMev(56);
+    expect(s.probeBindingPerNucleonMev).toBeCloseTo(semf, 10);
+    expect(s.probeTotalBindingMev).toBeCloseTo(semf * 56, 10);
+    expect(FE56_REF_BINDING_MEV).toBeCloseTo(8.79, 2);
+
+    const formulas = nuclearFissionFusionPlugin.formatFormulas!(s, p);
+    expect(formulas[0]?.substitutedLatex).toContain(semf.toFixed(2));
+    expect(formulas[0]?.substitutedLatex).toContain((semf * 56).toFixed(1));
+    expect(formulas[0]?.label).toContain(FE56_REF_BINDING_MEV.toFixed(2));
+
+    const ir = nuclearFissionFusionPlugin.exportDiagramIR!(s, p);
+    const textItem = ir.primitives.find((pr) => pr.kind === 'text');
+    expect(textItem?.kind).toBe('text');
+    if (textItem?.kind === 'text') {
+      expect(textItem.text).toContain(semf.toFixed(2));
+      expect(textItem.text).toContain(FE56_REF_BINDING_MEV.toFixed(2));
+    }
   });
 });

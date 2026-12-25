@@ -47,6 +47,7 @@ import { compRigidRollingSlipPlugin } from './comp-rigid-rolling-slip/plugin.js'
 import { compChaosNormalCoriolisPlugin } from './comp-chaos-normal-coriolis/plugin.js';
 import { compRelativityQuantumTunnelingPlugin } from './comp-relativity-quantum-tunneling/plugin.js';
 import { textbookPlugins } from './textbookRegistry.js';
+import { v6ExperimentPlugins } from './v6ExperimentsRegistry.js';
 
 import type { ParamRecord, SimulationPlugin } from '@physforge/sim-sdk';
 
@@ -106,7 +107,8 @@ export const simulationPlugins: readonly AnySimulationPlugin[] = [
   erasePluginType(compRigidRollingSlipPlugin),
   erasePluginType(compChaosNormalCoriolisPlugin),
   erasePluginType(compRelativityQuantumTunnelingPlugin),
-  ...textbookPlugins
+  ...textbookPlugins,
+  ...v6ExperimentPlugins
 ];
 
 export function getSimulationById(id: string): AnySimulationPlugin | undefined {

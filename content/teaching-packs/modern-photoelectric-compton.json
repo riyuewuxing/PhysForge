@@ -1,0 +1,95 @@
+{
+  "id": "pack-modern-photoelectric-compton",
+  "title": "光电效应与康普顿散射定量验证",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修三",
+    "chapter": "第四章 原子结构和波粒二象性",
+    "section": "光电效应与康普顿效应",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "熟练应用爱因斯坦光电效应方程 E_km = hc/λ − W₀",
+      "掌握康普顿波长漂移 Δλ = λ_C(1 − cosθ)"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-n01-photo",
+      "title": "截止频率与 90° 康普顿散射波长偏移",
+      "modelId": "modern-photoelectric-compton",
+      "presetId": "photoelectric-sodium-violet",
+      "predictPrompt": "405 nm 紫光照射钠金属（W₀ = 2.36 eV）时，光电子最大初动能与遏止电压各是多少？",
+      "observeSteps": [
+        "查看 photoelectric-sodium-violet 的 maxKineticEv 与 stoppingVoltageV",
+        "切换 compton-molybdenum-90deg 验证 Δλ"
+      ],
+      "explainPrompt": "为什么红光（650 nm）再强也无法打出锌板的光电子？",
+      "conclusionSummary": "光量子能量仅取决于频率；康普顿散射证明光子具有动量 p = h/λ。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-n01-photo-na",
+      "tier": "母题",
+      "stem": "用 λ=405 nm 紫光照射钠（逸出功 W₀=2.36 eV），求光子能量 photonEnergyEv 与最大初动能 maxKineticEv。",
+      "options": [
+        "hν≈3.061 eV, Ekm≈0.701 eV",
+        "hν≈2.061 eV, Ekm=0 eV",
+        "hν≈3.061 eV, Ekm≈5.421 eV",
+        "hν≈1.907 eV, Ekm=0 eV"
+      ],
+      "answer": "A",
+      "analysis": "E_γ = hc/λ = 1239.842 / 405 = 3.06134 eV；E_km = E_γ − W₀ = 0.70134 eV（遏止电压 0.701 V）。",
+      "modelId": "modern-photoelectric-compton",
+      "presetId": "photoelectric-sodium-violet",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "photonEnergyEv": 3.0613382329185255,
+          "maxKineticEv": 0.7013382329185256
+        }
+      }
+    },
+    {
+      "id": "q-n01-compton-90",
+      "tier": "进阶",
+      "stem": "X 射线在 90° 方向发生康普顿散射，求波长偏移量 Δλ（pm）。",
+      "options": [
+        "2.426 pm",
+        "4.853 pm",
+        "0 pm",
+        "1.213 pm"
+      ],
+      "answer": "A",
+      "analysis": "Δλ = (h / m_e c)(1 − cos90°) = 2.42631 pm。",
+      "modelId": "modern-photoelectric-compton",
+      "presetId": "compton-molybdenum-90deg",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "deltaLambdaPm": 2.4263102386830924
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-n01-intensity-energy",
+      "title": "误认为增大光照强度能让低于截止频率的光打出电子",
+      "misconception": "红光虽然单个光子能量不够，但只要把光强开大一倍就能累加逸出。",
+      "scientificConcept": "光电效应是单光子瞬时吸收，hν < W₀ 时无论光强多大光电流恒为 0。",
+      "counterExampleModelId": "modern-photoelectric-compton",
+      "counterExamplePresetId": "photoelectric-red-below-cutoff"
+    }
+  ]
+}

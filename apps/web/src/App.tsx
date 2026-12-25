@@ -37,6 +37,9 @@ import type { IntentEvidenceDocumentV1 } from '@physforge/workspace-vault';
 import type { StoryCameraCapture } from './presentation/storyCamera.js';
 import { SimulationStage, type RecordedTelemetryFrame, type StoryNavigation } from './components/SimulationStage.js';
 import { isDeclarativeSvgModel } from './v5-scene/declarativeIds.js';
+import { getExperimentById, resolveStartupRoute } from './experiments/experimentCatalog.js';
+import { ExperimentBanner } from './experiments/ExperimentBanner.js';
+import type { CatalogSourceFilter } from './components/catalogModel.js';
 import { LeftCatalogSidebar } from './components/LeftCatalogSidebar.js';
 import { RightControlPanel } from './components/RightControlPanel.js';
 import type { MeasureToolKind } from './stage/RulerToolboxOverlay.js';
@@ -115,7 +118,17 @@ function Instrument({ children }: { children: (sample: TelemetrySummary) => Reac
 
 const ClassroomApp: React.FC = () => {
   const store = useClassroomStore(useShallow(({ telemetry: _sample, ...controls }) => controls));
-  const surface=usePresentationSurface(store.fullscreenPresentation,()=>store.setAppMode('studio'));
+  const openingPresenterRef = useRef(false);
+  const openingPresenterTimerRef = useRef<number | null>(null);
+  const surface = usePresentationSurface(store.fullscreenPresentation, () => {
+    // Opening the presenter popup steals focus and causes Chromium to exit OS fullscreen;
+    // keep the stage/story presentation alive in window mode instead of kicking back to studio.
+    if (openingPresenterRef.current) return;
+    store.setAppMode('studio');
+  });
+  useEffect(() => () => {
+    if (openingPresenterTimerRef.current !== null) window.clearTimeout(openingPresenterTimerRef.current);
+  }, []);
   const studioRoot = useRef<HTMLDivElement>(null);
   const restoreFocus = useRef<HTMLElement | null>(null);
   useLayoutEffect(()=>{
@@ -141,6 +154,8 @@ const ClassroomApp: React.FC = () => {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [aiCopilotOpen, setAiCopilotOpen] = useState(false);
   const [modelGuideOpen, setModelGuideOpen] = useState(false);
+  const [catalogSourceFilter, setCatalogSourceFilter] = useState<CatalogSourceFilter>('all');
+  const [actionCommand, setActionCommand] = useState<{ modelId: string; epoch: number; id: string; nonce: number } | null>(null);
   const [aiEvidenceText,setAiEvidenceText]=useState<string|null>(null);
   const [aiEvidenceRevision,setAiEvidenceRevision]=useState(0);
   const [toolsOpen, setToolsOpen] = useState(false);
@@ -151,7 +166,7 @@ const ClassroomApp: React.FC = () => {
   const transportWidget = useWidgetTransform('topbar-transport', 'top center');
   const formulaWidget = useWidgetTransform('fullscreen-formula', 'top right');
   const stageControlsWidget = useWidgetTransform('fullscreen-controls', 'bottom center');
-  const lastRoute = useRef([store.selectedPluginId, store.activePresetId] as const);
+  const lastRoute = useRef([store.selectedPluginId, store.activePresetId, store.activeExperimentId] as const);
   const lastExtRoute = useRef<string | null>(store.activeExternalSimId);
   useEffect(() => {
     if (store.activeExternalSimId) {
@@ -160,6 +175,7 @@ const ClassroomApp: React.FC = () => {
       next.searchParams.set('ext', store.activeExternalSimId);
       next.searchParams.delete('model');
       next.searchParams.delete('preset');
+      next.searchParams.delete('experiment');
       window.history.replaceState(window.history.state, '', next);
       lastExtRoute.current = store.activeExternalSimId;
       return;
@@ -169,15 +185,31 @@ const ClassroomApp: React.FC = () => {
     // Follow committed built-in lessons only, never serialize parameter overrides,
     // imported scene contents, presentation beats, or private lesson identifiers.
     if(store.appMode!=='studio'||store.isLessonTransitioning||store.lessonPresentation||!store.activePresetId)return;
-    const [model,preset]=lastRoute.current;
-    if(!returningFromExternal&&model===store.selectedPluginId&&preset===store.activePresetId)return;
+    const activeExp = store.activeExperimentId ? getExperimentById(store.activeExperimentId) : undefined;
+    const expStillMatches =
+      activeExp &&
+      activeExp.modelId === store.selectedPluginId &&
+      (store.activePresetId === activeExp.presetId || (activeExp.comparePresetIds?.includes(store.activePresetId) ?? false));
+    if (activeExp && !expStillMatches) {
+      store.setActiveExperimentId(null);
+    }
+    const effectiveExpId = expStillMatches ? activeExp.id : null;
+    const [model,preset,expId]=lastRoute.current;
+    if(!returningFromExternal&&model===store.selectedPluginId&&preset===store.activePresetId&&expId===effectiveExpId)return;
     const next=new URL(window.location.href);
     next.searchParams.delete('ext');
-    next.searchParams.set('model',store.selectedPluginId);
-    next.searchParams.set('preset',store.activePresetId);
+    if (effectiveExpId) {
+      next.searchParams.set('experiment', effectiveExpId);
+      next.searchParams.delete('model');
+      next.searchParams.delete('preset');
+    } else {
+      next.searchParams.delete('experiment');
+      next.searchParams.set('model',store.selectedPluginId);
+      next.searchParams.set('preset',store.activePresetId);
+    }
     window.history.replaceState(window.history.state,'',next);
-    lastRoute.current=[store.selectedPluginId,store.activePresetId];
-  },[store.activeExternalSimId,store.selectedPluginId,store.activePresetId,store.appMode,store.lessonPresentation,store.isLessonTransitioning]);
+    lastRoute.current=[store.selectedPluginId,store.activePresetId,effectiveExpId];
+  },[store.activeExternalSimId,store.activeExperimentId,store.selectedPluginId,store.activePresetId,store.appMode,store.lessonPresentation,store.isLessonTransitioning,store.setActiveExperimentId]);
   // A compact workbench opens on the experiment, not on a covering inspector.
   // This is an initial layout choice only; subsequent rotation and model changes
   // must not override the teacher's explicit panel preference.
@@ -343,7 +375,9 @@ const ClassroomApp: React.FC = () => {
   const stageTailMainReflow=referenceLandscape && store.appMode==='stage' && store.fullscreenPresentation && ['builder-custom-ode-lab','mech-collision-recoil'].includes(plugin.meta.id);
   const stageTailReadoutIds=referenceLandscape && store.appMode==='stage' && store.fullscreenPresentation
     ? plugin.meta.id==='em-3d-magnetic-fields' ? ['uniform-helix-state']
-      : plugin.meta.id==='stse-tokamak-magnetic-mirror' ? ['magnetic-mirror-mu'] : []
+      : plugin.meta.id==='stse-tokamak-magnetic-mirror' ? ['magnetic-mirror-mu']
+      : plugin.meta.id==='comp-three-body-gravity' ? ['three-body-newton','three-body-cons']
+      : plugin.meta.id==='tb-b1-force-composition' ? ['parallelogram-law','force-range'] : []
     : [];
   const highlightedFormulaId = storyDeck?.beats[store.storyBeatIndex]?.layerOverrides?.highlightFormulaId;
   const has3dView =
@@ -354,6 +388,23 @@ const ClassroomApp: React.FC = () => {
 
   const openPresenter = () => {
     if (typeof BroadcastChannel === 'undefined') { setPresenterError('当前浏览器不支持双屏通信'); return; }
+    if (document.fullscreenElement === document.documentElement) {
+      openingPresenterRef.current = true;
+      if (openingPresenterTimerRef.current !== null) window.clearTimeout(openingPresenterTimerRef.current);
+      const resetGuard = () => {
+        window.setTimeout(() => { openingPresenterRef.current = false; }, 0);
+        if (openingPresenterTimerRef.current !== null) {
+          window.clearTimeout(openingPresenterTimerRef.current);
+          openingPresenterTimerRef.current = null;
+        }
+      };
+      document.addEventListener('fullscreenchange', resetGuard, { once: true });
+      openingPresenterTimerRef.current = window.setTimeout(() => {
+        document.removeEventListener('fullscreenchange', resetGuard);
+        openingPresenterRef.current = false;
+        openingPresenterTimerRef.current = null;
+      }, 1500);
+    }
     const session = presenterSession ?? Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => n.toString(16).padStart(8, '0')).join('');
     const url = new URL(window.location.href);
     url.searchParams.set('session', session);
@@ -589,7 +640,7 @@ const ClassroomApp: React.FC = () => {
           </div>
           <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums text-slate-400">
             <span className="truncate">
-              <Instrument>{sample => thermoStatic?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativityStatic?'静态洛伦兹事件 · 调参比较':nuclearStatic?'静态理想化 · 调参比较':atomicStatic?'静态能级与谱线比较':quantumStatic?'静态量子实验 · 调参比较':thermalCycle?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomic?`演示时间 ${sample.t.toFixed(2)} s`:plugin.meta.id==='astro-orbital-mechanics'?`演示时间 ${sample.t.toFixed(2)} s · τ = ${(sample.observables.tNorm??0).toFixed(2)} · 物理 ${Number.isFinite(sample.observables.tPhysicalS)?(Math.abs(sample.observables.tPhysicalS!)>=1e4?`${sample.observables.tPhysicalS!.toExponential(2)} s`:`${sample.observables.tPhysicalS!.toFixed(1)} s`):'—'}`:thermalCycle||relativityModel||plugin.meta.id==='stse-gravity-assist-rendezvous'?`t* = ${sample.t.toFixed(2)}（约化）`:plugin.meta.id==='optics-wave-interference'?'静态归一化光强 · 调参比较':plugin.meta.id==='em-transformer-grid'?'稳态有效值 · 调参比较':clockLocked?'静态 · 调参比较':`t = ${sample.t.toFixed(2)} s`}</Instrument>
+              <Instrument>{sample => thermoStatic?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativityStatic?'静态洛伦兹事件 · 调参比较':nuclearStatic?'静态理想化 · 调参比较':atomicStatic?'静态能级与谱线比较':quantumStatic?'静态量子实验 · 调参比较':thermalCycle?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomic?`演示时间 ${sample.t.toFixed(2)} s`:plugin.meta.id==='astro-orbital-mechanics'?`演示时间 ${sample.t.toFixed(2)} s · τ = ${(sample.observables.tNorm??0).toFixed(2)} · 物理 ${Number.isFinite(sample.observables.tPhysicalS)?(Math.abs(sample.observables.tPhysicalS!)>=1e4?`${sample.observables.tPhysicalS!.toExponential(2)} s`:`${sample.observables.tPhysicalS!.toFixed(1)} s`):'—'}`:plugin.meta.id==='comp-three-body-gravity'?`t* = ${sample.t.toFixed(3)}（约化 · ${(sample.observables.tPhysicalDays??0).toFixed(2)} d）`:thermalCycle||relativityModel||plugin.meta.id==='stse-gravity-assist-rendezvous'||plugin.meta.id==='tb-b2-kepler-satellites'?`t* = ${sample.t.toFixed(2)}（约化）`:plugin.meta.id==='optics-wave-interference'?'静态归一化光强 · 调参比较':plugin.meta.id==='em-transformer-grid'?'稳态有效值 · 调参比较':clockLocked?'静态 · 调参比较':`t = ${sample.t.toFixed(2)} s`}</Instrument>
             </span>
             <button
               type="button"
@@ -965,6 +1016,21 @@ const ClassroomApp: React.FC = () => {
 
           <button
             type="button"
+            data-testid="btn-external-library-menu"
+            onClick={() => {
+              setCatalogSourceFilter('reference');
+              store.setLeftSidebarOpen(true);
+              setToolsOpen(false);
+            }}
+            className="pf-touch-target inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
+            style={{ borderColor: 'var(--pf-border)' }}
+          >
+            <Compass className="w-4 h-4" />
+            <span>外部参考库</span>
+          </button>
+
+          <button
+            type="button"
             data-testid="btn-tools-parameter-panel"
             aria-expanded={store.rightSidebarOpen}
             aria-controls="workbench-parameter-panel"
@@ -997,8 +1063,16 @@ const ClassroomApp: React.FC = () => {
             theme={store.theme}
             bigScreenMode={store.bigScreenMode}
             rightSidebarOpen={store.rightSidebarOpen}
+            catalogSourceFilter={catalogSourceFilter}
+            onCatalogSourceFilterChange={setCatalogSourceFilter}
             onToggleRightSidebar={toggleWorkbenchInspector}
-            onSelectPlugin={(model,preset)=>void store.applyExternalState(model,preset)}
+            onSelectPlugin={(model,preset)=>void store.applyExternalState(model,preset,undefined,null)}
+            onSelectExperiment={(expId)=>{
+              const exp=getExperimentById(expId);
+              if(!exp)return;
+              void store.applyExternalState(exp.modelId,exp.presetId,undefined,exp.id);
+              store.setLeftSidebarOpen(false);
+            }}
             onSelectExternalSim={(extId)=>store.selectExternalSim(extId)}
             onOpen={() => store.setLeftSidebarOpen(true)}
             onClose={() => store.setLeftSidebarOpen(false)}
@@ -1062,11 +1136,24 @@ const ClassroomApp: React.FC = () => {
           <>
           <div data-testid="presentation-stage-layout" data-w01-stock-story={dockWaveSlopeStory ? "true" : undefined} inert={store.isBlackout} className={`relative flex min-h-0 min-w-0 flex-1 ${dockPresentationFormula ? "flex-row max-sm:flex-col portrait:flex-col" : "flex-col"}`}>
           <div data-testid="presentation-stage-area" className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+          {!store.fullscreenPresentation && store.activeExperimentId && (() => {
+            const activeExp = getExperimentById(store.activeExperimentId);
+            if (!activeExp || activeExp.modelId !== plugin.meta.id) return null;
+            return (
+              <ExperimentBanner
+                experiment={activeExp}
+                activePresetId={store.activePresetId}
+                theme={store.theme}
+                onSelectPreset={(pid) => store.applyPreset(pid)}
+                onDismiss={() => store.setActiveExperimentId(null)}
+              />
+            );
+          })()}
           {isDeclarativeSvgModel(plugin.meta.id) ? (
             <Suspense
               fallback={
                 <div className="flex min-h-0 flex-1 items-center justify-center bg-slate-950 text-sm text-sky-300">
-                  正在按需加载 V5 矢量 SVG 引擎…
+                  正在加载物理场景…
                 </div>
               }
             >
@@ -1085,6 +1172,9 @@ const ClassroomApp: React.FC = () => {
                 resetViewNonce={store.resetViewNonce}
                 resetNonce={store.resetNonce}
                 stepOnceNonce={store.stepOnceNonce}
+                paramContextEpoch={store.paramContextEpoch}
+                actionCommand={actionCommand}
+                onRequestPause={() => store.setPlaying(false)}
                 onToggleOscilloscope={toggleWorkbenchScope}
                 onUpdateParamsBatch={store.updateParamsBatch}
                 onTelemetryUpdate={store.setTelemetry}
@@ -1110,7 +1200,10 @@ const ClassroomApp: React.FC = () => {
             rightSidebarOpen={store.rightSidebarOpen}
             resetViewNonce={store.resetViewNonce}
             resetNonce={store.resetNonce}
+            lastParamEdit={store.lastParamEdit}
+            paramContextEpoch={store.paramContextEpoch}
             stepOnceNonce={store.stepOnceNonce}
+            actionCommand={actionCommand}
             scrubTime={store.scrubTime}
             canvasRefExternal={simCanvasRef}
             onResetView={store.triggerResetView}
@@ -1183,7 +1276,7 @@ const ClassroomApp: React.FC = () => {
                         ? formulaWidget.style
                         : undefined
                   }
-                  className={`pf-presentation-formula relative z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 px-4 ${compactHohmannPortrait || portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitChaosLayout || portraitHalfLifeLayout || portraitCapacitorLayout ? "py-2" : "py-4"} text-slate-100 shadow-2xl backdrop-blur-xl ${dockPresentationFormula ? `m-2 ${densePresentationLayout ? "w-[min(320px,31vw)]" : "w-[min(320px,25vw)]"} max-w-[36%] max-h-[calc(100%-1rem)] shrink-0 self-start max-sm:mt-0 max-sm:w-auto max-sm:max-w-none ${(portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitHalfLifeLayout || portraitCapacitorLayout) ? 'max-sm:max-h-[18vh] portrait:max-h-[18vh]' : 'max-sm:max-h-[25vh] portrait:max-h-[25vh]'} max-sm:self-stretch portrait:mt-0 portrait:w-auto portrait:max-w-none portrait:self-stretch` : `absolute right-6 top-6 w-[min(320px,38vw)] ${plugin.meta.id === 'builder-circuit-mna' ? 'max-h-[84vh]' : 'max-h-[65vh]'}`}`}>
+                  className={`pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 px-4 ${compactHohmannPortrait || portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitChaosLayout || portraitHalfLifeLayout || portraitCapacitorLayout ? "py-2" : "py-4"} text-slate-100 shadow-2xl backdrop-blur-xl ${dockPresentationFormula ? `relative m-2 ${densePresentationLayout ? "w-[min(320px,31vw)]" : "w-[min(320px,25vw)]"} max-w-[36%] max-h-[calc(100%-1rem)] shrink-0 self-start max-sm:mt-0 max-sm:w-auto max-sm:max-w-none ${(portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitHalfLifeLayout || portraitCapacitorLayout) ? 'max-sm:max-h-[18vh] portrait:max-h-[18vh]' : 'max-sm:max-h-[25vh] portrait:max-h-[25vh]'} max-sm:self-stretch portrait:mt-0 portrait:w-auto portrait:max-w-none portrait:self-stretch` : `absolute right-6 top-6 w-[min(320px,38vw)] ${plugin.meta.id === 'builder-circuit-mna' ? 'max-h-[84vh]' : 'max-h-[78vh]'}`}`}>
                   <Instrument>{sample => {
                     const highlightedReadOnly = highlightedFormulaId && !liveFormulas.some((spec) => spec.id === highlightedFormulaId)
     ? sample.formulaItems.filter((item) => item.id === highlightedFormulaId) : [];
@@ -1296,6 +1389,15 @@ const ClassroomApp: React.FC = () => {
             onApplyPreset={store.applyPreset}
             onUpdateParam={handleParamUpdate}
             onToggleLayer={store.toggleLayer}
+            onTriggerAction={(id) => {
+              const cur = useClassroomStore.getState();
+              setActionCommand((prev) => ({
+                modelId: cur.selectedPluginId,
+                epoch: cur.paramContextEpoch,
+                id,
+                nonce: (prev?.nonce ?? 0) + 1,
+              }));
+            }}
             onClose={() => {store.setRightSidebarOpen(false);toolsHomeRef.current?.focus({preventScroll:true});}}
           />}</Instrument>
         )}
@@ -1374,7 +1476,12 @@ const ClassroomApp: React.FC = () => {
                 store.selectExternalSim(modelId);
                 return;
               }
-              void store.applyExternalState(modelId, presetId, overrideParams);
+              void store.applyExternalState(modelId, presetId, overrideParams, null);
+            }}
+            onOpenCatalogExperiment={(expId) => {
+              const exp = getExperimentById(expId);
+              if (!exp) return;
+              void store.applyExternalState(exp.modelId, exp.presetId, undefined, exp.id);
             }}
             onOpenExperiment={id=>{setLabFrames(snapshotsGetterRef.current());setLabExperimentId(id);setLabIntentBaseline(null);setAnalysisLabOpen(true);}}
             onOpenIntentEvidence={text=>{setAiEvidenceText(text);setAiEvidenceRevision(n=>n+1);setAiCopilotOpen(true);}}
@@ -1455,11 +1562,11 @@ const ClassroomApp: React.FC = () => {
 /** Resolve a direct classroom link before mounting a *physics* stage. Otherwise
  * a genuinely different default experiment can paint, collect teacher data and
  * expose the wrong controls while the named lazy model is still arriving. */
-function RequestedClassroom({model,preset}:{model:string; preset:string|undefined}) {
+function RequestedClassroom({model,preset,experimentId}:{model:string; preset:string|undefined; experimentId?:string}) {
   const [readiness,setReadiness]=useState<0|1|2>(0);
   useEffect(()=>{
     let mounted=true;
-    void Promise.resolve(useClassroomStore.getState().applyExternalState(model,preset)).then(
+    void Promise.resolve(useClassroomStore.getState().applyExternalState(model,preset,undefined,experimentId ?? null)).then(
       ()=>{if(mounted){
         const current=useClassroomStore.getState();
         setReadiness(!current.selectionFailure&&current.loadedPlugin.meta.id===resolveCanonicalModelId(model)&&
@@ -1468,7 +1575,7 @@ function RequestedClassroom({model,preset}:{model:string; preset:string|undefine
       ()=>{if(mounted)setReadiness(2);}
     );
     return ()=>{mounted=false;};
-  },[model,preset]);
+  },[model,preset,experimentId]);
   if(readiness===1)return <ClassroomApp />;
   const issue=useClassroomStore.getState().selectionFailure?.kind;
   return <div role={readiness===2?'alert':'status'} className="grid h-screen place-items-center">{readiness===2?
@@ -1490,17 +1597,21 @@ function RequestedExternalClassroom({ extId }: { extId: string }) {
 }
 
 export const App: React.FC = () => {
-  const query = new URLSearchParams(window.location.search);
-  if (query.get('mode') === 'presenter') {
+  const route = resolveStartupRoute(window.location.search);
+  if (route.kind === 'presenter') {
     return <Suspense fallback={<div className="grid h-screen place-items-center bg-slate-950 text-sky-300">正在加载教师副屏…</div>}>
-      <LazyPresenterView sessionId={query.get('session') ?? ''} />
+      <LazyPresenterView sessionId={route.sessionId} />
     </Suspense>;
   }
-  const model=query.get('model'),preset=query.get('preset')??undefined;
-  const ext=query.get('ext');
-  if(!model&&(query.has('model')||query.has('preset')))return <div role="alert" className="grid h-screen place-items-center"><p>课堂链接缺少模型。<a href={location.pathname}>返回工作台</a></p></div>;
-  if(model)return <RequestedClassroom key={model+'|'+(preset??'')} model={model} preset={preset}/>;
-  if(ext)return <RequestedExternalClassroom key={ext} extId={ext}/>;
+  if (route.kind === 'error') {
+    return <div role="alert" className="grid h-screen place-items-center"><p>{route.message}<a href={location.pathname}>返回工作台</a></p></div>;
+  }
+  if (route.kind === 'native') {
+    return <RequestedClassroom key={route.modelId + '|' + (route.presetId ?? '') + '|' + (route.experimentId ?? '')} model={route.modelId} preset={route.presetId} experimentId={route.experimentId} />;
+  }
+  if (route.kind === 'external') {
+    return <RequestedExternalClassroom key={route.extId} extId={route.extId} />;
+  }
   return <ClassroomApp />;
 };
 

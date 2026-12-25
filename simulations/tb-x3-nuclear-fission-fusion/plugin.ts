@@ -16,6 +16,7 @@ import {
 } from '../textbookVisualKit.js';
 import {
   bindingEnergyPerNucleonMev,
+  FE56_REF_BINDING_MEV,
   nuclearFissionFusionEngine,
   type NuclearFissionFusionParams,
   type NuclearFissionFusionState,
@@ -169,7 +170,7 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
       unit: '%',
       min: 0,
       max: 100,
-      step: 2,
+      step: 1,
       defaultValue: 50,
     },
     {
@@ -197,6 +198,8 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
   defaultView: createSafeDefaultView({ minX: -2.85, maxX: 2.8, minY: -1.62, maxY: 1.68 }),
 
   engine: nuclearFissionFusionEngine,
+
+  classroomStatic: (params) => params.mode === 'binding-curve' || !params.autoPlayReaction,
 
   getDirectScalarGroups(params): readonly DirectScalarGroup[] {
     if (params.mode === 'binding-curve') {
@@ -226,7 +229,7 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
       // 彻底消灭底部假滑槽：直接左右拖动比结合能曲线上的红色垂直定位游标线
       const plot = getBindingPlotBox(viewport);
       const curX = plot.xMin + clamp(state.probeMassA / 245, 2 / 245, 238 / 245) * (plot.xMax - plot.xMin);
-      const curY = plot.yBot + clamp(state.probeBindingPerNucleonMev / 9.8, 0, 1) * (plot.yTop - plot.yBot);
+      const curY = plot.yBot + clamp(state.probeBindingPerNucleonMev / 10.6, 0, 1) * (plot.yTop - plot.yBot);
       return [
         {
           id: 'drag-mass-a',
@@ -273,9 +276,9 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
       return [
         {
           id: 'binding-energy',
-          label: '结合能与比结合能（比结合能越大核越稳定）',
+          label: `结合能与比结合能（SEMF β稳定谷近似；⁵⁶Fe参考 ${FE56_REF_BINDING_MEV.toFixed(2)} MeV/核子）`,
           latex: '\\Delta E_B = \\Delta m\\,c^2,\\quad \\text{比结合能} = \\frac{E_B}{A}',
-          substitutedLatex: `A = ${state.probeMassA},\\quad \\frac{E_B}{A} = ${state.probeBindingPerNucleonMev.toFixed(2)}\\,\\text{MeV},\\quad E_B = ${state.probeTotalBindingMev.toFixed(1)}\\,\\text{MeV}`,
+          substitutedLatex: `A = ${state.probeMassA},\\quad \\left(\\frac{E_B}{A}\\right)_{\\text{SEMF}} = ${state.probeBindingPerNucleonMev.toFixed(2)}\\,\\text{MeV},\\quad E_B = ${state.probeTotalBindingMev.toFixed(1)}\\,\\text{MeV}`,
         },
       ];
     }
@@ -308,7 +311,7 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
             kind: 'text',
             x: 0,
             y: 1.54,
-            text: `A=${state.probeMassA} | EB/A=${state.probeBindingPerNucleonMev.toFixed(2)} MeV | 56Fe峰=8.79 MeV`,
+            text: `A=${state.probeMassA} | SEMF EB/A=${state.probeBindingPerNucleonMev.toFixed(2)} MeV | ⁵⁶Fe实验参考=${FE56_REF_BINDING_MEV.toFixed(2)} MeV`,
             align: 'middle',
           },
         ],
@@ -369,7 +372,9 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
         const ph = Math.max(90, oy - panel.innerT - 10);
 
         const aToX = (a: number) => ox + (a / 245) * pw;
-        const eToY = (e: number) => oy - (e / 9.8) * ph;
+        const eMaxPlot = 10.6;
+        const eToY = (e: number) => oy - (e / eMaxPlot) * ph;
+        const feSemfMev = bindingEnergyPerNucleonMev(56);
 
         // 聚变放能区 (A < 56) 与裂变放能区 (A > 56) 柔和分区底色
         const feX = aToX(56);
@@ -405,14 +410,28 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
         ctx.lineTo(ox + pw, oy);
         ctx.stroke();
 
-        // 聚变 → 与 ← 裂变放能方向顶标
+        // 聚变 → 与 ← 裂变放能方向顶标（与下方 A=56 峰值标签留出安全纵向间距）
         ctx.font = labFont(10.5, viewport, 700, false);
         ctx.textBaseline = 'top';
+        const topLabelY = oy - ph + 4;
+        const leftMidX = Math.max(ox + 36, (ox + feX) * 0.5);
+        const rightMidX = (feX + ox + pw) * 0.5;
+        const topBoxes: { l: number; r: number; t: number; b: number }[] = [];
+        const fusText = '聚变释能 →';
+        const fusW = ctx.measureText(fusText).width;
+        if (feX - ox >= fusW + 10) {
+          ctx.textAlign = 'center';
+          ctx.fillStyle = accentGreen;
+          ctx.fillText(fusText, leftMidX, topLabelY);
+          topBoxes.push({ l: leftMidX - fusW * 0.5 - 3, r: leftMidX + fusW * 0.5 + 3, t: topLabelY - 2, b: topLabelY + 18 });
+        }
+        const fisText = '← 重核裂变向稳定峰释能';
+        const fisW = ctx.measureText(fisText).width;
+        const fisX = Math.max(feX + fisW * 0.5 + 10, Math.min(ox + pw - fisW * 0.5 - 6, rightMidX));
         ctx.textAlign = 'center';
-        ctx.fillStyle = accentGreen;
-        ctx.fillText('轻核聚变释能 →', (ox + feX) * 0.5, oy - ph + 5);
         ctx.fillStyle = accentAmber;
-        ctx.fillText('← 重核裂变向最稳定峰释能', (feX + ox + pw) * 0.5, oy - ph + 5);
+        ctx.fillText(fisText, fisX, topLabelY);
+        topBoxes.push({ l: fisX - fisW * 0.5 - 3, r: fisX + fisW * 0.5 + 3, t: topLabelY - 2, b: topLabelY + 18 });
 
         // 曲线下方淡蓝渐变填充
         const areaGrad = ctx.createLinearGradient(0, oy - ph, 0, oy);
@@ -428,7 +447,7 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
         ctx.closePath();
         ctx.fill();
 
-        // 比结合能主曲线
+        // 比结合能主曲线（SEMF β稳定谷连续近似）
         ctx.strokeStyle = accentBlue;
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -440,25 +459,28 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
         }
         ctx.stroke();
 
-        // ⁵⁶Fe 稳定峰竖直虚线
+        // A=56 稳定峰竖直虚线（同源 SEMF 值，另标注 ⁵⁶Fe 参考值）
         ctx.strokeStyle = accentGreen;
         ctx.setLineDash([4, 4]);
         ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.moveTo(feX, eToY(8.79));
+        ctx.moveTo(feX, eToY(feSemfMev));
         ctx.lineTo(feX, oy);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // 教材关键核素锚点
+        // 教材关键核素锚点（实测文本包围盒避让顶部标签及彼此）
         const anchors = [
-          { a: 2, label: '²H', dy: 16, align: 'left' as const },
-          { a: 4, label: '⁴He (7.07)', dy: -14, align: 'left' as const },
-          { a: 56, label: '★ ⁵⁶Fe 铁峰 (8.79 MeV)', dy: -14, align: 'center' as const },
-          { a: 235, label: '²³⁵U (7.59)', dy: 16, align: 'right' as const },
+          { a: 2, label: '²H', dy: 16, dx: 6, align: 'left' as const },
+          { a: 4, label: '⁴He (7.07)', dy: 14, dx: 8, align: 'left' as const },
+          { a: 56, label: `★ A=56 SEMF≈${feSemfMev.toFixed(2)} (⁵⁶Fe参考 ${FE56_REF_BINDING_MEV.toFixed(2)})`, dy: 24, dx: 8, align: 'left' as const },
+          { a: 235, label: `²³⁵U (${bindingEnergyPerNucleonMev(235).toFixed(2)})`, dy: 16, dx: -4, align: 'right' as const },
         ] as const;
         ctx.font = labFont(10.5, viewport, 700, true);
         ctx.textBaseline = 'middle';
+        const usedBoxes = [...topBoxes];
+        const overlapsAny = (b: { l: number; r: number; t: number; b: number }) =>
+          usedBoxes.some((u) => !(b.r <= u.l || b.l >= u.r || b.b <= u.t || b.t >= u.b));
         for (const anc of anchors) {
           const ax = aToX(anc.a);
           const ay = eToY(bindingEnergyPerNucleonMev(anc.a));
@@ -469,8 +491,31 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
           ctx.arc(ax, ay, anc.a === 56 ? 5.5 : 4.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
+          const lw = ctx.measureText(anc.label).width;
+          let lx = ax + anc.dx;
+          let ly = ay + anc.dy;
+          const boxFor = (cx: number, cy: number) => {
+            const left = anc.align === 'left' ? cx : anc.align === 'right' ? cx - lw : cx - lw * 0.5;
+            return { l: left - 2, r: left + lw + 2, t: cy - 9, b: cy + 9 };
+          };
+          let box = boxFor(lx, ly);
+          if (box.r > ox + pw - 4) {
+            lx -= box.r - (ox + pw - 4);
+            box = boxFor(lx, ly);
+          }
+          if (box.l < ox + 4) {
+            lx += ox + 4 - box.l;
+            box = boxFor(lx, ly);
+          }
+          let guard = 0;
+          while (overlapsAny(box) && guard < 4) {
+            ly += 18;
+            box = boxFor(lx, ly);
+            guard++;
+          }
+          usedBoxes.push(box);
           ctx.textAlign = anc.align;
-          ctx.fillText(anc.label, ax + (anc.align === 'left' ? 6 : anc.align === 'right' ? -4 : 0), ay + anc.dy);
+          ctx.fillText(anc.label, lx, ly);
         }
 
         // 当前定位游标与十字投影线
@@ -714,3 +759,4 @@ export const nuclearFissionFusionPlugin: SimulationPluginV2<NuclearFissionFusion
     }
   },
 };
+export default nuclearFissionFusionPlugin;

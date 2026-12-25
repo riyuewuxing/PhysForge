@@ -39,6 +39,8 @@ export interface NuclearFissionFusionState {
 }
 
 const MEV_PER_U = 931.494;
+/** 特定核素 ⁵⁶Fe (Z=26, N=30) 比结合能实验参考值 (MeV/核子，区别于 SEMF β稳定谷连续近似) */
+export const FE56_REF_BINDING_MEV = 8.79;
 
 // 半经验质量公式（含轻核 2H/3H/4He/12C 实验锚点）给出贴合人教版教材曲线的比结合能 (MeV)
 export function bindingEnergyPerNucleonMev(massA: number): number {

@@ -116,17 +116,24 @@ describe('O01 zero-angle flat profile axis label placement',()=>{
     }
   );
 
-  it('retains the existing column in a roomy contact view and in the nonzero and local-defect wedges',()=>{
-    for(const [v,p] of [
-      [roomy,zero],
-      [compact,{...zero,wedgeAngleDeg:.012}],
-      [compact,{...zero,defectMode:'pit'}],
-      [compact,{...zero,defectMode:'bump'}],
+  it('retains the existing column in a roomy contact view and keeps nonzero/defect compact ticks aligned',()=>{
+    const roomyRes=drawProfile(roomy,zero);
+    expect(roomyRes.strokes).toHaveLength(5);
+    expect(roomyRes.glyph('0').x).toBeCloseTo(roomyRes.m.toX(-2.13),6);
+    expect(roomyRes.glyph('1').x).toBeCloseTo(roomyRes.m.toX(-2.13),6);
+
+    for(const p of [
+      {...zero,wedgeAngleDeg:.012},
+      {...zero,defectMode:'pit'},
+      {...zero,defectMode:'bump'},
     ] as const){
-      const {m,glyph,strokes}=drawProfile(v,p);
+      const {m,glyph,strokes}=drawProfile(compact,p);
       expect(strokes).toHaveLength(5);
-      expect(glyph('0').x).toBeCloseTo(m.toX(-2.13),6);
-      expect(glyph('1').x).toBeCloseTo(m.toX(-2.13),6);
+      const ticks=expectedXTicks.map(glyph),scaleZero=glyph('0');
+      const ys=ticks.map(g=>g.y);
+      expect(Math.max(...ys)-Math.min(...ys)).toBeLessThanOrEqual(1);
+      expect(scaleZero.x).toBeLessThan(m.toX(-2.13));
+      expect(ticks[0]!.x-scaleZero.x-(ticks[0]!.width+scaleZero.width)/2).toBeGreaterThanOrEqual(2.99);
     }
   });
 });

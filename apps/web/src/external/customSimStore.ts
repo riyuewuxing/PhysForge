@@ -143,8 +143,29 @@ export function addLocalHtmlCustomSim(input: {
 const sessionLocalSims: CustomSimEntry[] = [];
 
 export function listAllCustomSims(): CustomSimEntry[] {
-  const persistedUrls = safeReadJson<CustomSimEntry[]>(CUSTOM_SIMS_KEY, []).filter((x) => x.kind === 'url');
-  return [...sessionLocalSims, ...persistedUrls];
+  const persistedRaw = safeReadJson<unknown>(CUSTOM_SIMS_KEY, []);
+  const persistedUrls = Array.isArray(persistedRaw)
+    ? persistedRaw.filter((x): x is CustomSimEntry => {
+        if (!x || typeof x !== 'object') return false;
+        const item = x as Record<string, unknown>;
+        return (
+          item.kind === 'url' &&
+          typeof item.id === 'string' &&
+          typeof item.title === 'string' &&
+          typeof item.url === 'string' &&
+          typeof item.stage === 'string' &&
+          typeof item.domain === 'string'
+        );
+      })
+    : [];
+  const seen = new Set<string>();
+  const deduped: CustomSimEntry[] = [];
+  for (const item of [...sessionLocalSims, ...persistedUrls]) {
+    if (seen.has(item.id)) continue;
+    seen.add(item.id);
+    deduped.push(item);
+  }
+  return deduped;
 }
 
 export function removeCustomSim(id: string): void {

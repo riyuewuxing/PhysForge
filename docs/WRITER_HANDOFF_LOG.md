@@ -1,64 +1,52 @@
 # PhysForge - 写手跨会话交接日志（Writer Handoff Log）
 
-> **声明**：本文件仅作**写手角色（Writer）跨会话状态交接日志**，不替代项目权威规则（[AGENTS.md](file:///d:/project%20code/44-PhysForge/AGENTS.md)）或总控施工方案（[V2_WRITER_CONSTRUCTION_PLAN.md](file:///d:/project%20code/44-PhysForge/docs/V2_WRITER_CONSTRUCTION_PLAN.md)），也不得写入或修改 [ARCHITECT_HANDOFF_LOG.md](file:///d:/project%20code/44-PhysForge/docs/ARCHITECT_HANDOFF_LOG.md)。  
+> **声明**：本文件仅作**写手角色（Writer）跨会话状态交接日志**，不替代项目权威规则（[AGENTS.md](../AGENTS.md)）或总控施工方案（[V6_UNIFIED_ARCHITECTURE_AND_NATIVE_PLAN.md](V6_UNIFIED_ARCHITECTURE_AND_NATIVE_PLAN.md)），也不得写入或修改 `docs/ARCHITECT_HANDOFF_LOG.md`。
 > **滚动上限**：不超过 **250 行 / 15 KB / 5 条会话增量**；超限写入时保留顶部当前权威快照、最近 1–2 轮详细增量及所有未闭环事项，将更早增量压缩为 3–8 行历史归档摘要。
 
 ---
 
-## 当前施工快照（2026-11-24，V3.0 已验收封板合入 `main` 并发布 `v3.0.0`）
+## 当前权威状态快照（2026-12-24T21:57+08:00 · 第二十四轮极轻量视觉精修交付 `writer-r24-20261224-2125`，S6 保持 HOLD / 禁止自行封板）
 
-* **Git 基线与发布状态**：基于云端 `handoff/v3-complete-source-r6@9a49b91` + 总控 7 项直修 + 本地 Luna L1–L3 深化，经总控零信任验收全绿后合入 `main` 并打 `v3.0.0` 标签推送至 `origin`。
-* **最终门禁实证（总控终审复跑）**：18 项 TypeScript（11 `tsconfig.json` + 7 `tsconfig.build.json`）及 7 个 workspace 包构建全过；Vitest **77 文件 / 425 用例通过**；6 教研包/20 题、10 场景、43 单元 Vault 校验全过；`/PhysForge/` 主入口 `index-CD681VWE.js` **271.43 kB gzip**（`< 350 KB`、零重型泄漏）；6 旗舰离线单文件导出 `2009.2–2022.5 KB`；`visual-audit.mjs`（0 错误/0 外网请求）与 `e2e-subpath-and-export.mjs`（direct WebM `53801 B`、PNG `121883 B`、drawer WebM `128015 B`）全通过，实机截图多模态核验达标；`git diff --check` 通过。
-* **如实未测与延后事项（Online AI / BYOK）**：
-  * `@physforge/ai-copilot` 已合入 PR-0 的 Schema 感知提示、未知参数键拦截与自修正反馈、前端提供商模板与连通性探测，离线单测（`byokClient.test.ts` 12/12、`ai-copilot.test.ts` 5/5）全绿；
-  * **2026-11-24 已完成真实 DeepSeek 公网认证及生成（run 45418033898）；正式密钥保险库另行施工，不使用真实正式 Key。**
-* **既有非阻塞告警与环境备注**：Vite 构建仍有 `[INEFFECTIVE_DYNAMIC_IMPORT]`（`em-induction-double-rod`）与大延迟 chunk 提示；Windows 本机 Corepack 受 DNS 阻塞需直调 `node_modules` 二进制，Playwright 与 Git 写入需 `BypassSandbox: true`。
+* **工作树 / 分支 / 基线**：`D:\project code\44-PhysForge\scratch\wt-local-v4-a07-final` · `local/v4-a07-final-acceptance` · `HEAD=99786679d77bdef6cae97d82095d5c7fb8b367d7`（`git status --short` 287 项 / `-uall` 343 项，`git diff --check` exit 0，**未提交、未推送、未合并、未部署**）。
+* **锁定资产与旧证据保护**：`apps/web/src/index.css` blob = `26790f989ced6018e1541347b59ad3a13c541674`（冻结未改）；`apps/web/src/stage/e10PoseClock.ts` 与 `e10PoseClock.test.ts` 原样未改；`packages/physics-core/`、`simulations/`、`apps/singlefile-exporter/`、`content/` 零改动；`writer-r23-20261224-1912`、`gemini-r24-20261224-1955` 及更早全部证据保留未覆盖；本轮新建 `writer-r24-20261224-2125`（含 5 个 `writer-r24-*-negative`）。
+* **核心成果摘要（`R24-VIS-01..04` + `01` 高屏公式零溢出闭环，严格矩阵维持 `564/0/93/87`、`FAIL=0`，7/8 列全绿）**：
+  * **定点视觉精修（仅改 `ThreeStage.tsx` / `spatialMaterials.ts` / `v6-workbench-layout.css` + 新增 `scripts/r24-regressions.test.ts` 4/4 PASS）**：`R24-VIS-01`（`heroFrame` 留白与 `minFill: 0.78`、`padding: 0.135*min(rw,rh)`，1440×900 实测 `body=425..891×271..613`, `fitOverlaps=0`）、`R24-VIS-02`（`e10-legend-stack` 收窄停靠左上角 `left: 16px, width: fit-content, max-width: min(440px, 34vw)`）、`R24-VIS-03`（`finite-solenoid` `forceLabelAnchor` 外推 `0.56`，`a洛` 落暗背景零压圈）、`R24-VIS-04`（保留全部 33 条场线与 `spatialMaterials.test.ts` 未改，`context` core/halo opacity `0.21/0.012` 且线径 `0.0026/0.007`；右上公式卡 `min(340px, 25vw)` + `clamp(28px, calc(24 * var(--pf-ref-unit)), 36px)`，1440×900 实测 `33.75 px` 零滚动条）及 `01/02/03` 高屏 `14px` 公式零溢出（`cw===sw, ch===sh`）。
+  * **末次构建同源全门禁一次出清**：`/`（`index-YL-wOUwD.js`, `292,516 B gzip[9]`, `index.html=823F23D6...`）与 `/PhysForge/`（`index-4zyb9JsI.js`, `292,560 B gzip[9]`, `index.html=8CB817B4...`，`liveMatchesSubpath=true`，同源绑定全 `true`）。`pnpm typecheck`、`git diff --check`、Vitest **1016/1016·2914/2914**（`r18..r24`、`e10PoseClock=12`、`spatialMaterials=15`、`cameraMorphController=12`、`e10SceneFocus=6`、`visualStyle=9`）、`inventory`/`449`/`packs`（80/211）/`scenes`（13）/`vault`（93/93）、93 件切片（`carried-r22-identical`, SHA-256 93/93 一致, `module-graphs` 93/93 `min=70/max=85/leaks=0`）离线 **93/93** + `r18-new10` **10/10·58/58** + `c02/c09`（正 0/负 1）、双基址 PWA & E2E（0 错 0 外网）、离线教室包（`782 files, 36,824,526 B, blockedExternal=0`, 默认清理无错）、`fix-r4`（20/120/5）、`all-models`（93/93）、`preflight`（38/44/48）、3D 软渲染 **6/6**、`r13`/`r16`、`formula-data`（93/93·5/5 SVG）、`interaction`（93/93·145 手柄·19/19 实拖）、`teaching`（93/93·211 题）、`classroom-presentation`（93/93·11/11 工具往返）、11 套负例自检 + 5 项真浏览器注入全 `exit=1`、**RTX 5070 独占 6/6 × 3 轮 = 18/18 PASS（`207.79–209.99 fps`, `glP50=4.8 ms`, `glP95=4.9 ms`, `0% > 33.33 ms`, `rr=1.0000–1.0029`）** 与 `matrix-93x8 --strict`（**`564/0/93/87`**）全通过。
+  * **硬件 GPU 四旗舰拼板**：同工况 `artifacts/ui-audit/v6/writer-r24-20261224-2125/flagship-4/compare-flagship-4-same-condition.png`（`1,994,926 B`, `sha256=7B2C2A17...`）与默认 `compare-flagship-4.png`（`1,929,950 B`, `sha256=03DDBF2A...`），已亲自逐张打开确认 `R24-VIS-01..04` 全部消除且 `01/02/03` 无回退。
+* **剩余唯一 `NOT_RUN`（93 格）**：`课堂展示` 93 格（待用户上传新版 RTX 5070 四旗舰拼板交总控终审签收）。**S6 保持 HOLD，严禁自行封板、提交、推送、合并或部署**。
 
 ---
 
 ## 会话增量记录
 
-### 会话04 Turn06：B4 有限几何与刚体状态生命周期
-* T0 北京时间19:40:58；Turn05 08ae8ac 双CI成功，artifact15016968853下载65709689 B SHA256 266354a91be6edb8c3eee85ac811fb1e5d4bf33e579675f6618d41c1eb2a4196，CRC/148 PNG全部有效；较B3基线45变化/新增、0缺失，全部变化联系表审查。252bac3 独立红灯3/523旧通过：初始斜面间隙.1010188m、Atwood超越首触、历史刚体world串线.043333m。27a43d8修复法向贴合、精确首触及真实时钟、WASM等待暂停、world当前状态所有权/释放、转动动能；常规原生超时10分钟，专项15分钟；新增摩擦下滑、旋转能量、加载失败隔离与浏览器首触/下滑断言。最终同SHA CI及实图待验，不合并部署。保留未封板的视觉金标准、刚体跨接触缓存精确复现与接触反力专项。
+### 2026-12-24 · 第二十四轮极轻量视觉精修：`R24-VIS-01..04` 与 `01` 高屏公式零溢出（writer-r24-20261224-2125 · S6 HOLD）
+* **墙钟**：`T0=2026-12-24T21:23:34+08:00` → `T1=2026-12-24T21:57:26+08:00`（约 33.9 分钟实测，写文档前采样）。
+* **核心改动与实证**：仅改 `ThreeStage.tsx`、`spatialMaterials.ts`、`v6-workbench-layout.css` 并新增 `scripts/r24-regressions.test.ts`（4/4 PASS）；冻结 `index.css`、`e10PoseClock.ts`/`.test.ts`、`simulations/`、`packages/physics-core/` 与 93 件切片全部零改动。`R24-VIS-01..04` 全部消除、`01/02/03` 高屏 14 px 公式零溢出零滚动条；RTX 5070 独占 **6/6 × 3 轮 = 18/18 PASS（207.79–209.99 fps, `glP95=4.9 ms`, `0%>33.33ms`）**；双基址终版构建（`index-YL-wOUwD.js` / `index-4zyb9JsI.js`）绑定全门禁一次出清，Vitest **2914/2914**、11+5 负例全拦停、严格矩阵 **`564/0/93/87`**（`课堂展示` 93 格待总控像素终审）。详见 [docs/v6/PROGRESS.md](v6/PROGRESS.md)。
 
-### 会话04 Turn05：任务看门狗 / H9验收 / H10解析力学
-* 用户要求每个派发任务有主动看门狗、任务ID/时限/主动状态检查/恢复策略，Library新增01B并回读，PR48评论7160923848；Chat完全阻塞不可保证抢占，不覆盖文件。#48 54f8481 双CI45602398326/45602398377绿，520 tests、269.38KB gzip；实下载15017171268、63808580字节、SHA256 a4d087e65cd1180a4d17d2b8af536bdfaccfd57918b651086f860a16034aa1f2，144 PNG完整，较#47 75同/69变化新增/0缺，B3全21及其他变化联系表已看；证据PR48评论7160976037。金图未封板。
-* #49 叠加#48 54f8481，d692480 CI45604172210独立3红/520旧绿：WASM加载时Atwood初始假rapierActive、理想弹簧假rapierActive、质量手柄错误x=-1.8而非靶球0.6。修复解析模式固定求解、初始张力/绳长/能量、精确简谐流与受力、真实质量手柄、模式控件；保留Rapier原碰撞门禁。有限装置Atwood终端、刚体回放/资源与斜面接触等仍未闭环，不宣称最终验收。真实T0北京时间19:18:20；看门狗检查#49红灯在19:25:23完成，87a79ba 常规类型/单测已绿；新增B4真实画布诊断、短时Atwood及弹簧独立解析浏览器门禁、同量纲scope及标签避让、暂停末帧同步。后续同SHA复验待查。未合并部署。
+### 2026-12-24 · 第二十三轮收官：`ThreeStage` 解锁高刷呈像、严格 `>= 60.0 fps` 与 RTX 5070 18/18 全绿（writer-r23-20261224-1912 · S6 HOLD）
+* **墙钟**：`T0=2026-12-24T19:12:32+08:00` → `T1=2026-12-24T19:51:49+08:00`（约 39.3 分钟实测，写文档前采样；含 1 次宿主重启续跑）。
+* **核心改动与实证**：P1-01（`ThreeStage.tsx` 解锁健康高刷屏原生 VSync、保持 `e10PoseClock.ts`/`.test.ts` 与 `index.css` 原样未改、`!dirty` 零空转与 30 fps 降频；`verify-hardware-gpu-60fps.mjs` 恢复严格 `>= 60.0 fps` 移除 `59.95` 特例，19/19 负例 exit 1；收紧 `r22-regressions.test.ts` + 新增 `r23-regressions.test.ts` 4/4）。RTX 5070 独占 **6/6 × 3 轮 = 18/18 PASS（207.09–209.99 fps, `glP95=4.9 ms`, `0%>33.33ms`）**；重拍硬件四旗舰拼板 `2,111,591 B` 并亲查零遮挡。末次双基址构建（`index-DVdsbY1N.js` / `index-D8KxEQnI.js`）绑定全门禁一次出清，Vitest **2910/2910**、严格矩阵 **`564/0/93/87`**（**7/8 列全绿**，`三维适用性` **6/6 PASS**，仅余 `课堂展示` 93 格待人工肉眼终审）。详见 [docs/v6/PROGRESS.md](v6/PROGRESS.md)。
 
-### 会话04 Turn03（中断后接续）：B3 非界面模式
-* 父#47 8eb96a4 双CI已核。#48 00c3c74 CI45595346792 5新红灯/511旧通过：焦平面伪50m像、出射光未分段、光纤0°被钳1°、玻璃砖伪95%、棱镜假出射。b836377 物理修复双CI45595546395/45595546466 success；本轮续做共享几何、模式控件、公式及独立在线/离线浏览器断言；c18f310 常规520 tests，专项45601213327在双缝指针拖动后硬等500nm读数超时；实际20 PNG已下载（8871692 B，SHA256 4664fe13452b49fe19ace6719857ed00961cdf0826504aaa23ba565e748e084d），7张新增模式图实看。保留1e-9物理阈值，将鼠标实际采用波长的物理一致性和键盘精确500nm边界分别检验，增加失败诊断，顶栏按模式纠正。原图H9_B3_slit.png发现0 mm刻度被普通标签避让移位，固定定量刻度锚点、共享屏面几何及I/Imax=0/1；原图透镜物端手柄文字压光线，隐藏闲置标签，保留真实物端命中、拖动和悬停提示；不改物理阈值。最终同SHA证据未核前不宣称验收，未合并部署。T0原18:27:32，北京时间19:02:41重新采样恢复，中断区间不算有效施工，原结束未采样。
+### 2026-12-24 · 第二十二轮 A/B/C 执行与末次构建同源全门禁交付（writer-r22-20261224-1724 · S6 HOLD）
+* **墙钟**：`T0=2026-12-24T17:24:02+08:00` → `T1=2026-12-24T18:25:05+08:00`（约 61.1 分钟实测，写文档前采样；含 1 次宿主服务重启）。
+* **核心改动与实证**：P1-01（`verify-hardware-gpu-60fps` 改为 WebGL 提交帧间隔 + 首末帧对齐窗口 + `>=59.95 fps` + 一次性 D3D11 预热，16 负例 exit 1；RTX 5070 终版 **5/6 模型 3/3 PASS、17/18 轮 60.00 fps**，仅首模首轮 `59.3 fps` 如实保持 `FAIL` 待裁决）；P2-01（新增 `verify-r22-classroom-presentation` **93/93 · 11/11 工具往返**、8 负例 exit 1，矩阵 `课堂展示` 严格保持 `NOT_RUN`；01 `visualStyle.ts` 重导 + E10 `spatialMaterials.ts` + `v6-workbench-layout.css` 修复 04 图例单行与 26 px 公式，亲查 RTX 5070 四旗舰拼板 `2,111,737 B` 零遮挡）；P1-02（末次编辑后统一双基址终版构建 `index-CpkSkLt1.js` / `index-D3zohGW3.js` 并一次出清全门禁，`r22-regressions.test.ts` 4/4、Vitest **2906/2906**、矩阵 **`558/0/99/87`**）。详见 [docs/v6/PROGRESS.md](v6/PROGRESS.md)。
 
-### 会话04 Turn02：B2离线真实物理时钟与暂停帧一致性
-* 用户2026-11-25明确禁止会阻塞无人值守施工的Library覆盖/替换审批路径。Library新增并实际回读 `/PhysForge/01A_无人值守Library写入规则.md`；新建成功后回读，不用overwrite=true，不删除唯一未核验副本；先把施工checkpoint写入GitHub。此补充优先于旧01文件的写入方式。
-* 父99f21cf：常规45567087557通过509 tests，专项45567087525失败于离线RC真实时钟定量断言（t=0.3541667s、U=9.44977V；解析值约5.075V）。根因离线rAF从最后抽样点而非积分器累计时间重新计时，丢失帧间子步。独立积分时钟、暂停最终样本、线上B2同步画布/面板/曲线、短时域刻度修复；同SHA保留原解析1e-8并新增暂停三端一致性、离线单步和半速续跑断言。78099b0首轮常规verify 509绿，但专项45592033789新增线上暂停一致性等待超时（原断言不放宽）；改为uPlot实际draw时记录范围，新增失败现场DOM数值和真实截图，待复验。首帧实图确认单样本时uPlot自动0–100s伪轴；显式空态覆盖，增加真实运行后曲线可见断言。场景gaokao-b2非线性此前0项守恒报告，补RC、电桥、非线性KCL/KVL/瞬时功率及独立60组伏安平衡与扰动检验。最终CI及实图回读前不宣称通过，不合并。Turn01中间9f2a703两套CI绿、127图（60变化已看）；最终候选专项红灯不掩盖。
+### 2026-12-24 · 第二十一轮 A/B/C 执行与全矩阵突破（writer-r21-20261224-1537 · S6 HOLD）
+* **墙钟**：`T0=2026-12-24T15:27:45+08:00` → `T1=2026-12-24T16:40:08+08:00`（约 72.4 分钟实测，写文档前采样）。
+* **核心改动与实证**：P1-01（`ThreeStage.tsx` 非节流 `pfGlFrameCount`/`pfSimTimeRaw` + 推广 `E10PoseClock` 修复 5 模型高刷 52.5→60.0 fps；`verify-hardware-gpu-60fps` 12 负例 + 完整 Chrome 无弹窗实测 RTX 5070 全 18 轮 `p95=4.9 ms, 0%>33.33ms, 59.68–60.08 fps`，严守 `>= 60` 诚实报 `FAIL` 待裁决）；P1-02（`DeclarativeSimCanvas` SVG 手柄 + `SimulationStage` `data-pf-handles`；`verify-r20-interaction` 93/93·**19/19 浏览器拖拽**）；Track B（+32 独立物理教研包 **80 份/211 题**，`verify-r20-teaching` **93/93 PASS**）；P2（四旗舰同工况拼板 2,042,153 B 亲查、动态缺口盘点、Windows 清理重试、J06 原子快照、`r21-regressions.test.ts` 6/6）。双基址终版构建、5 项真浏览器注入 exit 1、`matrix-93x8` **`558/0/99/87`**（较 R20 **+32 PASS**）。详见 [docs/v6/PROGRESS.md](v6/PROGRESS.md)。
 
-### V3.1 当前会话 Turn 08：M10 物理一致性
-* 基于 #45 20a3904，新独立草稿 #46；cf77c9d / CI45561206275 实证5项红灯、原488通过：大步遗漏扇区、轨迹时间缺失、L4一周期误差9.64625e-6、独立三体状态偏差6.60290e-6、逃逸比1.414非sqrt2。统一真实归一化时间扇区/历史点、共转逐点轨迹、实际三体势与力/Jacobi、理想霍曼预设命名；原阈值不降。c7479fa常规及专项全绿496测试；2a44b27共享解析引导、真实历史光芯、四预设真实浏览器门禁，常规497测试、267.37KB。进一步独立复现高q近掠固定步严重Jacobi漂移，06751b4增加q=.08/.2/.4的DOP853独立20时间参考及全程漂移红灯，后续三体改共享自适应RK45，二体/霍曼Yoshida不动，无守恒量修正作弊。最终同SHA门禁及看图未核前仍draft，不合并。
+### 2026-12-24 · 第二十轮 A/B/C/D 执行与矩阵核心列闭环（writer-r20-20261224-1356 · S6 HOLD）
+* **墙钟**：`T0=2026-12-24T13:56:16+08:00` → `T1=2026-12-24T14:50:17+08:00`（约 54.0 分钟实测，写文档前采样）。
+* **核心改动与实证**：A（`THREE_D_MODELS` 对齐 6 模型补入 `builder-composite-em-field`、清旧 ID；修复 `astro-orbital-mechanics` 左下角注避让与投影 `stage-tool-dock` 高对比度；`verify-r19-3d-models` 6/6 软件渲染 PASS）；B（新增 `verify-r20-formula-data` **93/93** + 5/5 SVG 真实下载、`verify-r20-interaction` **93/93** + 145 手柄、`verify-r20-teaching` **61/93** + 147 教研包题 + C02/C09 F 表 + 四栏导读，均配负例 exit 1 接入 `v6-matrix-728.mjs`）；C（新增 `verify-hardware-gpu-60fps` 防作弊诚实标 `SOFTWARE_ONLY_NOT_HARDWARE` 与 `build-flagship4-pack` 产出并亲查 `compare-flagship-4.png`）；D（`r20-regressions.test.ts` 7/7、Vitest **2896/2896**、双基址构建/PWA/E2E/`fix-r4`/离线教室包/离线 **93/93**/R18 强化 **10/10·58/58**/10 套负例自检全符合预期）。严格矩阵 **`526/0/131/87`**（较 R19 **+231 PASS**）。详见 [docs/v6/PROGRESS.md](v6/PROGRESS.md)。
 
-### V3.1 当前会话 Turn 07：S01 真实几何安全取景
-* Turn06仅补交接文件，未改代码；接续 #45 db5c632。实际查看逃逸原图确认右线圈与公式遮挡、速度箭头贴边；S01 专用三维真实点集投影与二维安全构图，手动/分镜所有权保留；新增三预设浏览器遮挡断言与不同视口相机单测。引擎不变。第一版04a1462常规488测试/专项全绿，实图解除遮挡但主体过小；75d9669增运行scope/投影、固定几何缓存，专项45555806069在旧B1鼠标平移断言失败（先前曾通过，根因未完全证明）；4624fcf增主体占比测试。随后在实际拖动/双指开始即锁手动相机、测试移到手势起点再记录实际基准并补诊断，保留原0.5px与50/32px断言，不降低门禁。最终同SHA门禁及图审前不得宣称验收，不合并。
-
-### V3.1 当前会话 Turn 05：S01 磁镜与环场
-* 父 #44 c0bc56e 两套CI通过、480测试、artifact14988724278 93图实审；#44待审未合并。#45 红灯 56f208c/CI45542840341 四项失败（初速、磁通面、反射/逃逸事件）。b271865 修物理后旧3秒反射计数误验；独立SciPy直接洛伦兹积分首/次反射1.19564781/3.58694310s，修正语义并加强5秒独立时刻/位置测试，不降动能/μ阈值。真实子步轨迹、场线、事件、三端速度分解、投影可读性、单粒子/真实装置区分与浏览器专项。最终同SHA验证及实图见PR45/Library；不合并、不宣称金标准。
-
-### V3.1 当前会话 Turn 04：B1 平移回归修复
-* 911ce08 常规CI45537168663 478/479，B1 halfspace panY偏差118.8px>28px，专项45537168619 success。artifact14987682089 已下载、SHA256与远端一致、92 PNG完整。修正依赖视口裁剪与缩放的动态场采样，固定世界图元及 E 箭头锚点，保留既有全仓坐标审计、物理引擎、15s浏览器运行阈值。修复 B1 2D/3D 视图所有权传递及复位，实际验证人工拖动和往返不改物理时间；自动取景不被自动形变误锁，取消 B1 非物理距离雾、清晰光点与局部光晕；不改其他模型。最终结果见 PR44 证据及 Library03/04/05；仍不宣称视觉金标准，不合并。
-
-### V3.1 当前会话 Turn 03：B1 真帧运行与安全取景
-* 接续 #44 eb5d99f：常规 CI45534957129 success，477 tests；最终视觉45534957052 在 B1 摆线15s进度等待超时（同代码663cb83两套CI success），保留失败。局部降低非物理玻璃/环境渲染开销与被丢弃帧的轨迹重算；实际物理帧 DOM 诊断，原15s阈值/独立解析断言保留；自动构图使用真实世界包围盒、人工/分镜优先，测试2D/3D投影、无全空间假壁与实浏览器遮挡。最终同SHA门禁与实图未核前仍为draft，不宣称质感达标。
-
-### 较早施工增量归档
-* Turn01 #43 b152218 S02 横向电势/传感器定向验收；Turn02 #44 6180d81→0fe392b→663cb83 B1解析场域事件及真轨迹，历史最后专项超时、后续Turn03–04补救。完整记录保留父提交及Library，不删除未闭环。S02整体金标准仍未验。
-
-### 历史归档摘要（2026-11-22—25；完整证据保留在 Git 历史、PR 与 Library）
-* V1—V3.0：eb6b34c→c4dbcfa→16c5316→b5e3ae4→v3.0.0；43单元/8底座/6教研包/10场景、43/43手柄、30/43 Auto-FBD、28/43随动系、零外网离线门禁，V3.0已合并发布。V3.1基线 main30a8787 / CI45420909500。
-* BYOK：PR34/35，真实 DeepSeek run45418033898、artifact14931063542 实看；正式保险库 feat/ai-encrypted-vault 的实际用户密文联调尚未测，禁止注入真实Key；AES-256-GCM/PBKDF2-SHA256 600000、仅共享密文、无静默解锁；fix/byok-persistent-settings 不合并。早期预览失败系Vite base错配，非供应商/CORS故障。
-* E04/N01/H0–H1：#36 9ef3739、#37 9c6e424；导轨/负载标签、光电遏止电压/伏安轴、康普顿配图、玻璃母版、E04双单位独立轴与真实J，投影对比、空图及紧凑布局。四张视觉参考是金标准，仍未封板。
-* H2 #38 54df8a6：仅tir-interface，Fresnel非偏振功率、全反射/同折射率、准确角弧与投影深色调；其余五子模式待精品化。
-* H3 #39 b52cd9e：仅分压灯泡预设，0/20Ω、内阻后路端电压、KCL/KVL/功率平衡、实际功率辉光、电势/手柄/DiagramIR同源；其余拓扑待验，灯泡和面板仍有质感差距。bcd6651 artifact14946080956为历史已实审证据。
-* H4 #40 8c63dcc：E10 单/双导线真实合场、RK4场线、零场、矢量可见性、相机物理轴、v/B标签安全区、铜PBR与局部光晕；04质感未终验。初版c642d64标签间隙失败，保留修复记录。
-* H5 #41 337c5e9 选速/质谱真实粒子、边界/探测器、SI与慢放明确；#42 5207b5d 回旋加速器真实RF功、相对论半周、失谐/触壁/离散终能、抽样历史圆弧。#42两套CI成功，artifact14949978649（77图/32变化图实审）；S02整体金标准与总控终验仍待。各分支不得自行合并。
-
-## 2026-11-25 H8 B2 (stack #47, draft)
-- Base #46 cfe6177; only non-divider B2 plus contextual web/offline shell integration. Red 03173ff: five independent physical failures; 6e3dc37 exact zero-ohm constraints, RC exponential and MNA Thevenin bridge pass routine CI. Explicit ideal short / diode model-domain validity, no numeric placeholder observables; no clamp at zero series R. Shared actual branch/symbol geometry for canvas and SVG/TikZ; fixed mixed/diode formulas, drag anchor, contextual controls/scope and offline network-disabled test. Generic old circuitElement existence assertion replaced by stricter triangle/cathode/no-fake-lamp assertion (old failure 43b4268). Existing divider geometry and all numerical tolerances untouched.
-- Web/offline preset or parameter changes still reset time; continuous switch only verified at engine fixed-C segment level. Free arbitrary topology editing, quantitative IV/power scans, gold-reference visuals, full 8 dimensions and real classroom/GPU remain open. Same-SHA run/artifact and review evidence to be attached to PR; no merge, deploy, tag or Key.
+## 历史归档摘要（Archive Digest · 2026-11-22—2026-12-24）
+* **R19（2026-12-24，`writer-r19-20261224-1152`）**：`export.mjs` 正式 `generateBundle`+`--module-graph-out` 产出 93/93 非空模块图并修复 `thermo-cycles-kinetic-md` 跨模型导入；加固 `verify-r18-new10-offline` 与 10/10 负例；3D 五模型软渲染 PASS、双基址独立留证与离线教室包 `782 files/0 blockedExternal`；146/146 台账 `33/80/33/0`；Vitest 2889/2889，矩阵 `295/0/361/88`。
+* **R18（2026-12-23，`writer-r18-20261223-2325`）**：保留 CRLF 与 R17 快照守卫，新增 `r18-regressions.test.ts` 与 `verify-r18-new10-offline`（10/10·58/58）；3 模型 10 静态预设面积升至 86.47%–90.84%；93/93 同源重导、双基址 PWA 与 C02/C09 SVG 下载正反例；22 条波动热学台账 `33/56/57`；Vitest 2881/2881，矩阵 `295/0/361/88`。
+* **R17（2026-12-23，`writer-r17-20261223-1311`）**：三段场 `EVENT_TIME_TOL=1e-13` 与正交场 `K_char` 归一化；`LiveFormulaCard` 全模式钳制+5 处可读性；新增 11 件 EM 切片（83/93 离线 PASS）；16 条 EM 台账 `33/42/71`；C02/C09 对照 PASS；Vitest 2875/2875，矩阵 `285/0/371/88`。
+* **R16（2026-12-23，`writer-r16-20261223-1208`）**：三段场有限极板回穿/冲量二碰停驻、拖拽冻结 `scopeHiddenStatic`、核能双口径、切片 62→72、16 条力学 `nextRefs` 台账 `33/30/83`，Vitest 2873/2873。
+* **R15（2026-12-23，`writer-r15-20261223-0019`）**：三段场 Rodrigues 旋转+`restore-bmin`、12 模型滑块对齐+`paramRoundTrip.test.ts`、冲量动量精确积分 `dy/dt=vM`、切片 52→62、`verify-r15-targeted` 与 `new8`（8/8·32/32）PASS。
+* **R14（2026-12-22，`writer-r14-20261222-2337`）**：开普勒自定义圆轨道与 `t*`、共用 `paramControl.ts`、5 静态模型 `classroomStatic`、切片 42→52（`10/10·40/40 PASS`）、16 条 EM 参考台账。
+* **R13（2026-12-22，`writer-r13-final-20261222-2302`）**：修复 42/71 示波器绘图区塌缩与回放单位遮挡，切片 31→42（必修一二 11 模型 45 预设 PASS），核查 7 条 `astroRefs`。
+* **R12（2026-12-22，`writer-r12-final-20261222-2209`）**：三体物理时间 `t*`+防重叠、力合成零向量方向无定义、混联电路静态收起示波器、切片 24→31，Vitest 2858/2858。
+* **R11（2026-12-22，`writer-r11-final-20261222-2034`）**：三体自适应局部误差 Velocity-Verlet、五静态+O01 数值态 ≥85%、力合成静态锁钟、离线覆盖 20 实验 18/18（24 切片）。
+* **R6–R10 / R5 / V1—V3.0 与未闭环约束**：`v3.0.0` 合入 `main`；BYOK 正式保险库与四旗舰金图同工况人工肉眼终审（余 `课堂展示` 93 格）仍未闭环；冻结 `apps/web/src/index.css`（`26790f989ced6018e1541347b59ad3a13c541674`）及 `e10PoseClock.ts`/`.test.ts`；未授权不提交/推送/合并/部署/触发用户凭据弹窗。

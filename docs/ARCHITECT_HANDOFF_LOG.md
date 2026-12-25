@@ -1,5 +1,7 @@
 # 总控跨会话交接日志（Architect Handoff Log）
 
+> 2026-12-23 V6 新会话请先读[第十八轮总控交接](v6/CODEX_CONTROL_HANDOFF.md)与[下一批施工单](v6/R18_WRITER_EXECUTION.md)。下方旧版快照仅供历史追溯。
+
 > **文档定位声明**：本文件**仅作总控（Chief Architect）角色的跨会话状态交接日志，不替代项目权威规则或主计划**（仓库宪法见 [AGENTS.md](file:///d:/project%20code/44-PhysForge/AGENTS.md)，主视觉施工方案见 [UI_PIXEL_1TO1_CONSTRUCTION_PLAN.md](file:///d:/project%20code/44-PhysForge/docs/UI_PIXEL_1TO1_CONSTRUCTION_PLAN.md)，波次方案见 [WAVE_B_CONSTRUCTION_PLAN.md](file:///d:/project%20code/44-PhysForge/docs/WAVE_B_CONSTRUCTION_PLAN.md) 与 [WAVE_C_CONSTRUCTION_PLAN.md](file:///d:/project%20code/44-PhysForge/docs/WAVE_C_CONSTRUCTION_PLAN.md)）。
 > **滚动上限**：不超过 **250 行 / 15 KB / 5 条会话增量**；超限写入时必须保留顶部权威状态快照、最近 1–2 轮详细增量及全部未关闭阻塞项，更早增量压缩为 3–8 行历史归档摘要。
 > **角色隔离**：仅总控角色读写本文件；写手角色请独立读写 [WRITER_HANDOFF_LOG.md](file:///d:/project%20code/44-PhysForge/docs/WRITER_HANDOFF_LOG.md)，严禁互相覆盖。

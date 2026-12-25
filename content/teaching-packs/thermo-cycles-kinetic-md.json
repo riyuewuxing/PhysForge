@@ -1,0 +1,96 @@
+{
+  "id": "pack-thermo-cycles-kinetic-md",
+  "title": "热力学循环与硬球分子动理论微观盒",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修三",
+    "chapter": "第三章 热力学定律",
+    "section": "热力学第一/第二定律与卡诺循环",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "验证卡诺效率 η = 1 − T_C/T_H 与热力学闭合循环 ΔU=0",
+      "验证硬球弹性碰撞系统总动能守恒"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-t02-carnot",
+      "title": "卡诺循环与矩形 P-V 循环效率对比",
+      "modelId": "thermo-cycles-kinetic-md",
+      "presetId": "carnot-ideal-cycle",
+      "predictPrompt": "高温热源 600 K、低温热源 300 K 时，卡诺循环最大效率是多少？闭合循环净功与净吸热是否相等？",
+      "observeSteps": [
+        "对比 carnot-ideal-cycle 与 rect-pv-thermo-cycle 的 efficiencyPct 和 sumDuJ",
+        "运行 kinetic-md-300-maxwell 观察能量误差"
+      ],
+      "explainPrompt": "为什么任意可逆循环效率都无法超越同温限的卡诺效率？",
+      "conclusionSummary": "卡诺效率 η = 1 − T_C/T_H = 50%；任意闭合循环 ΔU=0，故 W = Q。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-t02-carnot",
+      "tier": "母题",
+      "stem": "T_H=600 K, T_C=300 K 的 1 mol 理想气体卡诺循环，求热机效率 efficiencyPct 与循环内能变化 sumDuJ。",
+      "options": [
+        "η=50%, ΔU=0",
+        "η=100%, ΔU=0",
+        "η=25%, ΔU=0",
+        "η=50%, ΔU>0"
+      ],
+      "answer": "A",
+      "analysis": "η = 1 − T_C/T_H = 1 − 300/600 = 50%；状态函数绕闭合循环一周 ΔU = 0。",
+      "modelId": "thermo-cycles-kinetic-md",
+      "presetId": "carnot-ideal-cycle",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "efficiencyPct": 50,
+          "sumDuJ": 0
+        }
+      }
+    },
+    {
+      "id": "q-t02-rect",
+      "tier": "压轴",
+      "stem": "单原子理想气体（C_V = 3R/2）做矩形 P-V 循环，容积比 r_V=2.2、压强比 r_P=2.0，求循环效率（%）。",
+      "options": [
+        "16.00%",
+        "50.00%",
+        "77.27%",
+        "28.57%"
+      ],
+      "answer": "A",
+      "analysis": "净功 W = (r_P−1)(r_V−1)p₁V₁ = 1.2p₁V₁；吸热 Q_in = Q_等容升压 + Q_等压膨胀 = 1.5(r_P−1)p₁V₁ + 2.5r_P(r_V−1)p₁V₁ = (1.5 + 6.0)p₁V₁ = 7.5p₁V₁ ⇒ η = 1.2/7.5 = 16%。",
+      "modelId": "thermo-cycles-kinetic-md",
+      "presetId": "rect-pv-thermo-cycle",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "efficiencyPct": 16,
+          "sumDuJ": 0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-t02-100pct",
+      "title": "误认为理想气体可逆循环效率可达 100%",
+      "misconception": "只要完全没有摩擦损耗，热机就可以把从高温热源吸收的热量全部变为功。",
+      "scientificConcept": "受热力学第二定律限制，η ≤ 1 − T_C/T_H < 100%。",
+      "counterExampleModelId": "thermo-cycles-kinetic-md",
+      "counterExamplePresetId": "carnot-ideal-cycle"
+    }
+  ]
+}

@@ -12,14 +12,17 @@ const ROOT = path.resolve(SCRIPT_DIR, '..');
 function parseArgs(argv) {
   let syncPhet = 0;
   let out = 'artifacts/offline-classroom-kit';
+  let webDistOverride = '';
   for (const token of argv) {
     if (token.startsWith('--sync-phet=')) {
       syncPhet = Math.max(0, Number(token.slice('--sync-phet='.length)) || 0);
     } else if (token.startsWith('--out=')) {
       out = token.slice('--out='.length).trim() || out;
+    } else if (token.startsWith('--web-dist=')) {
+      webDistOverride = token.slice('--web-dist='.length).trim();
     }
   }
-  return { syncPhet, out };
+  return { syncPhet, out, webDistOverride };
 }
 
 function copyDirRecursive(src, dst) {
@@ -201,7 +204,7 @@ const README_CONTENT = `PhysForge V5.1 离线教室 / U 盘开箱即用包说明
 `;
 
 function main() {
-  const { syncPhet, out } = parseArgs(process.argv.slice(2));
+  const { syncPhet, out, webDistOverride } = parseArgs(process.argv.slice(2));
   const outDir = path.isAbsolute(out) ? out : path.resolve(ROOT, out);
 
   if (syncPhet > 0) {
@@ -213,21 +216,25 @@ function main() {
     );
   }
 
-  console.log('[offline-kit] Building @physforge/web with VITE_BASE_PATH=/ ...');
-  const pnpmCmd = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
-  execFileSync(pnpmCmd, ['--filter', '@physforge/web', 'build'], {
-    cwd: ROOT,
-    env: { ...process.env, VITE_BASE_PATH: '/' },
-    stdio: 'inherit',
-    shell: process.platform === 'win32',
-  });
-
-  const webDist = path.resolve(ROOT, 'apps/web/dist');
+  let webDist = path.resolve(ROOT, 'apps/web/dist');
+  if (webDistOverride) {
+    webDist = path.isAbsolute(webDistOverride) ? webDistOverride : path.resolve(ROOT, webDistOverride);
+    console.log(`[offline-kit] Reusing prebuilt root web dist at ${webDist}`);
+  } else {
+    console.log('[offline-kit] Building @physforge/web with VITE_BASE_PATH=/ ...');
+    const pnpmCmd = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
+    execFileSync(pnpmCmd, ['--filter', '@physforge/web', 'build'], {
+      cwd: ROOT,
+      env: { ...process.env, VITE_BASE_PATH: '/' },
+      stdio: 'inherit',
+      shell: process.platform === 'win32',
+    });
+  }
   if (!fs.existsSync(path.join(webDist, 'index.html'))) {
     throw new Error(`Expected built web dist missing at ${webDist}`);
   }
 
-  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.rmSync(outDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   const targetWeb = path.join(outDir, 'web');
   copyDirRecursive(webDist, targetWeb);
 

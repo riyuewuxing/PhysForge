@@ -68,13 +68,12 @@
 - 每 Turn 约20分钟，建议14分钟开发、4分钟定向验证、2分钟记录与回读；这是工作预算而非伪造实际时长。远端任务设看门狗（任务 ID、实测启动、检查期限、实际状态、失败处理）；任务运行时做无冲突开发，不干等，不以已派发代替结果。保留真实计时、Turn编号与仅公开仓库运行资源规则。
 - 云端接管 P0→P1→P2→P3→P4：沿用已有验证结果，只补真实缺口；P0 不伪封板，P1 可在隔离分支并行开发，不把其成果认作 P0 验收。无授权不合并 main、不部署、不改标签、不触碰密钥。
 
-## 9. V5 混合架构与未来定制模型技术栈铁律（2026-12-20，Rev.3）
-- **经典成熟模型一律走外部聚合覆盖层**：现有 81 台原生模型中已有 **33 台** 被现代 HTML5 顶级开源项目（PhET 中文 22 + Falstad JS 5 + MyPhysicsLab 4 + Ray Optics 中文 2）精确覆盖接管；主目录与 `Ctrl+K` 默认零重复隐藏旧版，仅保留 `simulations/` 作为 45 份教研包定量验算底座、`?model=<id>` 壳层门禁兼容及外部超 12 秒断网兜底。**严禁重复造轮子，严禁二开 PhET 内部多仓源码栈（Scenery / Axon / Chipper）**。
-- **许可证与离线隔离红线**：PhET（CC-BY 4.0）、Ray Optics（Apache-2.0）、MyPhysicsLab（Apache-2.0）、GeoGebra 必须展示规范署名与原链接；Falstad（GPL-2.0）**严禁复制源码或静态链接进主壳**，仅通过独立 `iframe` 沙箱加载并标注署名；**严禁收录任何已淘汰 Java Applet 页面**；默认采用「线上直连 + 预留 `localPath` 离线镜像优先切换」双模，严禁提交数百 MB 第三方大文件进 Git。
-- **未来新增全网空白题的技术栈铁律**：
-  - **几何/动态临界/矢量三角形/动态圆**类空白题 → 优先制作 **GeoGebra（`.ggb`）积件**挂入 `geogebra` 适配器（`renderMode: 'geogebra-embed'`）；
-  - **动力学/电磁压轴演化**类空白题 → **保留 `packages/physics-core` 计算内核**（精确 `bisectEvent` 与守恒积分器，禁以 Box2D/Matter.js 替代高考精确临界计算，自由多刚体沙箱除外），**呈现层正式淘汰裸写 Canvas 2D**，统一采用 **React SVG / Konva 声明式场景图或 Three.js**。
-- **布局锁与首屏包体红线延续**：`apps/web/src/index.css` 保持绝对冻结（`git hash-object` 严格锁定）；外部目录数据、覆盖映射表与 `ExternalSimStage.tsx` 必须保持独立异步分包，确保首屏主入口 JS（gzip）严格 `< 350 KiB`。
+## 9. V6.0 原生优先架构与历史 V5 边界（2026-12-21）
+- **V6.0 现行权威路线（原生优先）**：本版本以 `docs/V6_UNIFIED_ARCHITECTURE_AND_NATIVE_PLAN.md`、`docs/v6/MIGRATION_MATRIX.md`、`docs/v6/ACCEPTANCE_AND_HANDOFF.md` 与 `docs/v6/BASELINE_99786679d.json` 为现行施工规范。主目录与全局检索（`Ctrl+K`）默认恢复全部 **84 个原生模型**与 **425 个历史预设**可达，不再按 `isNativeOverridden` 隐藏原生条目；外部资源（146 条）统一隔离至“工具 → 外部参考库”与明确标注的扩展搜索分区，默认零重复主卡、零外网请求。
+- **公共运行时与多渲染后端**：所有宿主（Web 2D/SVG/Hybrid/Three.js、全屏演说、单文件切片）收敛到唯一公共物理运行时（基于 `packages/sim-sdk/src/physicalTimeline.ts` 与 `PHYSICS_DT = 1/240 s`），禁止宿主自行编写第二条积分/步进循环或以参数重置替代物理运行中动作。呈现层按需组合 SVG（器材/低密度矢量）、Canvas 2D（像素场/密集粒子）与 Three.js（空间视图），共享物理坐标与语义色令牌，面向学生移除渲染引擎版本徽标。
+- **许可证与外部参考隔离红线（延续）**：PhET（CC-BY 4.0）、Ray Optics（Apache-2.0）、MyPhysicsLab（Apache-2.0）、GeoGebra 必须展示规范署名与原链接；Falstad（GPL-2.0）**严禁复制源码或静态链接进主壳**，仅通过独立 `iframe` 沙箱加载并标注署名；**严禁收录任何已淘汰 Java Applet 页面**；默认零外网请求，保留镜像优先与超时手动回退，严禁提交数百 MB 第三方大文件进 Git。
+- **历史 V5 规则适用范围（存档保留，不再覆盖 V6）**：2026-12-20 Rev.3 所定的“33 台成熟模型走外部覆盖层接管、默认隐藏原生、几何题优先外嵌 GeoGebra”仅适用于 V5 历史分支与基线回溯，不再作为 V6.0 目录过滤、检索屏蔽或新建实验的默认约束；保留 `nativeOverrideMap.ts` 仅用于历史兼容、对照审计与参考库互链。
+- **布局锁与首屏包体红线延续**：`apps/web/src/index.css` 保持绝对冻结（`git hash-object` 严格锁定为 `26790f989ced6018e1541347b59ad3a13c541674`），新样式走组件或独立样式文件；外部目录数据、覆盖映射表、`ExternalSimStage.tsx` 及重型依赖必须保持独立异步分包，确保首屏主入口 JS（gzip）严格 `< 350 KiB`。
 
 ## 10. 当前 V4 Chat 会话簇与并行执行状态（2026-12-04，用户追加）
 - 固定交接入口 [CHAT_SESSION_HANDOFF.md](CHAT_SESSION_HANDOFF.md)。当前会话补录簇 001/Turn 1–3；用户开启新 Chat 施工会话并接手时登记下一簇、从 Turn 1 开始，当前会话续轮不新建簇、中断恢复不虚增。用户决定换会话时机（通常 5–6 Turn），不自动创建会话。

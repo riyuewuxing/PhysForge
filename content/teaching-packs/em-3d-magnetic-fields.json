@@ -1,0 +1,98 @@
+{
+  "id": "pack-em-3d-magnetic-fields",
+  "title": "3D 空间磁场与螺旋回旋运动（左手/右手定则）",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第一章 安培力与洛伦兹力",
+    "section": "磁感应强度与空间磁场",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "掌握洛伦兹力不做功（v·F=0，速率与动能守恒）",
+      "理解均匀磁场中斜射粒子的等螺距螺旋运动"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-e10-helix",
+      "title": "匀强磁场螺旋运动与速率不变性",
+      "modelId": "em-3d-magnetic-fields",
+      "presetId": "uniform-3d-helical-pitch",
+      "predictPrompt": "带电粒子斜射入匀强磁场 Bz=2 T（v⊥=1.5, v∥=1.0, q/m=1），0.5 s 后轴向速度 vz 与总速率是否变化？",
+      "observeSteps": [
+        "切换至 3D 视图运行 uniform-3d-helical-pitch 0.5 s",
+        "核对 vz、speed 与 vDotF"
+      ],
+      "explainPrompt": "为什么粒子沿轴向做匀速直线运动而横向做匀速圆周运动？",
+      "conclusionSummary": "洛伦兹力垂直于速度与磁场，轴向分力为零（v∥ 守恒），且始终不做功（速率与动能守恒）。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-e10-uniform-helix",
+      "tier": "母题",
+      "stem": "匀强磁场 Bz=2 T 中，q/m=1 C/kg 的粒子以 v⊥=1.5 m/s、v∥=1.0 m/s 射入，求 0.5 s 后的比动能 ke、轴向速度 vz 与功率 vDotF。",
+      "options": [
+        "ke=1.625 J/kg, vz=1.0 m/s, v·F=0",
+        "ke=2.000 J/kg, vz=1.5 m/s, v·F=0",
+        "ke=1.625 J/kg, vz=0.5 m/s, v·F=0",
+        "ke=1.125 J/kg, vz=1.0 m/s, v·F=0"
+      ],
+      "answer": "A",
+      "analysis": "洛伦兹力永不做功：ke = ½(v⊥² + v∥²) = 0.5×(2.25+1) = 1.625 J/kg；平行方向无受力 vz = 1.0 m/s；v·a = 0。",
+      "modelId": "em-3d-magnetic-fields",
+      "presetId": "uniform-3d-helical-pitch",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "ke": 1.625,
+          "vz": 1,
+          "vDotF": 0,
+          "speed": 1.8027756377319948
+        }
+      }
+    },
+    {
+      "id": "q-e10-helmholtz-ke",
+      "tier": "进阶",
+      "stem": "亥姆霍兹线圈非匀强三维磁场中，粒子以 v⊥=1.2 m/s, v∥=0.7 m/s 入射，运行 0.5 s 后比动能 ke 与 v·a 应为多少？",
+      "options": [
+        "ke=0.965 J/kg, v·a=0",
+        "ke=0.720 J/kg, v·a=0",
+        "ke=1.210 J/kg, v·a≠0",
+        "ke=0.965 J/kg, v·a≠0"
+      ],
+      "answer": "A",
+      "analysis": "即便磁场空间高度不均匀，纯磁场洛伦兹力仍恒垂直于速度，ke = ½(1.2² + 0.7²) = 0.965 J/kg，v·a = 0。",
+      "modelId": "em-3d-magnetic-fields",
+      "presetId": "helmholtz-uniform-core-3d",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "ke": 0.965,
+          "vDotF": 0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-e10-nonuniform-work",
+      "title": "误认为非匀强磁场会对运动电荷做功",
+      "misconception": "亥姆霍兹线圈或螺线管端部磁场变化，粒子穿过时动能一定会改变。",
+      "scientificConcept": "静磁场不随时间变化时无感生电场，洛伦兹力恒垂直瞬时速度，总动能严格守恒。",
+      "counterExampleModelId": "em-3d-magnetic-fields",
+      "counterExamplePresetId": "helmholtz-uniform-core-3d"
+    }
+  ]
+}

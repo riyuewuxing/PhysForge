@@ -45,7 +45,7 @@ const StageReadoutLine = React.memo(({ id, latex, compactReflow = false }: { id:
   return <div ref={row} data-readout-id={id} className="pf-katex-row overflow-x-auto overflow-y-hidden text-xs tabular-nums text-emerald-300"
     dangerouslySetInnerHTML={{ __html: html[0] ?? '' }} />;
 });
-export const StageFormulaReadouts: React.FC<{ items: readonly FormulaDisplayItem[]; compactReflowIds?: readonly string[]; valuesMaxHeightClass?: string }> = ({ items, compactReflowIds, valuesMaxHeightClass = 'max-h-[24vh]' }) => {
+export const StageFormulaReadouts: React.FC<{ items: readonly FormulaDisplayItem[]; compactReflowIds?: readonly string[]; valuesMaxHeightClass?: string }> = ({ items, compactReflowIds, valuesMaxHeightClass = 'max-h-[48vh]' }) => {
   const [expanded, setExpanded] = React.useState(true);
   const results = items.filter(item => Boolean(item.substitutedLatex));
   if (!results.length) return null;
@@ -87,7 +87,7 @@ export const KatexFormulaCard: React.FC<KatexFormulaCardProps> = ({
   return (
     <div
       ref={card}
-      className={compact ? 'space-y-2 text-center' : 'space-y-2.5'}
+      className={compact ? 'space-y-1 text-center' : 'space-y-2.5'}
       style={{
         ...(compact ? {} : {
           borderColor: 'var(--pf-border)',
@@ -97,7 +97,7 @@ export const KatexFormulaCard: React.FC<KatexFormulaCardProps> = ({
     >
       {rendered.map((item) => (
         <div key={item.id} data-formula-id={item.id} data-source-latex={compactReflow ? item.latex : undefined} data-source-substituted-latex={compactReflow ? item.substitutedLatex : undefined} data-highlighted={highlightedId === item.id ? "true" : undefined}
-          className={`space-y-1 ${highlightedId === item.id ? 'rounded-lg ring-2 ring-amber-300 bg-amber-400/10' : ''}`}>
+          className={`${compact ? 'pf-compact-formula-item' : 'space-y-1'} ${highlightedId === item.id ? 'rounded-lg ring-2 ring-amber-300 bg-amber-400/10' : ''}`}>
           {!compact && <div className="text-xs" style={{ color: 'var(--pf-text-muted)' }}>{item.label}</div>}
           {item.baseHtml.map((html, i) => <div key={i}
             className={`pf-katex-row overflow-x-auto ${compact ? 'pf-right-formula text-slate-100' : 'text-sm'}`}

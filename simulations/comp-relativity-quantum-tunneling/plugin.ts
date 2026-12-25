@@ -153,7 +153,40 @@ export const compRelativityQuantumTunnelingPlugin = Object.assign(defineSimulati
       }else if(d.kind==='trajectory'||d.kind==='polyline')trace(d.points);
       else if(d.kind==='circle'){const q=m.toScreen(d.cx,d.cy);ctx.beginPath();ctx.arc(q.x,q.y,Math.max(2*mark,m.len(d.r)),0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();}
       else if(d.kind==='rect'){const q=m.toScreen(d.x,d.y+d.height);ctx.strokeRect(q.x,q.y,m.len(d.width),m.len(d.height));}
-      else if(d.kind==='text'){const q=m.toScreen(d.x,d.y);ctx.font='500 '+Math.max(10,Math.min(Math.round(15*mark),m.len(.105)))+'px system-ui,sans-serif';ctx.textAlign=d.align==='start'?'left':d.align==='end'?'right':'center';ctx.textBaseline='middle';ctx.fillText(d.text,q.x,q.y);}
+      else if(d.kind==='text'){
+        const q=m.toScreen(d.x,d.y);
+        const fontPx=Math.max(10,Math.min(Math.round(15*mark),m.len(.105)));
+        ctx.font='500 '+fontPx+'px system-ui,sans-serif';
+        let drawAlign:CanvasTextAlign=d.align==='start'?'left':d.align==='end'?'right':'center';
+        ctx.textAlign=drawAlign;ctx.textBaseline='middle';
+        let drawX=q.x,drawY=q.y;
+        const occlusions=vp.overlayOcclusions??[];
+        if(occlusions.length>0){
+          const ink=ctx.measureText(d.text);
+          const tw=ink.width||fontPx*d.text.length*0.55;
+          const th=Math.max(fontPx,(ink.actualBoundingBoxAscent??fontPx*0.5)+(ink.actualBoundingBoxDescent??fontPx*0.5));
+          const boxFor=(cx:number,cy:number,al:CanvasTextAlign)=>{
+            const left=al==='center'?cx-tw/2:al==='right'||al==='end'?cx-tw:cx;
+            return {left,right:left+tw,top:cy-th/2,bottom:cy+th/2};
+          };
+          const hitsOf=(b:{left:number;right:number;top:number;bottom:number})=>
+            occlusions.filter(o=>!(b.right<=o.left||b.left>=o.right||b.bottom<=o.top||b.top>=o.bottom));
+          const hits=hitsOf(boxFor(drawX,drawY,drawAlign));
+          if(hits.length>0){
+            const maxRight=Math.max(...hits.map(o=>o.right));
+            const shiftedX=maxRight+10;
+            if(shiftedX+tw<=vp.width-12 && hitsOf(boxFor(shiftedX,drawY,'left')).length===0){
+              drawX=shiftedX;drawAlign='left';
+            }else{
+              const maxBottom=Math.max(...hits.map(o=>o.bottom));
+              const shiftedY=maxBottom+th*0.5+6;
+              if(shiftedY+th*0.5<=vp.height-8)drawY=shiftedY;
+            }
+          }
+        }
+        ctx.textAlign=drawAlign;
+        ctx.fillText(d.text,drawX,drawY);
+      }
     }
     ctx.restore();
     if(ctx.canvas?.dataset&&p.mode==='minkowski-relativity'){

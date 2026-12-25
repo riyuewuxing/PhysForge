@@ -80,7 +80,7 @@ export const sensorsLabPlugin: SimulationPluginV2<SensorsLabParams, SensorsLabSt
       unit: '',
       min: 0,
       max: 100,
-      step: 2,
+      step: 1,
       defaultValue: 15,
     },
     {
@@ -134,6 +134,8 @@ export const sensorsLabPlugin: SimulationPluginV2<SensorsLabParams, SensorsLabSt
     { key: 'outputVoltageV', label: '采样电压 U_out', unit: 'V', color: '#4ade80' },
     { key: 'actuatorOn', label: '执行器触发态', unit: '0/1', color: '#fb7185' },
   ],
+
+  classroomStatic: (params) => !params.autoCycle,
 
   defaultView: createSafeDefaultView({ minX: -2.72, maxX: 2.72, minY: -1.65, maxY: 1.64 }),
 
@@ -643,3 +645,4 @@ export const sensorsLabPlugin: SimulationPluginV2<SensorsLabParams, SensorsLabSt
     ctx.restore();
   },
 };
+export default sensorsLabPlugin;

@@ -80,12 +80,10 @@ export const dynamicCircuitBridgeEngine: SimulationEngine<
     return evaluateBridge(0, params);
   },
 
-  step(state, params, dt): StepResult<DynamicCircuitBridgeState> {
-    if (dt <= 0) return { nextState: state, events: [] };
-    return {
-      nextState: evaluateBridge(state.t + dt, params),
-      events: [],
-    };
+  step(state, _params, dt): StepResult<DynamicCircuitBridgeState> {
+    if (!Number.isFinite(dt) || dt < 0) throw new Error(`Invalid dt: ${dt}`);
+    // Steady-state algebraic bridge: do not advance t to mimic an RC transient.
+    return { nextState: state, events: [] };
   },
 
   computeObservables(state) {

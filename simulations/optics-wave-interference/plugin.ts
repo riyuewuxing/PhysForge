@@ -375,19 +375,19 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       (gratingLesson?gratingTeachingLabelFont(viewport.width,viewport.height):12);
     const labelH=Math.ceil(labelFont)+3;
     const obstacles: LabelObstacle[]=newton?[...newton.obstacles]:[];
-    const labelPixel=(id:string,x:number,y:number,text:string,color=ink)=>{
-      labels.push({id,x,y,text,color,font:labelFont+'px sans-serif',...(newton||flatContactWideFont||gratingLesson||positiveWedgeTeaching?{height:labelH}:{})});
+    const labelPixel=(id:string,x:number,y:number,text:string,color=ink,explicitHeight=false)=>{
+      labels.push({id,x,y,text,color,font:labelFont+'px sans-serif',...(explicitHeight||newton||flatContactWideFont||gratingLesson||positiveWedgeTeaching?{height:labelH}:{})});
     };
     const label=(id:string,x:number,y:number,text:string,color=ink)=>{const q=m.toScreen(x,y);labelPixel(id,q.x,q.y,text,color);};
-    const exclude=(x0:number,y0:number,x1:number,y1:number,padX=2,padY=2)=>{
-      if(!newton)return;
+    const exclude=(x0:number,y0:number,x1:number,y1:number,padX=2,padY=2,force=false)=>{
+      if(!newton&&!force)return;
       const a=m.toScreen(x0,y0),b=m.toScreen(x1,y1);
       obstacles.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,width:Math.abs(b.x-a.x)+2*padX,height:Math.abs(b.y-a.y)+2*padY});
     };
     ctx.save();
     if(layers.has('apparatus')){
       const apparatus=makeOpticsApparatus(p);
-      if(newton)exclude(-2.18,.66,-.12,1.45);
+      if(p.mode==='newtons-rings')exclude(-2.18,.66,-.12,1.45,2,2,true);
       // Use the actual shared apparatus geometry, not the host title's x/y.
       const gratingDimensions=gratingLesson?apparatus.primitives.find(v=>v.kind==='text'&&v.text.startsWith('N = ')):undefined;
       const gratingBarTop=gratingLesson?apparatus.primitives.reduce((top,v)=>v.kind==='rect'?Math.min(top,m.toY(v.y+v.height)):top,Infinity):Infinity;
@@ -446,7 +446,8 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       line(-2,baseline,2,baseline,ink);line(-2,baseline,-2,baseline+height,ink);
       line(-2,baseline+height,2,baseline+height,projector?'#cbd5e1':'#334155');
       const denseProfileAxis=isRing&&p.lensRadiusR===.5&&p.refractiveIndexN2===1.8&&p.wavelengthNm>=400&&p.wavelengthNm<=450;
-      if(newton || denseProfileAxis || positiveWedgeTeaching || isFlatWedgeContact(p) || gratingLesson){
+      const useFittedScaleColumn=newton||isRing||denseProfileAxis||positiveWedgeTeaching||isFlatWedgeContact(p)||gratingLesson||p.mode==='thin-film-wedge'||p.mode==='single-slit-grating';
+      if(useFittedScaleColumn){
         // The independent 0/1 intensity column can collide with the first
         // horizontal tick. Move only that column left; keep both axes' anchors.
         ctx.save();ctx.font=labelFont+'px sans-serif';
@@ -459,13 +460,14 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
         const fittedScaleX=Math.min(legacyScaleX,m.toX(-2)-separation);
         const firstTickY=m.toY(baseline-.11);
         const contactColumnNeedsShift=isFlatWedgeContact(p)&&Math.abs(firstTickY-m.toY(baseline))<22;
+        const nonContactGutter=!isFlatWedgeContact(p);
         // With an extreme manual pan there may be no room for a left gutter.
         // Don't relocate the zero-contact column into the edge clamp there.
-        const scaleX=newton || denseProfileAxis || gratingLesson || contactColumnNeedsShift
+        const scaleX=newton || isRing || denseProfileAxis || gratingLesson || nonContactGutter || contactColumnNeedsShift
           ? fittedScaleX-(scaleWidth+12)/2>=8 ? fittedScaleX : legacyScaleX
           : legacyScaleX;
-        labelPixel('i1',scaleX,m.toY(baseline+height),'1');
-        labelPixel('i0',scaleX,m.toY(baseline),'0');
+        labelPixel('i1',scaleX,m.toY(baseline+height),'1',ink,!isFlatWedgeContact(p));
+        labelPixel('i0',scaleX,m.toY(baseline),'0',ink,!isFlatWedgeContact(p));
       }else{
         label('i1',-2.13,baseline+height,'1');label('i0',-2.13,baseline,'0');
       }
@@ -483,19 +485,19 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       for(let i=0;i<display.length;i++){const v=display[i]!;const q=m.toScreen(-2+4*v.u,baseline+height*v.intensity);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);}
       ctx.strokeStyle=accent;ctx.lineWidth=1.6;ctx.stroke();
       const meaning=ringFiltered?'I/I₀ · 显示滤波 / 浅色物理极值':averaged?'I/I₀ · 像素均值 / 浅色极值':'I/I₀ · 中心截面';
-      if(newton||gratingLesson){
-        if(newton)exclude(-2,baseline,2,baseline+height,2,2);
+      if(newton||isRing||gratingLesson){
+        if(newton||isRing)exclude(-2,baseline,2,baseline+height,2,2,true);
         if(newton?.tightStoryRail&&(ringFiltered||averaged)){
           const x=Math.max(57,Math.min(66,m.toX(-2)-42)),y=m.toY(baseline-.11)+20;
           pinCompact(x,y,ringFiltered?'I/I₀ · 显示滤波':'I/I₀ · 像素均值');
           pinCompact(x,y+16,'浅色为物理极值');
-        }else labelPixel('profile-meaning',m.toX(-1.22),m.toY(baseline+height)-labelH/2-4,meaning);
+        }else labelPixel('profile-meaning',m.toX(-1.22),m.toY(baseline+height)-labelH/2-4,meaning,ink,true);
       }else label('profile-meaning',-1.22,.22,meaning);
       ctx.setLineDash([3,3]);for(const mark of profile.marks)line(-2+4*mark.u,baseline,-2+4*mark.u,baseline+height,projector?'#b45309':'#fbbf24');ctx.setLineDash([]);
       for(let i=0;i<profile.ticks.length;i++){
         const tick=profile.ticks[i]!;const x=-2+4*tick.u;line(x,baseline,x,baseline-.035,ink);
         if(newton?.stockStoryAxes)pinCompact(m.toX(x),m.toY(baseline-.11),tick.label);
-        else label('tick-'+i,x,baseline-.11,tick.label);
+        else labelPixel('tick-'+i,m.toX(x),m.toY(baseline-.11),tick.label,ink,!isFlatWedgeContact(p));
       }
       if(newton){
         const tickY=m.toY(baseline-.11),railY=m.toY(-1.28);
@@ -504,28 +506,25 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
           // ticks and the rail; the larger drag-hit obstacle is not visible ink.
           const y=tickY+(railY-tickY)*.57,x=Math.max(m.toX(1.6)+95,viewport.width-61);
           pinCompact(x<=viewport.width-49?x:m.toX(0),y,profile.axis);
-        }else labelPixel('axis',m.toX(0),Math.min(m.toY(-1.06),railY-15-labelH/2-3),profile.axis);
-        if(pattern)labelPixel('readout',m.toX(.85),b.y+labelH/2+4,opticsReadout(state,p),accent);
+        }else labelPixel('axis',m.toX(0),Math.min(m.toY(-1.06),railY-15-labelH/2-3),profile.axis,ink,true);
+        if(pattern)labelPixel('readout',m.toX(.85),b.y+labelH/2+4,opticsReadout(state,p),accent,true);
         else label('readout',.85,.22,opticsReadout(state,p),accent);
-      }else if(gratingLesson||positiveWedgeTeaching){
-        const axisY=gratingAxisTitleY(m.toY(-1.06),m.toY(baseline-.11),m.toY(-1.28),labelH);
-        if(compactPositiveWedge){
-          const railY=m.toY(-1.28),tickY=m.toY(baseline-.11);
-          pinCompact(m.toX(0),tickY+(railY-tickY)*.48,profile.axis);
-        }else labelPixel('axis',m.toX(0),axisY,profile.axis);
-        label('readout',.85,.22,opticsReadout(state,p),accent);
       }else{
-        label('axis',0,-1.06,profile.axis);label('readout',.85,.22,opticsReadout(state,p),accent);
+        const tickY=m.toY(baseline-.11),railY=m.toY(-1.28);
+        const safeAxisY=gratingAxisTitleY(m.toY(-1.06),tickY,railY,labelH);
+        const fallbackMidY=(tickY+labelH*0.5+railY-1)/2;
+        const axisY=safeAxisY+labelH*0.5>railY-3&&tickY+labelH*0.5<railY-3?fallbackMidY:safeAxisY;
+        if(compactPositiveWedge){
+          pinCompact(m.toX(0),tickY+(railY-tickY)*.48,profile.axis);
+        }else labelPixel('axis',m.toX(0),axisY,profile.axis,ink,true);
+        label('readout',.85,.22,opticsReadout(state,p),accent);
       }
     }
     line(-1.6,-1.28,1.6,-1.28,projector?'#92400e':'#fbbf24',2);
     const wavelength='波长 λ='+p.wavelengthNm+' nm',waveInk=projector?'#92400e':'#fbbf24';
-    if(newton){
-      // The physical wavelength handle remains at its original anchor. Keep
-      // the profile axis and rail caption away from its entire hover lane.
-      exclude(-1.6,-1.28,1.6,-1.28,15,15);
-      labelPixel('wavelength-control-rail',m.toX(0),Math.max(m.toY(-1.47),m.toY(-1.28)+15+labelH/2+4),wavelength,waveInk);
-    }else label('wavelength-control-rail',0,-1.47,wavelength,waveInk);
+    // Keep the profile axis and rail caption away from the wavelength handle's hover lane.
+    exclude(-1.6,-1.28,1.6,-1.28,15,newton?15:6,true);
+    labelPixel('wavelength-control-rail',m.toX(0),Math.max(m.toY(-1.47),m.toY(-1.28)+(newton?15:6)+labelH/2+4),wavelength,waveInk,true);
     const fitted=flatContactChrome&&drawFlatContactCaptions(ctx,labels,viewport,flatContactChrome,
       flatApparatusTop,flatPatternTop,obstacles,m.toY(-1.28));
     const storyRail=flatContactPresentation?.o01FlatContactStoryRail&&

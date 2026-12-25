@@ -2,6 +2,7 @@ import {
   worldToScreen,
   type ControlHandle,
   type DiagramIR,
+  type DiagramPrimitive,
   type DirectScalarGroup,
   type FormulaDisplayItem,
   type SimulationPluginV2,
@@ -16,6 +17,16 @@ import {
   type OpticsComboParams,
   type OpticsComboState,
 } from './engine.js';
+import {
+  cmToWorld,
+  computeRayArrowGeometry,
+  computeThinLensGeometry,
+  placeOpticsLabel,
+  THIN_LENS_OBJECT_HEIGHT_CM,
+  THIN_LENS_WORLD_PER_CM,
+  type ScreenBox,
+  type ScreenSegment,
+} from './lensGeometry.js';
 import { opticsComboPresets } from './presets.js';
 
 function clamp(v: number, min: number, max: number): number {
@@ -30,23 +41,38 @@ function drawRayArrowHead(
   y2: number,
   color: string
 ): void {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const len = Math.hypot(dx, dy);
-  if (len < 16) return;
-  const ux = dx / len;
-  const uy = dy / len;
-  const mx = (x1 + x2) * 0.55;
-  const my = (y1 + y2) * 0.55;
-  const h = 7;
+  const arrow = computeRayArrowGeometry(x1, y1, x2, y2, 0.55, 7);
+  if (!arrow) return;
   ctx.save();
   ctx.fillStyle = color;
   ctx.beginPath();
-  ctx.moveTo(mx + ux * h * 0.5, my + uy * h * 0.5);
-  ctx.lineTo(mx - ux * h * 0.6 - uy * h * 0.45, my - uy * h * 0.6 + ux * h * 0.45);
-  ctx.lineTo(mx - ux * h * 0.6 + uy * h * 0.45, my - uy * h * 0.6 - ux * h * 0.45);
+  ctx.moveTo(arrow.tip.x, arrow.tip.y);
+  ctx.lineTo(arrow.left.x, arrow.left.y);
+  ctx.lineTo(arrow.right.x, arrow.right.y);
   ctx.closePath();
   ctx.fill();
+  ctx.restore();
+}
+
+function drawRoundedLabelPill(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  box: ScreenBox,
+  color: string,
+  isPaper: boolean
+): void {
+  ctx.save();
+  ctx.fillStyle = isPaper ? 'rgba(255,255,255,0.94)' : 'rgba(15,23,42,0.90)';
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.roundRect(box.left, box.top, box.right - box.left, box.bottom - box.top, 6);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, box.left + 8, (box.top + box.bottom) * 0.5);
   ctx.restore();
 }
 
@@ -71,10 +97,11 @@ export const opticsComboPlugin: SimulationPluginV2<OpticsComboParams, OpticsComb
         { label: '高斯薄凸透镜动态成像（实像/虚像）', value: 'thin-lens-formula' },
       ],
     },
-    { key: 'refractiveIndexN', kind: 'number', label: '介质折射率 n', unit: '', min: 1.15, max: 2.2, step: 0.05, defaultValue: 1.33 },
+    { key: 'refractiveIndexN', kind: 'number', label: '介质折射率 n', unit: '', min: 1.15, max: 2.2, step: 0.01, defaultValue: 1.33 },
     { key: 'sourceDepthM', kind: 'number', label: '点光源水深 H', unit: 'm', min: 0.4, max: 1.8, step: 0.1, defaultValue: 1.2 },
     { key: 'focalLengthCm', kind: 'number', label: '凸透镜焦距 f', unit: 'cm', min: 10, max: 35, step: 2, defaultValue: 20 },
-    { key: 'objectDistCm', kind: 'number', label: '物距 u', unit: 'cm', min: 6, max: 70, step: 2, defaultValue: 30 },
+    { key: 'objectDistCm', kind: 'number', label: '物距 u', unit: 'cm', min: 6, max: 70, step: 1, defaultValue: 30 },
+    { key: 'screenDistCm', kind: 'number', label: '光屏位置 s', unit: 'cm', min: 10, max: 260, step: 2, defaultValue: 60 },
   ],
 
   presets: opticsComboPresets,
@@ -94,6 +121,7 @@ export const opticsComboPlugin: SimulationPluginV2<OpticsComboParams, OpticsComb
   defaultView: createSafeDefaultView({ minX: -2.62, maxX: 2.62, minY: -1.77, maxY: 1.62 }),
 
   engine: opticsComboEngine,
+  classroomStatic: () => true,
 
   getDirectScalarGroups(params): readonly DirectScalarGroup[] {
     if (params.mode === 'water-tir-circle') {
@@ -138,23 +166,47 @@ export const opticsComboPlugin: SimulationPluginV2<OpticsComboParams, OpticsComb
         },
       ];
     }
-    const objX = -clamp(params.objectDistCm / 32, 0.2, 2.3);
-    return [
+    const geom = computeThinLensGeometry({
+      focalLengthCm: params.focalLengthCm,
+      objectDistCm: params.objectDistCm,
+      screenDistCm: params.screenDistCm,
+    });
+    const objBaseW = cmToWorld(geom.objectBaseCm, geom.worldPerCm);
+    const objTipW = cmToWorld(geom.objectTipCm, geom.worldPerCm);
+    const handles: ControlHandle[] = [
       {
         id: 'drag-object-u',
         label: `左右拖蜡烛本体调物距 u = ${params.objectDistCm} cm`,
-        position: { x: objX, y: 0.55 },
-        origin: { x: objX, y: 0 },
-        hitSegment: { from: { x: objX, y: -0.05 }, to: { x: objX, y: 0.65 } },
+        position: { x: objTipW.x, y: objTipW.y },
+        origin: { x: objBaseW.x, y: 0 },
+        hitSegment: { from: { x: objBaseW.x, y: -0.05 }, to: { x: objTipW.x, y: objTipW.y + 0.1 } },
         showLabelWhenIdle: false,
         requiredLayer: 'rays',
         handleKind: 'point',
         color: '#fbbf24',
         onDrag(worldPos) {
-          return { objectDistCm: clamp(Math.round((-worldPos.x * 32) / 2) * 2, 6, 70) };
+          return { objectDistCm: clamp(Math.round((-worldPos.x / THIN_LENS_WORLD_PER_CM) / 2) * 2, 6, 70) };
         },
       },
     ];
+    if (geom.screenInView) {
+      const screenW = cmToWorld({ x: geom.screenDistCm, y: 0 }, geom.worldPerCm);
+      handles.push({
+        id: 'drag-screen-s',
+        label: `左右拖光屏调像屏位置 s = ${geom.screenDistCm.toFixed(0)} cm`,
+        position: { x: screenW.x, y: -0.82 },
+        origin: { x: screenW.x, y: 0 },
+        hitSegment: { from: { x: screenW.x, y: -1.1 }, to: { x: screenW.x, y: 0.72 } },
+        showLabelWhenIdle: false,
+        requiredLayer: 'rays',
+        handleKind: 'point',
+        color: '#4ade80',
+        onDrag(worldPos) {
+          return { screenDistCm: clamp(Math.round((worldPos.x / THIN_LENS_WORLD_PER_CM) / 2) * 2, 10, 260) };
+        },
+      });
+    }
+    return handles;
   },
 
   formatFormulas(state, params): FormulaDisplayItem[] {
@@ -174,36 +226,108 @@ export const opticsComboPlugin: SimulationPluginV2<OpticsComboParams, OpticsComb
         },
       ];
     }
+    const screenLatex =
+      state.screenStatus === 'real-sharp'
+        ? `s = ${state.screenDistCm.toFixed(0)}\\,\\text{cm}\\ (\\text{清晰承接实像})`
+        : state.screenStatus === 'real-blurred'
+          ? `s = ${state.screenDistCm.toFixed(0)}\\,\\text{cm}\\ (\\text{离焦，需移至 } ${state.imageDistCm!.toFixed(1)}\\,\\text{cm})`
+          : state.screenStatus === 'virtual-unreceivable'
+            ? `s = ${state.screenDistCm.toFixed(0)}\\,\\text{cm}\\ (\\text{虚像不可承接})`
+            : `s = ${state.screenDistCm.toFixed(0)}\\,\\text{cm}\\ (\\text{出射平行，无有限像})`;
+
     return [
       {
         id: 'thin-lens-gauss',
-        label: '高斯薄透镜成像与放大率公式',
-        latex: '\\frac{1}{u} + \\frac{1}{v} = \\frac{1}{f},\\quad m = \\left|\\frac{v}{u}\\right|',
+        label: '高斯薄透镜成像与带符号放大率',
+        latex: '\\frac{1}{u} + \\frac{1}{v} = \\frac{1}{f},\\quad M = -\\frac{v}{u}',
         substitutedLatex:
-          state.imageType === 0
-            ? `u = f = ${params.focalLengthCm}\\,\\text{cm} \\Rightarrow \\text{平行射出}`
-            : `v = ${state.imageDistCm.toFixed(1)}\\,\\text{cm}\\ (${state.imageType > 0 ? '\\text{实像}' : '\\text{虚像}'}),\\quad m = ${state.magnification.toFixed(2)}`,
+          state.imageType === 0 || state.imageDistCm === null || state.signedMagnification === null
+            ? `u = f = ${params.focalLengthCm}\\,\\text{cm} \\Rightarrow \\text{无有限像（出射平行）}`
+            : `v = ${state.imageDistCm.toFixed(1)}\\,\\text{cm}\\ (${state.imageType > 0 ? '\\text{倒立实像}' : '\\text{正立虚像}'}),\\quad M = ${state.signedMagnification >= 0 ? '+' : ''}${state.signedMagnification.toFixed(2)}`,
+      },
+      {
+        id: 'thin-lens-screen',
+        label: '光屏位置与清晰度判定',
+        latex: 's = v\\ (\\text{仅实像 } v > 0\\ \\text{可承接})',
+        substitutedLatex: screenLatex,
       },
     ];
   },
 
   exportDiagramIR(state, params): DiagramIR {
+    if (params.mode === 'water-tir-circle') {
+      return {
+        width: 820,
+        height: 520,
+        viewBox: { minX: -2.6, maxX: 2.6, minY: -1.8, maxY: 1.8 },
+        title: '水下点光源全反射透光圆与视深示意图',
+        primitives: [
+          { kind: 'line', x1: -2.4, y1: 0.35, x2: 2.4, y2: 0.35 },
+          { kind: 'circle', cx: 0, cy: 0.35 - params.sourceDepthM, r: 0.08, fill: true },
+          {
+            kind: 'text',
+            x: 0,
+            y: 1.48,
+            text: `C=${state.criticalAngleDeg.toFixed(1)}° | R=${state.escapeRadiusM.toFixed(2)}m | h视=${state.apparentDepthM.toFixed(2)}m`,
+            align: 'middle',
+          },
+        ],
+      };
+    }
+
+    const geom = computeThinLensGeometry({
+      focalLengthCm: params.focalLengthCm,
+      objectDistCm: params.objectDistCm,
+      screenDistCm: params.screenDistCm,
+    });
+    const toW = (pt: { x: number; y: number }) => cmToWorld(pt, geom.worldPerCm);
+    const objBase = toW(geom.objectBaseCm);
+    const objTip = toW(geom.objectTipCm);
+    const primitives: DiagramPrimitive[] = [
+      { kind: 'line', x1: -2.4, y1: 0, x2: 2.4, y2: 0, dashed: true },
+      { kind: 'line', x1: 0, y1: -1.08, x2: 0, y2: 1.08 },
+      { kind: 'arrow', x1: objBase.x, y1: objBase.y, x2: objTip.x, y2: objTip.y, label: `u=${params.objectDistCm}cm` },
+    ];
+    for (const bundle of [geom.parallelRay, geom.centralRay, geom.focalRay]) {
+      if (!bundle) continue;
+      const i1 = toW(bundle.incident.from);
+      const i2 = toW(bundle.incident.to);
+      primitives.push({ kind: 'line', x1: i1.x, y1: i1.y, x2: i2.x, y2: i2.y });
+      if (bundle.outgoing) {
+        const o1 = toW(bundle.outgoing.from);
+        const o2 = toW(bundle.outgoing.to);
+        primitives.push({ kind: 'line', x1: o1.x, y1: o1.y, x2: o2.x, y2: o2.y });
+      }
+      if (bundle.virtualExtension) {
+        const v1 = toW(bundle.virtualExtension.from);
+        const v2 = toW(bundle.virtualExtension.to);
+        primitives.push({ kind: 'line', x1: v1.x, y1: v1.y, x2: v2.x, y2: v2.y, dashed: true });
+      }
+    }
+    if (geom.imageInView && geom.imagePointCm && geom.signedMagnification !== null && geom.imageDistCm !== null) {
+      const iBase = toW({ x: geom.imagePointCm.x, y: 0 });
+      const iTip = toW(geom.imagePointCm);
+      primitives.push({
+        kind: 'arrow',
+        x1: iBase.x,
+        y1: iBase.y,
+        x2: iTip.x,
+        y2: iTip.y,
+        dashed: geom.imageType < 0,
+        label: `v=${geom.imageDistCm.toFixed(1)}cm, M=${geom.signedMagnification >= 0 ? '+' : ''}${geom.signedMagnification.toFixed(2)}`,
+      });
+    }
+    const headerSummary =
+      geom.imageType === 0 || geom.imageDistCm === null || geom.signedMagnification === null
+        ? `f=${params.focalLengthCm}cm | u=${params.objectDistCm}cm | 无有限像（出射平行）`
+        : `f=${params.focalLengthCm}cm | u=${params.objectDistCm}cm | v=${geom.imageDistCm.toFixed(1)}cm | M=${geom.signedMagnification >= 0 ? '+' : ''}${geom.signedMagnification.toFixed(2)}`;
+    primitives.push({ kind: 'text', x: 0, y: 1.48, text: headerSummary, align: 'middle' });
     return {
       width: 820,
       height: 520,
       viewBox: { minX: -2.6, maxX: 2.6, minY: -1.8, maxY: 1.8 },
-      title: '全反射透光圆与薄透镜成像图',
-      primitives: [
-        { kind: 'line', x1: -2.4, y1: 0.35, x2: 2.4, y2: 0.35 },
-        { kind: 'circle', cx: 0, cy: 0.35 - params.sourceDepthM, r: 0.08, fill: true },
-        {
-          kind: 'text',
-          x: 0,
-          y: 1.48,
-          text: `C=${state.criticalAngleDeg.toFixed(1)}° | R=${state.escapeRadiusM.toFixed(2)}m | v=${state.imageDistCm.toFixed(1)}cm`,
-          align: 'middle',
-        },
-      ],
+      title: '薄凸透镜主光路与成像示意图',
+      primitives,
     };
   },
 
@@ -482,10 +606,45 @@ export const opticsComboPlugin: SimulationPluginV2<OpticsComboParams, OpticsComb
       ctx.lineTo(lensBot.x, railY - 6);
       ctx.stroke();
 
-      const scaleCm = 1 / 32;
-      const fX = params.focalLengthCm * scaleCm;
-      const uX = -clamp(params.objectDistCm * scaleCm, 0.16, 2.32);
-      const objH = 0.56;
+      const geom = computeThinLensGeometry({
+        focalLengthCm: params.focalLengthCm,
+        objectDistCm: params.objectDistCm,
+        screenDistCm: params.screenDistCm,
+        objectHeightCm: THIN_LENS_OBJECT_HEIGHT_CM,
+      });
+      const toScreenCm = (pt: { x: number; y: number }) => {
+        const w = cmToWorld(pt, geom.worldPerCm);
+        return worldToScreen(w.x, w.y, viewport);
+      };
+
+      const fX = geom.focalLengthCm * geom.worldPerCm;
+      const obstacleSegments: ScreenSegment[] = [
+        // 透镜本体中线及立柱
+        { x1: lensTop.x, y1: lensTop.y, x2: lensBot.x, y2: railY - 6 },
+      ];
+      const obstacleBoxes: ScreenBox[] = [
+        // 导轨底座
+        { left: axisL.x, right: axisR.x, top: railY - 12, bottom: railY + 12 },
+        // 双凸透镜玻璃体
+        { left: lensTop.x - lensHalfW - 3, right: lensTop.x + lensHalfW + 3, top: lensTop.y - 4, bottom: lensBot.y + 4 },
+        // 叠加浮层避让区
+        ...(viewport.overlayOcclusions ?? []),
+      ];
+      // 右上直控焦距浮标避让（凸透镜焦距 f=...）
+      const scalarAnchor = worldToScreen(1.65, 1.15, viewport);
+      obstacleBoxes.push({
+        left: scalarAnchor.x - 84,
+        right: scalarAnchor.x + 84,
+        top: scalarAnchor.y - 24,
+        bottom: scalarAnchor.y + 24,
+      });
+
+      const panelBounds: ScreenBox = {
+        left: boxTL.x + 12,
+        right: boxBR.x - 12,
+        top: boxTL.y + 38,
+        bottom: boxBR.y - 8,
+      };
 
       // 焦点 F、2F 金属刻标
       for (const [fx, tag] of [
@@ -505,11 +664,14 @@ export const opticsComboPlugin: SimulationPluginV2<OpticsComboParams, OpticsComb
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.fillText(tag, fp.x, fp.y + 8);
+        const tw = ctx.measureText(tag).width;
+        obstacleBoxes.push({ left: fp.x - tw * 0.5 - 2, right: fp.x + tw * 0.5 + 2, top: fp.y - 4, bottom: fp.y + 22 });
       }
 
-      // 发光蜡烛物体（带滑块底座与暖色烛焰）
-      const oBase = worldToScreen(uX, 0, viewport);
-      const oTip = worldToScreen(uX, objH, viewport);
+      // 发光蜡烛物体（按统一等比坐标定位）
+      const oBase = toScreenCm(geom.objectBaseCm);
+      const oTip = toScreenCm(geom.objectTipCm);
+      obstacleSegments.push({ x1: oBase.x, y1: oTip.y - 9, x2: oBase.x, y2: railY - 6 });
       ctx.strokeStyle = muted;
       ctx.lineWidth = 3;
       ctx.beginPath();
@@ -534,98 +696,245 @@ export const opticsComboPlugin: SimulationPluginV2<OpticsComboParams, OpticsComb
       ctx.font = labFont(10.5, viewport, 700, true);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'bottom';
-      ctx.fillText(`物 u=${params.objectDistCm}cm`, oTip.x, oTip.y - 12);
+      const objLabel = `物 u=${params.objectDistCm}cm`;
+      ctx.fillText(objLabel, oTip.x, oTip.y - 12);
+      const objLabelW = ctx.measureText(objLabel).width;
+      obstacleBoxes.push({ left: oTip.x - objLabelW * 0.5 - 2, right: oTip.x + objLabelW * 0.5 + 2, top: oTip.y - 26, bottom: oTip.y - 8 });
 
-      // 成像与特征主光线追踪
-      const lensHit = worldToScreen(0, objH, viewport);
-      const center = worldToScreen(0, 0, viewport);
-      const fpRight = worldToScreen(fX, 0, viewport);
+      // 可移动光屏（仅在光具座可视范围内按真实坐标绘制；屏外时在右缘给出位置状态）
+      if (geom.screenInView) {
+        const sBase = toScreenCm({ x: geom.screenDistCm, y: 0 });
+        const sTop = toScreenCm({ x: geom.screenDistCm, y: 31 });
+        const sBot = toScreenCm({ x: geom.screenDistCm, y: -33 });
+        const sharp = geom.screenStatus === 'real-sharp';
+        const screenColor = sharp
+          ? accentGreen
+          : geom.screenStatus === 'real-blurred'
+            ? accentAmber
+            : muted;
+        obstacleSegments.push({ x1: sBase.x, y1: sTop.y, x2: sBase.x, y2: sBot.y });
 
-      if (state.imageType !== 0) {
-        const vX = clamp(state.imageDistCm * scaleCm, -2.36, 2.36);
-        const imgH = clamp(-objH * (state.imageDistCm / params.objectDistCm), -1.12, 1.12);
-        const iBase = worldToScreen(vX, 0, viewport);
-        const iTip = worldToScreen(vX, imgH, viewport);
+        ctx.save();
+        ctx.strokeStyle = screenColor;
+        ctx.lineWidth = sharp ? 3.5 : 2.2;
+        ctx.setLineDash(sharp ? [] : [5, 3]);
+        ctx.beginPath();
+        ctx.moveTo(sBase.x, sTop.y);
+        ctx.lineTo(sBase.x, sBot.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // 光屏底滑块
+        ctx.fillStyle = screenColor;
+        ctx.fillRect(sBase.x - 9, railY - 12, 18, 8);
+        ctx.font = labFont(10, viewport, 700, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        const screenTag = sharp
+          ? `光屏 s=${geom.screenDistCm.toFixed(0)}cm（清晰）`
+          : geom.screenStatus === 'real-blurred'
+            ? `光屏 s=${geom.screenDistCm.toFixed(0)}cm（模糊）`
+            : geom.screenStatus === 'virtual-unreceivable'
+              ? `光屏 s=${geom.screenDistCm.toFixed(0)}cm（虚像不可承接）`
+              : `光屏 s=${geom.screenDistCm.toFixed(0)}cm（平行光无像）`;
+        const sTagX = clamp(sBase.x, axisL.x + 84, axisR.x - 84);
+        const sTagW = ctx.measureText(screenTag).width;
+        ctx.fillText(screenTag, sTagX, railY + 14);
+        obstacleBoxes.push({ left: sTagX - sTagW * 0.5 - 3, right: sTagX + sTagW * 0.5 + 3, top: railY + 12, bottom: railY + 30 });
+        ctx.restore();
+      } else {
+        const rightTagPt = worldToScreen(2.36, -1.48, viewport);
+        const sharp = geom.screenStatus === 'real-sharp';
+        ctx.save();
+        ctx.fillStyle = sharp ? accentGreen : muted;
+        ctx.font = labFont(10, viewport, 700, true);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        const outTag = sharp
+          ? `光屏位于右侧屏外 s=${geom.screenDistCm.toFixed(0)}cm（清晰承接实像）`
+          : geom.screenStatus === 'real-blurred'
+            ? `光屏位于右侧屏外 s=${geom.screenDistCm.toFixed(0)}cm（未到像面 v=${geom.imageDistCm!.toFixed(1)}cm）`
+            : geom.screenStatus === 'virtual-unreceivable'
+              ? `光屏 s=${geom.screenDistCm.toFixed(0)}cm（虚像不可承接）`
+              : `光屏 s=${geom.screenDistCm.toFixed(0)}cm（平行射出无有限像）`;
+        const outTagW = ctx.measureText(outTag).width;
+        ctx.fillText(outTag, rightTagPt.x, railY + 14);
+        obstacleBoxes.push({ left: rightTagPt.x - outTagW - 3, right: rightTagPt.x + 3, top: railY + 12, bottom: railY + 30 });
+        ctx.restore();
+      }
 
-        if (activeLayers.has('rays')) {
-          // 实光线（红）
-          ctx.strokeStyle = accentRose;
+      // 真实主光线追踪（统一等比投影 + 可视矩形精确裁剪，绝不扭曲斜率）
+      if (activeLayers.has('rays')) {
+        const bundles = [
+          { ray: geom.parallelRay, color: accentRose },
+          { ray: geom.centralRay, color: accentRose },
+          ...(geom.focalRay ? [{ ray: geom.focalRay, color: isPaper ? '#c2410c' : '#fb923c' }] : []),
+        ];
+        for (const { ray, color } of bundles) {
+          const i1 = toScreenCm(ray.incident.from);
+          const i2 = toScreenCm(ray.incident.to);
+          obstacleSegments.push({ x1: i1.x, y1: i1.y, x2: i2.x, y2: i2.y });
+          ctx.strokeStyle = color;
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.moveTo(oTip.x, oTip.y);
-          ctx.lineTo(lensHit.x, lensHit.y);
-          if (state.imageType > 0) {
-            ctx.lineTo(iTip.x, iTip.y);
-            ctx.moveTo(oTip.x, oTip.y);
-            ctx.lineTo(center.x, center.y);
-            ctx.lineTo(iTip.x, iTip.y);
-          } else {
-            // 虚像：右侧发散出射实光线
-            const outR1 = { x: axisR.x, y: lensHit.y + ((fpRight.y - lensHit.y) / Math.max(1, fpRight.x - lensHit.x)) * (axisR.x - lensHit.x) };
-            const outR2 = { x: axisR.x, y: center.y + ((center.y - oTip.y) / Math.max(1, center.x - oTip.x)) * (axisR.x - center.x) };
-            ctx.lineTo(outR1.x, outR1.y);
-            ctx.moveTo(oTip.x, oTip.y);
-            ctx.lineTo(outR2.x, outR2.y);
+          ctx.moveTo(i1.x, i1.y);
+          ctx.lineTo(i2.x, i2.y);
+          if (ray.outgoing) {
+            const o1 = toScreenCm(ray.outgoing.from);
+            const o2 = toScreenCm(ray.outgoing.to);
+            obstacleSegments.push({ x1: o1.x, y1: o1.y, x2: o2.x, y2: o2.y });
+            ctx.moveTo(o1.x, o1.y);
+            ctx.lineTo(o2.x, o2.y);
           }
           ctx.stroke();
-          drawRayArrowHead(ctx, oTip.x, oTip.y, lensHit.x, lensHit.y, accentRose);
+          drawRayArrowHead(ctx, i1.x, i1.y, i2.x, i2.y, color);
+          if (ray.outgoing) {
+            const o1 = toScreenCm(ray.outgoing.from);
+            const o2 = toScreenCm(ray.outgoing.to);
+            drawRayArrowHead(ctx, o1.x, o1.y, o2.x, o2.y, color);
+          }
 
-          // 虚像反向延长虚线
-          if (state.imageType < 0) {
+          if (ray.virtualExtension) {
+            const v1 = toScreenCm(ray.virtualExtension.from);
+            const v2 = toScreenCm(ray.virtualExtension.to);
+            obstacleSegments.push({ x1: v1.x, y1: v1.y, x2: v2.x, y2: v2.y });
+            ctx.save();
             ctx.strokeStyle = accentViolet;
             ctx.setLineDash([5, 4]);
             ctx.lineWidth = 1.6;
             ctx.beginPath();
-            ctx.moveTo(lensHit.x, lensHit.y);
-            ctx.lineTo(iTip.x, iTip.y);
-            ctx.moveTo(center.x, center.y);
-            ctx.lineTo(iTip.x, iTip.y);
+            ctx.moveTo(v1.x, v1.y);
+            ctx.lineTo(v2.x, v2.y);
             ctx.stroke();
             ctx.setLineDash([]);
+            ctx.restore();
           }
         }
+      }
 
-        // 像箭头（实像带承接光屏底板，虚像半透明虚线）
-        const imgCol = state.imageType > 0 ? accentGreen : accentViolet;
-        if (state.imageType > 0) {
-          ctx.strokeStyle = isPaper ? '#64748b' : 'rgba(148,163,184,0.6)';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(iBase.x, railY - 6);
-          ctx.lineTo(iBase.x, iTip.y + (imgH < 0 ? 12 : -12));
-          ctx.stroke();
-        }
+      // 像箭头（仅当真实像点落在可视矩形内按真坐标绘制；屏外则显示真实方向与距离提示）
+      const commonOpenSlots = (pillW: number, pillH: number) => [
+        // 下方导轨外独立读数带（左侧 / 右侧）
+        { x: axisL.x, y: railY + 14 },
+        { x: axisR.x - pillW, y: railY + 14 },
+        // 光具座内部四角留白
+        { x: axisL.x + 6, y: panelBounds.top + 8 },
+        { x: axisL.x + 6, y: railY - pillH - 22 },
+        { x: axisR.x - pillW - 6, y: panelBounds.top + 56 },
+        { x: axisR.x - pillW - 6, y: railY - pillH - 22 },
+        // 透镜左右中部留白
+        { x: lensTop.x + lensHalfW + 18, y: panelBounds.top + 10 },
+        { x: lensTop.x - lensHalfW - pillW - 18, y: panelBounds.top + 10 },
+        { x: lensTop.x - lensHalfW - pillW - 18, y: railY - pillH - 22 },
+        { x: lensTop.x + lensHalfW + 18, y: railY - pillH - 22 },
+      ];
+
+      if (geom.imageInView && geom.imagePointCm && geom.imageDistCm !== null && geom.signedMagnification !== null) {
+        const iBase = toScreenCm({ x: geom.imagePointCm.x, y: 0 });
+        const iTip = toScreenCm(geom.imagePointCm);
+        const imgCol = geom.imageType > 0 ? accentGreen : accentViolet;
+        obstacleSegments.push({ x1: iBase.x, y1: iBase.y, x2: iTip.x, y2: iTip.y });
         ctx.strokeStyle = imgCol;
         ctx.lineWidth = 4;
-        ctx.setLineDash(state.imageType < 0 ? [5, 3] : []);
+        ctx.setLineDash(geom.imageType < 0 ? [5, 3] : []);
         ctx.beginPath();
         ctx.moveTo(iBase.x, iBase.y);
         ctx.lineTo(iTip.x, iTip.y);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        ctx.fillStyle = imgCol;
+        if (activeLayers.has('annotations')) {
+          const isDown = geom.imagePointCm.y < 0;
+          const labelText = `${geom.imageType > 0 ? '倒立实像' : '正立虚像'} v=${geom.imageDistCm.toFixed(1)}cm (M=${geom.signedMagnification >= 0 ? '+' : ''}${geom.signedMagnification.toFixed(2)})`;
+          ctx.save();
+          ctx.font = labFont(10.5, viewport, 700, true);
+          const pillW = ctx.measureText(labelText).width + 16;
+          const pillH = 22;
+          const nearCandidates = [
+            // 像尖两侧、上下与像杆中段两侧
+            { x: iTip.x + 14, y: iTip.y - pillH * 0.5 },
+            { x: iTip.x - pillW - 14, y: iTip.y - pillH * 0.5 },
+            { x: iTip.x - pillW * 0.5, y: isDown ? iTip.y + 12 : iTip.y - pillH - 12 },
+            { x: iTip.x + 14, y: (iBase.y + iTip.y) * 0.5 - pillH * 0.5 },
+            { x: iTip.x - pillW - 14, y: (iBase.y + iTip.y) * 0.5 - pillH * 0.5 },
+            { x: iTip.x - pillW * 0.5, y: isDown ? iTip.y + 34 : iTip.y - pillH - 34 },
+            ...commonOpenSlots(pillW, pillH),
+          ];
+          const placed = placeOpticsLabel({
+            width: pillW,
+            height: pillH,
+            bounds: panelBounds,
+            candidates: nearCandidates,
+            obstacleSegments,
+            obstacleBoxes,
+            fallbackReadoutTopLeft: { x: axisL.x, y: railY + 14 },
+            pad: 4,
+          });
+          drawRoundedLabelPill(ctx, labelText, placed.box, imgCol, isPaper);
+          obstacleBoxes.push(placed.box);
+          ctx.restore();
+        }
+      } else if (geom.offscreenHint && activeLayers.has('annotations')) {
+        const hint = geom.offscreenHint;
+        const isRight = hint.side === 'right';
+        const hintColor = hint.imageType > 0 ? accentGreen : accentViolet;
+        const hintText = isRight
+          ? `→ 倒立实像在右侧屏外：v = +${hint.imageDistCm.toFixed(1)} cm，M = ${hint.signedMagnification.toFixed(2)}`
+          : `← 正立虚像在左侧屏外：v = ${hint.imageDistCm.toFixed(1)} cm，M = +${hint.signedMagnification.toFixed(2)}`;
+        ctx.save();
         ctx.font = labFont(10.5, viewport, 700, true);
-        ctx.textAlign = 'center';
-        ctx.textBaseline = imgH < 0 ? 'top' : 'bottom';
-        ctx.fillText(
-          `${state.imageType > 0 ? '实像' : '虚像'} v=${state.imageDistCm.toFixed(1)}cm (m=${state.magnification.toFixed(2)})`,
-          iTip.x,
-          iTip.y + (imgH < 0 ? 10 : -10)
-        );
-      } else if (activeLayers.has('rays')) {
-        // u = f 平行出射光
-        ctx.strokeStyle = accentRose;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(oTip.x, oTip.y);
-        ctx.lineTo(lensHit.x, lensHit.y);
-        ctx.lineTo(axisR.x, lensHit.y + (fpRight.y - lensHit.y) * 2.4);
-        ctx.moveTo(oTip.x, oTip.y);
-        ctx.lineTo(axisR.x, center.y + ((center.y - oTip.y) / Math.max(1, center.x - oTip.x)) * (axisR.x - center.x));
-        ctx.stroke();
+        const pillW = ctx.measureText(hintText).width + 16;
+        const pillH = 24;
+        const preferred = isRight
+          ? [
+              { x: axisR.x - pillW - 6, y: worldToScreen(0, 0.52, viewport).y },
+              { x: axisR.x - pillW - 6, y: railY - pillH - 22 },
+              { x: axisL.x + 6, y: railY + 14 },
+            ]
+          : [
+              { x: axisL.x + 6, y: railY - pillH - 22 },
+              { x: axisL.x + 6, y: worldToScreen(0, 0.72, viewport).y },
+              { x: axisL.x + 6, y: railY + 14 },
+            ];
+        const placed = placeOpticsLabel({
+          width: pillW,
+          height: pillH,
+          bounds: panelBounds,
+          candidates: [...preferred, ...commonOpenSlots(pillW, pillH)],
+          obstacleSegments,
+          obstacleBoxes,
+          fallbackReadoutTopLeft: { x: axisL.x, y: railY + 14 },
+          pad: 4,
+        });
+        drawRoundedLabelPill(ctx, hintText, placed.box, hintColor, isPaper);
+        obstacleBoxes.push(placed.box);
+        ctx.restore();
+      } else if (geom.imageType === 0 && activeLayers.has('annotations')) {
+        const hintText = `u = f = ${params.focalLengthCm} cm：出射光线严格平行，无有限像（光屏不可承接）`;
+        ctx.save();
+        ctx.font = labFont(10.5, viewport, 700, true);
+        const pillW = ctx.measureText(hintText).width + 16;
+        const pillH = 24;
+        const placed = placeOpticsLabel({
+          width: pillW,
+          height: pillH,
+          bounds: panelBounds,
+          candidates: [
+            { x: axisL.x + 6, y: railY + 14 },
+            { x: axisL.x + 6, y: railY - pillH - 22 },
+            { x: axisL.x + 6, y: panelBounds.top + 8 },
+            ...commonOpenSlots(pillW, pillH),
+          ],
+          obstacleSegments,
+          obstacleBoxes,
+          fallbackReadoutTopLeft: { x: axisL.x, y: railY + 14 },
+          pad: 4,
+        });
+        drawRoundedLabelPill(ctx, hintText, placed.box, accentBlue, isPaper);
+        obstacleBoxes.push(placed.box);
+        ctx.restore();
       }
       ctx.restore();
     }
   },
 };
+export default opticsComboPlugin;

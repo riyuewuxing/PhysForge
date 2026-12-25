@@ -1,0 +1,99 @@
+{
+  "id": "pack-em-wireframe-rotation",
+  "title": "线框进出磁场、旋转导体棒与法拉第圆盘",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第二章 电磁感应",
+    "section": "法拉第电磁感应定律（动生电动势）",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "熟练使用旋转切割电动势 E = ½BωL²",
+      "验证外力驱动电功率与焦耳热严格守恒"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-e05-rot",
+      "title": "旋转棒与法拉第圆盘的 ½BωL² 电动势",
+      "modelId": "em-wireframe-rotation",
+      "presetId": "rotating-rod-cutting",
+      "predictPrompt": "长 L=1 m 的导体棒在 B=1.5 T 中以 ω=4 rad/s 匀速旋转，闭合回路电阻 R=0.5 Ω，感应电动势与 0.5 s 焦耳热是多少？",
+      "observeSteps": [
+        "运行 rotating-rod-cutting 0.5 s",
+        "核对 emfV、currentA 与 jouleHeatJ = driveWorkJ"
+      ],
+      "explainPrompt": "为什么有效切割速度取棒中点线速度 ωL/2？",
+      "conclusionSummary": "v̄ = ωL/2，故 E = BLv̄ = ½BωL²；稳态下外力做功全额转化为焦耳热。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-e05-rod",
+      "tier": "母题",
+      "stem": "B=1.5 T, L=1 m, ω=4 rad/s, R=0.5 Ω 的旋转切割棒，求感应电动势 E、电流 I、电磁转矩大小与 0.5 s 焦耳热 Q。",
+      "options": [
+        "E=3 V, I=6 A, Q=9 J",
+        "E=6 V, I=12 A, Q=36 J",
+        "E=3 V, I=6 A, Q=18 J",
+        "E=1.5 V, I=3 A, Q=2.25 J"
+      ],
+      "answer": "A",
+      "analysis": "E = ½BωL² = 0.5×1.5×4×1² = 3 V；I = E/R = 6 A；P = EI = 18 W；Q = Pt = 18×0.5 = 9 J。",
+      "modelId": "em-wireframe-rotation",
+      "presetId": "rotating-rod-cutting",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "emfV": 3,
+          "currentA": 6,
+          "jouleHeatJ": 9,
+          "driveWorkJ": 9
+        }
+      }
+    },
+    {
+      "id": "q-e05-disk",
+      "tier": "进阶",
+      "stem": "半径 L=1 m 的法拉第铜盘在 B=1.2 T 中以 ω=5 rad/s 旋转，外接 R=0.4 Ω，求电动势 E、驱动功率 P 与 0.5 s 焦耳热 Q。",
+      "options": [
+        "E=3 V, P=22.5 W, Q=11.25 J",
+        "E=6 V, P=90 W, Q=45 J",
+        "E=3 V, P=11.25 W, Q=5.625 J",
+        "E=1.5 V, P=5.63 W, Q=2.81 J"
+      ],
+      "answer": "A",
+      "analysis": "E = ½BωL² = 0.5×1.2×5×1² = 3 V；I = 3/0.4 = 7.5 A；P = EI = 22.5 W；Q = 22.5×0.5 = 11.25 J。",
+      "modelId": "em-wireframe-rotation",
+      "presetId": "faraday-copper-disk",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "emfV": 3,
+          "drivePowerW": 22.5,
+          "jouleHeatJ": 11.25
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-e05-disk-zero",
+      "title": "误认为法拉第圆盘整体磁通不变故无电流",
+      "misconception": "铜盘在匀强磁场中旋转时面积和 B 都不变，所以不产生感应电动势。",
+      "scientificConcept": "圆盘可看作无数条并联的径向辐条切割磁感线，产生恒定电动势 E = ½BωR²。",
+      "counterExampleModelId": "em-wireframe-rotation",
+      "counterExamplePresetId": "faraday-copper-disk"
+    }
+  ]
+}

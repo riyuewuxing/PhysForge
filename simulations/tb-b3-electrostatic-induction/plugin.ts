@@ -167,6 +167,8 @@ export const electrostaticInductionPlugin: SimulationPluginV2<
     { key: 'internalFieldKvM', label: '罩内合场强 E_内', unit: 'kV/m', color: '#4ade80' },
   ],
 
+  classroomStatic: () => true,
+
   defaultView: createSafeDefaultView({ minX: -2.85, maxX: 2.8, minY: -1.35, maxY: 1.95 }),
 
   engine: electrostaticInductionEngine,
@@ -715,3 +717,4 @@ export const electrostaticInductionPlugin: SimulationPluginV2<
     }
   },
 };
+export default electrostaticInductionPlugin;

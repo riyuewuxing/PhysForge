@@ -89,4 +89,55 @@ describe('O01 Newton signed profile ruler labels',()=>{
     expect(tickInk.map(g=>g.font)).toEqual(Array(5).fill(18.72));
     expect(tickInk.every(g=>Math.abs(g.y-m.toY(-.88))<1e-6)).toBe(true);
   });
+
+  it.each(['newtons-rings-standard','newton-bright-center','newton-dense-outer-rings'])(
+    'keeps profile-meaning strictly below the lens and clear of the curve and rail in 1280x720 projector mode for %s',
+    (id)=>{
+      const projVp:Viewport={width:1280,height:720,dpr:1,scale:.85,offsetX:0,offsetY:0,theme:'projector'};
+      const glyphs:DrawnGlyph[]=[];
+      const segs:{x1:number;y1:number;x2:number;y2:number;color:string;width:number}[]=[];
+      const styles:string[]=[];
+      let drawingPath:{x:number;y:number}[]=[];
+      const ctx={
+        font:'10px sans-serif',lineWidth:1,strokeStyle:'',fillStyle:'',globalAlpha:1,
+        save(){styles.push(this.font);},restore(){this.font=styles.pop()??this.font;},
+        beginPath(){drawingPath=[];},
+        moveTo(x:number,y:number){drawingPath.push({x,y});},
+        lineTo(x:number,y:number){drawingPath.push({x,y});},
+        stroke(){
+          for(let i=1;i<drawingPath.length;i++){
+            segs.push({x1:drawingPath[i-1]!.x,y1:drawingPath[i-1]!.y,x2:drawingPath[i]!.x,y2:drawingPath[i]!.y,color:this.strokeStyle,width:this.lineWidth});
+          }
+        },
+        setLineDash(){},fillRect(){},
+        measureText(text:string){
+          const font=parseFloat(this.font);
+          const width=Array.from(text).reduce((x,ch)=>x+(/[0-9]/.test(ch)?.556:
+            /[.-]/.test(ch)?(ch==='.'?.278:.333):ch===' '?.278:ch.codePointAt(0)!>0x7f?1:.6),0)*font;
+          return {width};
+        },
+        fillText(text:string,x:number,y:number){
+          const font=parseFloat(this.font);
+          glyphs.push({text,x,y,box:{x,y,width:this.measureText(text).width+12,height:Math.ceil(font)+3},font});
+        }
+      };
+      const plugin=opticsWaveInterferencePlugin,preset=plugin.presets.find(q=>q.id===id)!;
+      const p=resolvePluginParams(plugin.paramSchema,preset.params);
+      plugin.renderCanvas!(ctx as unknown as CanvasRenderingContext2D,plugin.engine.createInitialState(p),p,projVp,new Set(['apparatus','intensityCurve']));
+      const m=createWorldMapper(projVp);
+      const meaning=glyphs.find(g=>g.text.startsWith('I/I₀ · '));
+      expect(meaning).toBeDefined();
+      const lensBottomPx=m.toY(.66);
+      const curveTopPx=m.toY(-.01);
+      expect(meaning!.box.y-meaning!.box.height/2).toBeGreaterThan(lensBottomPx);
+      expect(meaning!.box.y+meaning!.box.height/2).toBeLessThanOrEqual(curveTopPx-2);
+      const ticks=signedTicks.map(t=>glyphs.find(g=>g.text===t)!);
+      expect(Math.max(...ticks.map(t=>t.y))-Math.min(...ticks.map(t=>t.y))).toBeLessThanOrEqual(1);
+      const railY=m.toY(-1.28),railX0=m.toX(-1.6),railX1=m.toX(1.6);
+      const axis=glyphs.find(g=>g.text==='径向截面 / mm')!;
+      const hitsRail=(b:LabelObstacle)=>b.x+b.width/2>=railX0&&b.x-b.width/2<=railX1&&b.y-b.height/2<=railY+1&&b.y+b.height/2>=railY-1;
+      expect(hitsRail(axis.box)).toBe(false);
+      expect(hitsRail(glyphs.find(g=>g.text.startsWith('波长 λ='))!.box)).toBe(false);
+    }
+  );
 });

@@ -1,0 +1,96 @@
+{
+  "id": "pack-em-ac-field-oscilloscope",
+  "title": "交变电场偏转、李萨如图形与等效重力场",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修三",
+    "chapter": "第十章 静电场中的能量",
+    "section": "带电粒子在电场中的偏转与示波器原理",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "理解示波器荧光屏偏移量与偏转电压成正比",
+      "掌握正交恒定电场中的等效重力加速度合成"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-e03-equiv",
+      "title": "等效重力场最低点与李萨如图形频率比",
+      "modelId": "em-ac-field-oscilloscope",
+      "presetId": "equivalent-gravity-tilted",
+      "predictPrompt": "当水平电场加速度与重力加速度均为 9.8 m/s² 时，等效重力方向偏离竖直方向多少度？大小是多少？",
+      "observeSteps": [
+        "查看 equivalent-gravity-tilted 初始等效场参数",
+        "切换 oscilloscope-lissajous-2to1 观察频率比 2:1 的闭合图形"
+      ],
+      "explainPrompt": "为什么将重力与恒定电场力合成为等效重力 mg_eff 后可直接套用普通单摆公式？",
+      "conclusionSummary": "g_eff = √(g² + a_E²) = 9.8√2 m/s²，最低点平衡角为 arctan(a_E/g) = 45°。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-e03-equiv-g",
+      "tier": "母题",
+      "stem": "水平匀强电场提供加速度 a_E=9.8 m/s²（g=9.8 m/s²），求等效重力加速度大小 gEffMag 与平衡最低点偏角 eqLowestAngleDeg。",
+      "options": [
+        "gEff≈13.86 m/s², θ=45°",
+        "gEff=19.60 m/s², θ=45°",
+        "gEff=9.80 m/s², θ=30°",
+        "gEff≈13.86 m/s², θ=60°"
+      ],
+      "answer": "A",
+      "analysis": "g_eff = √(9.8² + 9.8²) = 9.8√2 = 13.85929 m/s²；tanθ = a_E/g = 1 ⇒ θ = 45°。",
+      "modelId": "em-ac-field-oscilloscope",
+      "presetId": "equivalent-gravity-tilted",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "gEffMag": 13.859292911256333,
+          "eqLowestAngleDeg": 45
+        }
+      }
+    },
+    {
+      "id": "q-e03-lissajous-init",
+      "tier": "基础",
+      "stem": "示波器 2:1 李萨如预设在 t=0 时偏转电压 Uₓ=0、Uᵧ=110 V，灵敏度 30 V/cm（y = Uᵧ/30），求初始光斑纵坐标 screenYCm 与预测值。",
+      "options": [
+        "3.67 cm",
+        "1.83 cm",
+        "5.50 cm",
+        "11.00 cm"
+      ],
+      "answer": "A",
+      "analysis": "由线性偏转关系 y = Uᵧ / 30 = 110 / 30 = 3.666667 cm。",
+      "modelId": "em-ac-field-oscilloscope",
+      "presetId": "oscilloscope-lissajous-2to1",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "screenXCm": 0,
+          "screenYCm": 3.6666666666666665
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-e03-lowest-vertical",
+      "title": "误认为复合场单摆最大速率仍在几何最低点",
+      "misconception": "无论有没有水平电场，小球在绳子竖直向下时速度最大。",
+      "scientificConcept": "等效重力偏转后，“物理最低点”位于合场方向 θ = arctan(a_E/g) 处，此处速度与拉力最大。",
+      "counterExampleModelId": "em-ac-field-oscilloscope",
+      "counterExamplePresetId": "equivalent-gravity-tilted"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "pack-exp-mechanics-error-lab",
+  "title": "力学实验真误差与纸带逐差仿真（牛顿第二定律）",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修一",
+    "chapter": "第四章 运动和力的关系",
+    "section": "实验：探究加速度与力、质量的关系",
+    "curriculumTags": [
+      "科学探究",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "定量计算钩码重物耦合真实加速度 a = mg/(M+m)",
+      "理解未平衡摩擦横轴截距与未满足 m≪M 下弯误差"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x01-error",
+      "title": "砝码质量不满足 m≪M 时的真实加速度下弯",
+      "modelId": "exp-mechanics-error-lab",
+      "presetId": "af-heavy-hanger-bend",
+      "predictPrompt": "小车质量 M=0.4 kg、钩码质量 m=0.2 kg（光滑无摩擦）时，若用 mg/M 估算会得到 4.9 m/s²，真实加速度是多少？",
+      "observeSteps": [
+        "查看 af-heavy-hanger-bend 的 aTrueMps2 与 rSquared",
+        "切换 af-ideal-compensated-origin 对比 m=0.04 kg 线性度"
+      ],
+      "explainPrompt": "为什么绳拉力 T = Mmg/(M+m) < mg 导致 a-F 图像末端向下弯曲？",
+      "conclusionSummary": "真实加速度 a = mg/(M+m)；仅 m≪M 时 T ≈ mg，图像近似过原点直线。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x01-heavy",
+      "tier": "母题",
+      "stem": "小车 M=0.4 kg、挂盘钩码 m=0.2 kg（已完全平衡摩擦，g=9.8 m/s²），求真实加速度 aTrueMps2 与逐差测量误差 diffErrorMps2（零读数噪声）。",
+      "options": [
+        "a≈3.267 m/s², err=0",
+        "a=4.900 m/s², err=0",
+        "a≈3.267 m/s², err=1.633",
+        "a=2.450 m/s², err=0"
+      ],
+      "answer": "A",
+      "analysis": "a = mg/(M+m) = 0.2×9.8 / (0.4+0.2) = 1.96/0.6 = 3.266667 m/s²，零噪声时逐差法无偏差。",
+      "modelId": "exp-mechanics-error-lab",
+      "presetId": "af-heavy-hanger-bend",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "aTrueMps2": 3.266666666666667,
+          "diffErrorMps2": 0
+        }
+      }
+    },
+    {
+      "id": "q-x01-ideal",
+      "tier": "基础",
+      "stem": "小车 M=0.4 kg、挂盘 m=0.04 kg（平衡摩擦且无噪声），求真实加速度 aTrueMps2。",
+      "options": [
+        "0.891 m/s²",
+        "0.980 m/s²",
+        "1.089 m/s²",
+        "0.490 m/s²"
+      ],
+      "answer": "A",
+      "analysis": "a = mg/(M+m) = 0.04×9.8 / 0.44 = 0.890909 m/s²，已接近理想值 mg/M = 0.98 m/s²。",
+      "modelId": "exp-mechanics-error-lab",
+      "presetId": "af-ideal-compensated-origin",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "aTrueMps2": 0.890909090909091
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x01-tension-equals-mg",
+      "title": "误认为探究牛顿第二定律时绳子拉力始终严格等于 mg",
+      "misconception": "不管钩码有多重，拉小车的力都直接等于挂着钩码的重力。",
+      "scientificConcept": "钩码自身向下加速失重，真实拉力 T = mg/(1 + m/M)，只有 m≪M 时才近似相等。",
+      "counterExampleModelId": "exp-mechanics-error-lab",
+      "counterExamplePresetId": "af-heavy-hanger-bend"
+    }
+  ]
+}

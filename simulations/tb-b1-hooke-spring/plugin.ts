@@ -17,6 +17,7 @@ import {
 import {
   computeEffectiveK,
   hookeSpringEngine,
+  SPRING_SCALE_MAX_FORCE_N,
   type HookeSpringParams,
   type HookeSpringState,
 } from './engine.js';
@@ -108,6 +109,16 @@ export const hookeSpringPlugin: SimulationPluginV2<HookeSpringParams, HookeSprin
       max: 6,
       step: 1,
       defaultValue: 2,
+    },
+    {
+      key: 'calibrationForceN',
+      kind: 'number',
+      label: '标定拉力 F标（0 用钩码）',
+      unit: 'N',
+      min: 0,
+      max: 25,
+      step: 0.5,
+      defaultValue: 0,
     },
     {
       key: 'damping',
@@ -233,6 +244,14 @@ export const hookeSpringPlugin: SimulationPluginV2<HookeSpringParams, HookeSprin
         latex: configLatex,
         substitutedLatex: `k_{\\text{eff}} = ${kEff.toFixed(1)}\\,\\text{N/m},\\quad \\Delta x_{\\text{平衡}} = ${state.eqExtensionM.toFixed(3)}\\,\\text{m}`,
       },
+      ...(state.isOverRange
+        ? [{
+            id: 'range-warning',
+            label: '超量程警告（教学量程 20 N）',
+            latex: `F_{\\text{load}} > ${SPRING_SCALE_MAX_FORCE_N}\\,\\mathrm{N}`,
+            substitutedLatex: `F_{\\text{load}} = ${state.loadForceN.toFixed(2)}\\,\\mathrm{N}`,
+          }]
+        : []),
     ];
   },
 
@@ -510,16 +529,52 @@ export const hookeSpringPlugin: SimulationPluginV2<HookeSpringParams, HookeSprin
       ctx.lineTo(innerR + 4, innerB);
       ctx.stroke();
 
-      // 理论胡克直线 F = k_eff * x
+      // 20 N 教学量程参考虚线与超量程显式告警（普通文本换行，不塞进 KaTeX 数学行）
+      const limitY = innerB - (SPRING_SCALE_MAX_FORCE_N / maxFAxis) * ph;
+      ctx.save();
+      ctx.strokeStyle = isPaper ? '#be123c' : '#fb7185';
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(innerL, limitY);
+      ctx.lineTo(innerR, limitY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = isPaper ? '#be123c' : '#fb7185';
+      ctx.font = labFont(10, viewport, 700, true);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`教学量程上限 ${SPRING_SCALE_MAX_FORCE_N} N`, innerR - 4, limitY - 3);
+      if (state.isOverRange) {
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(`⚠ 超量程 (${state.loadForceN.toFixed(1)} N > ${SPRING_SCALE_MAX_FORCE_N} N)：不外推胡克定律`, innerL + 6, innerT + 4);
+      }
+      ctx.restore();
+
+      // 理论胡克直线 F = k_eff * x（仅在教学量程内绘制实线，超量程用虚线标示意）
       const maxLineX = Math.min(maxExtAxis, maxFAxis / state.kEff);
+      const linLimitX = Math.min(maxLineX, SPRING_SCALE_MAX_FORCE_N / state.kEff);
       const pO = mapPt(0, 0);
-      const lineEnd = mapPt(maxLineX, state.kEff * maxLineX);
+      const linEnd = mapPt(linLimitX, state.kEff * linLimitX);
       ctx.strokeStyle = accentGreen;
       ctx.lineWidth = 2.8;
       ctx.beginPath();
       ctx.moveTo(pO.x, pO.y);
-      ctx.lineTo(lineEnd.x, lineEnd.y);
+      ctx.lineTo(linEnd.x, linEnd.y);
       ctx.stroke();
+      if (maxLineX > linLimitX) {
+        const extrapEnd = mapPt(maxLineX, state.kEff * maxLineX);
+        ctx.save();
+        ctx.strokeStyle = isPaper ? 'rgba(190,18,60,0.55)' : 'rgba(251,113,133,0.55)';
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(linEnd.x, linEnd.y);
+        ctx.lineTo(extrapEnd.x, extrapEnd.y);
+        ctx.stroke();
+        ctx.restore();
+      }
 
       // 1..6 个钩码平衡采样点
       for (let n = 1; n <= 6; n++) {
@@ -544,3 +599,4 @@ export const hookeSpringPlugin: SimulationPluginV2<HookeSpringParams, HookeSprin
     }
   },
 };
+export default hookeSpringPlugin;

@@ -1,0 +1,94 @@
+{
+  "id": "pack-stse-em-devices-suite",
+  "title": "现代电磁科技器件集成（回旋、霍尔、磁流体）",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第一章 安培力与洛伦兹力",
+    "section": "带电粒子在组合场中的实际应用",
+    "curriculumTags": [
+      "物理观念",
+      "科学态度与责任"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握回旋加速器最大动能 E_km = q²B²R²/(2m)",
+      "掌握速度选择器 v = E/B 与霍尔电压 V_H = IB/(ned)"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-s02-devices",
+      "title": "回旋加速器动能上限与霍尔极性翻转",
+      "modelId": "stse-em-devices-suite",
+      "presetId": "cyclotron-classic-vs-rel",
+      "predictPrompt": "D 形盒半径 R=0.45 m、B=1.5 T 的质子回旋加速器，其最大动能是否取决于加速电压 U？",
+      "observeSteps": [
+        "查看 cyclotron-classic-vs-rel 的 cyclotronMaxEnergyJ",
+        "切换 hall-electron-vs-hole 核对霍尔电压符号"
+      ],
+      "explainPrompt": "提高加速电压 U 改变了什么物理量而未改变什么上限？",
+      "conclusionSummary": "E_max = q²B²R²/(2m) 与加速电压 U 无关，U 仅决定加速圈数。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-s02-cyclotron",
+      "tier": "母题",
+      "stem": "质子回旋加速器 B=1.5 T、D 形盒半径 R=0.45 m，求经典最大动能 cyclotronMaxEnergyJ（J）。",
+      "options": [
+        "3.32×10⁻¹² J",
+        "1.66×10⁻¹² J",
+        "6.64×10⁻¹² J",
+        "4.01×10⁻¹⁵ J"
+      ],
+      "answer": "A",
+      "analysis": "E_max = q²B²R²/(2m_p) = (1.602176634e-19)²×1.5²×0.45² / (2×1.67262192369e-27) = 3.320511e-12 J。",
+      "modelId": "stse-em-devices-suite",
+      "presetId": "cyclotron-classic-vs-rel",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "cyclotronMaxEnergyJ": 3.4962344880143263e-12
+        }
+      }
+    },
+    {
+      "id": "q-s02-hall",
+      "tier": "基础",
+      "stem": "N 型电子霍尔片 I=3 A, B=0.8 T, n=2×10²⁴ m⁻³, 厚度 d=0.5 mm，求霍尔电压（mV，带极性符号）。",
+      "options": [
+        "−14.98 mV",
+        "+14.98 mV",
+        "−7.49 mV",
+        "−29.96 mV"
+      ],
+      "answer": "A",
+      "analysis": "V_H = −IB/(ned) = −3×0.8 / (2e24×1.602176634e-19×0.0005) = −0.0149796 V = −14.9796 mV。",
+      "modelId": "stse-em-devices-suite",
+      "presetId": "hall-electron-vs-hole",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "hallVoltageMv": -14.979621778705834
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-s02-voltage-max-e",
+      "title": "误认为增大回旋加速器缝隙电压可提高粒子最终动能",
+      "misconception": "每次过缝多加速一点，最终飞出 D 形盒的质子动能就越大。",
+      "scientificConcept": "只要经典半径上限 R 与磁场 B 不变，最大动能 q²B²R²/(2m) 保持不变，高压仅减少回旋次数。",
+      "counterExampleModelId": "stse-em-devices-suite",
+      "counterExamplePresetId": "cyclotron-classic-vs-rel"
+    }
+  ]
+}

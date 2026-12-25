@@ -96,7 +96,8 @@ export function getNativePhysicsDomain(nativeId: string): PhysicsDomain {
   if (
     nativeId.startsWith('astro-') ||
     nativeId === 'stse-gravity-assist-rendezvous' ||
-    nativeId === 'tb-b2-kepler-satellites'
+    nativeId === 'tb-b2-kepler-satellites' ||
+    nativeId === 'comp-three-body-gravity'
   ) {
     return 'astrophysics';
   }
@@ -104,7 +105,8 @@ export function getNativePhysicsDomain(nativeId: string): PhysicsDomain {
     nativeId === 'builder-optics-ray' ||
     nativeId === 'optics-wave-interference' ||
     nativeId === 'gk-optics-thin-lens-mirror-combo' ||
-    nativeId === 'tb-x1-polarization-fiber'
+    nativeId === 'tb-x1-polarization-fiber' ||
+    nativeId === 'junior-plane-mirror'
   ) {
     return 'optics';
   }

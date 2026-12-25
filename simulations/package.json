@@ -379,6 +379,42 @@
     "./gk-mech-collision-spring-energy": {
       "types": "./gk-mech-collision-spring-energy/plugin.ts",
       "default": "./gk-mech-collision-spring-energy/plugin.ts"
+    },
+    "./junior-lever-balance": {
+      "types": "./junior-lever-balance/plugin.ts",
+      "default": "./junior-lever-balance/plugin.ts"
+    },
+    "./junior-pulley-system": {
+      "types": "./junior-pulley-system/plugin.ts",
+      "default": "./junior-pulley-system/plugin.ts"
+    },
+    "./junior-buoyancy-archimedes": {
+      "types": "./junior-buoyancy-archimedes/plugin.ts",
+      "default": "./junior-buoyancy-archimedes/plugin.ts"
+    },
+    "./junior-liquid-pressure": {
+      "types": "./junior-liquid-pressure/plugin.ts",
+      "default": "./junior-liquid-pressure/plugin.ts"
+    },
+    "./junior-plane-mirror": {
+      "types": "./junior-plane-mirror/plugin.ts",
+      "default": "./junior-plane-mirror/plugin.ts"
+    },
+    "./junior-series-parallel": {
+      "types": "./junior-series-parallel/plugin.ts",
+      "default": "./junior-series-parallel/plugin.ts"
+    },
+    "./junior-ohms-law": {
+      "types": "./junior-ohms-law/plugin.ts",
+      "default": "./junior-ohms-law/plugin.ts"
+    },
+    "./comp-spring-dangle-stick": {
+      "types": "./comp-spring-dangle-stick/plugin.ts",
+      "default": "./comp-spring-dangle-stick/plugin.ts"
+    },
+    "./comp-three-body-gravity": {
+      "types": "./comp-three-body-gravity/plugin.ts",
+      "default": "./comp-three-body-gravity/plugin.ts"
     }
   },
   "dependencies": {

@@ -1,0 +1,95 @@
+{
+  "id": "pack-modern-nuclear-recoil-decay",
+  "title": "核衰变反冲径迹与链式裂变临界控制",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修三",
+    "chapter": "第五章 原子核",
+    "section": "放射性元素的衰变与核裂变",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握静止核衰变动量守恒与磁场径迹半径比 r₁/r₂ = Z₂/Z₁",
+      "理解质能方程 Q = Δm c²"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-n03-recoil",
+      "title": "α 衰变外切双圆半径比与 β 衰变内切圆",
+      "modelId": "modern-nuclear-recoil-decay",
+      "presetId": "cloud-chamber-alpha-external",
+      "predictPrompt": "静止 ²²⁶₈₈Ra 发生 α 衰变产生 ⁴₂He 和 ²²²₈₆Rn，两粒子在匀强磁场中做外切圆，半径比 r_α / r_Rn 是多少？",
+      "observeSteps": [
+        "查看 α 衰变预设的 radiusRatio 与 qValueMev",
+        "切换 β⁻ 衰变对比内切双圆"
+      ],
+      "explainPrompt": "为什么反冲核与发射粒子的径迹半径比恰好等于电荷量反比？",
+      "conclusionSummary": "静止核衰变动量等大反向，由 r = p/(qB) 得 r₁/r₂ = q₂/q₁ = 86/2 = 43。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-n03-alpha",
+      "tier": "母题",
+      "stem": "静止 ⁸⁸Ra 发生 α 衰变（质量亏损 Δm=0.00522 u），求释放总核能 Q（MeV）及 α 粒子与反冲核半径比 r_α/r_Rn。",
+      "options": [
+        "Q≈4.862 MeV, r比=43",
+        "Q≈4.862 MeV, r比=55.5",
+        "Q≈9.315 MeV, r比=43",
+        "Q≈4.862 MeV, r比=44"
+      ],
+      "answer": "A",
+      "analysis": "Q = 0.00522 × 931.4941 = 4.862399 MeV；p 相等且 q_α=2e, q_Rn=86e ⇒ r_α/r_Rn = 86/2 = 43。",
+      "modelId": "modern-nuclear-recoil-decay",
+      "presetId": "cloud-chamber-alpha-external",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "qValueMev": 4.8623992146324,
+          "radiusRatio": 43
+        }
+      }
+    },
+    {
+      "id": "q-n03-beta",
+      "tier": "进阶",
+      "stem": "静止 ⁹⁰Th 发生 β⁻ 衰变（子核电荷 Z=91，电子电荷大小 1），求电子与反冲核在匀强磁场中的径迹半径比。",
+      "options": [
+        "r比=91",
+        "r比=90",
+        "r比=234",
+        "r比=45"
+      ],
+      "answer": "A",
+      "analysis": "β⁻ 衰变产生相反电荷粒子（径迹内切），动量等大反向，r_e/r_子 = Z_子/1 = 91/1 = 91。",
+      "modelId": "modern-nuclear-recoil-decay",
+      "presetId": "cloud-chamber-beta-internal",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "radiusRatio": 91
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-n03-radius-by-mass",
+      "title": "误认为核衰变径迹半径比由质量比决定",
+      "misconception": "反冲核质量比 α 粒子大 55 倍，所以径迹半径比是 55.5。",
+      "scientificConcept": "二者动量 p = mv 严格等大，由 r = p/(qB) 知半径反比于电荷量而非质量。",
+      "counterExampleModelId": "modern-nuclear-recoil-decay",
+      "counterExamplePresetId": "cloud-chamber-alpha-external"
+    }
+  ]
+}

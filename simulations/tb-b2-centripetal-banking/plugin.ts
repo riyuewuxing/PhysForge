@@ -805,3 +805,4 @@ export const centripetalBankingPlugin: SimulationPluginV2<CentripetalBankingPara
     ctx.restore();
   },
 };
+export default centripetalBankingPlugin;

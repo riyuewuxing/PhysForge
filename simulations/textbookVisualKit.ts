@@ -652,7 +652,7 @@ export function drawInstrumentPanel(
   h: number,
   title: string,
   isPaper: boolean,
-  viewport: Pick<Viewport, 'width' | 'height'>
+  viewport: Pick<Viewport, 'width' | 'height' | 'overlayOcclusions'>
 ): { innerL: number; innerT: number; innerR: number; innerB: number } {
   const headerH = Math.round(26 * labFontScale(viewport));
   ctx.save();
@@ -675,12 +675,107 @@ export function drawInstrumentPanel(
   ctx.font = labFont(12, viewport, 700, false);
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(title, x + 12, y + headerH * 0.5 + 1);
+
+  const occlusions = viewport.overlayOcclusions ?? [];
+  const baseFontPx = Math.max(11, Math.round(12 * labFontScale(viewport)));
+  let titleW = ctx.measureText(title).width;
+  const panelRightLimit = x + w - 10;
+
+  let drawX = x + 12;
+  let drawY = y + headerH * 0.5 + 1;
+  let extraTopPush = 0;
+
+  const hitsAt = (tx: number, ty: number, tw: number, th: number) =>
+    occlusions.filter(
+      (o) => !(tx + tw <= o.left || tx >= o.right || ty + th * 0.5 <= o.top || ty - th * 0.5 >= o.bottom)
+    );
+
+  const initialHits = hitsAt(drawX, drawY, titleW, headerH * 0.72);
+  if (initialHits.length > 0) {
+    const maxBlockedRight = Math.max(...initialHits.map((o) => o.right));
+    const shiftedX = Math.max(drawX, maxBlockedRight + 10);
+    const availW = panelRightLimit - shiftedX;
+    if (availW >= titleW && hitsAt(shiftedX, drawY, titleW, headerH * 0.72).length === 0) {
+      drawX = shiftedX;
+    } else if (availW >= 120) {
+      const parts = title.split(/\s*[·|]\s*/).filter(Boolean);
+      const line1 = parts.length >= 2 ? parts.slice(0, Math.ceil(parts.length / 2)).join(' · ') : title;
+      const line2 = parts.length >= 2 ? parts.slice(Math.ceil(parts.length / 2)).join(' | ') : '';
+      if (line2 && ctx.measureText(line1).width <= availW && ctx.measureText(line2).width <= availW) {
+        const lineH = Math.round(13 * labFontScale(viewport));
+        ctx.font = labFont(10.5, viewport, 700, false);
+        ctx.fillText(line1, shiftedX, y + lineH * 0.55);
+        ctx.fillText(line2, shiftedX, y + lineH * 1.55);
+        ctx.restore();
+        return {
+          innerL: x + Math.round(36 * labFontScale(viewport)),
+          innerT: y + Math.max(headerH, lineH * 2 + 6) + 12,
+          innerR: x + w - 16,
+          innerB: y + h - Math.round(24 * labFontScale(viewport)),
+        };
+      }
+      const maxBlockedBottom = Math.max(...initialHits.map((o) => o.bottom));
+      drawX = x + 12;
+      drawY = maxBlockedBottom + Math.round(10 * labFontScale(viewport));
+      extraTopPush = Math.max(0, drawY + Math.round(10 * labFontScale(viewport)) - (y + headerH));
+    } else {
+      const maxBlockedBottom = Math.max(...initialHits.map((o) => o.bottom));
+      drawX = x + 12;
+      drawY = maxBlockedBottom + Math.round(10 * labFontScale(viewport));
+      extraTopPush = Math.max(0, drawY + Math.round(10 * labFontScale(viewport)) - (y + headerH));
+    }
+  }
+
+  // Fit panel title inside its own right border using actual measured text width (no overflow).
+  const availPanelW = Math.max(40, panelRightLimit - drawX);
+  titleW = ctx.measureText(title).width;
+  if (titleW > availPanelW) {
+    const compactPx = Math.max(11, Math.floor((baseFontPx * availPanelW) / Math.max(1, titleW)));
+    ctx.font = `700 ${compactPx}px system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    titleW = ctx.measureText(title).width;
+    if (titleW > availPanelW) {
+      // Split at natural punctuation/space into two clean lines inside the header box
+      const mid = Math.floor(title.length * 0.5);
+      const breakChars = ['（', '·', ' ', '，', '：', '→'];
+      let splitIdx = -1;
+      for (let off = 0; off < title.length; off++) {
+        for (const cand of [mid - off, mid + off]) {
+          if (cand > 2 && cand < title.length - 2 && breakChars.includes(title[cand]!)) {
+            splitIdx = cand;
+            break;
+          }
+        }
+        if (splitIdx !== -1) break;
+      }
+      if (splitIdx === -1) splitIdx = mid;
+      const l1 = title.slice(0, splitIdx).trim();
+      const l2 = title.slice(splitIdx).trim();
+      const lineH = Math.round(13 * labFontScale(viewport));
+      const newHeaderH = Math.max(headerH, lineH * 2 + 6);
+      // Redraw top header strip neatly for 2-line title
+      ctx.fillStyle = isPaper ? 'rgba(226,232,240,0.92)' : 'rgba(30,41,59,0.94)';
+      ctx.beginPath();
+      ctx.roundRect(x + 1, y + 1, w - 2, newHeaderH, [9, 9, 0, 0]);
+      ctx.fill();
+      ctx.fillStyle = isPaper ? '#0f172a' : '#f1f5f9';
+      ctx.fillText(l1, drawX, y + lineH * 0.62, availPanelW);
+      ctx.fillText(l2, drawX, y + lineH * 1.58, availPanelW);
+      ctx.restore();
+      return {
+        innerL: x + Math.round(36 * labFontScale(viewport)),
+        innerT: y + newHeaderH + extraTopPush + 12,
+        innerR: x + w - 16,
+        innerB: y + h - Math.round(24 * labFontScale(viewport)),
+      };
+    }
+  }
+
+  ctx.fillText(title, drawX, drawY, availPanelW);
   ctx.restore();
 
   return {
     innerL: x + Math.round(36 * labFontScale(viewport)),
-    innerT: y + headerH + 14,
+    innerT: y + headerH + extraTopPush + 14,
     innerR: x + w - 16,
     innerB: y + h - Math.round(24 * labFontScale(viewport)),
   };

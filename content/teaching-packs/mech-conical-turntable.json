@@ -1,0 +1,95 @@
+{
+  "id": "pack-mech-conical-turntable",
+  "title": "圆盘连接体摩擦反向与圆锥摆稳态",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修二",
+    "chapter": "第六章 圆周运动",
+    "section": "向心力与临界摩擦",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "掌握双滑块圆盘临界角速度 ω₁/ω₂/ω₃ 推导",
+      "理解圆锥摆周期 T = 2π√(Lcosθ/g) 与竖直平衡"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-m07-cone",
+      "title": "圆锥摆周期与双物块临界角速度",
+      "modelId": "mech-conical-turntable",
+      "presetId": "conical-pendulum-steady",
+      "predictPrompt": "绳长 L=1.5 m, m=1 kg 的圆锥摆以 ω=3.6 rad/s 稳定旋转时，轻绳张力 T 是否仅取决于 m、L、ω？",
+      "observeSteps": [
+        "查看 conical-pendulum-steady 的张力与倾角",
+        "切换 turntable-friction-flip 观察静摩擦随转速反向"
+      ],
+      "explainPrompt": "为什么圆锥摆 T = mω²L 与倾角 θ 无显式关系？",
+      "conclusionSummary": "由水平方程 T sinθ = mω²(L sinθ) 消去 sinθ 直接得 T = mω²L。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-m07-cone",
+      "tier": "母题",
+      "stem": "m=1 kg 小球用 L=1.5 m 轻绳做稳态圆锥摆，ω=3.6 rad/s，求轻绳张力 T 与周期 period。",
+      "options": [
+        "T=19.44 N, period≈1.745 s",
+        "T=9.80 N, period≈1.745 s",
+        "T=19.44 N, period≈2.458 s",
+        "T=12.96 N, period≈1.745 s"
+      ],
+      "answer": "A",
+      "analysis": "T sinθ = mω² L sinθ ⇒ T = mω²L = 1×3.6²×1.5 = 19.44 N；period = 2π/ω = 2π/3.6 = 1.745329 s。",
+      "modelId": "mech-conical-turntable",
+      "presetId": "conical-pendulum-steady",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "tensionN": 19.44,
+          "period": 1.7453292519943295
+        }
+      }
+    },
+    {
+      "id": "q-m07-omega1",
+      "tier": "进阶",
+      "stem": "水平圆盘上 A(mA=1 kg, rA=0.6 m)、B(mB=2 kg, rB=1.5 m) 轻绳相连，μ=0.3。求绳恰好绷直出现张力的临界角速度 ω₁。",
+      "options": [
+        "ω₁=1.40 rad/s",
+        "ω₁=1.92 rad/s",
+        "ω₁=2.21 rad/s",
+        "ω₁=0.98 rad/s"
+      ],
+      "answer": "A",
+      "analysis": "外侧 B 先达到最大静摩擦 μmBg = mBω₁²rB ⇒ ω₁ = √(μg/rB) = √(0.3×9.8/1.5) = √1.96 = 1.40 rad/s。",
+      "modelId": "mech-conical-turntable",
+      "presetId": "turntable-friction-flip",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "omega1": 1.4
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-m07-both-max",
+      "title": "误认为圆盘上两物块同时达到最大静摩擦",
+      "misconception": "转速增大时绳子两端滑块会同时开始滑动。",
+      "scientificConcept": "相同 ω 下 r 较大的 B 所需向心力 ω²r 更大，先达最大静摩擦并引发拉力出现，此后 A 摩擦可反向。",
+      "counterExampleModelId": "mech-conical-turntable",
+      "counterExamplePresetId": "turntable-friction-flip"
+    }
+  ]
+}

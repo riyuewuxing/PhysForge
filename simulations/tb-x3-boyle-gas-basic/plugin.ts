@@ -553,3 +553,4 @@ export const boyleGasPlugin: SimulationPluginV2<BoyleGasParams, BoyleGasState> =
     }
   },
 };
+export default boyleGasPlugin;

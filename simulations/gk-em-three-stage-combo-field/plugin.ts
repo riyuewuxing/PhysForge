@@ -12,7 +12,7 @@ import {
 const paramSchema: readonly ParamFieldSpec<ThreeStageComboParams>[] = [
   { key: 'uAccelV', kind: 'number', label: '加速电压 U₁', unit: 'V', min: 6, max: 36, step: 1, defaultValue: 18 },
   { key: 'uDeflectV', kind: 'number', label: '偏转电压 U₂', unit: 'V', min: -24, max: 24, step: 1, defaultValue: 12 },
-  { key: 'bFieldT', kind: 'number', label: '磁感应强度 B（+向里/−向外）', unit: 'T', min: -6, max: 6, step: 0.1, defaultValue: 2.2 },
+  { key: 'bFieldT', kind: 'number', label: '磁感应强度 B（+向里/−向外）', unit: 'T', min: -6, max: 6, step: 0.01, defaultValue: 2.2 },
   { key: 'bWidthM', kind: 'number', label: '磁场宽度 W_B', unit: 'm', min: 1.0, max: 4.5, step: 0.1, defaultValue: 2.8 },
   { key: 'chargeC', kind: 'number', label: '电荷量 q', unit: 'C', min: -2, max: 2, step: 0.5, defaultValue: 1 },
   { key: 'massKg', kind: 'number', label: '质量 m', unit: 'kg', min: 0.5, max: 4, step: 0.5, defaultValue: 1 },
@@ -49,13 +49,13 @@ export const threeStageComboFieldPlugin = defineSimulationPlugin<ThreeStageCombo
     {
       id: 'critical-tangent-bmin',
       name: '2. 临界相切不出右边界（求解 B_min）',
-      description: '磁感应强度刚好满足 R(1−sinθ) = W_B，粒子轨迹与有界磁场右边界精准相切后折返！',
+      description: '全精度临界磁感应强度满足 R(1−sinθ) = W_B（本组约 2.901341 T）；预设值 2.91 T 略高于临界（提前 8.33 mm 折返），可点击“恢复精确 B_临”验证切触。',
       params: { uAccelV: 18, uDeflectV: 12, bFieldT: 2.91, bWidthM: 2.8, chargeC: 1, massKg: 1, compareMode: 'single' },
     },
     {
       id: 'return-to-deflect-field',
-      name: '3. 强磁场 180° 折返重入偏转电场',
-      description: '增大 B 使回旋半径显著缩小，粒子从磁场左边界反向飞回偏转电场区域。',
+      name: '3. 强磁场折返离开磁场左边界',
+      description: '增大 B 使回旋半径缩小，粒子从磁场左边界反向飞出；当 |y| > 1.3 m 时绕过上/下极板进入板外无场漂移区，|y| < 1.3 m 时从开口重入偏转电场。',
       params: { uAccelV: 18, uDeflectV: 10, bFieldT: 4.8, bWidthM: 3.0, chargeC: 1, massKg: 1, compareMode: 'single' },
     },
     {
@@ -95,7 +95,7 @@ export const threeStageComboFieldPlugin = defineSimulationPlugin<ThreeStageCombo
         id: 'stage-3-cyclotron',
         label: '回旋半径与右边界相切临界 B_min',
         latex: 'R=\\frac{mv_1}{|qB|},\\quad B_{\\min}=\\frac{mv_1(1\\mp\\sin\\theta)}{|q|W_B}',
-        substitutedLatex: `R=${rText}\\,\\mathrm{m},\\quad B_{\\min}=${a.bMinTangent.toFixed(2)}\\,\\mathrm{T}`,
+        substitutedLatex: `R=${rText}\\,\\mathrm{m},\\quad B_{\\min}=${a.bMinTangent.toFixed(6)}\\,\\mathrm{T}`,
       },
     ];
   },

@@ -310,13 +310,13 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
       const apexY = baseY + Math.min(2.1, (apexX - baseLeft) * Math.tan(rad));
       const slopeLen = Math.hypot(apexX - baseLeft, apexY - baseY);
 
-      drawInstrumentPanel(
+      const inclinePanel = drawInstrumentPanel(
         ctx,
         panelTL.x,
         panelTL.y,
         panelBR.x - panelTL.x,
         panelBR.y - panelTL.y,
-        `斜面滑轮连接体（θ=${params.inclineDeg}° · a=${state.accelMps2.toFixed(2)} m/s² · 绳张力 T=${state.internalForceN.toFixed(1)} N${state.hitEndStop ? ' · 已抵终点' : ''}）`,
+        `斜面滑轮连接体（θ=${params.inclineDeg}° · a=${state.accelMps2.toFixed(2)} m/s² · T=${state.internalForceN.toFixed(1)} N${state.hitEndStop ? ' · 已抵终点' : ''}）`,
         isPaper,
         viewport
       );
@@ -494,7 +494,8 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
       ctx.font = labFont(10.5, viewport, 600, true);
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
-      ctx.fillText(`斜长=${slopeLen.toFixed(1)}m · μ=${params.frictionMu.toFixed(2)}`, panelTL.x + 14, panelBR.y - 22);
+      // Place slope readout in the open upper-left bay, clear of the aluminum rail at baseY.
+      ctx.fillText(`斜长=${slopeLen.toFixed(1)}m · μ=${params.frictionMu.toFixed(2)}`, panelTL.x + 14, inclinePanel.innerT + 2);
       ctx.restore();
     } else {
       // 模式二：水平双物块推动模型（死区跟拍 + 无支腿无红挡板开放视差无限水平面 + 紧贴挤压 A/B 立体金属块）
@@ -579,3 +580,4 @@ export const inclinePulleyPlugin: SimulationPluginV2<InclinePulleyParams, Inclin
     }
   },
 };
+export default inclinePulleyPlugin;

@@ -267,13 +267,13 @@ export const waveFormationPlugin: SimulationPluginV2<WaveFormationParams, WaveFo
     if (activeLayers.has('rope')) {
       const boxTL = worldToScreen(-2.68, 1.56, viewport);
       const boxBR = worldToScreen(2.68, 0.16, viewport);
-      drawInstrumentPanel(
+      const ropePanel = drawInstrumentPanel(
         ctx,
         boxTL.x,
         boxTL.y,
         boxBR.x - boxTL.x,
         boxBR.y - boxTL.y,
-        `横波传播：${params.direction === 'right' ? '向右 (+x) →' : '← 向左 (−x)'}   v = λ/T = ${state.waveSpeedMs.toFixed(2)} m/s   （质点只在导槽内上下振动、绝不随波迁移）`,
+        `横波传播：${params.direction === 'right' ? '向右(+x)→' : '←向左(−x)'} · v=λ/T=${state.waveSpeedMs.toFixed(2)} m/s（质点不随波迁移）`,
         isPaper,
         viewport
       );
@@ -302,23 +302,25 @@ export const waveFormationPlugin: SimulationPluginV2<WaveFormationParams, WaveFo
       ctx.fill();
       ctx.stroke();
 
-      // 因果起振波前扫描线
+      // 因果起振波前扫描线（标注置底部且与标题/P 质点错开）
       if (params.causalStartup && state.wavefrontDistM < WAVE_SPAN_M) {
-        const wfTop = worldToScreen(ropeWorldX(state.wavefrontXM), ROPE_CENTER_Y + 0.5, viewport);
+        const wfTopRaw = worldToScreen(ropeWorldX(state.wavefrontXM), ROPE_CENTER_Y + 0.5, viewport);
         const wfBot = worldToScreen(ropeWorldX(state.wavefrontXM), ROPE_CENTER_Y - 0.5, viewport);
+        const wfTopY = Math.max(ropePanel.innerT + 2, wfTopRaw.y);
+        const wfBotY = Math.min(boxBR.y - 18, wfBot.y);
         ctx.strokeStyle = accentAmber;
         ctx.setLineDash([5, 4]);
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(wfTop.x, wfTop.y);
-        ctx.lineTo(wfBot.x, wfBot.y);
+        ctx.moveTo(wfTopRaw.x, wfTopY);
+        ctx.lineTo(wfBot.x, wfBotY);
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.fillStyle = accentAmber;
         ctx.font = labFont(10.5, viewport, 700, false);
         ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.fillText('波前', wfTop.x, wfTop.y - 3);
+        ctx.textBaseline = 'top';
+        ctx.fillText('波前', wfBot.x, Math.min(boxBR.y - 14, wfBotY + 3));
       }
 
       // 弹性波绳柔光外晕 + 亮芯连线
@@ -578,3 +580,4 @@ export const waveFormationPlugin: SimulationPluginV2<WaveFormationParams, WaveFo
     }
   },
 };
+export default waveFormationPlugin;

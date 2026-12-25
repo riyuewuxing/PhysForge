@@ -8,22 +8,41 @@ import {
   type BuiltinPresetAsset,
   type GlobalSearchEntry
 } from '../packages/workspace-vault/src/index.js';
-import { simulationCatalog } from '../simulations/catalog.js';
+import {
+  LEGACY_MODEL_ALIASES,
+  resolveCanonicalModelId,
+  simulationCatalog
+} from '../simulations/catalog.js';
 import { simulationPlugins } from '../simulations/registry.js';
+import { assertCatalogIntegrity } from './vaultIntegrity.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const presetsRoot = path.resolve(__dirname, '../content/presets');
+const baselinePath = path.resolve(__dirname, '../docs/v6/BASELINE_99786679d.json');
+
+interface BaselineSnapshot {
+  readonly native: readonly { readonly id: string }[];
+  readonly legacyAliases: Readonly<Record<string, string>>;
+}
 
 async function main(): Promise<void> {
-  if (simulationCatalog.length !== 43 || simulationPlugins.length !== 43) {
-    throw new Error(
-      `Expected 43 simulation units, got catalog=${simulationCatalog.length}, registry=${simulationPlugins.length}.`
-    );
-  }
+  const baseline = JSON.parse(fs.readFileSync(baselinePath, 'utf8')) as BaselineSnapshot;
+  const baselineNativeIds = baseline.native.map((n) => n.id);
 
-  for (const entry of simulationCatalog) {
-    if (!entry.meta.textbookRef.trim()) {
-      throw new Error(`Model ${entry.meta.id} has empty textbookRef.`);
+  // Check catalog/registry parity, duplicates, aliases, immutable 43-unit core, and 84-model baseline subset
+  const report = assertCatalogIntegrity({
+    catalog: simulationCatalog,
+    registryIds: simulationPlugins.map((p) => p.meta.id),
+    legacyAliases: LEGACY_MODEL_ALIASES,
+    resolveCanonical: resolveCanonicalModelId,
+    baselineNativeIds
+  });
+
+  // Ensure baseline legacy alias keys are all preserved
+  for (const [alias, expectedTarget] of Object.entries(baseline.legacyAliases)) {
+    const actualTarget = resolveCanonicalModelId(alias);
+    if (actualTarget !== expectedTarget) {
+      throw new Error(`Baseline alias regression for ${alias}: expected ${expectedTarget}, got ${actualTarget}`);
     }
   }
 
@@ -49,6 +68,13 @@ async function main(): Promise<void> {
   if (restored.length !== merged) {
     throw new Error(`Vault ZIP roundtrip mismatch: ${restored.length} vs ${merged}`);
   }
+  const restoredIds = new Set(restored.map((r) => r.id));
+  for (const asset of assets) {
+    const expectedId = `builtin:${asset.modelId}:${asset.id}`;
+    if (!restoredIds.has(expectedId)) {
+      throw new Error(`Vault ZIP roundtrip missing preset asset: ${expectedId}`);
+    }
+  }
 
   const entries: GlobalSearchEntry[] = simulationCatalog.map((c) => ({
     kind: 'model',
@@ -64,7 +90,7 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `✓ Verified Vault + 43-unit catalog integrity: merged=${merged} builtin scenes, ZIP=${zipBytes.byteLength} B, search hits=${hits.length}`
+    `✓ Verified Vault + catalog integrity: catalog=${report.catalogCount}, registry=${report.registryCount}, historical43=${report.historical43Covered}/43, baseline84=${report.baselineCovered}/84, added=[${report.addedSinceBaseline.join(',')}], aliases=${report.aliasCount}, merged=${merged} builtin scenes, ZIP=${zipBytes.byteLength} B, search hits=${hits.length}`
   );
 }
 

@@ -10,6 +10,8 @@ export interface HookeSpringParams extends Record<string, number | boolean | str
   k2: number;
   /** 悬挂钩码个数（每个 0.5 kg） */
   hookCount: number;
+  /** 可选独立标定拉力 (N)；0 时使用离散钩码，>0 时提供精确标定工况（如 2.0 N） */
+  calibrationForceN: number;
   /** 是否开启空气/结构阻尼自然落稳 */
   damping: boolean;
 }
@@ -34,10 +36,14 @@ export interface HookeSpringState {
   totalEnergyJ: number;
   /** 初始总能量 */
   initialEnergyJ: number;
+  /** True when the load exceeds the declared teaching linear range. */
+  isOverRange: boolean;
 }
 
 const G = 9.8;
 const HOOK_MASS_KG = 0.5;
+/** Teaching-scale linear range used by the J05 spring scale. */
+export const SPRING_SCALE_MAX_FORCE_N = 20;
 
 export function computeEffectiveK(params: HookeSpringParams): number {
   const k1 = Math.max(1, params.k1);
@@ -61,9 +67,13 @@ function getDynamicsCoeffs(params: HookeSpringParams): {
 } {
   const kEff = computeEffectiveK(params);
   const count = Math.max(0, Math.round(params.hookCount));
-  const mLoad = count * HOOK_MASS_KG;
+  const calForce =
+    typeof params.calibrationForceN === 'number' && Number.isFinite(params.calibrationForceN) && params.calibrationForceN > 0
+      ? params.calibrationForceN
+      : 0;
+  const fLoad = calForce > 0 ? calForce : count * HOOK_MASS_KG * G;
+  const mLoad = fLoad / G;
   const mDyn = Math.max(0.25, mLoad);
-  const fLoad = mLoad * G;
   const c = params.damping ? 2 * 0.36 * Math.sqrt(kEff * mDyn) : 0;
   const xEq = fLoad / kEff;
   return { kEff, mLoad, mDyn, fLoad, c, xEq };
@@ -91,6 +101,7 @@ export const hookeSpringEngine: SimulationEngine<HookeSpringParams, HookeSpringS
       eqExtensionM: xEq,
       totalEnergyJ: e0,
       initialEnergyJ: e0,
+      isOverRange: fLoad > SPRING_SCALE_MAX_FORCE_N,
     };
   },
 
@@ -140,6 +151,7 @@ export const hookeSpringEngine: SimulationEngine<HookeSpringParams, HookeSpringS
         eqExtensionM: xEq,
         totalEnergyJ,
         initialEnergyJ: state.initialEnergyJ,
+        isOverRange: fLoad > SPRING_SCALE_MAX_FORCE_N,
       },
       events: [],
     };
@@ -156,6 +168,7 @@ export const hookeSpringEngine: SimulationEngine<HookeSpringParams, HookeSpringS
       eqExtensionM: state.eqExtensionM,
       hookMassKg: count * HOOK_MASS_KG,
       totalEnergyJ: state.totalEnergyJ,
+      isOverRange: state.isOverRange ? 1 : 0,
     };
   },
 

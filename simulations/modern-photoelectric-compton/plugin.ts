@@ -43,7 +43,7 @@ const paramSchema: readonly ParamFieldSpec<PhotoelectricComptonParams>[] = [
   { key: 'freezeRefEnabled', kind: 'boolean', label: '同材料参考曲线', defaultValue: true },
   { key: 'refWavelengthNm', kind: 'number', label: '参考波长 λ_ref', unit: 'nm', defaultValue: 450, min: 200, max: 750, step: 5 },
   { key: 'refIntensityRel', kind: 'number', label: '同材料参考光强 P_ref', defaultValue: 0.8, min: 0, max: 3.0, step: 0.1 },
-  { key: 'xrayWavelengthNm', kind: 'number', label: '入射 X 射线波长 λ', unit: 'nm', defaultValue: 0.071, min: 0.01, max: 0.2, step: 0.002 },
+  { key: 'xrayWavelengthNm', kind: 'number', label: '入射 X 射线波长 λ', unit: 'nm', defaultValue: 0.071, min: 0.01, max: 0.2, step: 0.001 },
   { key: 'scatterAngleDeg', kind: 'number', label: '光子散射角 θ', unit: '°', defaultValue: 90, min: 0, max: 180, step: 5 }
 ];
 

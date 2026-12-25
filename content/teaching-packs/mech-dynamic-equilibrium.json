@@ -1,0 +1,97 @@
+{
+  "id": "pack-mech-dynamic-equilibrium",
+  "title": "动态平衡几何图解（活结、死结与矢量三角形）",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修一",
+    "chapter": "第三章 相互作用——力",
+    "section": "共点力的平衡与动态分析",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "区分死结两绳张力不等与活结轻滑轮等张力",
+      "用矢量三角形求动态拉力最小值"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-m02-knot",
+      "title": "死结极小拉力与活结等张力对比",
+      "modelId": "mech-dynamic-equilibrium",
+      "presetId": "dead-knot-triangle",
+      "predictPrompt": "质量 2 kg 重物挂在死结上，固定斜绳与竖直方向夹角 37° 时，旋转拉力 F₂ 的最小值是多少？",
+      "observeSteps": [
+        "查看死结初始态力矢量三角形与最小拉力读数",
+        "对比活结轻滑轮预设两段绳张力是否相等"
+      ],
+      "explainPrompt": "为什么 F₂ 垂直于 F₁ 时取得极小值 mg sin θ？",
+      "conclusionSummary": "矢量三角形中点到定方向直线的垂线段最短，F₂min = mg sin θ；活结两绳对称等张力。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-m02-dead-knot",
+      "tier": "母题",
+      "stem": "m=2 kg 物体由死结悬挂（g=9.8 m/s²），定方向斜绳与竖直成 37°，求拉力 F₂ 的最小值与此时定绳拉力 F₁。",
+      "options": [
+        "F₂min≈11.80 N, F₁≈15.65 N",
+        "F₂min≈15.65 N, F₁≈11.80 N",
+        "F₂min=9.80 N, F₁=9.80 N",
+        "F₂min=19.60 N, F₁=19.60 N"
+      ],
+      "answer": "A",
+      "analysis": "矢量三角形直角条件 F₂⊥F₁：F₂min = mg sin37° = 19.6×sin(37°) = 11.79557 N，F₁ = mg cos37° = 19.6×cos(37°) = 15.65326 N。",
+      "modelId": "mech-dynamic-equilibrium",
+      "presetId": "dead-knot-triangle",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "minPullForceN": 11.795574453780146,
+          "force1": 15.65325599692694,
+          "force2": 11.795574453780146
+        }
+      }
+    },
+    {
+      "id": "q-m02-active-pulley",
+      "tier": "基础",
+      "stem": "质量 2 kg 的重物通过轻光滑动滑轮（活结）挂在两段对称轻绳上，绳与竖直方向夹角 45°，求两段绳张力 T₁、T₂。",
+      "options": [
+        "T₁=T₂≈13.86 N",
+        "T₁=T₂=9.80 N",
+        "T₁=19.60 N, T₂=9.80 N",
+        "T₁=T₂≈6.93 N"
+      ],
+      "answer": "A",
+      "analysis": "活结两侧张力相等：2T cos45° = mg ⇒ T = mg / √2 = 19.6 / √2 = 13.85929 N。",
+      "modelId": "mech-dynamic-equilibrium",
+      "presetId": "active-pulley-symmetry",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "force1": 13.85929291125633,
+          "force2": 13.85929291125633
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-m02-knot-confusion",
+      "title": "混淆死结与活结的张力约束",
+      "misconception": "同一根杆或结点处两段细绳的拉力必然大小相等。",
+      "scientificConcept": "仅光滑轻滑轮/活结跨同一根绳时两侧张力相等；死结分成两根独立绳，张力可不相等。",
+      "counterExampleModelId": "mech-dynamic-equilibrium",
+      "counterExamplePresetId": "dead-knot-triangle"
+    }
+  ]
+}

@@ -429,10 +429,22 @@ export function checkInvariants(
   }
 
   // In uniform crossed fields the electric work is exactly q E_y Δy.
+  // Normalize by the characteristic energy scale (J) so cycloid cusps where
+  // K1 ≈ 0 and W ≈ 0 do not amplify O(N·ε·K_char) round-off into false failures,
+  // while keeping the strict 1e-8 relative tolerance on every step without skipping.
+  const mass=Math.max(params.mass,1e-12);
   const work=params.charge*params.electricFieldY*(p1.state.position.y-p0.state.position.y);
-  const k0=kineticEnergy3D(Math.max(params.mass,1e-12),p0.state.velocity);
-  const k1=kineticEnergy3D(Math.max(params.mass,1e-12),p1.state.velocity);
-  const err=Math.abs(k1-k0-work)/Math.max(Math.abs(k0),Math.abs(k1),Math.abs(work),1e-12);
+  const k0=kineticEnergy3D(mass,p0.state.velocity);
+  const k1=kineticEnergy3D(mass,p1.state.velocity);
+  let kChar=0;
+  if(params.charge*params.magneticFieldZ!==0){
+    const vd=params.electricFieldY/params.magneticFieldZ;
+    const vRot0=Math.hypot(p0.state.velocity.x-vd,p0.state.velocity.y);
+    const vMax=Math.abs(vd)+vRot0;
+    kChar=0.5*mass*vMax*vMax;
+  }
+  const eScale=Math.max(Math.abs(k0),Math.abs(k1),Math.abs(work),kChar,1e-12);
+  const err=Math.abs(k1-k0-work)/eScale;
   return [{name:'匀强电场功与动能变化一致',measuredError:err,tolerance:1e-8,passed:err<1e-8}];
 }
 

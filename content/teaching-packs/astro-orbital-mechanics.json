@@ -1,0 +1,97 @@
+{
+  "id": "pack-astro-orbital-mechanics",
+  "title": "万有引力、开普勒椭圆、霍曼转移与拉格朗日点",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修二",
+    "chapter": "第七章 万有引力与宇宙航行",
+    "section": "宇宙航行与轨道变轨",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "用活力公式求椭圆轨道半长轴、偏心率与比能量",
+      "验证逃逸速度 v₂ = √2 v₁ 对应抛物线能量 E=0"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-m10-kepler",
+      "title": "活力公式与霍曼变轨对比",
+      "modelId": "astro-orbital-mechanics",
+      "presetId": "kepler-ellipse-second-law",
+      "predictPrompt": "近地点 r=1 以 v₀=1.2 v_环 切向发射时，轨道偏心率与半长轴是多少？",
+      "observeSteps": [
+        "运行 kepler-ellipse-second-law 核对 energyNorm 与 angularMomNorm",
+        "切换 solar-escape-velocity 观察 E=0 抛物线逃逸"
+      ],
+      "explainPrompt": "为什么近地点加速增大机械能后，周期变长反而平均角速度变小？",
+      "conclusionSummary": "活力公式 ε = ½v² − 1/r = −1/(2a)；v₀ = √2 时 ε = 0，达到逃逸临界。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-m10-ellipse",
+      "tier": "母题",
+      "stem": "归一化天体轨道 r₀=1、v₀=1.2（切向发射），求比能量 energyNorm、半长轴 semiMajorAxisNorm 与比角动量 angularMomNorm。",
+      "options": [
+        "ε=−0.28, a≈1.786, L=1.20",
+        "ε=−0.50, a=1.000, L=1.20",
+        "ε=+0.22, a=−2.273, L=1.20",
+        "ε=−0.28, a=1.440, L=1.00"
+      ],
+      "answer": "A",
+      "analysis": "ε = ½×1.2² − 1/1 = 0.72 − 1 = −0.28；a = −1/(2ε) = 1/0.56 = 1.785714；L = r₀v₀ = 1.2。",
+      "modelId": "astro-orbital-mechanics",
+      "presetId": "kepler-ellipse-second-law",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "energyNorm": -0.28,
+          "semiMajorAxisNorm": 1.7857142857142856,
+          "angularMomNorm": 1.2
+        }
+      }
+    },
+    {
+      "id": "q-m10-escape",
+      "tier": "进阶",
+      "stem": "归一化太阳轨道 r₀=1 处以 v₀=√2 切向发射，求比机械能 energyNorm 与偏心率 eccentricity。",
+      "options": [
+        "ε=0, e=1",
+        "ε=−0.5, e=0",
+        "ε=+0.5, e=1.414",
+        "ε=0, e=0.5"
+      ],
+      "answer": "A",
+      "analysis": "逃逸速度条件 ε = ½(√2)² − 1 = 0，对应抛物线轨道偏心率 e = 1。",
+      "modelId": "astro-orbital-mechanics",
+      "presetId": "solar-escape-velocity",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "energyNorm": 0,
+          "eccentricity": 1
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-m10-boost-faster",
+      "title": "误认为卫星变轨加速后新轨道周期一定变短",
+      "misconception": "火箭向前喷气加速后，卫星始终比原来跑得更快且绕地球一圈用时更短。",
+      "scientificConcept": "切向加速抬升远地点导致半长轴 a 增大，由开普勒第三定律 T ∝ a^(3/2) 可知周期变长。",
+      "counterExampleModelId": "astro-orbital-mechanics",
+      "counterExamplePresetId": "hohmann-geo-transfer"
+    }
+  ]
+}

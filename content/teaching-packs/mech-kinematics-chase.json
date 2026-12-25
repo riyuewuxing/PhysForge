@@ -1,0 +1,98 @@
+{
+  "id": "pack-mech-kinematics-chase",
+  "title": "运动学追及相遇与反应时间多过程图像",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修一",
+    "chapter": "第二章 匀变速直线运动的研究",
+    "section": "追及相遇与刹车问题",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握反应时间与匀减速组合位移计算",
+      "理解静止匀加速追匀速的共速极值规律"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-m01-chase",
+      "title": "反应后刹车追及与加速追及间距演化",
+      "modelId": "mech-kinematics-chase",
+      "presetId": "brake-safe-margin",
+      "predictPrompt": "A 车在 0.4 s 反应时间内匀速行驶 20 m/s，随后以 −4 m/s² 刹车，0.5 s 时刻两车间距是多少？",
+      "observeSteps": [
+        "运行 brake-safe-margin 预设至 0.5 s",
+        "核对 xA、xB 与间距 gap"
+      ],
+      "explainPrompt": "为什么追及问题中速度相等时刻对应间距的极值点？",
+      "conclusionSummary": "分段积分反应期匀速与制动期匀变速；两车共速时刻 Δx 取得极值。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-m01-brake-05",
+      "tier": "基础",
+      "stem": "A 车从 x=0 以 20 m/s 行驶，经 0.4 s 反应后以 a=−4 m/s² 制动；B 车从 x=42 m 以 6 m/s 匀速同向行驶。求 t=0.5 s 时两车位置与间距。",
+      "options": [
+        "xA=9.98 m, xB=45 m, gap=35.02 m",
+        "xA=9.5 m, xB=45 m, gap=35.5 m",
+        "xA=10.0 m, xB=45 m, gap=35.0 m",
+        "xA=8.0 m, xB=42 m, gap=34.0 m"
+      ],
+      "answer": "A",
+      "analysis": "0–0.4 s 内 xA₁ = 20×0.4 = 8 m；0.4–0.5 s 内 xA₂ = 20×0.1 − ½×4×0.1² = 1.98 m，故 xA = 9.98 m。xB = 42 + 6×0.5 = 45 m，gap = 35.02 m。",
+      "modelId": "mech-kinematics-chase",
+      "presetId": "brake-safe-margin",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "xA": 9.98,
+          "xB": 45,
+          "gap": 35.02
+        }
+      }
+    },
+    {
+      "id": "q-m01-accel-05",
+      "tier": "母题",
+      "stem": "A 车自原点静止以 a=2 m/s² 匀加速追赶前方 16 m 处以 8 m/s 匀速行驶的 B 车，求 t=0.5 s 时的 xA、vA 与间距 gap。",
+      "options": [
+        "xA=0.25 m, vA=1.0 m/s, gap=19.75 m",
+        "xA=0.50 m, vA=2.0 m/s, gap=19.50 m",
+        "xA=0.25 m, vA=1.0 m/s, gap=16.00 m",
+        "xA=1.00 m, vA=2.0 m/s, gap=15.00 m"
+      ],
+      "answer": "A",
+      "analysis": "xA = ½at² = 0.5×2×0.25 = 0.25 m，vA = at = 1.0 m/s，xB = 16 + 8×0.5 = 20 m，gap = 19.75 m。",
+      "modelId": "mech-kinematics-chase",
+      "presetId": "catchup-acceleration",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "xA": 0.25,
+          "vA": 1,
+          "gap": 19.75
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-m01-reaction",
+      "title": "忽视驾驶员反应时间内车辆仍做匀速运动",
+      "misconception": "遇到前方障碍瞬间刹车距离即可从 t=0 直接按 v₀²/(2a) 计算。",
+      "scientificConcept": "总停车距离等于反应距离 v₀t_反 与制动距离 v₀²/(2|a|) 之和。",
+      "counterExampleModelId": "mech-kinematics-chase",
+      "counterExamplePresetId": "brake-safe-margin"
+    }
+  ]
+}

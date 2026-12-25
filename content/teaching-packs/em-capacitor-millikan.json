@@ -1,0 +1,98 @@
+{
+  "id": "pack-em-capacitor-millikan",
+  "title": "平行板电容器动态分析与密立根油滴平衡",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修三",
+    "chapter": "第十章 静电场中的能量",
+    "section": "电容器的电容与动态分析",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "区分断开开关 Q 恒定（E 与 d 无关）与闭合开关 U 恒定（E ∝ 1/d）",
+      "掌握接地参考极板对点电势 φ_P 的影响"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-e02-cap",
+      "title": "断开开关拉大板距时的场强不变性",
+      "modelId": "em-capacitor-millikan",
+      "presetId": "open-switch-distance-invariant",
+      "predictPrompt": "200 V 充电后断开开关，将板距从 20 mm 拉大至 28 mm，板间场强 E 与极板电压 U 如何变化？",
+      "observeSteps": [
+        "查看 open-switch-distance-invariant 读数",
+        "对比 U、E 与探针 φ_P（距下板 0.4d）"
+      ],
+      "explainPrompt": "为什么仅改变板距 d 时断开开关的板间场强 E 保持不变？",
+      "conclusionSummary": "Q 恒定时 E = σ/ε₀ = Q/(ε₀εᵣS)，与 d 无关；因此 U = Ed 正比于 d 升高至 280 V。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-e02-open-q",
+      "tier": "母题",
+      "stem": "平行板电容器在 U₀=200 V、d₀=20 mm 下充完电后断开开关，拉大间距至 d=28 mm（下极板接地，探针位于 0.4d 处），求场强 E、电压 U 与探针电势 φ_P。",
+      "options": [
+        "E=10000 V/m, U=280 V, φP=112 V",
+        "E=7143 V/m, U=200 V, φP=80 V",
+        "E=14000 V/m, U=280 V, φP=140 V",
+        "E=10000 V/m, U=200 V, φP=80 V"
+      ],
+      "answer": "A",
+      "analysis": "Q 恒定且 S、εᵣ 不变，故 E = U₀/d₀ = 200/0.02 = 10000 V/m；U = E·d = 10000×0.028 = 280 V；φ_P = 0.4U = 112 V。",
+      "modelId": "em-capacitor-millikan",
+      "presetId": "open-switch-distance-invariant",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "fieldE": 10000,
+          "voltageV": 280,
+          "phiPV": 112
+        }
+      }
+    },
+    {
+      "id": "q-e02-closed-u",
+      "tier": "基础",
+      "stem": "闭合开关保持 U₀=200 V 恒定，板距减小至 d=16 mm，探针位于中点 p=0.5，求板间场强 E 与中点电势 φ_P。",
+      "options": [
+        "E=12500 V/m, φP=100 V",
+        "E=10000 V/m, φP=100 V",
+        "E=12500 V/m, φP=80 V",
+        "E=8000 V/m, φP=100 V"
+      ],
+      "answer": "A",
+      "analysis": "U 恒定为 200 V，E = U/d = 200/0.016 = 12500 V/m；中点电势 φ_P = 0.5×200 = 100 V。",
+      "modelId": "em-capacitor-millikan",
+      "presetId": "closed-switch-const-u",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "fieldE": 12500,
+          "voltageV": 200,
+          "phiPV": 100
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-e02-open-e-drop",
+      "title": "误认为断开开关拉大板距后场强会变小",
+      "misconception": "不管开关通断，只要极板间距 d 变大，由 E=U/d 就必然导致场强 E 减小。",
+      "scientificConcept": "断开开关时 Q 不变，U 随 d 线性增大，比值 U/d = E 保持严格不变。",
+      "counterExampleModelId": "em-capacitor-millikan",
+      "counterExamplePresetId": "open-switch-distance-invariant"
+    }
+  ]
+}

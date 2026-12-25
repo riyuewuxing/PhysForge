@@ -1,0 +1,97 @@
+{
+  "id": "pack-stse-em-launch-regen-brake",
+  "title": "电磁弹射与新能源再生制动能量账本",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第二章 电磁感应",
+    "section": "安培力推进与再生制动节能",
+    "curriculumTags": [
+      "物理观念",
+      "科学态度与责任"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握再生制动初始感应电流 I₀ = BLv₀/(R+r)",
+      "理解能量账本残差 ledgerResidualJ = 0 的能量转化核算"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-s03-regen",
+      "title": "纯电磁再生制动电流与能量回收比例",
+      "modelId": "stse-em-launch-regen-brake",
+      "presetId": "ev-pure-em-regen-brake",
+      "predictPrompt": "质量 1200 kg 的电动车以 v₀=25 m/s 进入再生制动（B=6 T, L=3 m, r=0.08 Ω, R=0.42 Ω），初始动能和初始电流是多少？",
+      "observeSteps": [
+        "运行 ev-pure-em-regen-brake 0.5 s",
+        "核对 ledgerResidualJ 与 E_k + E_regen + E_joule = E_0"
+      ],
+      "explainPrompt": "为什么降低内阻占比 r/(R+r) 可以提高能量回收率？",
+      "conclusionSummary": "回收比 η = R/(R+r) = 0.42/0.50 = 84%；全过程能量账本闭合无损失漏洞。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-s03-regen",
+      "tier": "母题",
+      "stem": "m=1200 kg, v₀=25 m/s, B=6 T, L=3 m, r=0.08 Ω, R=0.42 Ω 纯电磁再生制动，求初始动能（kJ）、初始电流 I₀ 与 0.5 s 后能量账本残差。",
+      "options": [
+        "Ek0=375 kJ, I0=900 A, res=0",
+        "Ek0=375 kJ, I0=1071 A, res=0",
+        "Ek0=750 kJ, I0=900 A, res=0",
+        "Ek0=375 kJ, I0=450 A, res=0"
+      ],
+      "answer": "A",
+      "analysis": "E_k0 = ½×1200×25² = 375 kJ；I₀ = BLv₀/(R+r) = 6×3×25/0.50 = 900 A；账本残差严格为 0。",
+      "modelId": "stse-em-launch-regen-brake",
+      "presetId": "ev-pure-em-regen-brake",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "energyInitialKj": 375,
+          "currentA": 900,
+          "ledgerResidualJ": 0
+        }
+      }
+    },
+    {
+      "id": "q-s03-blended",
+      "tier": "基础",
+      "stem": "m=1200 kg, v₀=20 m/s, B=5 T, L=2.5 m, r=0.08 Ω, R=0.32 Ω 混合制动，求初始动能（kJ）与初始发电电流 I₀。",
+      "options": [
+        "Ek0=240 kJ, I0=625 A",
+        "Ek0=240 kJ, I0=781 A",
+        "Ek0=480 kJ, I0=625 A",
+        "Ek0=240 kJ, I0=500 A"
+      ],
+      "answer": "A",
+      "analysis": "E_k0 = ½×1200×20² = 240 kJ；I₀ = 5×2.5×20 / (0.08+0.32) = 250 / 0.40 = 625 A。",
+      "modelId": "stse-em-launch-regen-brake",
+      "presetId": "ev-blended-regen-mech",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "energyInitialKj": 240,
+          "currentA": 625
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-s03-100-regen",
+      "title": "误认为再生制动可 100% 回收全部汽车动能",
+      "misconception": "没有机械刹车片时，电动车动能会 100% 充回电池。",
+      "scientificConcept": "电路内阻焦耳热损耗不可避免，最多回收 R/(R+r) 的电磁制动功（无风阻时亦小于 100%）。",
+      "counterExampleModelId": "stse-em-launch-regen-brake",
+      "counterExamplePresetId": "ev-pure-em-regen-brake"
+    }
+  ]
+}

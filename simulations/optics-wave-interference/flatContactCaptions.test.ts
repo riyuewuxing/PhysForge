@@ -109,11 +109,14 @@ describe('O01 compact direct flat contact heading lane',()=>{
     expect(fixed.geometry).toEqual(base.geometry);
     expect(fixed.marks.length).toEqual(base.marks.length);
     const changes=fixed.marks.flatMap((v,i)=>v.y!==base.marks[i]!.y?[v.word]:[]);
-    expect(changes).toEqual([...exactHeadlines,'x / mm']);
+    expect(changes).toEqual([...exactHeadlines]);
     for(const [i,v] of fixed.marks.entries())expect({...v,y:base.marks[i]!.y}).toEqual(base.marks[i]);
     const m=createWorldMapper(defaultViewport);
     for(const text of ['0.0','5.0','10.0','15.0','20.0'])expect(fixed.marks.find(v=>v.word===text)!.y).toBeCloseTo(m.toY(-.88),6);
     const axisY=fixed.marks.find(v=>v.word==='x / mm')!.y;
+    const baseAxisY=base.marks.find(v=>v.word==='x / mm')!.y;
+    expect(baseAxisY).toBeLessThan(m.toY(-1.28)-7);
+    expect(baseAxisY).toBeGreaterThan(m.toY(-.88)+8);
     expect(axisY).toBeLessThan(m.toY(-1.28)-7);
     expect(axisY).toBeGreaterThan(m.toY(-.88)+8);
     expect(draw({...actualChrome,title:{...actualChrome.title,bottom:100}})).toEqual(base);
@@ -126,4 +129,55 @@ describe('O01 compact direct flat contact heading lane',()=>{
       {...defaults,defectMode:'bump' as const}
     ])expect(draw(actualChrome,p)).toEqual(draw(undefined,p));
   });
+
+  it.each([0.002, 0.004, 0.012, 0.030])(
+    'keeps all five wedge ticks on one row and keeps x/mm clear of the wavelength rail at offline sidebar canvas size (α=%s°)',
+    (angleDeg)=>{
+      for(const theme of ['chalkboard','projector'] as const){
+        const vp:Viewport={width:930,height:540,dpr:1,scale:.85,offsetX:0,offsetY:0,theme};
+        const p:WaveOpticsParams={...defaults,mode:'thin-film-wedge',wedgeAngleDeg:angleDeg,defectMode:'flat'};
+        const marks:Mark[]=[];
+        const segs:{x1:number;y1:number;x2:number;y2:number}[]=[];
+        let path:{x:number;y:number}[]=[];
+        const g={font:'10px sans-serif',strokeStyle:'',fillStyle:'',lineWidth:1,textAlign:'left',textBaseline:'alphabetic',globalAlpha:1,
+          save(){},restore(){},
+          beginPath(){path=[];},moveTo(x:number,y:number){path.push({x,y});},lineTo(x:number,y:number){path.push({x,y});},
+          setLineDash(){},
+          stroke(){for(let i=1;i<path.length;i++)segs.push({x1:path[i-1]!.x,y1:path[i-1]!.y,x2:path[i]!.x,y2:path[i]!.y});},
+          strokeRect(){},drawImage(){},
+          measureText(word:string){
+            const size=Array.from(word).reduce((s,ch)=>s+(/[0-9]/.test(ch)?.556:/[. ]/.test(ch)?.278:ch.codePointAt(0)!>0x7f?1:.6),0)*parseFloat(this.font);
+            return {width:size,actualBoundingBoxLeft:size/2,actualBoundingBoxRight:size/2,actualBoundingBoxAscent:5,actualBoundingBoxDescent:5};
+          },
+          fillText(word:string,x:number,y:number){marks.push({word,x,y,font:this.font,color:this.fillStyle});},
+        };
+        const prior=Object.getOwnPropertyDescriptor(globalThis,'document');
+        Object.defineProperty(globalThis,'document',{configurable:true,value:{createElement:()=>({width:0,height:0,
+          getContext:()=>({createImageData:(w:number,h:number)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(){}})})}});
+        try{
+          opticsWaveInterferencePlugin.renderCanvas!(g as unknown as CanvasRenderingContext2D,
+            opticsWaveInterferencePlugin.engine.createInitialState(p),p,vp,new Set(['apparatus','fringes','intensityCurve']));
+        }finally{
+          if(prior)Object.defineProperty(globalThis,'document',prior);
+          else Reflect.deleteProperty(globalThis,'document');
+        }
+        const m=createWorldMapper(vp);
+        const tickWords=['0.0','5.0','10.0','15.0','20.0'];
+        const tickMarks=tickWords.map(w=>marks.find(v=>v.word===w)!);
+        expect(tickMarks.every(Boolean)).toBe(true);
+        expect(Math.max(...tickMarks.map(t=>t.y))-Math.min(...tickMarks.map(t=>t.y))).toBeLessThanOrEqual(1);
+        const boxOf=(mk:Mark)=>{const w=g.measureText(mk.word).width;const h=Math.ceil(parseFloat(mk.font))+3;return {left:mk.x-w/2,right:mk.x+w/2,top:mk.y-h/2,bottom:mk.y+h/2};};
+        const zeroScale=boxOf(marks.find(v=>v.word==='0')!);
+        const zeroTick=boxOf(tickMarks[0]!);
+        expect(zeroScale.right<zeroTick.left||zeroScale.bottom<zeroTick.top).toBe(true);
+        const axisMark=marks.find(v=>v.word==='x / mm')!;
+        const waveMark=marks.find(v=>v.word.startsWith('波长 λ='))!;
+        const railY=m.toY(-1.28),railX0=m.toX(-1.6),railX1=m.toX(1.6);
+        const hitsRail=(b:Rect)=>b.right>=railX0&&b.left<=railX1&&b.top<=railY+1&&b.bottom>=railY-1;
+        expect(hitsRail(boxOf(axisMark))).toBe(false);
+        expect(hitsRail(boxOf(waveMark))).toBe(false);
+        expect(boxOf(axisMark).top).toBeGreaterThanOrEqual(Math.max(...tickMarks.map(t=>boxOf(t).bottom))-1);
+      }
+    }
+  );
 });

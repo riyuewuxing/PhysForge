@@ -1,0 +1,96 @@
+{
+  "id": "pack-mech-constrained-velocity",
+  "title": "关联速度分解（绳拉船、靠墙杆与楔面推杆）",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修二",
+    "chapter": "第五章 抛体运动",
+    "section": "运动的合成与分解（关联速度）",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握沿绳/沿杆/沿接触面法线速度分量相等原则",
+      "理解合速度按实际运动方向分解的准则"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-m03-boat-ladder",
+      "title": "岸上收绳拉船与靠墙杆的速度投影约束",
+      "modelId": "mech-constrained-velocity",
+      "presetId": "boat-dock-winch",
+      "predictPrompt": "以恒定速率 v₀ = 1.5 m/s 收绳时，船在绳与水面夹角 25° 处的实际航速比 1.5 m/s 大还是小？",
+      "observeSteps": [
+        "查看 boat-dock-winch 初态速度分解",
+        "切换 ladder-sliding-wall 验证沿杆分量一致"
+      ],
+      "explainPrompt": "为什么船速是合速度而非分速度？",
+      "conclusionSummary": "实际运动速度是合速度，v_船 cosθ = v_绳，因此 v_船 = v_绳 / cosθ > v_绳。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-m03-boat",
+      "tier": "母题",
+      "stem": "河岸滑轮匀速收绳 v_绳=1.5 m/s，绳与水面夹角 θ=25° 时，求船速大小 speedA 与沿绳投影 projection1。",
+      "options": [
+        "speedA≈1.655 m/s, proj=1.500 m/s",
+        "speedA≈1.359 m/s, proj=1.500 m/s",
+        "speedA=1.500 m/s, proj=1.500 m/s",
+        "speedA≈3.549 m/s, proj=1.500 m/s"
+      ],
+      "answer": "A",
+      "analysis": "沿绳不可伸长：v_船 cos25° = v_绳 ⇒ v_船 = 1.5 / cos25° = 1.655067 m/s。",
+      "modelId": "mech-constrained-velocity",
+      "presetId": "boat-dock-winch",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "speedA": 1.6550668784437377,
+          "projection1": 1.5
+        }
+      }
+    },
+    {
+      "id": "q-m03-ladder",
+      "tier": "进阶",
+      "stem": "靠墙直杆上端以 vA=1.0 m/s 竖直下滑，当杆与水平面成 θ=55° 时，求底端水平滑速 vB 与沿杆速度差。",
+      "options": [
+        "vB≈1.428 m/s, diff=0",
+        "vB≈0.700 m/s, diff=0",
+        "vB=1.000 m/s, diff=0",
+        "vB≈1.743 m/s, diff=0"
+      ],
+      "answer": "A",
+      "analysis": "沿杆方向投影相等：vA sin55° = vB cos55° ⇒ vB = vA tan55° = 1.428148 m/s，projSpeedDiff = 0。",
+      "modelId": "mech-constrained-velocity",
+      "presetId": "ladder-sliding-wall",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "speedB": 1.4281480067421144,
+          "projSpeedDiff": 0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-m03-decompose-direction",
+      "title": "误将绳速作为合速度进行分解",
+      "misconception": "船的速度等于绳速在水平方向的投影 v_绳 cosθ。",
+      "scientificConcept": "船的实际位移是合位移，合速度必须沿绳方向与垂直绳方向正交分解，故 v_船 = v_绳 / cosθ。",
+      "counterExampleModelId": "mech-constrained-velocity",
+      "counterExamplePresetId": "boat-dock-winch"
+    }
+  ]
+}

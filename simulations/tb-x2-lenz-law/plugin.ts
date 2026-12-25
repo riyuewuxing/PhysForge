@@ -82,7 +82,7 @@ export const lenzLawPlugin: SimulationPluginV2<LenzLawParams, LenzLawState> = {
       unit: 'm/s',
       min: -2.5,
       max: 2.5,
-      step: 0.2,
+      step: 0.1,
       defaultValue: 1.4,
     },
     {
@@ -539,3 +539,4 @@ export const lenzLawPlugin: SimulationPluginV2<LenzLawParams, LenzLawState> = {
     }
   },
 };
+export default lenzLawPlugin;

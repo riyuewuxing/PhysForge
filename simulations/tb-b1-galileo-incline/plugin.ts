@@ -111,7 +111,7 @@ export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, Gali
       unit: 'm',
       min: 1.0,
       max: 4.0,
-      step: 0.2,
+      step: 0.1,
       defaultValue: 2.5,
     },
     {
@@ -638,3 +638,4 @@ export const galileoInclinePlugin: SimulationPluginV2<GalileoInclineParams, Gali
     ctx.restore();
   },
 };
+export default galileoInclinePlugin;

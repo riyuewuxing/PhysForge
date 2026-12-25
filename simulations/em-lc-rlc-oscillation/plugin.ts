@@ -279,7 +279,9 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
       classroomBoost=(p.mode==='lc-undamped'||isStockDampedClassroom(s,p))?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0,
       colors:Record<Tone,string>=paper?{ink:'#0f172a',muted:'#475569',wire:'#0369a1',electric:'#92400e',magnetic:'#166534',heat:'#be123c',positive:'#b91c1c',negative:'#075985',gold:'#92400e'}:
         {ink:'#e2e8f0',muted:'#94a3b8',wire:'#38bdf8',electric:'#fbbf24',magnetic:'#4ade80',heat:'#fb7185',positive:'#fb7185',negative:'#38bdf8',gold:'#fbbf24'};
-    const labels:CanvasLabel[]=[],reserved:LabelObstacle[]=[],anchored:{q:Extract<DiagramPrimitive,{kind:'text'}>;slot:number;color:string;fontPx:number}[]=[];
+    const labels:CanvasLabel[]=[],reserved:LabelObstacle[]=[
+      ...(v.overlayOcclusions??[]).map(o=>({x:(o.left+o.right)/2,y:(o.top+o.bottom)/2,width:o.right-o.left,height:o.bottom-o.top}))
+    ],anchored:{q:Extract<DiagramPrimitive,{kind:'text'}>;slot:number;color:string;fontPx:number}[]=[];
     const path=(points:readonly Point[])=>{if(!points.length)return;const a=m.toScreen(points[0]!.x,points[0]!.y);ctx.beginPath();ctx.moveTo(a.x,a.y);for(const q of points.slice(1)){const b=m.toScreen(q.x,q.y);ctx.lineTo(b.x,b.y);}};
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
     const passiveNonOscillatoryStock=stockCriticalRate(s,p)!==null||stockOverdampedRates(s,p)!==null;
@@ -337,7 +339,35 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
         if(solid){const g=ctx.createLinearGradient(a.x,a.y,a.x,b.y);g.addColorStop(0,color);g.addColorStop(1,paper?'#e2e8f0':color);ctx.fillStyle=g;ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);}
         ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);
       }
-    });ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height,reserved);for(const {q,slot,color,fontPx} of anchored)drawAnchoredDiagramText(ctx,m,q,{widthWorld:slot,fontPx},color);ctx.restore();
+    });ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height,reserved);
+    const overlayRects=v.overlayOcclusions??[];
+    for(const {q,slot,color,fontPx} of anchored){
+      let placed=q;
+      if(overlayRects.length>0 && m.len(1)>0){
+        ctx.save();ctx.font=fontPx+'px sans-serif';
+        const tw=Math.min(ctx.measureText(q.text).width,Math.max(20,m.len(slot)-3));
+        ctx.restore();
+        const pt=m.toScreen(q.x,q.y);
+        const align=q.align??'middle';
+        const left=align==='start'?pt.x:align==='end'?pt.x-tw:pt.x-tw/2;
+        const box={left,right:left+tw,top:pt.y-fontPx*0.65,bottom:pt.y+fontPx*0.65};
+        const hits=overlayRects.filter(o=>!(box.right<=o.left||box.left>=o.right||box.bottom<=o.top||box.top>=o.bottom));
+        if(hits.length>0){
+          const maxRight=Math.max(...hits.map(o=>o.right));
+          const maxBottom=Math.max(...hits.map(o=>o.bottom));
+          const ppm=m.len(1);
+          const rightShiftCenter=maxRight+10+tw/2;
+          if(rightShiftCenter+tw/2<=v.width-12 && !overlayRects.some(o=>!(rightShiftCenter+tw/2<=o.left||rightShiftCenter-tw/2>=o.right||box.bottom<=o.top||box.top>=o.bottom))){
+            placed={...q,x:q.x+(rightShiftCenter-pt.x)/ppm,align:'middle'};
+          } else {
+            const downY=maxBottom+fontPx*0.7+6;
+            placed={...q,y:q.y-(downY-pt.y)/ppm};
+          }
+        }
+      }
+      drawAnchoredDiagramText(ctx,m,placed,{widthWorld:slot,fontPx},color);
+    }
+    ctx.restore();
   },
   formatFormulas:(s,p)=>{
     const ideal=p.mode==='lc-undamped',driven=p.mode==='rlc-ac-resonance',ref=computeImpedanceSummary(p),items=[

@@ -748,3 +748,4 @@ export const kinematicsGraphsPlugin: SimulationPluginV2<KinematicsGraphsParams, 
     }
   },
 };
+export default kinematicsGraphsPlugin;

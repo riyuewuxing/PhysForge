@@ -83,7 +83,7 @@ export const selfInductancePlugin: SimulationPluginV2<SelfInductanceParams, Self
       unit: 'H',
       min: 0.2,
       max: 4.5,
-      step: 0.2,
+      step: 0.1,
       defaultValue: 2.4,
     },
     {
@@ -540,3 +540,4 @@ export const selfInductancePlugin: SimulationPluginV2<SelfInductanceParams, Self
     }
   },
 };
+export default selfInductancePlugin;

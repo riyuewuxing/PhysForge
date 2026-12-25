@@ -1,11 +1,21 @@
 import { usePresentationSurface } from '../../web/src/presentation/usePresentationSurface.js';
 import { IntervalLens } from '../../web/src/components/IntervalLens.js';
 import type { ReadingContext } from '@physforge/sim-sdk';
-import { advancePhysicalTime, settleFrame, retainSample, SINGLE_STEP_QUANTA, withDisplayTail } from '@physforge/sim-sdk';
+import {
+  advancePhysicalTime,
+  classroomCompressionStep,
+  computeChangedParamKeys,
+  dispatchParamEdit,
+  m07TensionEnergyScopeStyle,
+  resolveParamControl,
+  settleFrame,
+  retainSample,
+  SINGLE_STEP_QUANTA,
+  withDisplayTail,
+  type ParamEditSource,
+} from '@physforge/sim-sdk';
 import { isDirectObservationPatch } from '../../web/src/stage/directObservation.js';
 import { beginDirectCaptionPass, DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from '../../web/src/components/DirectScalarControls.js';
-import { m07TensionEnergyScopeStyle } from '../../../simulations/mech-conical-turntable/scopeStyle.js';
-import { classroomCompressionStep } from '../../../simulations/mech-spring-separation/classroomCompression.js';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import katex from 'katex';
 import uPlot from 'uplot';
@@ -193,6 +203,8 @@ const electricalErrorSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'elec
 const rollingSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'rollingSlice' : targetPlugin.paramSchema.some(f=>f.key==='omega0Radps')&&targetPlugin.paramSchema.some(f=>f.key==='shape')&&targetPlugin.paramSchema.some(f=>f.key==='muK');
 const relativitySlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'relativitySlice' : targetPlugin.paramSchema.some(f=>f.key==='lorentzBeta')&&targetPlugin.paramSchema.some(f=>f.key==='waveMomentumK0')&&targetPlugin.paramSchema.some(f=>f.key==='potentialShape');
 const advancedSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'advancedSlice' : targetPlugin.paramSchema.some(f=>f.key==='theta1Deg')&&targetPlugin.paramSchema.some(f=>f.key==='normalExcite')&&targetPlugin.paramSchema.some(f=>f.key==='diskOmegaRadps');
+const threeBodySlice=targetPlugin.paramSchema.some(f=>f.key==='collisionRadius')&&targetPlugin.paramSchema.some(f=>f.key==='scenario'&&f.kind==='select'&&f.options.some(o=>o.value==='figure-eight'));
+const keplerSatSlice=targetPlugin.paramSchema.some(f=>f.key==='customOrbitR')&&targetPlugin.paramSchema.some(f=>f.key==='eccentricity');
 // These five older slices have the same sampled-clock contract as the newer scopes.
 // Detect their schema capabilities rather than shipping unrelated model IDs.
 const boundedFieldScope=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'boundedFieldScope' : targetPlugin.paramSchema.some(f=>f.key==='family')&&targetPlugin.paramSchema.some(f=>f.key==='magneticFieldZ')&&targetPlugin.paramSchema.some(f=>f.key==='fieldScale');
@@ -204,7 +216,8 @@ const initialApparatusDrag=eddySlice||advancedSlice||inductionScope||relativityS
 // E01, E02, B2, M11 and W02 use the existing standalone camera-only gesture path.
 // X02 already opts into measured direct canvas handles; blank-background camera uses the same guarded native route.
 const nativeCameraGestures=acSlice||collisionSlice||transformerSlice||eddySlice||turntableSlice||wireSlice||springSlice||generatorSlice||verticalSlice||equilibriumSlice||advancedSlice||inductionScope||mechanicsSlice||atomicSlice||odeSlice||constrainedSlice||contactSlice||lcSlice||chaseSlice||rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
-const directCanvasSlice=transformerSlice||opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
+const hasControlHandlesCapability = typeof (targetPlugin as SimulationPluginV2<ParamRecord, unknown>).getControlHandles === 'function';
+const directCanvasSlice=transformerSlice||opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag||hasControlHandlesCapability;
 // Only reviewed smooth, horizontal classroom rod layouts get native geometry.
 const horizontalInductionGuide=(p:ParamRecord)=>p.frictionMu===0&&p.inclineDeg===0;
 const passiveInductionGuide=(p:ParamRecord)=>p.externalForce===0&&horizontalInductionGuide(p);
@@ -387,6 +400,10 @@ const LegacySingleFileApp: React.FC = () => {
   // history is still maintained by the existing physical-clock machinery.
   useLayoutEffect(()=>{if(circuitSlice)setDividerScopeOpen(false);},[params.topology]);
   const [resetNonce, setResetNonce] = useState(0);
+  const lastEditSourceRef = useRef<ParamEditSource>('load');
+  const lastAppliedParamsRef = useRef<ParamRecord | null>(null);
+  const [actionTick, setActionTick] = useState<{ id: string; nonce: number } | null>(null);
+  const lastActionNonceRef = useRef(0);
   const [stepOnceNonce, setStepOnceNonce] = useState(0);
   const [scrubTime, setScrubTime] = useState<number | null>(null);
   const [summary, setSummary] = useState<{
@@ -397,16 +414,21 @@ const LegacySingleFileApp: React.FC = () => {
     formulas: FormulaDisplayItem[];
   }>({ t: 0, observables: {}, events: [], invariants: [], formulas: [] });
 
-  const channels = useMemo(()=>channelsFor(params),[params.topology,params.scenario,params.template,(electricalErrorSlice||mirrorScope||astroScope||relativitySlice||advancedSlice||turntableSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||waveSlice||thermalCycleSlice||atomicSlice||nuclearSlice||regenSlice||orbitCompareSlice)?params.mode:undefined,inductionScope?params.rodMode:undefined,deviceScope?params.device:undefined,capacitorSlice?params.oilDropEnabled:undefined,magneticSlice?params.geometryType:undefined,atomicSlice?params.excitedLevelN:undefined,atomicSlice?params.populationMode:undefined,atomicSlice?params.probeKind:undefined,atomicSlice?params.probeEnergyEv:undefined,nuclearSlice?params.magneticFieldT:undefined]);
+  const channels = useMemo(()=>channelsFor(params),[params.topology,params.scenario,params.template,(electricalErrorSlice||mirrorScope||astroScope||relativitySlice||advancedSlice||turntableSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||waveSlice||thermalCycleSlice||atomicSlice||nuclearSlice||regenSlice||orbitCompareSlice||keplerSatSlice)?params.mode:undefined,inductionScope?params.rodMode:undefined,deviceScope?params.device:undefined,capacitorSlice?params.oilDropEnabled:undefined,magneticSlice?params.geometryType:undefined,atomicSlice?params.excitedLevelN:undefined,atomicSlice?params.populationMode:undefined,atomicSlice?params.probeKind:undefined,atomicSlice?params.probeEnergyEv:undefined,nuclearSlice?params.magneticFieldT:undefined]);
   const [channelA, setChannelA] = useState(channels[0]?.key ?? '');
   const [channelB, setChannelB] = useState(channels[1]?.key ?? channels[0]?.key ?? '');
-  useEffect(()=>{if(measuredScope){setChannelA(channels[0]?.key??'');setChannelB(channels[1]?.key??channels[0]?.key??'');}},[channels]);
+  useEffect(()=>{setChannelA(channels[0]?.key??'');setChannelB(channels[1]?.key??channels[0]?.key??'');},[channels]);
 
   const stageBoxRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const directScalarRoot = useRef<HTMLDivElement | null>(null);
   const directScalarSurface = useRef<DirectScalarSurface | null>(null);
-  const directDragRef=useRef<{pointerId:number;handle:ControlHandle;historyCaptured?:boolean}|null>(null);
+  const directDragRef=useRef<{pointerId:number;handle:ControlHandle;viewport:Viewport;historyCaptured?:boolean}|null>(null);
+  const [draggingDirectHandle,setDraggingDirectHandle]=useState(false);
+  const layoutStaticRef=useRef(thermoStaticSlice);
+  if(!draggingDirectHandle)layoutStaticRef.current=thermoStaticSlice;
+  const scopeHiddenStatic=draggingDirectHandle?layoutStaticRef.current:thermoStaticSlice;
+  useEffect(()=>()=>{directDragRef.current=null;},[]);
   type RollingEdit={params:ParamRecord;presetId:string|null};
   const rollingHistory=useRef<{undo:RollingEdit[];redo:RollingEdit[]}>({undo:[],redo:[]});
   const rememberRollingEdit=(before:ParamRecord)=>{
@@ -444,6 +466,17 @@ const LegacySingleFileApp: React.FC = () => {
   // Physics time belongs to the integrator, not the downsampled plot history.
   const simulationTimeRef = useRef(0);
   const initialStateRef = useRef<unknown>(null);
+  const runtimeAuditRef = useRef<{
+    seq: number;
+    lastParamEdit: {
+      seq: number;
+      perfMs: number;
+      mode: string;
+      changedKeys: readonly string[];
+      before: { t: number; x: number | null; v: number | null; a: number | null; fPull: number | null; frictionN: number | null; isSliding: boolean | null } | null;
+      after: { t: number; x: number | null; v: number | null; a: number | null; fPull: number | null; frictionN: number | null; isSliding: boolean | null } | null;
+    } | null;
+  }>({ seq: 0, lastParamEdit: null });
   const eventsRef = useRef<PhysicsEvent[]>([]);
   const snapshotsRef = useRef<SnapshotFrame[]>([]);
   const [lensOpen,setLensOpen]=useState(false);
@@ -522,6 +555,7 @@ const LegacySingleFileApp: React.FC = () => {
     if(!finishedView&&!finishedDirect)return;
     if(finishedDirect){
       directDragRef.current=null;directHoverRef.current=null;
+      setDraggingDirectHandle(false);
       if(!rollingManualView.current){
         const vp=viewportRef.current;
         viewportRef.current={...vp,...resolveSliceCamera(latestRef.current.params,vp.width,vp.height)};
@@ -690,13 +724,12 @@ const LegacySingleFileApp: React.FC = () => {
       else {
         const standaloneHan = mechanicsSlice ? b4StandaloneHanRef.current : undefined;
         const sceneViewport = standaloneHan
-          ? { ...vp, b4StatusFontFamily: standaloneHan, b4SubjectFontFamily: standaloneHan }
+          ? { ...vp, theme: th, b4StatusFontFamily: standaloneHan, b4SubjectFontFamily: standaloneHan }
           // Reuse the known slice capability; never retain a foreign model slug in HTML.
           : electroSlice&&pm.mode==='dipole-point-charges' ? { ...vp, theme:th,
             electroProfileRail:{x:vp.width<=500?(vp.width-200)/2:vp.width-216,y:10,scale:1} }
-          : shmSlice&&!masked ? { ...vp, standaloneTeachingCanvas: true as const }
-          : measuredScope||opticalSlice||transformerSlice||waveOpticsSlice||thermoSlice||quantumSlice||atomicSlice||(regenSlice&&pm.mode==='regen-brake')
-            ? { ...vp, theme: th } : vp;
+          : shmSlice&&!masked ? { ...vp, theme: th, standaloneTeachingCanvas: true as const }
+          : { ...vp, theme: th };
         targetPlugin.renderCanvas(ctx, drawState, pm, sceneViewport, layerSet);
       }
       } finally { finishCaptionPass?.(); }
@@ -909,9 +942,13 @@ const LegacySingleFileApp: React.FC = () => {
       const empty = snaps.length < 2;
       uplotWrapRef.current.style.visibility = empty ? 'hidden' : '';
       if (circuitScopeEmptyRef.current) circuitScopeEmptyRef.current.style.display = empty ? 'grid' : 'none';
-    } else if (uplotWrapRef.current && regenSlice) {
-      uplotWrapRef.current.style.visibility='';
-      delete uplotWrapRef.current.dataset.lastSampleT;delete uplotWrapRef.current.dataset.sampleCount;delete uplotWrapRef.current.dataset.scopeTimeType;
+    } else if (uplotWrapRef.current) {
+      const empty = snaps.length < 2;
+      uplotWrapRef.current.style.visibility = empty ? 'hidden' : '';
+      if (circuitScopeEmptyRef.current) circuitScopeEmptyRef.current.style.display = empty ? 'grid' : 'none';
+      if (regenSlice) {
+        delete uplotWrapRef.current.dataset.lastSampleT;delete uplotWrapRef.current.dataset.sampleCount;delete uplotWrapRef.current.dataset.scopeTimeType;
+      }
     }
   };
 
@@ -933,6 +970,7 @@ const LegacySingleFileApp: React.FC = () => {
         ? findClosestSnapshot(snaps, latestRef.current.scrubTime)
         : liveSample();
     if (!snap || initialStateRef.current === null) return;
+    runtimeAuditRef.current.seq += 1;
     setSummary({
       t: snap.t,
       observables: capacitorSlice&&latestRef.current.scrubTime===null ? targetPlugin.engine.computeObservables(snap.state,latestRef.current.params) : snap.observables,
@@ -946,11 +984,96 @@ const LegacySingleFileApp: React.FC = () => {
     });
   };
 
+  useEffect(() => {
+    const pickState = (st: unknown, tVal: number) => {
+      if (!st || typeof st !== 'object') return null;
+      const r = st as Record<string, unknown>;
+      const num = (k: string) => (typeof r[k] === 'number' && Number.isFinite(r[k] as number) ? (r[k] as number) : null);
+      return {
+        t: tVal,
+        x: num('x'),
+        v: num('v'),
+        a: num('a'),
+        fPull: num('fPull'),
+        frictionN: num('frictionN'),
+        isSliding: typeof r.isSliding === 'boolean' ? r.isSliding : null,
+      };
+    };
+    const getter = () => {
+      const state = simStateRef.current;
+      const t = simulationTimeRef.current;
+      const audit = runtimeAuditRef.current;
+      return {
+        seq: audit.seq,
+        perfMs: performance.now(),
+        simTime: t,
+        isPlaying: latestRef.current.isPlaying,
+        state: pickState(state, t),
+        lastParamEdit: audit.lastParamEdit
+          ? {
+              ...audit.lastParamEdit,
+              changedKeys: [...audit.lastParamEdit.changedKeys],
+              before: audit.lastParamEdit.before ? { ...audit.lastParamEdit.before } : null,
+              after: audit.lastParamEdit.after ? { ...audit.lastParamEdit.after } : null,
+            }
+          : null,
+        params: { ...latestRef.current.params },
+      };
+    };
+    const win = window as unknown as Record<string, unknown>;
+    win.__pfReadRuntimeSnapshot = getter;
+    return () => {
+      if (win.__pfReadRuntimeSnapshot === getter) delete win.__pfReadRuntimeSnapshot;
+    };
+  }, []);
+
   // Commit a discrete display transition before the browser paints; continuous
   // integration still uses rAF and the existing throttled React summaries.
   useLayoutEffect(() => {
     const camera = resolveSliceCamera(latestRef.current.params,viewportRef.current.width,viewportRef.current.height);
     if(!directDragRef.current&&!rollingManualView.current)viewportRef.current = { ...viewportRef.current, ...camera };
+    const editSource = lastEditSourceRef.current;
+    lastEditSourceRef.current = 'reset';
+    if (simStateRef.current !== null && lastAppliedParamsRef.current !== null) {
+      const changedKeys = computeChangedParamKeys(lastAppliedParamsRef.current, params, targetPlugin.paramSchema);
+      const decision = dispatchParamEdit(
+        targetPlugin,
+        simStateRef.current,
+        lastAppliedParamsRef.current,
+        params,
+        changedKeys,
+        editSource
+      );
+      if (decision.mode === 'reuse') {
+        const pick = (st: unknown, tVal: number) => {
+          if (!st || typeof st !== 'object') return null;
+          const r = st as Record<string, unknown>;
+          const num = (k: string) => (typeof r[k] === 'number' && Number.isFinite(r[k] as number) ? (r[k] as number) : null);
+          return { t: tVal, x: num('x'), v: num('v'), a: num('a'), fPull: num('fPull'), frictionN: num('frictionN'), isSliding: typeof r.isSliding === 'boolean' ? r.isSliding : null };
+        };
+        const beforeSnap = pick(simStateRef.current, simulationTimeRef.current);
+        const nextState = decision.nextState;
+        const afterSnap = pick(nextState, simulationTimeRef.current);
+        runtimeAuditRef.current.seq += 1;
+        runtimeAuditRef.current.lastParamEdit = {
+          seq: runtimeAuditRef.current.seq,
+          perfMs: performance.now(),
+          mode: 'reuse',
+          changedKeys,
+          before: beforeSnap,
+          after: afterSnap,
+        };
+        const obs = targetPlugin.engine.computeObservables(nextState, params);
+        simStateRef.current = nextState;
+        lastAppliedParamsRef.current = params;
+        retainSample(snapshotsRef.current, record({ t: simulationTimeRef.current, state: nextState, observables: obs }, params), rippleSlice ? 480 : MAX_SNAPSHOTS);
+        lastSnapTRef.current = simulationTimeRef.current;
+        drawCanvas();
+        syncPlot();
+        emitSummary(true);
+        return;
+      }
+    }
     if(simStateRef.current!==null)targetPlugin.engine.disposeState?.(simStateRef.current);
     if (thermoStaticSlice && latestRef.current.isPlaying) {
       latestRef.current.isPlaying=false;
@@ -959,6 +1082,7 @@ const LegacySingleFileApp: React.FC = () => {
     const init = targetPlugin.engine.createInitialState(params);
     const obs0 = targetPlugin.engine.computeObservables(init, params);
     simStateRef.current = init;
+    lastAppliedParamsRef.current = params;
     simulationTimeRef.current = 0;
     initialStateRef.current = init;
     eventsRef.current = [];
@@ -992,6 +1116,24 @@ const LegacySingleFileApp: React.FC = () => {
     canvas.addEventListener('wheel',wheel,{passive:false});
     return ()=>canvas.removeEventListener('wheel',wheel);
   },[]);
+
+  useLayoutEffect(() => {
+    if (!actionTick || actionTick.nonce === lastActionNonceRef.current) return;
+    lastActionNonceRef.current = actionTick.nonce;
+    const currentState = simStateRef.current;
+    if (currentState === null || !targetPlugin.applyAction) return;
+    const resolved = resolvePluginParams(targetPlugin.paramSchema, latestRef.current.params);
+    const res = targetPlugin.applyAction(currentState, resolved, actionTick.id);
+    if (!res.handled) return;
+    simStateRef.current = res.nextState;
+    if (res.events.length > 0) eventsRef.current = [...eventsRef.current, ...res.events];
+    const obs = targetPlugin.engine.computeObservables(res.nextState, resolved);
+    retainSample(snapshotsRef.current, record({ t: simulationTimeRef.current, state: res.nextState, observables: obs }, resolved), rippleSlice ? 480 : MAX_SNAPSHOTS);
+    lastSnapTRef.current = simulationTimeRef.current;
+    drawCanvas();
+    syncPlot();
+    emitSummary(true);
+  }, [actionTick]);
 
   // Preserve the exact final integration sample on pause. A frame may have
   // advanced fewer than SNAPSHOT_INTERVAL seconds since the last plot sample.
@@ -1169,32 +1311,44 @@ const LegacySingleFileApp: React.FC = () => {
       {
         width: Math.max(280, wrap.clientWidth),
         height: 150,
-        ...(measuredScope ? { scales: {
-          x: { time: false, range: (_u: uPlot, min: number, max: number): [number, number] => {
-            const lo = Number.isFinite(min) ? min : 0;
-            return [lo, Math.max(lo + .1, Number.isFinite(max) ? max : lo)];
-          }},
-          y: { auto: true, ...(antiPhaseNodeScale?{range:(_u:uPlot,min:number,max:number):[number,number]=>[
-            Math.min(-waveNodeSpan,Number.isFinite(min)?min:0),Math.max(waveNodeSpan,Number.isFinite(max)?max:0)]}:zeroSignedRails||zeroEnergyRail?{range:makeZeroRange(zeroSignedRails)}:{}) },
-          ...(split ? { y2: { auto: true,...(zeroSignedRails?{range:makeZeroRange(true)}:{}) } } : {})
-        }} : {}),
+        scales: {
+          x: {
+            time: false,
+            range: (_u: uPlot, min: number, max: number): [number, number] => {
+              const lo = Number.isFinite(min) ? min : 0;
+              return [lo, Math.max(lo + .1, Number.isFinite(max) ? max : lo)];
+            },
+          },
+          ...(measuredScope ? {
+            y: { auto: true, ...(antiPhaseNodeScale?{range:(_u:uPlot,min:number,max:number):[number,number]=>[
+              Math.min(-waveNodeSpan,Number.isFinite(min)?min:0),Math.max(waveNodeSpan,Number.isFinite(max)?max:0)]}:zeroSignedRails||zeroEnergyRail?{range:makeZeroRange(zeroSignedRails)}:{}) },
+            ...(split ? { y2: { auto: true,...(zeroSignedRails?{range:makeZeroRange(true)}:{}) } } : {})
+          } : {}),
+        },
         axes: [
-          { stroke: textColor, grid: { stroke: gridColor }, ...(measuredScope ? {
-            values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(4)) + (thermalCycleSlice||orbitCompareSlice||relativitySlice?'*':'s')),
-            ...(atomicSlice||deviceScope?{label:'演示时间（非物理飞行时间）',labelSize:13}:astroScope?{label:'演示时间（非天体物理时长）',labelSize:13}:{})
-          } : {}) },
+          {
+            stroke: textColor,
+            grid: { stroke: gridColor },
+            values: (_u: uPlot, splits: number[]) =>
+              splits.map(v => Number(v.toPrecision(4)) + (threeBodySlice || keplerSatSlice || (measuredScope && (thermalCycleSlice||orbitCompareSlice||relativitySlice)) ? '*' : 's')),
+            ...(measuredScope && (atomicSlice||deviceScope)
+              ? {label:'演示时间（非物理飞行时间）',labelSize:13}
+              : measuredScope && astroScope
+                ? {label:'演示时间（非天体物理时长）',labelSize:13}
+                : {})
+          },
           { stroke: measuredScope ? inkA : textColor, grid: { stroke: gridColor }, ...(legacyScope?{label:specA?.unit||'无量纲',labelSize:12}:{}), ...advancedAxis('A'), ...(antiPhaseNodeScale?{space:30,values:(_u:uPlot,splits:number[])=>{wrap.dataset.waveNodeTicks=JSON.stringify(splits);return splits.map(x=>String(Number(x.toPrecision(3))));}}:{}) },
           ...(split?[{scale:'y2',side:1 as const,stroke:inkB,grid:{show:false},...(legacyScope?{label:specB?.unit||'无量纲',labelSize:12}:{}),...advancedAxis('B')}]:[])
         ],
         series: [
-          { label: thermalCycleSlice||orbitCompareSlice||relativitySlice?'约化时间 t*':equilibriumSlice||atomicSlice||legacyDemoClock?'演示时间 (s)':'t (s)' },
+          { label: thermalCycleSlice||orbitCompareSlice||relativitySlice||threeBodySlice||keplerSatSlice?'约化时间 t*':equilibriumSlice||atomicSlice||legacyDemoClock?'演示时间 (s)':'t (s)' },
           { label: specA?.label ?? 'A', stroke: inkA, width: 2 },
           { label: specB?.label ?? 'B', stroke: inkB, width: 2,...(m07Mixed?{dash:m07Mixed.dashB}:{}),...(split?{scale:'y2'}:{}) }
         ],
         hooks: {
           // uPlot commits scale changes during its draw; reading immediately
           // after setData may return the previous frame's range.
-          draw: [(u) => { if(!antiPhaseNodeScale) delete wrap.dataset.waveNodeTicks; if (measuredScope) {wrap.dataset.scopeMax = String(u.scales.x?.max ?? '');wrap.dataset.scopeTimeType=String(u.scales.x?.time===false?'elapsed':'calendar');} if(contactPair){const model=targetPlugin as unknown as ContactSlicePlugin;wrap.dataset.sampledRelativeSlip=String(model.drawRelativeVelocityBand(u.ctx,u.data[0],u.data[1]!,u.data[2]!,t=>u.valToPos(t,'x',true),v=>u.valToPos(v,'y',true),u.bbox,theme==='projector'));}else delete wrap.dataset.sampledRelativeSlip; }],
+          draw: [(u) => { if(!antiPhaseNodeScale) delete wrap.dataset.waveNodeTicks; wrap.dataset.scopeTimeType=String(u.scales.x?.time===false?'elapsed':'calendar'); if (measuredScope) {wrap.dataset.scopeMax = String(u.scales.x?.max ?? '');} if(contactPair){const model=targetPlugin as unknown as ContactSlicePlugin;wrap.dataset.sampledRelativeSlip=String(model.drawRelativeVelocityBand(u.ctx,u.data[0],u.data[1]!,u.data[2]!,t=>u.valToPos(t,'x',true),v=>u.valToPos(v,'y',true),u.bbox,theme==='projector'));}else delete wrap.dataset.sampledRelativeSlip; }],
           setCursor: [
             (u) => {
               const idx = u.cursor.idx;
@@ -1230,19 +1384,19 @@ const LegacySingleFileApp: React.FC = () => {
       style={{ backgroundColor: 'var(--pf-bg)', color: 'var(--pf-text)' }}
     >
       <header
-        className="shrink-0 border-b px-3 py-2 flex flex-wrap items-center justify-between gap-2"
+        className="shrink-0 border-b px-3 py-2 flex flex-wrap min-[1180px]:flex-nowrap items-center justify-between gap-2"
         style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface)' }}
       >
-        <div className="flex min-w-0 items-start gap-2">
+        <div className="flex min-w-0 flex-1 items-start gap-2">
           <div className="min-w-0">
-          <div className="font-bold text-base">{targetPlugin.meta.title}</div>
-          <div className="text-xs" data-testid="sf-summary-clock" data-sample-time={summary.t} style={{ color: 'var(--pf-text-muted)' }}>
-            离线课堂单文件切片 · {targetPlugin.meta.textbookRef} · {thermoStaticSlice?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativitySlice?'静态洛伦兹事件 · 调参比较':nuclearSlice?'静态理想化 · 调参比较':atomicSlice?'静态能级与谱线比较':quantumSlice?'静态量子实验 · 调参比较':thermalCycleSlice?'静态解析循环 · 调参比较':thermoSlice?'独立等温状态 · 调参比较':waveOpticsSlice?'静态归一化光强 · 调参比较':transformerSlice?'稳态有效值 · 调参比较':'静态 · 调参比较'):atomicSlice?`演示时间 ${summary.t.toFixed(3)} s`:thermalCycleSlice||orbitCompareSlice||relativitySlice?`t* = ${summary.t.toFixed(3)}（约化）`:waveOpticsSlice?'静态归一化光强 · 调参比较':transformerSlice?'稳态有效值 · 调参比较':astroScope?`演示时间 ${summary.t.toFixed(3)} s · t* = ${(summary.observables.tNorm??0).toFixed(3)}（约化）`:deviceScope?`演示时间 ${summary.t.toFixed(3)} s（非物理飞行时间）`:`t = ${summary.t.toFixed(3)} s`}
+          <div className="truncate font-bold text-base" title={targetPlugin.meta.title}>{targetPlugin.meta.title}</div>
+          <div className="truncate text-xs" data-testid="sf-summary-clock" data-sample-time={summary.t} style={{ color: 'var(--pf-text-muted)' }} title={`离线课堂单文件切片 · ${targetPlugin.meta.textbookRef}`}>
+            离线课堂单文件切片 · {targetPlugin.meta.textbookRef} · {thermoStaticSlice?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativitySlice?'静态洛伦兹事件 · 调参比较':nuclearSlice?'静态理想化 · 调参比较':atomicSlice?'静态能级与谱线比较':quantumSlice?'静态量子实验 · 调参比较':thermalCycleSlice?'静态解析循环 · 调参比较':thermoSlice?'独立等温状态 · 调参比较':waveOpticsSlice?'静态归一化光强 · 调参比较':transformerSlice?'稳态有效值 · 调参比较':'静态 · 调参比较'):atomicSlice?`演示时间 ${summary.t.toFixed(3)} s`:threeBodySlice?`t* = ${summary.t.toFixed(3)}（约化 · ${(summary.observables.tPhysicalDays??0).toFixed(2)} d）`:thermalCycleSlice||orbitCompareSlice||relativitySlice||keplerSatSlice?`t* = ${summary.t.toFixed(3)}（约化）`:waveOpticsSlice?'静态归一化光强 · 调参比较':transformerSlice?'稳态有效值 · 调参比较':astroScope?`演示时间 ${summary.t.toFixed(3)} s · t* = ${(summary.observables.tNorm??0).toFixed(3)}（约化）`:deviceScope?`演示时间 ${summary.t.toFixed(3)} s（非物理飞行时间）`:`t = ${summary.t.toFixed(3)} s`}
           </div>
           </div>
           <button type="button" data-testid="sf-toggle-parameters" aria-expanded={parameterPanelOpen} aria-controls="sf-parameter-panel" onClick={()=>setParameterPanelOpen(v=>!v)} className="pf-touch-target shrink-0 rounded-lg border px-2 py-1 text-xs" style={{borderColor:'var(--pf-border)',color:'var(--pf-text)'}}>{parameterPanelOpen?'收起参数':'展开参数'}</button>
         </div>
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex shrink-0 flex-wrap min-[1180px]:flex-nowrap items-center gap-1.5">
           {orbitCompareSlice&&params.mode==='gravity-assist'&&<select aria-label="观察参考系" data-testid="sf-orbit-frame" value={orbitFrame} onChange={e=>setOrbitFrame(e.target.value==='planet-frame'?'planet-frame':'ground')}><option value="ground">局部惯性系</option><option value="planet-frame">行星平移系</option></select>}
           <button
             type="button"
@@ -1280,6 +1434,7 @@ const LegacySingleFileApp: React.FC = () => {
             onClick={() => {
               setIsPlaying(false);
               setScrubTime(null);
+              lastEditSourceRef.current = 'reset';
               setResetNonce((n) => n + 1);
             }}
             className="pf-touch-target inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
@@ -1376,7 +1531,7 @@ const LegacySingleFileApp: React.FC = () => {
                   }
                 }
                 if(directDragRef.current)return;
-                const allowed=state!==null&&directPhaseAllowed(cur.params)&&!(initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||frame?.t!==0));
+                const allowed=state!==null&&directPhaseAllowed(cur.params)&&!(initialApparatusDrag?(cur.isPlaying||cur.scrubTime!==null||frame?.t!==0):(cur.isPlaying||cur.scrubTime!==null));
                 const plugin=targetPlugin as SimulationPluginV2<ParamRecord,unknown>;
                 const h=allowed?pickControlHandle(plugin.getControlHandles?.(state,cur.params,vp)??[],vp,pos,new Set(cur.activeLayers),
                   ()=>Math.max(e.pointerType==='touch'?22:0,14*Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571)))):undefined;
@@ -1388,7 +1543,8 @@ const LegacySingleFileApp: React.FC = () => {
                   }
                   return;
                 }
-                canvas.setPointerCapture?.(e.pointerId);directDragRef.current={pointerId:e.pointerId,handle:h};directHoverRef.current=h.id;
+                canvas.setPointerCapture?.(e.pointerId);directDragRef.current={pointerId:e.pointerId,handle:h,viewport:{...vp}};directHoverRef.current=h.id;
+                setDraggingDirectHandle(true);
                 canvas.style.cursor='grabbing';drawCanvas();
               }}
               onPointerMove={e=>{
@@ -1413,9 +1569,9 @@ const LegacySingleFileApp: React.FC = () => {
                 }
                 const drag=directDragRef.current;
                 if(drag){
-                  if(!directPhaseAllowed(cur.params)||initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||simulationTimeRef.current!==0))return;
+                  if(!directPhaseAllowed(cur.params)||(initialApparatusDrag?(cur.isPlaying||cur.scrubTime!==null||simulationTimeRef.current!==0):(cur.isPlaying||cur.scrubTime!==null)))return;
                   if(drag.pointerId!==e.pointerId||drag.handle.requiredLayer&&!cur.activeLayers.includes(drag.handle.requiredLayer))return;
-                  const patch=drag.handle.onDrag(screenToWorld(pos.x,pos.y,vp));
+                  const patch=drag.handle.onDrag(screenToWorld(pos.x,pos.y,drag.viewport));
                   const next=resolvePluginParams(targetPlugin.paramSchema,{...cur.params,...patch});
                   if(!Object.keys(patch).some(k=>next[k]!==cur.params[k]))return;
                   if(rollingSlice&&!drag.historyCaptured){rememberRollingEdit(cur.params);drag.historyCaptured=true;}
@@ -1426,7 +1582,7 @@ const LegacySingleFileApp: React.FC = () => {
                 if(e.pointerType==='touch')return;
                 const frame=cur.scrubTime!==null?findClosestSnapshot(snapshotsRef.current,cur.scrubTime):snapshotsRef.current[snapshotsRef.current.length-1];
                 const state=frame?.state??simStateRef.current;
-                if(state===null||!directPhaseAllowed(cur.params)||initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||frame?.t!==0))return;
+                if(state===null||!directPhaseAllowed(cur.params)||(initialApparatusDrag?(cur.isPlaying||cur.scrubTime!==null||frame?.t!==0):(cur.isPlaying||cur.scrubTime!==null)))return;
                 const plugin=targetPlugin as SimulationPluginV2<ParamRecord,unknown>;
                 const id=pickControlHandle(plugin.getControlHandles?.(state,cur.params,vp)??[],vp,pos,new Set(cur.activeLayers),
                   ()=>14*Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571)))?.id??null;
@@ -1475,7 +1631,7 @@ const LegacySingleFileApp: React.FC = () => {
             className="rounded-xl border p-2 shrink-0"
             id={circuitSlice?'sf-b2-scope-panel':undefined}
             data-testid={circuitSlice?'sf-b2-scope-panel':undefined}
-            hidden={opticalSlice||transformerSlice||waveOpticsSlice||(staticDivider?!dividerScopeOpen:thermoStaticSlice)}
+            hidden={opticalSlice||transformerSlice||waveOpticsSlice||(staticDivider?!dividerScopeOpen:scopeHiddenStatic)}
             style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface)' }}
           >
             <div data-testid="sf-scope-channels" className={`items-center gap-2 text-xs mb-1 ${compactLayout?'grid grid-cols-2':'flex'}`}>
@@ -1510,7 +1666,7 @@ const LegacySingleFileApp: React.FC = () => {
             </div>
             <div className="relative">
               <div ref={uplotWrapRef} data-testid="sf-uplot" />
-              {measuredScope && <div ref={circuitScopeEmptyRef} data-testid="sf-scope-empty" className="absolute inset-0 place-items-center text-xs" style={{display:'grid',color:'var(--pf-text-muted)'}}>运行或单步后显示真实采样曲线</div>}
+              <div ref={circuitScopeEmptyRef} data-testid="sf-scope-empty" className="absolute inset-0 place-items-center text-xs" style={{display:'grid',color:'var(--pf-text-muted)'}}>运行或单步后显示真实采样曲线</div>
             </div>
           </div>
         </section>
@@ -1524,9 +1680,11 @@ const LegacySingleFileApp: React.FC = () => {
           <div className="text-xs font-bold" style={{color:"var(--pf-accent)"}}>课堂预设速切</div>
           {(waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&params.mode==='regen-brake'))?<select data-testid={orbitCompareSlice?'sf-f07-presets':regenSlice?'sf-f06-presets':nuclearSlice?'sf-f05-presets':atomicSlice?'sf-f04-presets':quantumSlice?'sf-f03-presets':thermalCycleSlice?'sf-f02-presets':thermoSlice?'sf-f01-presets':'sf-o01-presets'} aria-label="课堂预设" value={activePresetId??''} onChange={e=>{
               const preset=targetPlugin.presets.find(p=>p.id===e.target.value);if(!preset)return;
+              directDragRef.current=null;directHoverRef.current=null;setDraggingDirectHandle(false);
               if(waveOpticsSlice||inductionScope||mechanicsSlice||odeSlice||constrainedSlice||advancedSlice||equilibriumSlice||verticalSlice||generatorSlice||springSlice||wireSlice||turntableSlice||eddySlice||transformerSlice||collisionSlice)rollingManualView.current=false;
               setActivePresetId(preset.id);setParams(resolvePluginParams(targetPlugin.paramSchema,preset.params));
               if(preset.visibleLayers?.length)setActiveLayers([...preset.visibleLayers]);
+              lastEditSourceRef.current='preset';
               setIsPlaying(false);setScrubTime(null);setResetNonce(n=>n+1);
             }} className="w-full rounded-lg border p-2 text-xs" style={{borderColor:'var(--pf-border)',background:'var(--pf-surface-elevated)'}}>
               {!activePresetId&&<option value="">自定义参数</option>}
@@ -1539,12 +1697,14 @@ const LegacySingleFileApp: React.FC = () => {
                 aria-pressed={preset.id === activePresetId}
                 type="button"
                 onClick={() => {
+                  directDragRef.current=null;directHoverRef.current=null;setDraggingDirectHandle(false);
                   clearRollingHistory();
                   if(nativeCameraGestures)rollingManualView.current=false;
                   setActivePresetId(preset.id);
                   setParams(resolvePluginParams(targetPlugin.paramSchema, preset.params));
                   if (preset.visibleLayers?.length) setActiveLayers([...preset.visibleLayers]);
                   else if(equilibriumSlice)setActiveLayers(targetPlugin.layers.filter(l=>l.defaultVisible).map(l=>l.id));
+                  lastEditSourceRef.current = 'preset';
                   setIsPlaying(false);
                   setScrubTime(null);
                   setResetNonce((n) => n + 1);
@@ -1560,7 +1720,7 @@ const LegacySingleFileApp: React.FC = () => {
             ))}
           </div>}
 
-          {equilibriumSlice&&<section data-testid="sf-equilibrium-readouts" className="space-y-1 text-xs rounded-xl border p-2" style={{borderColor:'var(--pf-border)'}}>{summary.observables.solutionDefined===0&&<div data-testid="sf-equilibrium-no-solution" className="font-semibold text-rose-500">当前构型无可靠有限平衡解</div>}{([['requestedInitialAngleDeg','初始请求角','°'],['initialAngleDeg','限幅后初始角','°'],['angleDeg','当前实际角','°'],['force1','F₁ 大小','N'],['force2','F₂ 大小','N'],['minPullForceN','理论拉力下界','N'],['ropeLengthM','实际绳长','m'],['rodAxialForceN','轴力 C（压正）','N'],['reactionXN','支承力 Rₓ','N'],['reactionYN','支承力 Rᵧ','N'],['supportMomentNm','固支力矩 M','N·m']] as const).filter(([key])=>key==='ropeLengthM'?params.mode==='hemisphere-suspension':key==='rodAxialForceN'?params.mode==='hinged-rod':['reactionXN','reactionYN','supportMomentNm'].includes(key)?params.mode==='fixed-rod':key==='minPullForceN'?params.mode!=='fixed-rod':true).map(([key,label,unit])=>{const v=summary.observables[key];return <div key={key} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'sf-equilibrium-'+key}>{typeof v==='number'&&Number.isFinite(v)?v.toFixed(3)+' '+unit:'—'}</span></div>;})}<div>准静态演示；无解处曲线留空。</div></section>}
+          {equilibriumSlice&&<section data-testid="sf-equilibrium-readouts" className="space-y-1 text-xs rounded-xl border p-2" style={{borderColor:'var(--pf-border)'}}>{summary.observables.solutionDefined===0&&<div data-testid="sf-equilibrium-no-solution" className="font-semibold text-rose-500">当前构型无可靠有限平衡解（已撤去不可用解，曲线留空）</div>}{([['requestedInitialAngleDeg','初始请求角','°'],['initialAngleDeg','限幅后初始角','°'],['angleDeg','当前实际角','°'],['force1','F₁ 大小','N'],['force2','F₂ 大小','N'],['minPullForceN','理论拉力下界','N'],['ropeLengthM','实际绳长','m'],['rodAxialForceN','轴力 C（压正）','N'],['reactionXN','支承力 Rₓ','N'],['reactionYN','支承力 Rᵧ','N'],['supportMomentNm','固支力矩 M','N·m']] as const).filter(([key])=>key==='ropeLengthM'?params.mode==='hemisphere-suspension':key==='rodAxialForceN'?params.mode==='hinged-rod':['reactionXN','reactionYN','supportMomentNm'].includes(key)?params.mode==='fixed-rod':key==='minPullForceN'?params.mode!=='fixed-rod':true).map(([key,label,unit])=>{const v=summary.observables[key];return <div key={key} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'sf-equilibrium-'+key}>{typeof v==='number'&&Number.isFinite(v)?v.toFixed(3)+' '+unit:'—'}</span></div>;})}<div>准静态演示；无解处曲线留空。</div></section>}
           {circuitSlice&&params.topology==='rc-transient'&&<section data-testid="sf-b2-rc-readouts" data-sample-time={summary.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>
             {([['capVoltage','电容电压 U_C','V'],['capCurrent','电容电流 I_C','A'],['capCharge','电荷 Q','C']] as const).map(([key,label,unit])=>{
               const value=summary.observables[key];
@@ -1675,40 +1835,98 @@ const LegacySingleFileApp: React.FC = () => {
             刚体滚轮与角线速度对照
           </label>}
           <div className="text-xs font-bold text-sky-400">参数调节</div>
+          {(targetPlugin.actions?.length ?? 0) > 0 && targetPlugin.applyAction && (
+            <div className="flex flex-wrap gap-1.5" data-testid="panel-runtime-actions">
+              {targetPlugin.actions!.map((act) => (
+                <button
+                  key={act.id}
+                  type="button"
+                  data-testid={`btn-action-${act.id}`}
+                  title={act.description}
+                  onClick={() => setActionTick((prev) => ({ id: act.id, nonce: (prev?.nonce ?? 0) + 1 }))}
+                  className="pf-touch-target flex-1 cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white transition hover:brightness-110"
+                  style={{
+                    backgroundColor:
+                      act.variant === 'danger' ? '#e11d48' : act.variant === 'primary' ? '#0284c7' : '#334155',
+                  }}
+                >
+                  {act.label}
+                </button>
+              ))}
+            </div>
+          )}
           {(targetPlugin.getParamFields?.(params)??targetPlugin.paramSchema).filter(field=>circuitSlice?(CIRCUIT_FIELDS[String(params.topology)]??[]).includes(field.key):opticalSlice?(OPTICAL_FIELDS[String(params.sceneMode)]??[]).includes(field.key):mechanicsSlice?(MECHANICS_FIELDS[String(params.scenario)]??[]).includes(field.key):true).map((field) => {
             const val = params[field.key] ?? field.defaultValue;
             if (field.kind === 'number') {
               const numericValue=typeof val==='number'?val:field.defaultValue;
               const effectiveStep=classroomCompressionStep(springSlice,field.key,params,numericValue,field.step);
+              const control=resolveParamControl(field,params,numericValue,{stepOverride:effectiveStep});
+              const applyNumeric=(nextVal:number)=>{
+                const next = resolvePluginParams(targetPlugin.paramSchema, {
+                  ...params,
+                  [field.key]: nextVal
+                });
+                clearRollingHistory();
+                setActivePresetId(null);
+                setParams(next);
+                if(isDirectObservationPatch(capacitorSlice,params,next)){setScrubTime(null);return;}
+                if(legacyScope||relativitySlice||advancedSlice||rollingSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&next.mode==='regen-brake')){setIsPlaying(false);setScrubTime(null);}
+                lastEditSourceRef.current = 'edit';
+                setResetNonce((n) => n + 1);
+              };
               return (
                 <div key={field.key} className="text-xs space-y-0.5">
-                  <div className="flex justify-between">
-                    <span>{field.label}</span>
-                    <span className="font-mono">
-                      {val} {field.unit ?? ''}
+                  <div className="flex justify-between gap-2">
+                    <span className="min-w-0 truncate" title={control.label}>{control.label}</span>
+                    <span data-testid={'sf-param-value-'+field.key} className="shrink-0 font-mono tabular-nums">
+                      {control.formattedValue}
                     </span>
                   </div>
                   <input
                     type="range"
                     data-testid={'sf-param-'+field.key}
-                    min={field.min}
-                    max={field.max}
-                    step={deviceScope&&['massKg','chargeC'].includes(field.key)?'any':effectiveStep}
-                    value={typeof val === 'number' ? val : field.defaultValue}
-                    onChange={(e) => {
-                      const next = resolvePluginParams(targetPlugin.paramSchema, {
-                        ...params,
-                        [field.key]: Number(e.target.value)
-                      });
-                      clearRollingHistory();
-                      setActivePresetId(null);
-                      setParams(next);
-                      if(isDirectObservationPatch(capacitorSlice,params,next)){setScrubTime(null);return;}
-                    if(legacyScope||relativitySlice||advancedSlice||rollingSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&next.mode==='regen-brake')){setIsPlaying(false);setScrubTime(null);}
-                      setResetNonce((n) => n + 1);
-                    }}
+                    min={control.min}
+                    max={control.max}
+                    step={control.step}
+                    value={control.value}
+                    onChange={(e) => applyNumeric(Number(e.target.value))}
                     className="w-full h-9"
                   />
+                  {control.criticalStatus && (
+                    <div
+                      data-testid={'sf-param-critical-'+field.key}
+                      data-critical-kind={control.criticalStatus.kind}
+                      className="flex flex-wrap items-center justify-between gap-1 text-[10px] leading-tight"
+                      style={{
+                        color:
+                          control.criticalStatus.kind === 'exact'
+                            ? '#22c55e'
+                            : control.criticalStatus.kind === 'near-below'
+                              ? '#f43f5e'
+                              : '#f59e0b',
+                      }}
+                    >
+                      <span>{control.criticalStatus.badge}</span>
+                      <span className="font-mono tabular-nums">{control.criticalStatus.deltaText}</span>
+                    </div>
+                  )}
+                  {control.exactActions && control.exactActions.length > 0 && (
+                    <div className="flex flex-wrap gap-1 pt-0.5">
+                      {control.exactActions.map((act) => (
+                        <button
+                          key={act.id}
+                          type="button"
+                          data-testid={'sf-btn-exact-'+field.key+'-'+act.id}
+                          title={act.description}
+                          onClick={() => applyNumeric(act.value)}
+                          className="rounded border px-1.5 py-0.5 text-[10px] font-medium cursor-pointer"
+                          style={{ borderColor: 'rgba(56,189,248,0.45)', backgroundColor: 'rgba(14,165,233,0.12)', color: 'var(--pf-accent, #38bdf8)' }}
+                        >
+                          {act.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               );
             }
@@ -1729,6 +1947,7 @@ const LegacySingleFileApp: React.FC = () => {
                       );
                       if(legacyScope||relativitySlice||equilibriumSlice||waveOpticsSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&params.mode==='regen-brake')){setIsPlaying(false);setScrubTime(null);}
                       if(targetPlugin.classroomStatic||legacyScope||relativitySlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||regenSlice||orbitCompareSlice)setActivePresetId(null);
+                      lastEditSourceRef.current = 'edit';
                       setResetNonce((n) => n + 1);
                     }}
                   />
@@ -1755,6 +1974,7 @@ const LegacySingleFileApp: React.FC = () => {
                     }
                     if(isDirectObservationPatch(capacitorSlice,params,next)){setActivePresetId(null);setScrubTime(null);return;}
                     if(targetPlugin.classroomStatic||legacyScope||mechanicsErrorSlice){setActivePresetId(null);}if(legacyScope||mechanicsErrorSlice||relativitySlice||advancedSlice||rollingSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&(params.mode==='regen-brake'||(field.key==='mode'&&e.target.value==='regen-brake')))){setIsPlaying(false);setScrubTime(null);}
+                    lastEditSourceRef.current = 'edit';
                     setResetNonce((n) => n + 1);
                   }}
                   className="w-full rounded border px-2 py-1.5"

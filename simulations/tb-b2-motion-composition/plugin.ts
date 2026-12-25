@@ -637,3 +637,4 @@ export const motionCompositionPlugin: SimulationPluginV2<MotionCompositionParams
     ctx.restore();
   },
 };
+export default motionCompositionPlugin;

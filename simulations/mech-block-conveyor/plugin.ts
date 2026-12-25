@@ -512,7 +512,8 @@ export const mechBlockConveyorPlugin = Object.assign(defineSimulationPlugin<
     // signed instantaneous force. Keep the latter visible in StageFormulaReadouts.
     const phase=s.coMovingLocked?'静摩擦':'滑动摩擦';
     const actual='f_1='+n(s.frictionOnBlockN,'N')+'\\quad\\text{'+phase+(s.terminal?'（边界前）':'')+'}';
-    return [{id:'m05-force',label:'当前'+phase+'（沿斜面向上/水平向右为正）',latex:actual,substitutedLatex:pair(actual,'a_1='+n(s.accelerationBlock,'m/s^2')+'\\quad a_2='+n(s.accelerationCarrier,'m/s^2'))},
+    const stacked='\\begin{gathered}f_1='+n(s.frictionOnBlockN,'N')+'\\\\\\text{'+phase+(s.terminal?'（边界前）':'')+'}\\\\a_1='+n(s.accelerationBlock,'m/s^2')+'\\\\a_2='+n(s.accelerationCarrier,'m/s^2')+'\\end{gathered}';
+    return [{id:'m05-force',label:'当前'+phase+'（沿斜面向上/水平向右为正）',latex:actual,substitutedLatex:stacked},
       {id:'scratch-heat',label:'累计滑移路程（不等于净位移）',latex:'Q_1=\\mu_1N\\int |v_1-v_2|dt',substitutedLatex:pair('s_{rel}='+n(s.relativeScratch,'m'),'Q_1='+n(s.frictionHeat,'J'))},
       {id:'m05-ledger',label:'真实功能关系',latex:'\\Delta E+Q_1+Q_2=W',substitutedLatex:pair('Q_2='+n(s.groundHeat,'J'),'W='+n(s.carrierWork,'J'))},
       ...(s.terminal?[{id:'m05-terminal',label:'到达承载边界 · 保留接触前瞬时值',latex:'t='+n(s.t,'s')}]:[])];

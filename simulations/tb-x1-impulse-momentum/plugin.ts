@@ -307,9 +307,10 @@ export const impulseMomentumPlugin: SimulationPluginV2<ImpulseMomentumParams, Im
     const baseGroundY = -1.2;
     const dropScale = 2.45 / 5.0;
     const ballX = -1.52;
-    const ballY = baseGroundY + 0.05 + state.yM * dropScale;
     const padThickness = 0.08 + ((params.impactTimeMs - 10) / 240) * 0.28;
     const padCurrentH = Math.max(0.035, padThickness * (1 - 0.55 * state.cushionCompression));
+    // Physical coordinate y = 0 sits at the uncompressed pad top surface; visual pad compression stays purely graphical.
+    const ballY = baseGroundY + 0.05 + state.yM * dropScale;
 
     if (activeLayers.has('apparatus')) {
       const cardTL = worldToScreen(-2.62, 1.55, viewport);
@@ -415,13 +416,14 @@ export const impulseMomentumPlugin: SimulationPluginV2<ImpulseMomentumParams, Im
       }
 
       ctx.fillStyle = ink;
-      ctx.font = labFont(11, viewport, 700, false);
+      ctx.font = labFont(10.5, viewport, 700, false);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.fillText(
-        isHard ? `硬质水泥台 (Δt=${params.impactTimeMs}ms)` : `记忆海绵缓冲垫 (Δt=${params.impactTimeMs}ms)`,
+        isHard ? `硬质水泥台 (Δt=${params.impactTimeMs}ms)` : `海绵缓冲垫 (Δt=${params.impactTimeMs}ms)`,
         (padTL.x + padBR.x) / 2,
-        padBR.y + 13
+        Math.min(cardBR.y - 18, padBR.y + 14),
+        Math.max(40, cardBR.x - cardTL.x - 16)
       );
 
       // 高光金属测试球（下落中加微弱速度拖影）
@@ -443,7 +445,9 @@ export const impulseMomentumPlugin: SimulationPluginV2<ImpulseMomentumParams, Im
       const mg = params.massKg * GRAVITY;
       const forceScalePx = 18 / Math.max(10, mg);
       const mgLen = clamp(mg * forceScalePx, 18, 46);
-      drawCrispVector(ctx, ballS.x - 14, ballS.y, ballS.x - 14, ballS.y + mgLen, accentAmber, `mg=${mg.toFixed(0)}N`, isPaper, viewport, 16);
+      // Lift mg label above the pad caption when the ball sits near the cushion surface.
+      const mgLabelOffY = state.yM < 0.7 ? -22 : 16;
+      drawCrispVector(ctx, ballS.x - 14, ballS.y, ballS.x - 14, ballS.y + mgLen, accentAmber, `mg=${mg.toFixed(0)}N`, isPaper, viewport, mgLabelOffY);
       if (state.instantForceN > 1e-3) {
         const fLen = clamp((state.instantForceN / mg) * mgLen, 22, 120);
         drawCrispVector(ctx, ballS.x + 14, ballS.y, ballS.x + 14, ballS.y - fLen, accentRose, `F_撞=${state.instantForceN.toFixed(0)}N`, isPaper, viewport, -16);
@@ -599,14 +603,16 @@ export const impulseMomentumPlugin: SimulationPluginV2<ImpulseMomentumParams, Im
       ctx.fillStyle = accentAmber;
       ctx.fillText(`平均冲击力 F̄ = ${state.avgImpactForceN.toFixed(1)} N`, innerR - 4, innerT + 20);
 
-      // 底部极简直操提示（已消灭假滑槽，改为直接拖脉冲绿竖线或左侧海绵垫）
-      const tip = worldToScreen(1.38, -1.34, viewport);
+      // 底部极简直操提示（居中限定于右侧脉冲面板下方，避免左溢压住海绵垫注脚）
+      const tipX = (pTL.x + pBR.x) * 0.5;
+      const tipY = worldToScreen(1.38, -1.34, viewport).y;
       ctx.fillStyle = muted;
       ctx.font = labFont(10.5, viewport, 600, false);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('← 左右拖动绿色脉冲右界或上下拖海绵垫调节 Δt →', tip.x, tip.y);
+      ctx.fillText('← 拖绿竖线或海绵垫调 Δt（单次缓冲，再落垫前停） →', tipX, tipY, Math.max(80, pBR.x - pTL.x - 12));
       ctx.restore();
     }
   },
 };
+export default impulseMomentumPlugin;

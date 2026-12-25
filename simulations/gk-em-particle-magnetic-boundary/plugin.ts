@@ -523,3 +523,4 @@ export const particleMagneticBoundaryPlugin: SimulationPluginV2<
     ctx.restore();
   },
 };
+export default particleMagneticBoundaryPlugin;

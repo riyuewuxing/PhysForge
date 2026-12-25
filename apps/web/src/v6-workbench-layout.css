@@ -1,0 +1,540 @@
+/* V6.0 unified workbench layout layer.
+ * Keeps apps/web/src/index.css strictly frozen (blob 26790f989ced6018e1541347b59ad3a13c541674)
+ * while enforcing the V6 shell contract on desktop landscape viewports:
+ *   - Top bar: 48px
+ *   - Left catalog rail: 48px
+ *   - Right control card: 272px, compact vertical rhythm preserving all core controls
+ *   - Static unobstructed canvas >= 85% and dynamic >= 72% at 1280x720 / 1440x900 / 1920x1080
+ */
+
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  #root [data-testid="app-shell"] {
+    --pf-shell-header: 48px;
+    --pf-shell-rail: 48px;
+    --pf-shell-inspector: 272px;
+    --pf-ref-edge: 8px;
+    --pf-ui-body: 12px;
+    --pf-ui-title: 14px;
+    --pf-ui-hit: 30px;
+    --pf-ui-icon: 16px;
+    --pf-control-size: 24px;
+    --pf-slider-thumb: 13px;
+    --pf-slider-track: 4px;
+    --pf-stage-formula-ideal: 224px;
+  }
+
+  /* 48px topbar */
+  #root [data-testid="app-shell"] [data-testid="topbar"] {
+    height: 48px;
+    min-height: 48px;
+    max-height: 48px;
+    padding-inline: 58px 12px;
+  }
+  #root [data-testid="app-shell"] [data-testid="topbar"] > div:first-child > div:first-child {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  #root [data-testid="app-shell"] [data-testid="topbar"] > div:first-child > div:nth-child(2) {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  #root [data-testid="app-shell"][data-app-mode="studio"] [data-testid="topbar-transport"] {
+    top: 50%;
+    margin-top: -18px;
+    width: auto;
+    height: 36px;
+    padding: 3px;
+    gap: 4px;
+  }
+  #root [data-testid="topbar-transport"] > :is(button, select) {
+    height: 28px;
+    min-height: 28px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  #root [data-testid="topbar-transport"] > [data-testid="btn-play-pause"] {
+    width: 30px;
+    flex: 0 0 30px;
+    padding: 0;
+  }
+  #root [data-testid="topbar-actions"] {
+    gap: 6px;
+  }
+  #root [data-testid="topbar-actions"] > button {
+    min-height: 30px;
+    height: 30px;
+    padding-inline: 10px;
+    border-radius: 7px;
+    font-size: 12px;
+  }
+
+  /* 48px left catalog rail */
+  #root [data-testid="app-shell"] > main:has(> [data-testid="left-catalog-rail"]) {
+    padding-inline-start: 48px;
+  }
+  #root [data-testid="app-shell"] [data-testid="left-catalog-rail"] {
+    width: 48px;
+    padding-block: 6px;
+  }
+  #root [data-testid="left-catalog-rail"] > div:first-child button,
+  #root [data-testid="left-catalog-rail"] > div:last-child > button {
+    width: 48px;
+    height: 38px;
+    min-height: 38px;
+  }
+  #root [data-testid="left-catalog-rail"] > div:first-child > div {
+    margin-top: 10px;
+    gap: 4px;
+  }
+
+  /* 272px right inspector card — sleek vertical rhythm, zero hidden controls */
+  #root [data-testid="app-shell"] [data-testid="right-control-panel"] {
+    width: 272px;
+    right: 8px;
+    top: 8px;
+    /* Keep the bottom instrument strip clear even with long readout lists. */
+    max-height: calc(100% - 68px);
+    border-radius: 12px;
+  }
+  #root [data-testid="right-control-panel"] > div:first-child {
+    inset: 10px 10px auto auto;
+    min-height: 30px;
+    height: 30px;
+    padding: 0;
+  }
+  #root [data-testid="btn-close-parameter-panel"] {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll {
+    display: flex;
+    flex-direction: column;
+    padding: 3px 8px;
+    gap: 2px;
+    font-size: 11px;
+  }
+  /* Neutralize Tailwind space-y-3 margin inflation inside compact inspector */
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="preset-select"] {
+    font-size: 11px;
+    min-height: 24px;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll > div:first-child:has(#preset-select) {
+    padding: 2px 42px 2px 6px;
+    min-height: 30px;
+    border-radius: 8px;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0;
+  }
+  #root [data-testid="right-control-panel"] :is(label[for^="param-"], [data-testid^="param-value-"]) {
+    font-size: 11px;
+    line-height: 1.12;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core select {
+    height: 24px;
+    min-height: 24px;
+    padding-block: 0;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core > div.space-y-0\.5 {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core > div.space-y-0\.5 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core > div.space-y-1 {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core > div.space-y-1 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core input[type="range"].pf-slider {
+    display: block;
+    height: 15px;
+    min-height: 15px;
+    margin: 0;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] {
+    width: 100%;
+    box-sizing: border-box;
+    /* The inspector owns scrolling. Nested scrolling used to cut off fractions. */
+    flex: none;
+    max-height: none;
+    margin-inline: 0;
+    padding: 16px 6px 3px;
+    border-radius: 8px;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] > [data-testid="btn-toggle-formula-values"] {
+    top: 0;
+    right: 6px;
+    font-size: 11px;
+    line-height: 1.05;
+    padding: 0 5px;
+    min-height: 16px;
+  }
+  #root [data-testid="app-shell"] [data-testid="right-control-panel"] [data-testid="formula-card"] :is(.pf-right-formula, .pf-katex-row) .katex {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-katex-row {
+    padding-block: 1px 4px;
+    margin-block: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-katex-row + .pf-katex-row {
+    margin-block-start: 1px;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core > label {
+    padding: 2px 8px;
+    min-height: 22px;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="panel-runtime-actions"] button {
+    min-height: 30px;
+    padding-block: 4px;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="o01-readouts"] summary {
+    min-height: 18px;
+    padding-block: 0;
+  }
+  #root [data-testid="right-control-panel"] details summary {
+    min-height: 20px;
+    padding-block: 1px;
+    font-size: 11px;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="panel-key-readouts"] {
+    padding: 4px 8px;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-compact-formula-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: 6px;
+    row-gap: 0;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-compact-formula-item > .pf-katex-row {
+    max-width: 100%;
+    padding-block: 0 2px;
+  }
+  #root [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] [data-testid="formula-card"] {
+    padding: 15px 4px 2px;
+  }
+  #root [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-circuit-mna"] [data-testid="b2-divider-readouts"] > * {
+    margin-block: 0;
+    line-height: 1.2;
+  }
+
+  /* Compact experiment task banner — stays clear of J08 plot title & C10 title while showing full question */
+  #root [data-testid="experiment-task-banner"] {
+    left: 8px;
+    top: 8px;
+    max-width: min(460px, 26vw);
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+  #root [data-testid="experiment-task-banner"] [data-testid="experiment-task-question"] {
+    margin-top: 1px;
+    font-size: 10.5px;
+    line-height: 1.18;
+  }
+
+  /* Override frozen index.css:1132 oversized 220x85 tool dock while keeping >=30px hit targets */
+  #root [data-testid="stage-tool-dock"] {
+    left: 8px;
+    bottom: 8px;
+    padding: 0;
+    gap: 4px;
+    border-radius: 10px;
+  }
+  #root [data-testid="stage-tool-dock"] > .pf-floating-glass:has([data-testid="btn-tool-ruler"]),
+  #root [data-testid="stage-tool-dock"] > .pf-floating-glass {
+    min-width: 0;
+    min-height: 38px;
+    height: 38px;
+    padding: 3px 6px;
+    gap: 2px;
+    border-radius: 10px;
+  }
+  #root [data-testid="stage-tool-dock"] .pf-touch-target,
+  #root [data-testid="stage-tool-dock"] button {
+    flex: 0 0 auto;
+    min-width: 30px;
+    min-height: 30px;
+    height: 30px;
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+  #root [data-testid="stage-tool-dock"] svg {
+    width: 16px;
+    height: 16px;
+  }
+  #root [data-testid="stage-tool-dock"] [data-testid="viewport-zoom-badge"] {
+    font-size: 11px;
+    padding-inline-end: 2px;
+  }
+
+  /* High-contrast projector ink for bottom-left floating tool dock & zoom badge (keeps index.css frozen) */
+  [data-theme="projector"] #root [data-testid="stage-tool-dock"] > .pf-floating-glass {
+    background: rgba(248, 250, 252, 0.94);
+    border-color: rgba(100, 116, 139, 0.45);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  }
+  [data-theme="projector"] #root [data-testid="stage-tool-dock"] button {
+    color: #1e293b;
+  }
+  [data-theme="projector"] #root [data-testid="stage-tool-dock"] button:hover {
+    background: rgba(15, 23, 42, 0.08);
+    color: #0f172a;
+  }
+  [data-theme="projector"] #root [data-testid="stage-tool-dock"] button[data-testid="btn-tool-ruler"].border-sky-400 {
+    border-color: #0284c7;
+    background: rgba(2, 132, 199, 0.14);
+    color: #075985;
+  }
+  [data-theme="projector"] #root [data-testid="stage-tool-dock"] button[data-testid="btn-tool-protractor"].border-amber-400 {
+    border-color: #b45309;
+    background: rgba(217, 119, 6, 0.14);
+    color: #92400e;
+  }
+  [data-theme="projector"] #root [data-testid="stage-tool-dock"] [data-testid="b2-component-toolbar"] {
+    border-right-color: rgba(100, 116, 139, 0.32);
+  }
+  [data-theme="projector"] #root [data-testid="stage-tool-dock"] [data-testid="b2-component-toolbar"] button[aria-pressed="true"] {
+    border-color: #0284c7;
+    background: rgba(2, 132, 199, 0.14);
+    color: #075985;
+  }
+  [data-theme="projector"] #root [data-testid="stage-tool-dock"] [data-testid="viewport-zoom-badge"] {
+    color: #0f172a;
+    font-weight: 600;
+  }
+  [data-theme="projector"] #root [data-testid="three-stage-container"]:not([data-s01-palette="projector"]) {
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.45);
+  }
+
+  #root [data-testid="btn-expand-oscilloscope"] {
+    bottom: 8px;
+    min-height: 28px;
+    height: 28px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  /* Compact expanded oscilloscope dock (Canvas + Declarative SVG hosts) */
+  #root [data-testid="floating-scope-dock"][data-collapsed="false"] {
+    bottom: 8px;
+    width: min(512px, calc(100% - 310px));
+    padding: 4px 8px 3px;
+    border-radius: 10px;
+  }
+  #root [data-testid="floating-scope-dock"][data-collapsed="true"] {
+    bottom: 8px;
+    width: auto;
+    border-radius: 10px;
+  }
+  #root [data-testid="floating-scope-dock"]:not([data-collapsed]) {
+    bottom: 8px;
+    width: min(390px, calc(100% - 310px));
+    padding: 4px 8px 3px;
+    border-radius: 10px;
+  }
+  #root [data-testid="floating-scope-dock"][data-replay="true"] {
+    width: min(468px, calc(100% - 310px));
+  }
+  #root [data-testid="floating-scope-dock"] > button:first-child {
+    min-height: 22px;
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+  #root [data-testid="floating-scope-dock"] .pf-scope-readout-strip,
+  #root [data-testid="floating-scope-dock"] [data-testid="scope-channel-picker"] {
+    scrollbar-width: none;
+  }
+  #root [data-testid="floating-scope-dock"] > div:first-child {
+    min-height: 22px;
+    margin-bottom: 2px;
+    font-size: 10px;
+  }
+  #root [data-testid="floating-scope-dock"] > div:first-child button {
+    min-height: 22px;
+    font-size: 10px;
+  }
+  #root [data-testid="floating-scope-dock"] > div > svg {
+    height: 54px;
+  }
+  #root [data-testid="app-shell"] .pf-hero-scope-chart,
+  #root [data-testid="floating-scope-dock"] .pf-scope-plot-frame:not(.pf-hero-scope-chart) {
+    height: max(72px, 10vh);
+  }
+  #root [data-testid="app-shell"] .pf-scope-plot-frame[data-has-axis-label="true"],
+  #root [data-testid="floating-scope-dock"] .pf-scope-plot-frame[data-has-axis-label="true"] {
+    height: max(98px, 12.2vh);
+  }
+
+  /* Slimmer fullscreen overlay formula card so conveyor v_belt badge stays clear */
+  #root [data-testid="app-shell"] [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    right: 12px;
+    top: 12px;
+    width: 224px;
+    padding: 10px 12px;
+  }
+  #root [data-testid="app-shell"] [data-testid="fullscreen-formula"] :is(.pf-katex-row, .pf-live-formula-markup) .katex {
+    font-size: 15px;
+  }
+
+  /* R24 04_fullscreen_3d (E10 finite solenoid) polish — compact top-left legend block clear of coil & larger hero formula */
+  #root [data-testid="app-shell"][data-e10-solenoid-presentation="true"] [data-testid="e10-legend-stack"],
+  #root [data-testid="app-shell"][data-e10-solenoid-presentation="true"][data-e10-compact-hero="true"] [data-testid="e10-legend-stack"] {
+    top: 62px;
+    left: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 4px;
+    width: fit-content;
+    max-width: min(440px, 34vw);
+  }
+  #root [data-testid="app-shell"][data-e10-solenoid-presentation="true"] [data-testid="three-vector-legend"] {
+    background: rgba(15, 23, 42, 0.58);
+    border-color: rgba(148, 163, 184, 0.22);
+    padding: 4px 10px;
+    font-size: 11px;
+    gap: 6px;
+  }
+  #root [data-testid="app-shell"][data-e10-solenoid-presentation="true"] [data-testid="e10-focus-legend"] {
+    background: rgba(15, 23, 42, 0.58);
+    border-color: rgba(148, 163, 184, 0.20);
+    padding: 4px 10px;
+    font-size: 10.5px;
+    line-height: 1.28;
+    max-width: none;
+  }
+  #root [data-testid="app-shell"][data-e10-solenoid-presentation="true"] [data-testid="e10-focus-legend"] > div {
+    margin-bottom: 1px;
+    gap: 5px;
+  }
+  #root [data-testid="app-shell"][data-e10-solenoid-presentation="true"] [data-testid="fullscreen-formula"],
+  #root [data-testid="app-shell"][data-e10-solenoid-presentation="true"][data-e10-compact-hero="true"] [data-testid="fullscreen-formula"] {
+    width: min(340px, 25vw);
+    padding: 16px 20px;
+    top: 18px;
+    right: 20px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.72);
+    border-color: rgba(148, 163, 184, 0.28);
+    box-shadow: 0 18px 42px rgba(2, 6, 23, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  #root [data-testid="app-shell"][data-e10-solenoid-presentation="true"] [data-testid="e10-local-helical-hero"] .pf-katex-row:first-child .katex,
+  #root [data-testid="app-shell"][data-e10-solenoid-presentation="true"][data-e10-compact-hero="true"] [data-testid="e10-local-helical-hero"] .pf-katex-row:first-child .katex {
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+  #root [data-testid="app-shell"][data-e10-solenoid-presentation="true"] [data-testid="e10-local-helical-hero"] .pf-katex-row:not(:first-child) .katex,
+  #root [data-testid="app-shell"][data-e10-solenoid-presentation="true"][data-e10-compact-hero="true"] [data-testid="e10-local-helical-hero"] .pf-katex-row:not(:first-child) .katex {
+    font-size: clamp(28px, calc(24 * var(--pf-ref-unit)), 36px);
+    line-height: 1.42;
+  }
+  #root [data-testid="app-shell"][data-e10-solenoid-presentation="true"] [data-testid="e10-local-helical-hero"] .pf-katex-row {
+    padding-block: 5px 10px;
+    overflow-y: hidden;
+  }
+  #root [data-testid="app-shell"][data-e10-solenoid-presentation="true"] [data-testid="e10-formula-detail"] > summary {
+    font-size: 12px;
+    padding-block: 4px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+  }
+}
+
+@media (min-width: 1000px) and (max-height: 760px) and (orientation: landscape) {
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll {
+    padding: 2px 6px;
+    gap: 1px;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll > div:first-child:has(#preset-select) {
+    min-height: 26px;
+    padding: 1px 40px 1px 6px;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core input[type="range"].pf-slider {
+    height: 13px;
+    min-height: 13px;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core select {
+    height: 22px;
+    min-height: 22px;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] {
+    padding: 13px 4px 1px;
+  }
+  #root [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] [data-testid="formula-card"] {
+    padding: 13px 4px 1px;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-compact-formula-item > .pf-katex-row {
+    padding-block: 0 1px;
+  }
+  #root [data-testid="right-control-panel"] details summary {
+    min-height: 18px;
+    padding-block: 0;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="b2-divider-readouts"] {
+    row-gap: 0;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="b2-inspector-potential"] {
+    height: 4px;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] > div > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0;
+  }
+  #root [data-testid="app-shell"][data-model-id="builder-circuit-mna"] [data-testid="right-control-panel"] .pf-parameter-scroll > div:has(> [data-testid="b2-divider-readouts"]) {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  #root [data-testid="app-shell"][data-model-id="builder-circuit-mna"] [data-testid="right-control-panel"] .pf-parameter-scroll > div:has(> [data-testid="b2-divider-readouts"]) > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0;
+  }
+  #root [data-testid="app-shell"][data-model-id="builder-circuit-mna"] [data-testid="right-control-panel"] .pf-parameter-scroll > div:has(> [data-testid="b2-divider-readouts"]) > div.flex {
+    line-height: 1.05;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-compact-formula-item > .pf-katex-row {
+    line-height: 1.1;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-katex-row .katex {
+    line-height: 1.05;
+  }
+}
+
+/* R24: gently enlarge right-panel formula typography on roomy tall viewports only,
+ * leaving 1280x720 compact branch and 272px inspector width strictly untouched. */
+@media (min-width: 1200px) and (min-height: 780px) and (orientation: landscape) {
+  #root [data-testid="app-shell"] [data-testid="right-control-panel"] [data-testid="formula-card"] :is(.pf-right-formula, .pf-katex-row) .katex {
+    font-size: 14px;
+    line-height: 1.24;
+  }
+  #root [data-testid="app-shell"] [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-katex-row {
+    padding-inline: 2px;
+    overflow-y: hidden;
+  }
+  #root [data-testid="app-shell"] [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-compact-formula-item {
+    column-gap: 8px;
+    row-gap: 2px;
+  }
+}

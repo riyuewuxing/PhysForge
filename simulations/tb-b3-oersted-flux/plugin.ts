@@ -158,6 +158,8 @@ export const oerstedFluxPlugin: SimulationPluginV2<OerstedFluxParams, OerstedFlu
     { key: 'deltaFluxWb', label: '变化量 ΔΦ', unit: 'Wb', color: '#fbbf24' },
   ],
 
+  classroomStatic: (params) => params.mode === 'oersted' || params.omegaRadS === 0,
+
   defaultView: createSafeDefaultView({ minX: -2.82, maxX: 2.35, minY: -1.69, maxY: 1.59 }),
 
   engine: oerstedFluxEngine,
@@ -698,3 +700,4 @@ export const oerstedFluxPlugin: SimulationPluginV2<OerstedFluxParams, OerstedFlu
     }
   },
 };
+export default oerstedFluxPlugin;

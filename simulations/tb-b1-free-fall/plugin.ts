@@ -445,3 +445,4 @@ export const freeFallPlugin: SimulationPluginV2<FreeFallParams, FreeFallState> =
     }
   },
 };
+export default freeFallPlugin;

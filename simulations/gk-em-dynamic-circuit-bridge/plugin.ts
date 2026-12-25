@@ -132,6 +132,8 @@ export const dynamicCircuitBridgePlugin: SimulationPluginV2<
     difficulty: '高三一轮',
     version: '1.0.0',
   },
+  timeSemantics: 'static-analytic',
+  classroomStatic: () => true,
 
   paramSchema: [
     {
@@ -177,14 +179,14 @@ export const dynamicCircuitBridgePlugin: SimulationPluginV2<
         id: 'bridge-source',
         label: `电源 ${params.emfV}V / r=${params.internalROhm}Ω`,
         keys: ['emfV', 'internalROhm'],
-        position: { x: -1.35, y: 1.24 },
+        position: { x: -1.10, y: 1.28 },
         requiredLayer: 'bridge',
       },
       {
         id: 'bridge-arms',
         label: '桥臂 R₁/R₂/R₃',
         keys: ['r1Ohm', 'r2Ohm', 'r3Ohm'],
-        position: { x: -2.28, y: -0.78 },
+        position: { x: -2.58, y: -0.82 },
         requiredLayer: 'bridge',
       },
       ...(params.mode === 'rc-bridge'
@@ -193,7 +195,7 @@ export const dynamicCircuitBridgePlugin: SimulationPluginV2<
               id: 'bridge-cap',
               label: `电容 ${params.capUf}μF`,
               keys: ['capUf'],
-              position: { x: -2.28, y: 1.08 },
+              position: { x: -2.58, y: 1.08 },
               requiredLayer: 'bridge',
             },
           ]
@@ -598,3 +600,4 @@ export const dynamicCircuitBridgePlugin: SimulationPluginV2<
     ctx.restore();
   },
 };
+export default dynamicCircuitBridgePlugin;

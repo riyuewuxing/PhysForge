@@ -1,0 +1,97 @@
+{
+  "id": "pack-wave-2d-ripple-fdtd",
+  "title": "2D FDTD 波动池衍射、折射与干涉",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修一",
+    "chapter": "第三章 机械波",
+    "section": "波的衍射、干涉与折射规律",
+    "curriculumTags": [
+      "物理观念",
+      "科学探究"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握波速、波长与频率关系 v = λf",
+      "掌握波折射时频率不变、波速与波长按 1/n 缩放"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-w02-fdtd",
+      "title": "双缝波参数与介质折射波长变化",
+      "modelId": "wave-2d-ripple-fdtd",
+      "presetId": "fdtd-double-slit-interference",
+      "predictPrompt": "波速 1 m/s、网格波长 10 格（Δx = 0.05 m）时，频率是多少？进入折射率 n=1.75 介质后波长和波速如何变化？",
+      "observeSteps": [
+        "查看双缝参数几何有效性与波长/频率",
+        "切换 fdtd-refraction-snell 核对透射波速与波长"
+      ],
+      "explainPrompt": "为什么波进入折射率 n>1 介质后频率 f 严格不变？",
+      "conclusionSummary": "频率由波源决定保持不变；介质中 v′ = v/n，λ′ = λ/n。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-w02-double-slit",
+      "tier": "基础",
+      "stem": "FDTD 双缝波动池网格间距 Δx=0.05 m，波速 v=1 m/s，波长占 10 格、双缝间距 30 格，求入射波长、频率与缝间距。",
+      "options": [
+        "λ=0.5 m, f=2.0 Hz, d=1.5 m",
+        "λ=0.5 m, f=0.5 Hz, d=1.5 m",
+        "λ=1.0 m, f=1.0 Hz, d=3.0 m",
+        "λ=0.25 m, f=4.0 Hz, d=1.5 m"
+      ],
+      "answer": "A",
+      "analysis": "λ = 10×0.05 = 0.5 m；f = v/λ = 1/0.5 = 2 Hz；d = 30×0.05 = 1.5 m。",
+      "modelId": "wave-2d-ripple-fdtd",
+      "presetId": "fdtd-double-slit-interference",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "incidentWavelength": 0.5,
+          "frequency": 2,
+          "separationMeters": 1.5
+        }
+      }
+    },
+    {
+      "id": "q-w02-refract",
+      "tier": "母题",
+      "stem": "波速 v=1 m/s、波长 λ=0.55 m（11 格）的平面波射入折射率 n=1.75 的介质，求介质内波速 transmittedSpeed 与波长 transmittedWavelength。",
+      "options": [
+        "v′≈0.571 m/s, λ′≈0.314 m",
+        "v′=1.75 m/s, λ′=0.963 m",
+        "v′≈0.571 m/s, λ′=0.550 m",
+        "v′=1.000 m/s, λ′≈0.314 m"
+      ],
+      "answer": "A",
+      "analysis": "频率不变：v′ = v/n = 1/1.75 = 0.571429 m/s；λ′ = λ/n = 0.55/1.75 = 0.314286 m。",
+      "modelId": "wave-2d-ripple-fdtd",
+      "presetId": "fdtd-refraction-snell",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "transmittedSpeed": 0.5714285714285714,
+          "transmittedWavelength": 0.31428571428571433
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-w02-freq-change",
+      "title": "误认为波折射进入慢介质时频率也减小",
+      "misconception": "折射率增大波速变慢，波的频率也会按 1/n 变小。",
+      "scientificConcept": "频率由波源决定且跨界面连续，波速变慢仅等比缩短波长。",
+      "counterExampleModelId": "wave-2d-ripple-fdtd",
+      "counterExamplePresetId": "fdtd-refraction-snell"
+    }
+  ]
+}

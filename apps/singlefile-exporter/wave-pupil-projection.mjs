@@ -32,6 +32,7 @@ export function wavePupilProjectionPlugin(model) {
 ];
   return [{name:'physforge-wave-pupil-native-projection',enforce:'pre',transform(code,id) {
     if(!id.replace(/\\/g,'/').endsWith('/src/SingleFileApp.tsx')) return null;
+    code = code.replace(/\r\n/g, '\n');
     for(const [oldPart,newPart] of edit) {
       if(code.split(oldPart).length!==2) this.error('Wave pupil projection: native adapter must be re-reviewed at '+oldPart.slice(0,65));
       code=code.replace(oldPart,newPart);

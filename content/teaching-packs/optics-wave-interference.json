@@ -1,0 +1,95 @@
+{
+  "id": "pack-optics-wave-interference",
+  "title": "光的波动性进阶：劈尖薄膜干涉与牛顿环",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修一",
+    "chapter": "第四章 光",
+    "section": "光的干涉（薄膜干涉与等厚条纹）",
+    "curriculumTags": [
+      "物理观念",
+      "科学探究"
+    ],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "掌握空气劈尖条纹间距 e = λ/(2n sinθ)",
+      "掌握牛顿环第一暗环半径 r₁ = √(λR/n)"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-o01-wedge",
+      "title": "空气劈尖与牛顿环等厚干涉定量计算",
+      "modelId": "optics-wave-interference",
+      "presetId": "air-wedge-flat-fringes",
+      "predictPrompt": "黄光 λ=589 nm 照射倾角 θ=0.012° 的空气劈尖，相邻亮/暗条纹间距是多少？",
+      "observeSteps": [
+        "查看 air-wedge-flat-fringes 的条纹间距",
+        "切换 newtons-rings-standard 查看第一暗环半径"
+      ],
+      "explainPrompt": "为什么牛顿环中心在存在半波损失时是暗斑且向外越密？",
+      "conclusionSummary": "劈尖等厚条纹等间距 e = λ/(2n tanθ)；牛顿环 r_k = √(kλR/n)，故外环间距逐渐变密。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-o01-wedge",
+      "tier": "母题",
+      "stem": "λ=589 nm 单色光垂直照射 n=1、倾角 θ=0.012° 的空气劈尖，求相邻条纹间距（mm）。",
+      "options": [
+        "1.406 mm",
+        "0.703 mm",
+        "2.812 mm",
+        "1.085 mm"
+      ],
+      "answer": "A",
+      "analysis": "Δx = λ / (2 n tanθ) = 589e-6 / (2×1×tan(0.012°)) = 1.406134 mm。",
+      "modelId": "optics-wave-interference",
+      "presetId": "air-wedge-flat-fringes",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "wedgeFringeSpacingMm": 1.4061339016569165
+        }
+      }
+    },
+    {
+      "id": "q-o01-newton",
+      "tier": "进阶",
+      "stem": "曲率半径 R=2 m 的平凸透镜置于平玻璃上形成空气牛顿环，λ=589 nm，求第一暗环半径 r₁（mm）及中心光强。",
+      "options": [
+        "r₁≈1.085 mm, I₀=0",
+        "r₁≈1.535 mm, I₀=0",
+        "r₁≈1.085 mm, I₀=1",
+        "r₁≈2.171 mm, I₀=0"
+      ],
+      "answer": "A",
+      "analysis": "存在半波损失故中心 I₀=0；第一暗环 2d₁=λ 且 d₁≈r₁²/(2R) ⇒ r₁ = √(λR) = √(589e-9×2) = 1.085357 mm。",
+      "modelId": "optics-wave-interference",
+      "presetId": "newtons-rings-standard",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "newtonFirstDarkMm": 1.0853570840972109,
+          "centerIntensity": 0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-o01-center-bright",
+      "title": "误认为牛顿环中心接触处光程差为零必然是亮斑",
+      "misconception": "空气层厚度为 0 时两束反射光相长干涉，牛顿环中央应该是亮斑。",
+      "scientificConcept": "空气—玻璃下表面反射存在半波损失（等效 π 相移），故接触中心实际为暗斑。",
+      "counterExampleModelId": "optics-wave-interference",
+      "counterExamplePresetId": "newtons-rings-standard"
+    }
+  ]
+}

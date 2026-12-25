@@ -61,7 +61,7 @@ export const closedCircuitPlugin: SimulationPluginV2<ClosedCircuitParams, Closed
       unit: 'Ω',
       min: 0,
       max: 20,
-      step: 0.2,
+      step: 0.1,
       defaultValue: 2,
     },
     {
@@ -537,3 +537,4 @@ export const closedCircuitPlugin: SimulationPluginV2<ClosedCircuitParams, Closed
     }
   },
 };
+export default closedCircuitPlugin;

@@ -47,4 +47,29 @@ describe('tb-b1-hooke-spring (弹力、胡克定律与弹簧串并联) physics e
     const obs = hookeSpringEngine.computeObservables(next, params);
     expect(Object.values(obs).every(Number.isFinite)).toBe(true);
   });
+
+  it('raises the declared teaching-range warning without changing the physical load', () => {
+    const inRange = hookeSpringEngine.createInitialState(makeParams({ hookCount: 4 }));
+    const overRange = hookeSpringEngine.createInitialState(makeParams({ hookCount: 5 }));
+    expect(inRange.loadForceN).toBeCloseTo(19.6, 8);
+    expect(inRange.isOverRange).toBe(false);
+    expect(overRange.loadForceN).toBeCloseTo(24.5, 8);
+    expect(overRange.isOverRange).toBe(true);
+    expect(hookeSpringEngine.computeObservables(overRange, makeParams({ hookCount: 5 })).isOverRange).toBe(1);
+  });
+
+  it('supports exact 40 N/m × 0.05 m = 2 N calibration load without changing hook mass', () => {
+    const cal = makeParams({ config: 'single', k1: 40, hookCount: 0, calibrationForceN: 2, damping: true });
+    let state = hookeSpringEngine.createInitialState(cal);
+    expect(state.loadForceN).toBeCloseTo(2, 10);
+    expect(state.eqExtensionM).toBeCloseTo(0.05, 10);
+    expect(state.isOverRange).toBe(false);
+    for (let i = 0; i < 400; i++) state = hookeSpringEngine.step(state, cal, 0.02).nextState;
+    expect(state.x).toBeCloseTo(0.05, 3);
+    expect(state.springForceN).toBeCloseTo(2, 2);
+
+    // Over-range calibration check
+    const calOver = makeParams({ config: 'single', k1: 40, hookCount: 0, calibrationForceN: 22, damping: true });
+    expect(hookeSpringEngine.createInitialState(calOver).isOverRange).toBe(true);
+  });
 });

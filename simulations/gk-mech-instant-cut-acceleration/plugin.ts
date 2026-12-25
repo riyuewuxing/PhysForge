@@ -1,6 +1,7 @@
 import { defineSimulationPlugin, worldToScreen, type ParamFieldSpec, type ParamValue } from '@physforge/sim-sdk';
 import { CLASSROOM_GRAVITY as g } from '@physforge/physics-core';
 import {
+  applyInstantCutAction,
   checkInvariants,
   computeObservables,
   createInitialState,
@@ -122,6 +123,15 @@ export const instantCutAccelerationPlugin = defineSimulationPlugin<InstantCutPar
     computeObservables,
     checkInvariants,
   },
+  actions: [
+    {
+      id: 'cut',
+      label: '剪断瞬间',
+      variant: 'danger',
+      description: '在当前时刻施加剪断突变（保持位置、速度与弹簧形变连续，不重置时间）',
+    },
+  ],
+  applyAction: applyInstantCutAction,
   layers: [
     { id: 'apparatus', label: '轻绳/弹簧装置本体', defaultVisible: true },
     { id: 'compare-card', label: 't=0⁻ / t=0⁺ 瞬时对比', defaultVisible: true },

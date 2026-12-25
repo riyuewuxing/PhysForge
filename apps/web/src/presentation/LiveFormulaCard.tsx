@@ -60,19 +60,21 @@ const FormulaTile: React.FC<Omit<Props, 'specs'> & { spec: LiveFormulaSpec }> = 
       applied.hidden = true;
       delete node.dataset.appliedValue; delete node.dataset.pending;
     }
-    node.style.left = `${state.anchorX}px`;
-    node.style.top = `${state.anchorY}px`;
-    node.style.transform = '';
     node.hidden = false;
-    if (showApplied) {
-      const half = node.offsetWidth / 2 + 6;
-      node.style.left = `${Math.max(half, Math.min(window.innerWidth - half, state.anchorX))}px`;
-      // A second row must not move the HUD above the viewport.
-      if (state.anchorY < node.offsetHeight + 12) {
-        node.style.top = `${state.anchorY + 30}px`;
-        node.style.transform = 'translateX(-50%)';
-      }
-    }
+    // Clamp both single-line and two-line HUDs to the visible viewport using measured dimensions.
+    const margin = 8;
+    const boxW = node.offsetWidth;
+    const boxH = node.offsetHeight;
+    const maxLeft = Math.max(margin, window.innerWidth - boxW - margin);
+    const clampedLeft = Math.max(margin, Math.min(maxLeft, state.anchorX - boxW * 0.5));
+    const aboveTop = state.anchorY - boxH - 9;
+    const maxTop = Math.max(margin, window.innerHeight - boxH - margin);
+    const clampedTop = aboveTop >= margin
+      ? Math.min(maxTop, aboveTop)
+      : Math.max(margin, Math.min(maxTop, state.anchorY + 26));
+    node.style.left = `${clampedLeft}px`;
+    node.style.top = `${clampedTop}px`;
+    node.style.transform = 'none';
   };
 
 

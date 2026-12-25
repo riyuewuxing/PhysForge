@@ -9,12 +9,12 @@ export function inductionVisualPalette(projector: boolean) {
     rod: '#0369a1', rodCore: '#bae6fd', rod2: '#86198f', rod2Core: '#f5d0fe',
     rod2Label: '#86198f', note: '#475569'
   } : {
-    field: '#94a3b8', fieldAlpha: .46,
-    load: '#fbbf24', loadLabel: '#fcd34d',
-    current: '#f59e0b', currentLabel: '#fbbf24',
-    force: '#ff8177', velocity: '#67e8f9', external: '#4ade80',
-    rod: '#4acbe9', rodCore: '#e8fdff', rod2: '#f472b6', rod2Core: '#fbcfe8',
-    rod2Label: '#f9a8d4', note: '#94a3b8'
+    field: '#94a3b8', fieldAlpha: .58,
+    load: '#fbbf24', loadLabel: '#fde047',
+    current: '#fbbf24', currentLabel: '#fde047',
+    force: '#ff766d', velocity: '#7deeff', external: '#4ade80',
+    rod: '#38d6f5', rodCore: '#f0feff', rod2: '#f472b6', rod2Core: '#fce7f3',
+    rod2Label: '#f9a8d4', note: '#a8b7c9'
   };
 }
 
@@ -62,8 +62,8 @@ export function drawInductionRail(
   // the free overhang keeps its existing fade, without a rectangular halo.
   const lo=Math.max(x1,Math.min(x2,leftContact)),hi=Math.max(lo,Math.min(x2,rightContact));
   if(!projector&&hi-lo>1){
-    ctx.save();ctx.lineCap='round';ctx.strokeStyle='rgba(211,234,251,.22)';
-    ctx.shadowColor='rgba(206,228,255,.7)';ctx.shadowBlur=12;ctx.lineWidth=thickness*.80;
+    ctx.save();ctx.lineCap='round';ctx.strokeStyle='rgba(220,240,255,.32)';
+    ctx.shadowColor='rgba(196,228,255,.85)';ctx.shadowBlur=16;ctx.lineWidth=thickness*.92;
     ctx.beginPath();ctx.moveTo(lo,y);ctx.lineTo(hi,y);ctx.stroke();ctx.restore();
   }
   drawMetallicRail(ctx,x1,y,x2,thickness);
@@ -76,14 +76,16 @@ export function drawInductionRail(
     // The span and two fade ends are the actual moving electrical contacts.
     if(hi>lo+thickness){
       const specular=ctx.createLinearGradient(lo,0,hi,0);
-      specular.addColorStop(0,'rgba(236,240,251,0)');
-      specular.addColorStop(.17,'rgba(224,233,253,.54)');
-      specular.addColorStop(.68,'rgba(254,254,255,.82)');
+      specular.addColorStop(0,'rgba(236,244,255,0)');
+      specular.addColorStop(.16,'rgba(226,238,255,.68)');
+      specular.addColorStop(.62,'rgba(255,255,255,.94)');
       specular.addColorStop(1,'rgba(213,233,253,0)');
       ctx.fillStyle=specular;
-      ctx.fillRect(lo,y-thickness*.32,hi-lo,thickness*.11);
-      ctx.fillStyle='rgba(118,139,167,.30)';
-      ctx.fillRect(lo,y+thickness*.24,hi-lo,thickness*.13);
+      ctx.fillRect(lo,y-thickness*.35,hi-lo,thickness*.15);
+      ctx.fillStyle='rgba(255,255,255,.16)';
+      ctx.fillRect(lo,y-thickness*.46,hi-lo,thickness*.07);
+      ctx.fillStyle='rgba(15,23,42,.48)';
+      ctx.fillRect(lo,y+thickness*.24,hi-lo,thickness*.16);
     }
     const fade=(edge:number,inner:number)=>{
       if(Math.abs(edge-inner)<.5)return;
@@ -120,9 +122,9 @@ export function drawInductionRod(
     ctx.translate(x,(yTop+yBot)/2);
     ctx.scale(extent,h*.52);
     const soft=ctx.createRadialGradient(0,0,0,0,0,1);
-    soft.addColorStop(0,tint+(projector?'14':'79'));
-    soft.addColorStop(.42,tint+(projector?'0c':'32'));
-    soft.addColorStop(.76,tint+(projector?'03':'0a'));
+    soft.addColorStop(0,tint+(projector?'14':'96'));
+    soft.addColorStop(.42,tint+(projector?'0c':'42'));
+    soft.addColorStop(.76,tint+(projector?'03':'10'));
     soft.addColorStop(1,tint+'00');
     ctx.fillStyle=soft;ctx.fillRect(0,-1,1,2);
     ctx.restore();
@@ -136,16 +138,16 @@ export function drawInductionRod(
     // Build in local normalized space so the ends remain softly feathered.
     ctx.save();ctx.translate(x,(yTop+yBot)/2);ctx.scale(width*2.75,(h+24)*.55);
     const soft=ctx.createRadialGradient(0,0,0,0,0,1);
-    soft.addColorStop(0,tint+'42');soft.addColorStop(.45,tint+'18');soft.addColorStop(1,tint+'00');
+    soft.addColorStop(0,tint+'5c');soft.addColorStop(.45,tint+'26');soft.addColorStop(1,tint+'00');
     ctx.fillStyle=soft;ctx.fillRect(-1,-1,2,2);ctx.restore();
   }
   const metal=ctx.createLinearGradient(left,0,left+width,0);
-  metal.addColorStop(0,projector?tint:tint+'bc');
+  metal.addColorStop(0,projector?tint:tint+'cc');
   metal.addColorStop(.23,core);metal.addColorStop(.52,tint);
-  metal.addColorStop(.70,tint);metal.addColorStop(.92,projector?tint:core+'8e');metal.addColorStop(1,tint);
+  metal.addColorStop(.70,tint);metal.addColorStop(.92,projector?tint:core+'aa');metal.addColorStop(1,tint);
   ctx.fillStyle=metal;ctx.shadowColor=tint;ctx.shadowBlur=projector?0:15;
   ctx.beginPath();ctx.roundRect(left,top,width,height,radius);ctx.fill();ctx.shadowBlur=0;
-  ctx.fillStyle=projector?'rgba(255,255,255,.48)':'rgba(231,252,255,.48)';
+  ctx.fillStyle=projector?'rgba(255,255,255,.48)':'rgba(242,253,255,.68)';
   ctx.beginPath();ctx.roundRect(left+width*.17,top+3,Math.max(.8,width*.10),height-6,width*.05);ctx.fill();
   if(projector){ctx.strokeStyle=tint;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(left+.5,top+.5,width-1,height-1,radius);ctx.stroke();}
   ctx.restore();

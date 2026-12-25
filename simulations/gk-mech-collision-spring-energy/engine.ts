@@ -230,11 +230,12 @@ export function stepCollisionSpring(
             const eAfter = 0.5 * (m1 + m2) * vEq * vEq;
             // Energy stored in locked spring stays as Ep; inelastic loss is relative KE lost
             energyLoss = Math.max(0, eBefore - eAfter - epPeak);
-            x1 = hit.state.x1;
-            x2 = hit.state.x2;
+            const rem = Math.max(0, h - hit.timeOffset);
+            x1 = hit.state.x1 + vEq * rem;
+            x2 = hit.state.x2 + vEq * rem;
             v1 = vEq;
             v2 = vEq;
-            t = hit.time;
+            t = hit.time + rem;
             phase = 'locked';
             continue;
           }
@@ -271,14 +272,33 @@ export function stepCollisionSpring(
             position: { x: hit.state.x2, y: 0 },
             metrics: { v1: hit.state.v1, v2: hit.state.v2 },
           });
-          x1 = hit.state.x1;
-          x2 = hit.state.x2;
-          v1 = hit.state.v1;
-          v2 = hit.state.v2;
-          t = hit.time;
           wallContact = false;
           phase = 'compressing'; // Attached spring now pulls B left with momentum conserved!
-          freeStageMomentumRef = m1 * v1 + m2 * v2;
+          freeStageMomentumRef = m1 * hit.state.v1 + m2 * hit.state.v2;
+          const rem = Math.max(0, h - hit.timeOffset);
+          if (rem > 1e-12) {
+            const freeAccel = (pos: readonly number[]) => {
+              const comp = -springGap(pos[0]!, pos[1]!, l0);
+              const f = k * comp;
+              return [-f / m1, f / m2];
+            };
+            const vv = stepVelocityVerlet(
+              { positions: [hit.state.x1, hit.state.x2], velocities: [hit.state.v1, hit.state.v2], t: hit.time },
+              rem,
+              freeAccel
+            );
+            x1 = vv.positions[0]!;
+            x2 = vv.positions[1]!;
+            v1 = vv.velocities[0]!;
+            v2 = vv.velocities[1]!;
+            t = vv.t;
+          } else {
+            x1 = hit.state.x1;
+            x2 = hit.state.x2;
+            v1 = hit.state.v1;
+            v2 = hit.state.v2;
+            t = hit.time;
+          }
           continue;
         }
       }
@@ -294,11 +314,12 @@ export function stepCollisionSpring(
             position: { x: (hit.state.x1 + hit.state.x2) * 0.5, y: 0 },
             metrics: { v1: hit.state.v1, v2: hit.state.v2 },
           });
-          x1 = hit.state.x1;
-          x2 = hit.state.x2;
+          const rem = Math.max(0, h - hit.timeOffset);
+          x1 = hit.state.x1 + hit.state.v1 * rem;
+          x2 = hit.state.x2 + hit.state.v2 * rem;
           v1 = hit.state.v1;
           v2 = hit.state.v2;
-          t = hit.time;
+          t = hit.time + rem;
           phase = 'separated';
           continue;
         }
@@ -363,7 +384,7 @@ export function stepCollisionSpring(
       events: newEvents.length ? [...state.events, ...newEvents] : state.events,
     },
     events: newEvents,
-    advancedTime: dt,
+    advancedTime: t - state.t,
   };
 }
 

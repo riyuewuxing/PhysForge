@@ -46,16 +46,30 @@ export const threeStageComboFieldScene: DeclarativeSceneDefinition<ThreeStageCom
       { id: 's3', x: (geom.deflectEndX + geom.bEndX) * 0.5, y: 2.15, text: `③ 磁场 B=${params.bFieldT.toFixed(2)}T`, color: palette.bField, bold: true, scale: 0.88 },
     ];
     if (Number.isFinite(a.cyclotronR) && a.cyclotronR < 20) {
+      const statusText = a.tangentStatus === 'exact'
+        ? '（精确相切）'
+        : a.tangentStatus === 'returns'
+          ? '（高于临界·折返）'
+          : '（低于临界·穿出）';
       labels.push({
         id: 'bmin',
         x: geom.bEndX,
         y: -2.1,
-        text: `B_min≈${a.bMinTangent.toFixed(2)}T`,
-        color: a.tangentToRight ? palette.velocity : palette.muted,
+        text: `B_临=${a.bMinTangent.toFixed(6)}T${statusText}`,
+        color: a.tangentToRight ? palette.velocity : a.returnsToDeflect ? '#f59e0b' : palette.muted,
         bold: a.tangentToRight,
-        scale: 0.85,
+        scale: 0.8,
       });
     }
+    labels.push({
+      id: 'strip-note',
+      x: (geom.deflectEndX + geom.bEndX) * 0.5,
+      y: 2.52,
+      text: 'x∈(2.4, 2.4+W_B] 匀强磁场（竖直宽带）· 极板仅 |y|≤1.3',
+      color: palette.muted,
+      bold: false,
+      scale: 0.72,
+    });
 
     return (
       <g>

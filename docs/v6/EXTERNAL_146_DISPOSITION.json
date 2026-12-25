@@ -1,0 +1,3192 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-24T04:00:27.502Z",
+  "baselineCommit": "99786679d77bdef6cae97d82095d5c7fb8b367d7",
+  "counts": {
+    "baselineTotal": 146,
+    "recordedTotal": 146,
+    "extraLiveIds": 0,
+    "restoreNativeKeepRef": 33,
+    "mappedNativeKeepRef": 80,
+    "refOnlyIsolated": 33,
+    "candidateBacklog": 0,
+    "bySource": {
+      "phet": 56,
+      "ray-optics": 16,
+      "falstad": 24,
+      "myphysicslab": 50
+    },
+    "byStage": {
+      "textbook": 42,
+      "gaokao": 29,
+      "junior": 28,
+      "university": 47
+    }
+  },
+  "extraLiveIds": [],
+  "records": [
+    {
+      "id": "ext:phet:circuit-construction-kit-dc",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "circuits",
+      "titleZh": "电路组建实验：直流（含实物与电路图）",
+      "legacyReplacedNativeIds": [
+        "tb-b3-closed-circuit-ui"
+      ],
+      "v6NativeCounterparts": [
+        "tb-b3-closed-circuit-ui"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b3-closed-circuit-ui",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/circuit-construction-kit-dc"
+    },
+    {
+      "id": "ext:phet:circuit-construction-kit-ac-virtual-lab",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "circuits",
+      "titleZh": "交流电路虚拟实验室（感抗/容抗/RLC）",
+      "legacyReplacedNativeIds": [
+        "tb-x2-inductor-capacitor-ac"
+      ],
+      "v6NativeCounterparts": [
+        "tb-x2-inductor-capacitor-ac"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-x2-inductor-capacitor-ac",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/circuit-construction-kit-ac-virtual-lab"
+    },
+    {
+      "id": "ext:phet:hookes-law",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "mechanics",
+      "titleZh": "胡克定律与弹簧串并联等效劲度系数",
+      "legacyReplacedNativeIds": [
+        "tb-b1-hooke-spring"
+      ],
+      "v6NativeCounterparts": [
+        "tb-b1-hooke-spring"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b1-hooke-spring",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/hookes-law"
+    },
+    {
+      "id": "ext:phet:forces-and-motion-basics",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "mechanics",
+      "titleZh": "力和运动：静摩擦、滑动摩擦与加速度",
+      "legacyReplacedNativeIds": [
+        "tb-b1-friction-transition"
+      ],
+      "v6NativeCounterparts": [
+        "tb-b1-friction-transition"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b1-friction-transition",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/forces-and-motion-basics"
+    },
+    {
+      "id": "ext:phet:vector-addition",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "mechanics",
+      "titleZh": "矢量相加与力的合成/分解（平行四边形定则）",
+      "legacyReplacedNativeIds": [
+        "tb-b1-force-composition"
+      ],
+      "v6NativeCounterparts": [
+        "tb-b1-force-composition"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b1-force-composition",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/vector-addition"
+    },
+    {
+      "id": "ext:phet:projectile-motion",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "mechanics",
+      "titleZh": "平抛与斜抛运动规律（轨迹/阻力/测量）",
+      "legacyReplacedNativeIds": [
+        "tb-b2-projectile-basic"
+      ],
+      "v6NativeCounterparts": [
+        "tb-b2-projectile-basic"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b2-projectile-basic",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/projectile-motion"
+    },
+    {
+      "id": "ext:phet:keplers-laws",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "astrophysics",
+      "titleZh": "开普勒三定律与行星椭圆轨道验证",
+      "legacyReplacedNativeIds": [
+        "tb-b2-kepler-satellites"
+      ],
+      "v6NativeCounterparts": [
+        "tb-b2-kepler-satellites"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b2-kepler-satellites",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/keplers-laws"
+    },
+    {
+      "id": "ext:phet:energy-skate-park",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "mechanics",
+      "titleZh": "能量滑板竞技场（机械能守恒与摩擦生热）",
+      "legacyReplacedNativeIds": [
+        "tb-b2-energy-conservation"
+      ],
+      "v6NativeCounterparts": [
+        "tb-b2-energy-conservation"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b2-energy-conservation",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/energy-skate-park"
+    },
+    {
+      "id": "ext:phet:collision-lab",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "gaokao",
+      "domain": "mechanics",
+      "titleZh": "一维/二维碰撞实验室与动量守恒",
+      "legacyReplacedNativeIds": [
+        "mech-collision-recoil"
+      ],
+      "v6NativeCounterparts": [
+        "mech-collision-recoil"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=mech-collision-recoil",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/collision-lab"
+    },
+    {
+      "id": "ext:phet:masses-and-springs",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "waves",
+      "titleZh": "简谐运动与弹簧振子（能量/阻尼/测量）",
+      "legacyReplacedNativeIds": [
+        "tb-x1-spring-oscillator"
+      ],
+      "v6NativeCounterparts": [
+        "tb-x1-spring-oscillator"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-x1-spring-oscillator",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/masses-and-springs"
+    },
+    {
+      "id": "ext:phet:pendulum-lab",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "gaokao",
+      "domain": "waves",
+      "titleZh": "单摆实验、大摆角偏差与阻尼振动",
+      "legacyReplacedNativeIds": [
+        "mech-shm-resonance"
+      ],
+      "v6NativeCounterparts": [
+        "mech-shm-resonance"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=mech-shm-resonance",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/pendulum-lab"
+    },
+    {
+      "id": "ext:phet:wave-on-a-string",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "waves",
+      "titleZh": "绳波形成机制与固定/自由端反射",
+      "legacyReplacedNativeIds": [
+        "tb-x1-wave-formation"
+      ],
+      "v6NativeCounterparts": [
+        "tb-x1-wave-formation"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-x1-wave-formation",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/wave-on-a-string"
+    },
+    {
+      "id": "ext:phet:charges-and-fields",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "gaokao",
+      "domain": "electromagnetism",
+      "titleZh": "多点电荷静电场、等势面与电场传感器",
+      "legacyReplacedNativeIds": [
+        "em-electrostatic-field"
+      ],
+      "v6NativeCounterparts": [
+        "em-electrostatic-field"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=em-electrostatic-field",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/charges-and-fields"
+    },
+    {
+      "id": "ext:phet:balloons-and-static-electricity",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "electromagnetism",
+      "titleZh": "摩擦起电、电荷转移与静电感应",
+      "legacyReplacedNativeIds": [
+        "tb-b3-electrostatic-induction"
+      ],
+      "v6NativeCounterparts": [
+        "tb-b3-electrostatic-induction"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b3-electrostatic-induction",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/balloons-and-static-electricity"
+    },
+    {
+      "id": "ext:phet:coulombs-law",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "electromagnetism",
+      "titleZh": "库仑定律定量探究（宏观与原子尺度）",
+      "legacyReplacedNativeIds": [
+        "tb-b3-potential-work"
+      ],
+      "v6NativeCounterparts": [
+        "tb-b3-potential-work"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b3-potential-work",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/coulombs-law"
+    },
+    {
+      "id": "ext:phet:magnets-and-electromagnets",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "electromagnetism",
+      "titleZh": "条形磁铁、磁感线与通电螺线管电磁铁",
+      "legacyReplacedNativeIds": [
+        "tb-b3-oersted-flux"
+      ],
+      "v6NativeCounterparts": [
+        "tb-b3-oersted-flux"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b3-oersted-flux",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/magnets-and-electromagnets"
+    },
+    {
+      "id": "ext:phet:faradays-electromagnetic-lab",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "electromagnetism",
+      "titleZh": "法拉第电磁实验室（感应/楞次/变压器/发电机）",
+      "legacyReplacedNativeIds": [
+        "tb-x2-lenz-law"
+      ],
+      "v6NativeCounterparts": [
+        "tb-x2-lenz-law"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-x2-lenz-law",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/faradays-electromagnetic-lab"
+    },
+    {
+      "id": "ext:phet:gas-properties",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "gaokao",
+      "domain": "thermodynamics",
+      "titleZh": "气体性质与硬球分子动理论碰撞盒",
+      "legacyReplacedNativeIds": [
+        "thermo-cycles-kinetic-md"
+      ],
+      "v6NativeCounterparts": [
+        "thermo-cycles-kinetic-md"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=thermo-cycles-kinetic-md",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/gas-properties"
+    },
+    {
+      "id": "ext:phet:gases-intro",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "thermodynamics",
+      "titleZh": "理想气体定律入门（玻意耳/查理/盖-吕萨克）",
+      "legacyReplacedNativeIds": [
+        "tb-x3-boyle-gas-basic"
+      ],
+      "v6NativeCounterparts": [
+        "tb-x3-boyle-gas-basic"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-x3-boyle-gas-basic",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/gases-intro"
+    },
+    {
+      "id": "ext:phet:atomic-interactions",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "thermodynamics",
+      "titleZh": "分子间作用力与分子势能曲线",
+      "legacyReplacedNativeIds": [
+        "tb-x3-oil-film-molecular-force"
+      ],
+      "v6NativeCounterparts": [
+        "tb-x3-oil-film-molecular-force"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-x3-oil-film-molecular-force",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/atomic-interactions"
+    },
+    {
+      "id": "ext:phet:rutherford-scattering",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "gaokao",
+      "domain": "modern",
+      "titleZh": "卢瑟福 α 粒子散射实验（核式结构对比）",
+      "legacyReplacedNativeIds": [
+        "modern-rutherford-bohr"
+      ],
+      "v6NativeCounterparts": [
+        "modern-rutherford-bohr"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=modern-rutherford-bohr",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/rutherford-scattering"
+    },
+    {
+      "id": "ext:phet:blackbody-spectrum",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "modern",
+      "titleZh": "黑体辐射普朗克光谱与维恩位移定律",
+      "legacyReplacedNativeIds": [
+        "tb-x3-blackbody-debroglie"
+      ],
+      "v6NativeCounterparts": [
+        "tb-x3-blackbody-debroglie"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-x3-blackbody-debroglie",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/blackbody-spectrum"
+    },
+    {
+      "id": "ext:phet:balancing-act",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "mechanics",
+      "titleZh": "杠杆平衡探究实验",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "junior-lever-balance"
+      ],
+      "v6Experiments": [
+        "J01"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生 J01 覆盖杠杆平衡与力臂力矩；外部自由堆叠多物品仍保留于参考库",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=junior-lever-balance",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/balancing-act"
+    },
+    {
+      "id": "ext:phet:bending-light",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "optics",
+      "titleZh": "光的折射与斯涅尔定律实验室",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "builder-optics-ray"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：斯涅尔定律、全反射临界角、平行玻璃砖与棱镜色散（builder-optics-ray）。尚缺：波前/激光器与量角器自由拖放测量工具。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=builder-optics-ray",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/bending-light"
+    },
+    {
+      "id": "ext:phet:build-an-atom",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "modern",
+      "titleZh": "构建原子模型（质子/中子/电子）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "构建原子模型（质子/中子/电子）（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/build-an-atom"
+    },
+    {
+      "id": "ext:phet:capacitor-lab-basics",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "electromagnetism",
+      "titleZh": "平行板电容器基础（电容/极板/充放电）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "em-capacitor-millikan"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R17核查：重合：平行板电容、间距/面积/介电常数与 Q=CU 动态比较（em-capacitor-millikan）。尚缺：双电容串并联网络拖拽搭建及灯泡放电动画。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=em-capacitor-millikan",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/capacitor-lab-basics"
+    },
+    {
+      "id": "ext:phet:circuit-construction-kit-ac",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "circuits",
+      "titleZh": "交流电路组建实验（探索版）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "em-lc-rlc-oscillation",
+        "em-ac-generator-rms"
+      ],
+      "v6Experiments": [
+        "C08"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R17核查：重合：RLC 交流谐振扫频、相位与有效值波形（em-lc-rlc-oscillation / em-ac-generator-rms）。尚缺：自由拖拽接线任意交流拓扑实时电流动画。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=em-lc-rlc-oscillation",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/circuit-construction-kit-ac"
+    },
+    {
+      "id": "ext:phet:circuit-construction-kit-dc-virtual-lab",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "gaokao",
+      "domain": "circuits",
+      "titleZh": "电路组建实验：直流虚拟实验室（无限制器件）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "builder-circuit-mna",
+        "junior-series-parallel",
+        "junior-ohms-law"
+      ],
+      "v6Experiments": [
+        "J07",
+        "J08"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R17核查：重合：MNA 直流电路、串并联、短路告警与欧姆定律采点（builder-circuit-mna / J07 / J08）。尚缺：自由拖导线构建任意电池/开关/灯泡回路。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=builder-circuit-mna",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/circuit-construction-kit-dc-virtual-lab"
+    },
+    {
+      "id": "ext:phet:color-vision",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "optics",
+      "titleZh": "三原色光的混合与滤色片视觉感知",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "三原色光的混合与滤色片视觉感知（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/color-vision"
+    },
+    {
+      "id": "ext:phet:curve-fitting",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "gaokao",
+      "domain": "mechanics",
+      "titleZh": "实验数据曲线拟合与最小二乘法",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "exp-mechanics-error-lab",
+        "exp-electrical-error-lab"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：实验线性回归拟合与斜率/截距系统误差分析。尚缺：通用任意阶多项式散点拖拽与卡方检验画板。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=exp-mechanics-error-lab",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/curve-fitting"
+    },
+    {
+      "id": "ext:phet:density",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "mechanics",
+      "titleZh": "密度、浮沉条件与排水法测量",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "junior-buoyancy-archimedes"
+      ],
+      "v6Experiments": [
+        "J03"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：阿基米德浮力、悬浮/漂浮/沉底条件（junior-buoyancy-archimedes / J03）。尚缺：多材质方块自由投入溢水杯测密度实验台。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=junior-buoyancy-archimedes",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/density"
+    },
+    {
+      "id": "ext:phet:diffusion",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "thermodynamics",
+      "titleZh": "分子热运动与双室气体扩散实验",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "thermo-cycles-kinetic-md"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：二维硬球分子碰撞与统计分布（thermo-cycles-kinetic-md / kinetic-md-300-maxwell）。尚缺：双室可抽挡板多组分质量扩散与质心漂移实时统计。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=thermo-cycles-kinetic-md",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/diffusion"
+    },
+    {
+      "id": "ext:phet:energy-forms-and-changes",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "thermodynamics",
+      "titleZh": "能量的形式与转换链（发电机/太阳能）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "thermo-cycles-kinetic-md",
+        "gk-thermo-pv-cycle-work"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：宏观热功转化与能量守恒（thermo-cycles-kinetic-md / gk-thermo-pv-cycle-work）。尚缺：水轮/太阳能/加热块串联能量链卡通演示。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=thermo-cycles-kinetic-md",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/energy-forms-and-changes"
+    },
+    {
+      "id": "ext:phet:energy-skate-park-basics",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "mechanics",
+      "titleZh": "能量滑板竞技场（基础入门版）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "tb-b2-energy-conservation"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生必修二能量守恒模型覆盖基本动能/势能转换",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b2-energy-conservation",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/energy-skate-park-basics"
+    },
+    {
+      "id": "ext:phet:faradays-law",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "electromagnetism",
+      "titleZh": "法拉第电磁感应简明实验（双线圈对比）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "tb-x2-lenz-law"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生楞次定律模型覆盖磁通变化与感应方向",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-x2-lenz-law",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/faradays-law"
+    },
+    {
+      "id": "ext:phet:friction",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "thermodynamics",
+      "titleZh": "摩擦生热微观原子晶格振动模型",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "tb-b1-friction-transition"
+      ],
+      "v6Experiments": [
+        "J06"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生 J06 覆盖静/动摩擦突变；外部微观摩擦热分子演示保留参考",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b1-friction-transition",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/friction"
+    },
+    {
+      "id": "ext:phet:generator",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "electromagnetism",
+      "titleZh": "水力交流发电机原理演示",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "em-ac-generator-rms"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生交流发电机与有效值模型覆盖主原理",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=em-ac-generator-rms",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/generator"
+    },
+    {
+      "id": "ext:phet:geometric-optics",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "optics",
+      "titleZh": "几何光学透镜与面镜完整实验台",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "builder-optics-ray",
+        "gk-optics-thin-lens-mirror-combo",
+        "junior-plane-mirror"
+      ],
+      "v6Experiments": [
+        "J09",
+        "J10"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：薄透镜成像、平面镜对称与光路演示。尚缺：球面凹/凸面镜及多点光源自由拖动标尺台。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=builder-optics-ray",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/geometric-optics"
+    },
+    {
+      "id": "ext:phet:geometric-optics-basics",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "optics",
+      "titleZh": "几何光学：凸凹透镜基础版",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "gk-optics-thin-lens-mirror-combo",
+        "junior-plane-mirror"
+      ],
+      "v6Experiments": [
+        "J09",
+        "J10"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生 J09/J10 覆盖基础成像实验",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=gk-optics-thin-lens-mirror-combo",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/geometric-optics-basics"
+    },
+    {
+      "id": "ext:phet:gravity-and-orbits",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "astrophysics",
+      "titleZh": "万有引力与日地月卫星轨道模拟",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "tb-b2-kepler-satellites",
+        "astro-orbital-mechanics"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "重合：中心体开普勒椭圆/圆轨、等时面积与多轨道周期对比。尚缺：无固定日-地-月嵌套三体预设及开关引力动画。保留参考；来源登记 CC-BY 4.0（在线未镜像，未复制资产）。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b2-kepler-satellites",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/gravity-and-orbits"
+    },
+    {
+      "id": "ext:phet:gravity-force-lab",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "astrophysics",
+      "titleZh": "万有引力定律定量实验（高精度测力）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "万有引力定律定量实验（高精度测力）（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/gravity-force-lab"
+    },
+    {
+      "id": "ext:phet:gravity-force-lab-basics",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "astrophysics",
+      "titleZh": "引力实验室：基础启蒙版",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "引力实验室：基础启蒙版（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/gravity-force-lab-basics"
+    },
+    {
+      "id": "ext:phet:john-travoltage",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "electromagnetism",
+      "titleZh": "人体摩擦静电与尖端放电演示",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "tb-b3-electrostatic-induction"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R17核查：重合：摩擦/感应起电与电荷分布示意（tb-b3-electrostatic-induction）。尚缺：卡通人物脚毯积电与门把手击穿放电演示。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b3-electrostatic-induction",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/john-travoltage"
+    },
+    {
+      "id": "ext:phet:magnet-and-compass",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "electromagnetism",
+      "titleZh": "磁铁、地磁场与指南针交互",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "tb-b3-oersted-flux"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生奥斯特与磁通模型覆盖电流磁效应与磁感线",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b3-oersted-flux",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/magnet-and-compass"
+    },
+    {
+      "id": "ext:phet:masses-and-springs-basics",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "mechanics",
+      "titleZh": "质量与弹簧：拉伸平衡基础版",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "tb-b1-hooke-spring"
+      ],
+      "v6Experiments": [
+        "J05"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生 J05 覆盖胡克定律与串并联刚度",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b1-hooke-spring",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/masses-and-springs-basics"
+    },
+    {
+      "id": "ext:phet:models-of-the-hydrogen-atom",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "modern",
+      "titleZh": "氢原子模型演变史与能级跃迁光谱",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "modern-rutherford-bohr"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：玻尔氢原子能级跃迁光谱与光子/电子激发对比（modern-rutherford-bohr）。尚缺：台球/布丁/德布罗意/薛定谔历史模型动画对比。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=modern-rutherford-bohr",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/models-of-the-hydrogen-atom"
+    },
+    {
+      "id": "ext:phet:molecules-and-light",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "modern",
+      "titleZh": "分子与电磁波辐射交互（微波/红外/紫外）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "分子与电磁波辐射交互（微波/红外/紫外）（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/molecules-and-light"
+    },
+    {
+      "id": "ext:phet:my-solar-system",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "gaokao",
+      "domain": "astrophysics",
+      "titleZh": "我的太阳系（多体引力与双星系统）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "astro-orbital-mechanics",
+        "comp-three-body-gravity"
+      ],
+      "v6Experiments": [
+        "C09"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "重合：限制性双星拉格朗日（astro-orbital-mechanics）与互相施力三体（comp-three-body-gravity）。尚缺：不支持任意 N>=4 多体自由增删编辑。保留参考；来源登记 CC-BY 4.0（在线未镜像，未复制资产）。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=astro-orbital-mechanics",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/my-solar-system"
+    },
+    {
+      "id": "ext:phet:ohms-law",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "circuits",
+      "titleZh": "部分电路欧姆定律公式联动台",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "junior-ohms-law"
+      ],
+      "v6Experiments": [
+        "J08"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生 J08 覆盖定值电阻 I–U 多点采集与拟合",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=junior-ohms-law",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/ohms-law"
+    },
+    {
+      "id": "ext:phet:plinko-probability",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "university",
+      "domain": "thermodynamics",
+      "titleZh": "高尔顿钉板与二项分布统计规律",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "高尔顿钉板与二项分布统计规律（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/plinko-probability"
+    },
+    {
+      "id": "ext:phet:resistance-in-a-wire",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "circuits",
+      "titleZh": "电阻定律（R = ρL/S）公式实时联动",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "junior-ohms-law"
+      ],
+      "v6Experiments": [
+        "J08"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R17核查：重合：欧姆定律与定值电阻 U–I 特性（junior-ohms-law）。尚缺：独立滑块调节电阻率 ρ、导线长度 L 与横截面积 A 的微观颗粒散射视图。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=junior-ohms-law",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/resistance-in-a-wire"
+    },
+    {
+      "id": "ext:phet:states-of-matter",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "thermodynamics",
+      "titleZh": "物质三态微观分子模型与相变曲线",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "thermo-cycles-kinetic-md",
+        "thermo-piston-gas-laws"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：气态硬球分子速率统计与活塞等温/等压气体定律（thermo-cycles-kinetic-md / thermo-piston-gas-laws）。尚缺：Lennard-Jones 分子间势能驱动的固-液-气三相变与三相点相图。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=thermo-cycles-kinetic-md",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/states-of-matter"
+    },
+    {
+      "id": "ext:phet:states-of-matter-basics",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "thermodynamics",
+      "titleZh": "物质三态微观模型（基础版）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "thermo-cycles-kinetic-md",
+        "thermo-piston-gas-laws"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：基础气态分子热运动与宏观压强/温度关联（thermo-cycles-kinetic-md / thermo-piston-gas-laws）。尚缺：固液气三态容器加热/制冷相变演示。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=thermo-cycles-kinetic-md",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/states-of-matter-basics"
+    },
+    {
+      "id": "ext:phet:under-pressure",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "mechanics",
+      "titleZh": "液体压强公式（p = ρgh）与连通器实验",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "junior-liquid-pressure"
+      ],
+      "v6Experiments": [
+        "J04"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生 J04 覆盖等深表压与连通器",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=junior-liquid-pressure",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/under-pressure"
+    },
+    {
+      "id": "ext:phet:wave-interference",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "waves",
+      "titleZh": "波的干涉（水波/声波/激光双缝三合一）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "wave-2d-ripple-fdtd",
+        "wave-vibration-coupling"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：二维 FDTD 水波双缝干涉、单缝衍射与折射（wave-2d-ripple-fdtd）及双源叠加（wave-vibration-coupling）。尚缺：水波/声波/激光三介质并排一键切换与虚拟示波探针拖放。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=wave-2d-ripple-fdtd",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/wave-interference"
+    },
+    {
+      "id": "ext:phet:waves-intro",
+      "source": "phet",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "waves",
+      "titleZh": "波动入门（水波/声波/光波对比）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "wave-vibration-coupling",
+        "wave-2d-ripple-fdtd"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：波动起振、波形传播、质点振动与二维水波基础（wave-vibration-coupling / wave-2d-ripple-fdtd）。尚缺：入门级三介质并列滴水/扬声器/激光直观切换。来源 CC-BY 4.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "CC-BY 4.0",
+      "licenseVerification": "CC-BY 4.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=wave-vibration-coupling",
+      "attributionUrl": "https://phet.colorado.edu/zh_CN/simulations/waves-intro"
+    },
+    {
+      "id": "ext:ray-optics:sandbox",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "gaokao",
+      "domain": "optics",
+      "titleZh": "射线光学自由建模器（全功能中文沙箱）",
+      "legacyReplacedNativeIds": [
+        "builder-optics-ray"
+      ],
+      "v6NativeCounterparts": [
+        "builder-optics-ray"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=builder-optics-ray",
+      "attributionUrl": "https://github.com/ricktu288/ray-optics"
+    },
+    {
+      "id": "ext:ray-optics:thin-lens-combo",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "gaokao",
+      "domain": "optics",
+      "titleZh": "球面透镜与面镜组合光路（薄透镜成像专题）",
+      "legacyReplacedNativeIds": [
+        "gk-optics-thin-lens-mirror-combo"
+      ],
+      "v6NativeCounterparts": [
+        "gk-optics-thin-lens-mirror-combo"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=gk-optics-thin-lens-mirror-combo",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/spherical-lens-and-mirror"
+    },
+    {
+      "id": "ext:ray-optics:internal-reflection",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "optics",
+      "titleZh": "全反射与光密/光疏临界角演示",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "builder-optics-ray",
+        "tb-x1-polarization-fiber",
+        "gk-optics-thin-lens-mirror-combo"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：全反射临界角、光纤导光与水下全反射光斑。尚缺：任意多介质界面自由拼搭光路画布。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=builder-optics-ray",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/internal-reflection"
+    },
+    {
+      "id": "ext:ray-optics:prisms",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "optics",
+      "titleZh": "棱镜折射与全反射棱镜（等腰直角/五棱镜）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "builder-optics-ray"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：三棱镜顶角折射与偏向角光路（prism-dispersion）。尚缺：等腰直角/五棱镜全反射棱镜组件自由旋转拼装。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=builder-optics-ray",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/prisms"
+    },
+    {
+      "id": "ext:ray-optics:chromatic-dispersion",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "optics",
+      "titleZh": "三棱镜白光色散与柯西色散曲线",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "builder-optics-ray"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：白光三棱镜色散光路（prism-dispersion）。尚缺：柯西色散曲线 n(λ) 图表联动编辑。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=builder-optics-ray",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/chromatic-dispersion"
+    },
+    {
+      "id": "ext:ray-optics:minimum-deviation",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "university",
+      "domain": "optics",
+      "titleZh": "三棱镜最小偏向角定量光路",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "builder-optics-ray"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：可调入射角与顶角的三棱镜折射光路。尚缺：自动扫角绘制最小偏向角极值曲线。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=builder-optics-ray",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/minimum-deviation-angle"
+    },
+    {
+      "id": "ext:ray-optics:apparent-depth",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "gaokao",
+      "domain": "optics",
+      "titleZh": "水下视深与池水变浅折射光路",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "gk-optics-thin-lens-mirror-combo"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：水中折射光路与全反射光斑边界（water-spot-tir）。尚缺：独立池底物点视深反向延长线虚像标尺预设。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=gk-optics-thin-lens-mirror-combo",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/apparent-depth"
+    },
+    {
+      "id": "ext:ray-optics:convex-lens",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "optics",
+      "titleZh": "凸透镜三条特殊光线与焦点会聚",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "gk-optics-thin-lens-mirror-combo"
+      ],
+      "v6Experiments": [
+        "J10"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生 J10 覆盖薄凸透镜五工况与光屏判定",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=gk-optics-thin-lens-mirror-combo",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/convex-lens"
+    },
+    {
+      "id": "ext:ray-optics:concave-lens",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "optics",
+      "titleZh": "凹透镜发散作用与虚焦点光路",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "gk-optics-thin-lens-mirror-combo"
+      ],
+      "v6Experiments": [
+        "J10"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生透镜/镜面组合与光路建模器覆盖相关几何光学",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=gk-optics-thin-lens-mirror-combo",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/concave-lens"
+    },
+    {
+      "id": "ext:ray-optics:lens-images",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "optics",
+      "titleZh": "凸透镜成像全区间规律（u>2f / f<u<2f / u<f）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "gk-optics-thin-lens-mirror-combo"
+      ],
+      "v6Experiments": [
+        "J10"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生 J10 覆盖实像/虚像/焦点极限成像",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=gk-optics-thin-lens-mirror-combo",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/lens-images"
+    },
+    {
+      "id": "ext:ray-optics:parabolic-mirror",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "optics",
+      "titleZh": "抛物面反射镜无球差平行会聚",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "抛物面反射镜无球差平行会聚（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/parabolic-mirror"
+    },
+    {
+      "id": "ext:ray-optics:periscope",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "optics",
+      "titleZh": "双平面镜潜望镜光路",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "junior-plane-mirror"
+      ],
+      "v6Experiments": [
+        "J09"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：单平面镜反射对称与镜面旋转（J09）。尚缺：双 45° 平面镜潜望镜折叠光路专用预设。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=junior-plane-mirror",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/periscope"
+    },
+    {
+      "id": "ext:ray-optics:newtonian-telescope",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "university",
+      "domain": "optics",
+      "titleZh": "牛顿反射式望远镜光路",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "牛顿反射式望远镜光路（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/newtonian-telescope"
+    },
+    {
+      "id": "ext:ray-optics:rainbows",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "textbook",
+      "domain": "optics",
+      "titleZh": "水滴折射色散与主虹/霓虹成因",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "水滴折射色散与主虹/霓虹成因（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/rainbows"
+    },
+    {
+      "id": "ext:ray-optics:camera-obscura",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "optics",
+      "titleZh": "小孔成像与暗箱几何光学原理",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "小孔成像与暗箱几何光学原理（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/camera-obscura"
+    },
+    {
+      "id": "ext:ray-optics:retroreflectors",
+      "source": "ray-optics",
+      "language": "zh-CN",
+      "stage": "junior",
+      "domain": "optics",
+      "titleZh": "角反射器与自行车尾灯逆反射原理",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "角反射器与自行车尾灯逆反射原理（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://phydemo.app/ray-optics/cn/gallery/retroreflectors"
+    },
+    {
+      "id": "ext:falstad:ripple",
+      "source": "falstad",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "waves",
+      "titleZh": "2D 水波衍射、折射与干涉池（WebGL）",
+      "legacyReplacedNativeIds": [
+        "wave-2d-ripple-fdtd"
+      ],
+      "v6NativeCounterparts": [
+        "wave-2d-ripple-fdtd"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=wave-2d-ripple-fdtd",
+      "attributionUrl": "https://github.com/pfalstad/ripplegl-ts"
+    },
+    {
+      "id": "ext:falstad:circuit-workbench",
+      "source": "falstad",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "circuits",
+      "titleZh": "CircuitJS1 自由拓扑电路与非线性仿真台",
+      "legacyReplacedNativeIds": [
+        "builder-circuit-mna"
+      ],
+      "v6NativeCounterparts": [
+        "builder-circuit-mna"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=builder-circuit-mna",
+      "attributionUrl": "https://github.com/pfalstad/circuitjs1"
+    },
+    {
+      "id": "ext:falstad:circuit-bridge",
+      "source": "falstad",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "circuits",
+      "titleZh": "惠斯通电桥平衡与含容桥路专题",
+      "legacyReplacedNativeIds": [
+        "gk-em-dynamic-circuit-bridge"
+      ],
+      "v6NativeCounterparts": [
+        "gk-em-dynamic-circuit-bridge"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=gk-em-dynamic-circuit-bridge",
+      "attributionUrl": "https://www.falstad.com/circuit/"
+    },
+    {
+      "id": "ext:falstad:circuit-rlc",
+      "source": "falstad",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "electromagnetism",
+      "titleZh": "LC 电磁振荡与 RLC 串联谐振实验",
+      "legacyReplacedNativeIds": [
+        "em-lc-rlc-oscillation"
+      ],
+      "v6NativeCounterparts": [
+        "em-lc-rlc-oscillation"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=em-lc-rlc-oscillation",
+      "attributionUrl": "https://www.falstad.com/circuit/"
+    },
+    {
+      "id": "ext:falstad:circuit-inductor-kick",
+      "source": "falstad",
+      "language": "en",
+      "stage": "textbook",
+      "domain": "electromagnetism",
+      "titleZh": "通电与断电自感电动势（高压反冲闪亮）",
+      "legacyReplacedNativeIds": [
+        "tb-x2-self-inductance"
+      ],
+      "v6NativeCounterparts": [
+        "tb-x2-self-inductance"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=tb-x2-self-inductance",
+      "attributionUrl": "https://www.falstad.com/circuit/"
+    },
+    {
+      "id": "ext:falstad:circuit-ohms",
+      "source": "falstad",
+      "language": "en",
+      "stage": "junior",
+      "domain": "circuits",
+      "titleZh": "部分电路欧姆定律与电流流向基础",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "junior-ohms-law"
+      ],
+      "v6Experiments": [
+        "J08"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生 J08 覆盖基础欧姆定律，Falstad 保留作隔离参考",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=junior-ohms-law",
+      "attributionUrl": "https://www.falstad.com/circuit/"
+    },
+    {
+      "id": "ext:falstad:circuit-voltdivide",
+      "source": "falstad",
+      "language": "en",
+      "stage": "textbook",
+      "domain": "circuits",
+      "titleZh": "串联分压与滑动变阻器特性",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "builder-circuit-mna",
+        "gk-em-dynamic-circuit-bridge"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R17核查：重合：分压/电桥稳态节点电势求解（builder-circuit-mna / gk-em-dynamic-circuit-bridge）。尚缺：通用节点可编辑网表。来源 GPL-2.0（隔离参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=builder-circuit-mna",
+      "attributionUrl": "https://www.falstad.com/circuit/"
+    },
+    {
+      "id": "ext:falstad:circuit-cap-transient",
+      "source": "falstad",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "circuits",
+      "titleZh": "电容器 RC 充放电指数暂态曲线",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "builder-circuit-mna"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R17核查：重合：RC 充放电暂态响应（builder-circuit-mna）。注意 gk-em-dynamic-circuit-bridge 四预设仅稳态代数解，不冒充 RC 暂态。来源 GPL-2.0（隔离参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=builder-circuit-mna",
+      "attributionUrl": "https://www.falstad.com/circuit/"
+    },
+    {
+      "id": "ext:falstad:circuit-series-resonance",
+      "source": "falstad",
+      "language": "en",
+      "stage": "university",
+      "domain": "circuits",
+      "titleZh": "RLC 串联交流谐振与选频峰",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "em-lc-rlc-oscillation"
+      ],
+      "v6Experiments": [
+        "C08"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R17核查：重合：串联 RLC 谐振角频率与扫频曲线（em-lc-rlc-oscillation / C08）。尚缺：自由增删元件交互网表。来源 GPL-2.0（隔离参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=em-lc-rlc-oscillation",
+      "attributionUrl": "https://www.falstad.com/circuit/"
+    },
+    {
+      "id": "ext:falstad:circuit-parallel-resonance",
+      "source": "falstad",
+      "language": "en",
+      "stage": "university",
+      "domain": "circuits",
+      "titleZh": "RLC 并联谐振与阻抗极大值",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "em-lc-rlc-oscillation"
+      ],
+      "v6Experiments": [
+        "C08"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R17核查：重合：LC/RLC 谐振对比基础（em-lc-rlc-oscillation）。尚缺：并联 RLC 导纳谐振独立预设与支路相量图。来源 GPL-2.0（隔离参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=em-lc-rlc-oscillation",
+      "attributionUrl": "https://www.falstad.com/circuit/"
+    },
+    {
+      "id": "ext:falstad:circuit-transformer",
+      "source": "falstad",
+      "language": "en",
+      "stage": "textbook",
+      "domain": "electromagnetism",
+      "titleZh": "理想变压器互感与匝数比变压",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "em-transformer-grid"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R17核查：重合：理想/损耗变压器与匝比功率匹配（em-transformer-grid）。尚缺：磁滞回线与铁芯饱和波形失真模拟。来源 GPL-2.0（隔离参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=em-transformer-grid",
+      "attributionUrl": "https://www.falstad.com/circuit/"
+    },
+    {
+      "id": "ext:falstad:circuit-longdist",
+      "source": "falstad",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "electromagnetism",
+      "titleZh": "远距离高压输电与线损对比仿真",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "em-transformer-grid"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R17核查：重合：高压远距离输电损耗与升/降压模型（em-transformer-grid）。尚缺：多级配电故障切换开关。来源 GPL-2.0（隔离参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=em-transformer-grid",
+      "attributionUrl": "https://www.falstad.com/circuit/"
+    },
+    {
+      "id": "ext:falstad:circuit-rectifier",
+      "source": "falstad",
+      "language": "en",
+      "stage": "university",
+      "domain": "circuits",
+      "titleZh": "二极管全波整流与滤波电容平滑",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "二极管全波整流与滤波电容平滑（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://www.falstad.com/circuit/"
+    },
+    {
+      "id": "ext:falstad:circuit-diode-iv",
+      "source": "falstad",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "circuits",
+      "titleZh": "非线性二极管伏安特性曲线实验",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "builder-circuit-mna"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19核查纠偏：重合：builder-circuit-mna 含 nonlinear-diode-iv 预设覆盖非线性二极管伏安特性曲线。尚缺：通用 SPICE 级多器件非线性自由网表。来源 GPL-2.0（仅隔离 iframe 沙箱参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=builder-circuit-mna",
+      "attributionUrl": "https://www.falstad.com/circuit/"
+    },
+    {
+      "id": "ext:falstad:vector3dm",
+      "source": "falstad",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "electromagnetism",
+      "titleZh": "3D 静磁场矢量场与磁感线可视化",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "em-3d-magnetic-fields"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R17核查：重合：三维载流导线/线圈/螺线管毕奥-萨伐尔磁感线与带电粒子螺旋（em-3d-magnetic-fields）。尚缺：任意三维矢量体场切片与旋度散度算子显示。来源 GPL-2.0（隔离参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=em-3d-magnetic-fields",
+      "attributionUrl": "https://www.falstad.com/vector3dm/"
+    },
+    {
+      "id": "ext:falstad:emstatic",
+      "source": "falstad",
+      "language": "en",
+      "stage": "university",
+      "domain": "electromagnetism",
+      "titleZh": "2D 静电场边值求解与等势线绘图",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "em-electrostatic-field"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R17核查：重合：点电荷偶极/同号静电场线、等势线与电势分布（em-electrostatic-field）。尚缺：任意形状金属导体静电平衡感应电荷重分布求解器。来源 GPL-2.0（隔离参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=em-electrostatic-field",
+      "attributionUrl": "https://www.falstad.com/emstatic/"
+    },
+    {
+      "id": "ext:falstad:fourier",
+      "source": "falstad",
+      "language": "en",
+      "stage": "university",
+      "domain": "waves",
+      "titleZh": "傅里叶级数波形分解与谐波合成器",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "傅里叶级数波形分解与谐波合成器（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://www.falstad.com/fourier/"
+    },
+    {
+      "id": "ext:falstad:interference",
+      "source": "falstad",
+      "language": "en",
+      "stage": "textbook",
+      "domain": "waves",
+      "titleZh": "声波双源干涉与驻波拍频实验",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "wave-vibration-coupling",
+        "wave-2d-ripple-fdtd"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：同相/反相双源干涉、波程差与 2D FDTD 双缝条纹（wave-vibration-coupling / wave-2d-ripple-fdtd）。尚缺：实时双频拍频听觉声波输出。来源 GPL-2.0（隔离参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=wave-vibration-coupling",
+      "attributionUrl": "https://www.falstad.com/interference/"
+    },
+    {
+      "id": "ext:falstad:diffraction",
+      "source": "falstad",
+      "language": "en",
+      "stage": "university",
+      "domain": "optics",
+      "titleZh": "菲涅尔近场与夫琅禾费衍射花样",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "optics-wave-interference",
+        "wave-2d-ripple-fdtd"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：夫琅禾费单缝/光栅缺级与 2D FDTD 单缝衍射。尚缺：任意 2D 孔径菲涅尔近场衍射花样。来源 GPL-2.0（仅隔离 iframe 沙箱参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=optics-wave-interference",
+      "attributionUrl": "https://www.falstad.com/diffraction/"
+    },
+    {
+      "id": "ext:falstad:loadedstring",
+      "source": "falstad",
+      "language": "en",
+      "stage": "university",
+      "domain": "waves",
+      "titleZh": "多质点耦合弦驻波与简正模式",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "wave-vibration-coupling"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：驻波波节/波腹包络演示（wave-vibration-coupling / standing-wave-nodes）。尚缺：多离散质点弦任意初形拉动与简正模正交分解。来源 GPL-2.0（隔离参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=wave-vibration-coupling",
+      "attributionUrl": "https://www.falstad.com/loadedstring/"
+    },
+    {
+      "id": "ext:falstad:coupled",
+      "source": "falstad",
+      "language": "en",
+      "stage": "university",
+      "domain": "waves",
+      "titleZh": "耦合谐振子链与色散关系实验",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "comp-chaos-normal-coriolis"
+      ],
+      "v6Experiments": [
+        "C04"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：双振子耦合简正模与拍振能量转移（comp-chaos-normal-coriolis / C04）。尚缺：N≥3 振子链色散关系 ω(k) 曲线交互演示。来源 GPL-2.0（隔离参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=comp-chaos-normal-coriolis",
+      "attributionUrl": "https://www.falstad.com/coupled/"
+    },
+    {
+      "id": "ext:falstad:emwave1",
+      "source": "falstad",
+      "language": "en",
+      "stage": "university",
+      "domain": "electromagnetism",
+      "titleZh": "2D 电磁波传播仿真（TE 横电模）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "2D 电磁波传播仿真（TE 横电模）（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://www.falstad.com/emwave1/"
+    },
+    {
+      "id": "ext:falstad:qm1d",
+      "source": "falstad",
+      "language": "en",
+      "stage": "university",
+      "domain": "modern",
+      "titleZh": "一维量子态波函数与势阱隧穿",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "comp-relativity-quantum-tunneling"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：一维含时薛定谔方程单/双势垒隧穿共振（tdse-sub-barrier-tunneling / tdse-double-barrier-resonance）。尚缺：多本征态自由叠加权重拖动与无限深势阱预设。来源 GPL-2.0（仅隔离 iframe 沙箱参考，未复制源码）。",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "?model=comp-relativity-quantum-tunneling",
+      "attributionUrl": "https://www.falstad.com/qm1d/"
+    },
+    {
+      "id": "ext:falstad:qmatom",
+      "source": "falstad",
+      "language": "en",
+      "stage": "university",
+      "domain": "modern",
+      "titleZh": "氢原子 3D 电子云与量子轨道可视化",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "氢原子 3D 电子云与量子轨道可视化（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "GPL-2.0",
+      "licenseVerification": "GPL-2.0（严禁复制源码或静态链接，仅独立 iframe 沙箱隔离并标注署名）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://www.falstad.com/qmatom/"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-collision",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "mechanics",
+      "titleZh": "2D 多刚体弹性/非弹性碰撞引擎",
+      "legacyReplacedNativeIds": [
+        "builder-mechanics-lab"
+      ],
+      "v6NativeCounterparts": [
+        "builder-mechanics-lab"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=builder-mechanics-lab",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pendulum-double-pendulum",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "混沌双摆与非线性动力学轨迹",
+      "legacyReplacedNativeIds": [
+        "comp-chaos-normal-coriolis"
+      ],
+      "v6NativeCounterparts": [
+        "comp-chaos-normal-coriolis"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=comp-chaos-normal-coriolis",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:roller-rigid-body-roller",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "刚体纯滚动与任意曲面轨道动力学",
+      "legacyReplacedNativeIds": [
+        "comp-rigid-rolling-slip"
+      ],
+      "v6NativeCounterparts": [
+        "comp-rigid-rolling-slip"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=comp-rigid-rolling-slip",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:roller-roller-single",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "textbook",
+      "domain": "mechanics",
+      "titleZh": "理想曲面轨道与伽利略斜面重力下滑",
+      "legacyReplacedNativeIds": [
+        "tb-b1-galileo-incline"
+      ],
+      "v6NativeCounterparts": [
+        "tb-b1-galileo-incline"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "restore-native-keep-ref",
+      "missingOrNote": "V6 已恢复原生主入口，外部交互细项保留作对照参考",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-b1-galileo-incline",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:springs-single-spring",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "textbook",
+      "domain": "waves",
+      "titleZh": "单弹簧阻尼振子与实时相图",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "tb-x1-spring-oscillator",
+        "builder-custom-ode-lab"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：简谐弹簧振子与 x-v-a 相位/参考圆（tb-x1-spring-oscillator）及自定义阻尼振子 ODE（builder-custom-ode-lab）。尚缺：专有实时 (x,v) 相图拖拽初值面板。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-x1-spring-oscillator",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:springs-double-spring",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "waves",
+      "titleZh": "串联双弹簧耦合振子与简正模",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "comp-chaos-normal-coriolis"
+      ],
+      "v6Experiments": [
+        "C04"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：双体耦合简正模与拍振（comp-chaos-normal-coriolis / C04）。尚缺：自由拖拽两质点实时改变串联弹簧初始伸长。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=comp-chaos-normal-coriolis",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pendulum-pendulum",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "waves",
+      "titleZh": "非线性单摆与驱动受迫振动",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "mech-shm-resonance"
+      ],
+      "v6Experiments": [
+        "C06"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R16核查：重合：非线性单摆、阻尼与受迫共振扫频（mech-shm-resonance / C06）。尚缺：自由拖摆锤时连续参数微调面板整合。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=mech-shm-resonance",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pendulum-direction-field",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "waves",
+      "titleZh": "单摆相空间方向场（矢量流线图）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "单摆相空间方向场（矢量流线图）（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pendulum-chaotic-pendulum",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "受驱阻尼混沌单摆（奇异吸引子）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "comp-chaos-normal-coriolis"
+      ],
+      "v6Experiments": [
+        "C04",
+        "C05"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R16核查：重合：混沌与初值敏感性演示（comp-chaos-normal-coriolis）。尚缺：受驱阻尼单摆奇异吸引子庞加莱截面绘制。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=comp-chaos-normal-coriolis",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pendulum-compare-pendulum",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "双混沌单摆初值敏感性对照（蝴蝶效应）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "comp-chaos-normal-coriolis",
+        "mech-shm-resonance"
+      ],
+      "v6Experiments": [
+        "C06"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R16核查：重合：双摆初值敏感性对照（comp-chaos-normal-coriolis）与线性/非线性摆对比（mech-shm-resonance）。尚缺：双混沌受驱阻尼单摆并排专用对比。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=comp-chaos-normal-coriolis",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pendulum-moveable-pendulum",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "可拖动支点单摆（参量共振与倒立演示）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "可拖动支点单摆（参量共振与倒立演示）（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pendulum-moveable-double-pendulum",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "可拖动支点混沌双摆",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "comp-chaos-normal-coriolis"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R16核查：重合：双摆混沌演化（comp-chaos-normal-coriolis）。尚缺：运行中实时拖动悬挂支点注入外部激励。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=comp-chaos-normal-coriolis",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pendulum-inverted-pendulum",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "卡皮查高频振动倒立摆（动态平衡）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "卡皮查高频振动倒立摆（动态平衡）（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pendulum-inverted-double-pendulum",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "高频振动倒立双摆",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "高频振动倒立双摆（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:springs-2d-spring",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "mechanics",
+      "titleZh": "二维弹簧摆（弹性单摆玫瑰轨迹）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "tb-x1-spring-oscillator",
+        "comp-spring-dangle-stick"
+      ],
+      "v6Experiments": [
+        "C01"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R16核查：重合：1D 弹簧振子（tb-x1-spring-oscillator）与弹簧-刚性细棒耦合（comp-spring-dangle-stick / C01）。尚缺：质点 2D 弹性摆玫瑰轨迹专用视图。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=tb-x1-spring-oscillator",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:springs-double-2d-spring",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "二维双弹性弹簧串联系统",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "comp-chaos-normal-coriolis"
+      ],
+      "v6Experiments": [
+        "C04"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R16核查：重合：耦合简正模与能量转移。尚缺：2D 平面双弹性串联摆自由拖拽。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=comp-chaos-normal-coriolis",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:springs-collide-blocks",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "mechanics",
+      "titleZh": "弹簧滑块碰撞与回溯精确事件检测",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "gk-mech-collision-spring-energy",
+        "mech-spring-separation"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：弹簧滑块碰撞与回溯精确事件检测（gk-mech-collision-spring-energy / mech-spring-separation）。尚缺：任意数量滑块自由串接弹簧碰撞链。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=gk-mech-collision-spring-energy",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pendulum-cart-pendulum",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "mechanics",
+      "titleZh": "小车-单摆耦合系统（水平动量守恒）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "mech-collision-recoil"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R16核查：重合：水平动量守恒反冲模型（mech-collision-recoil）。尚缺：小车-单摆连续拉格朗日耦合摆动专用预设。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=mech-collision-recoil",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:springs-dangle-stick",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "弹簧悬挂刚性细棒摆动",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "comp-spring-dangle-stick"
+      ],
+      "v6Experiments": [
+        "C01"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "V6 原生 C01 独立实现弹簧悬挂刚性细棒并保留原参考入口",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=comp-spring-dangle-stick",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-rigid-body",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "二维刚体受力与力矩加速演示",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "builder-mechanics-lab",
+        "comp-rigid-rolling-slip"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：Rapier2D 刚体受力碰撞与刚体滚动打滑角加速度演示。尚缺：任意多边形表面自由拖拽力作用点编辑器。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=builder-mechanics-lab",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-contact",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "多刚体静接触力与支撑反力求解",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "mech-dynamic-equilibrium",
+        "builder-mechanics-lab"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R16核查：重合：静态力平衡与支反力（mech-dynamic-equilibrium）、刚体自由沙盒（builder-mechanics-lab / Rapier2D）。尚缺：多边形任意叠放接触力互补求解器。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=mech-dynamic-equilibrium",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:roller-roller-spring",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "mechanics",
+      "titleZh": "曲面轨道滑块与弹性弹簧耦合",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "mech-spring-separation",
+        "gk-mech-collision-spring-energy"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R16核查：重合：斜面/水平弹簧分离与弹性碰撞能量。尚缺：任意参数化曲面轨道与弹簧耦合。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=mech-spring-separation",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:roller-roller-double",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "mechanics",
+      "titleZh": "曲面轨道双球连体滚动",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "mech-constrained-velocity",
+        "mech-vertical-circular"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R16核查：重合：绳/杆约束关联速度与竖直圆周。尚缺：任意参数化曲面轨道双球连杆滚动。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=mech-constrained-velocity",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:roller-roller-flight",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "mechanics",
+      "titleZh": "曲面轨道临界脱轨与抛体飞行",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "mech-vertical-circular",
+        "mech-projectile-coupling"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R16核查：重合：竖直圆周/拱面脱轨与抛体衔接（mech-vertical-circular / mech-projectile-coupling）。尚缺：用户手绘自由曲面脱轨飞行。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=mech-vertical-circular",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:roller-brachistochrone",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "最速降线（摆线 vs 直线 vs 抛物线竞速）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "最速降线（摆线 vs 直线 vs 抛物线竞速）（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-billiards",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "mechanics",
+      "titleZh": "台球多球二维弹性斜碰与动量传递",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "mech-collision-recoil",
+        "builder-mechanics-lab"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：二维斜碰动量传递（collision-2d-oblique）与 Rapier2D 弹性碰撞。尚缺：15 球完整台球桌多球连碰预设。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=mech-collision-recoil",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-chain",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "多节刚体悬链线平衡与摆动",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "多节刚体悬链线平衡与摆动（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-newtons-cradle",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "textbook",
+      "domain": "mechanics",
+      "titleZh": "牛顿摆（等质量连锁弹性碰撞）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "builder-mechanics-lab"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：newtons-cradle-chain 有限水平导轨等质量连锁弹性碰撞。尚缺：带摆绳圆弧轨迹牛顿摆专用约束预设。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=builder-mechanics-lab",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-do-nothing",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "椭圆规连杆机构运动学",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "椭圆规连杆机构运动学（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-pendulum-clock",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "机械摆钟擒纵机构与周期计时原理",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "机械摆钟擒纵机构与周期计时原理（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-car-suspension",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "textbook",
+      "domain": "waves",
+      "titleZh": "汽车悬架弹簧-阻尼减震系统",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "汽车悬架弹簧-阻尼减震系统（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-double-pendulum2",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "物理引擎版双刚体铰接双摆",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "comp-chaos-normal-coriolis"
+      ],
+      "v6Experiments": [
+        "C02"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：拉格朗日混沌双摆（comp-chaos-normal-coriolis / C02）。尚缺：多边形铰接刚体物理引擎版双摆。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=comp-chaos-normal-coriolis",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-cart-pendulum",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "物理引擎版小车-摆杆系统",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "mech-collision-recoil"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：水平动量守恒反冲系统。尚缺：小车-摆杆拉格朗日耦合摇摆专用预设。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=mech-collision-recoil",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-mars-moon",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "astrophysics",
+      "titleZh": "火卫一不规则天体引力与自转碰撞",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "火卫一不规则天体引力与自转碰撞（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-curved-objects",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "曲面刚体几何接触与弹跳",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "曲面刚体几何接触与弹跳（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-pile",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "junior",
+      "domain": "mechanics",
+      "titleZh": "多刚体自由堆积与摩擦静平衡",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "多刚体自由堆积与摩擦静平衡（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-pile-attract",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "astrophysics",
+      "titleZh": "万有引力聚集多刚体堆",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "万有引力聚集多刚体堆（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-shapes",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "junior",
+      "domain": "mechanics",
+      "titleZh": "任意多边形刚体形状碰撞库",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "builder-mechanics-lab"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：球体与矩形刚体碰撞沙盒（builder-mechanics-lab）。尚缺：任意凸/凹多边形自由绘制形状碰撞库。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=builder-mechanics-lab",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pde-string",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "waves",
+      "titleZh": "一维波动偏微分方程（弦振动驻波）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "wave-vibration-coupling"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：连续行波起振与驻波空间包络（wave-vibration-coupling）。尚缺：可手绘初始拨弦形状的一维 PDE 弦振动数值求解。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=wave-vibration-coupling",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pendulum-rigid-double-pendulum",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "均质刚性杆混沌双摆",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "comp-chaos-normal-coriolis"
+      ],
+      "v6Experiments": [
+        "C02"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：混沌双摆演化（comp-chaos-normal-coriolis / C02）。尚缺：均质刚性杆转动惯量双摆专用模式。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=comp-chaos-normal-coriolis",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pendulum-compare-double-pendulum",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "双混沌双摆分离过程对比",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "comp-chaos-normal-coriolis"
+      ],
+      "v6Experiments": [
+        "C02"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：双摆初值微扰分离对比（comp-chaos-normal-coriolis / C02）。尚缺：两套独立质量/杆长双摆并排独立调节。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=comp-chaos-normal-coriolis",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:springs-molecule2",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "textbook",
+      "domain": "thermodynamics",
+      "titleZh": "双原子分子振动模型（弹簧键）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "comp-chaos-normal-coriolis"
+      ],
+      "v6Experiments": [
+        "C04"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：两体弹簧耦合振动本征模式（comp-chaos-normal-coriolis / C04）。尚缺：分子键三维/平面化学构型与质心自由平动视图。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=comp-chaos-normal-coriolis",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:springs-molecule3",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "thermodynamics",
+      "titleZh": "三原子分子耦合振动模型",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "三原子分子耦合振动模型（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:springs-molecule4",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "thermodynamics",
+      "titleZh": "四原子分子弹簧网格振动",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "四原子分子弹簧网格振动（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:springs-molecule5",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "thermodynamics",
+      "titleZh": "五原子分子弹簧团簇振动",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "五原子分子弹簧团簇振动（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:springs-molecule6",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "thermodynamics",
+      "titleZh": "六原子晶体晶格热振动模型",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "六原子晶体晶格热振动模型（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:springs-chain-of-springs",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "waves",
+      "titleZh": "多滑块弹簧链（纵波/横波传播原型）",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "wave-vibration-coupling"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R18核查：重合：行波传播与质点振动联动概念（wave-vibration-coupling）。尚缺：离散 N 滑块弹簧链纵波/横波色散传播动画。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=wave-vibration-coupling",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:springs-collide-spring",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "gaokao",
+      "domain": "mechanics",
+      "titleZh": "两弹簧滑块对撞缓冲系统",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "gk-mech-collision-spring-energy"
+      ],
+      "v6Experiments": [],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "R19定案：重合：弹簧滑块碰撞缓冲与弹性储能极值（gk-mech-collision-spring-energy）。尚缺：双滑块各自独立弹簧对撞专用预设。来源 Apache-2.0，未复制源码。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=gk-mech-collision-spring-energy",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:pendulum-reaction-pendulum",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "mechanics",
+      "titleZh": "牛顿第三定律反作用力双摆",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [],
+      "v6Experiments": [],
+      "coverageScope": "none",
+      "disposition": "ref-only-isolated",
+      "missingOrNote": "牛顿第三定律反作用力双摆（待后续评估原生化候选）",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "reference-library-only",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    },
+    {
+      "id": "ext:myphysicslab:engine2D-mutual-attract",
+      "source": "myphysicslab",
+      "language": "en",
+      "stage": "university",
+      "domain": "astrophysics",
+      "titleZh": "多体万有引力相互吸引与星团轨道",
+      "legacyReplacedNativeIds": [],
+      "v6NativeCounterparts": [
+        "comp-three-body-gravity"
+      ],
+      "v6Experiments": [
+        "C09"
+      ],
+      "coverageScope": "partial",
+      "disposition": "mapped-native-keep-ref",
+      "missingOrNote": "重合：N=3 互相施力引力及动量/角动量/能量守恒。尚缺：仅限质点 N=3，不支持 N>3 星团多体或刚体碰撞接触响应。保留参考；来源登记 Apache-2.0（在线未镜像，未复制资产）。",
+      "availability": "online-only-reference",
+      "license": "Apache-2.0",
+      "licenseVerification": "Apache-2.0（保留署名与原链接，默认零外网请求）",
+      "fallbackPath": "?model=comp-three-body-gravity",
+      "attributionUrl": "https://github.com/myphysicslab/myphysicslab"
+    }
+  ]
+}

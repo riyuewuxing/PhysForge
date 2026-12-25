@@ -35,9 +35,14 @@ describe('gk-em-dynamic-circuit-bridge physics engine', () => {
     expect(s2.terminalV).toBeLessThan(s1.terminalV);
   });
 
-  it('passes Q = C*U_AB and KVL invariants', () => {
+  it('passes Q = C*U_AB and KVL invariants and stays static (does not mimic RC transient)', () => {
     const p = makeParams({ r1Ohm: 10, r2Ohm: 25, r3Ohm: 15, r4Ohm: 12, internalROhm: 2, emfV: 12, capUf: 60 });
-    const s = dynamicCircuitBridgeEngine.step(dynamicCircuitBridgeEngine.createInitialState(p), p, 0.1).nextState;
+    const s0 = dynamicCircuitBridgeEngine.createInitialState(p);
+    const s = dynamicCircuitBridgeEngine.step(s0, p, 0.1).nextState;
+    expect(s.t).toBe(0);
+    expect(s).toEqual(s0);
+    expect(dynamicCircuitBridgePlugin.classroomStatic?.(p)).toBe(true);
+    expect(dynamicCircuitBridgePlugin.timeSemantics).toBe('static-analytic');
     expect(dynamicCircuitBridgeEngine.checkInvariants!(s, s, p).every((i) => i.passed)).toBe(true);
   });
 });

@@ -5,11 +5,13 @@ import { create } from 'zustand';
 import type { LessonDocumentV1 } from '@physforge/workspace-vault';
 import {
   checkedControlEdits,
+  computeChangedParamKeys,
   resolvePluginParams,
   isSimulationPluginV3,
   type StoryDeck,
   type FormulaDisplayItem,
   type InvariantReport,
+  type ParamEditMeta,
   type ParamRecord,
   type ParamValue,
   type PhysicsEvent
@@ -85,6 +87,7 @@ export interface LessonPresentation {
 interface ClassroomStore {
   selectedPluginId: string;
   activeExternalSimId: string | null;
+  activeExperimentId: string | null;
   rightSidebarBeforeExternal: boolean | null;
   loadedPlugin: AnySimulationPlugin;
   isLoadingPlugin: boolean;
@@ -123,6 +126,7 @@ interface ClassroomStore {
   canRedo: boolean;
   resetViewNonce: number;
   resetNonce: number;
+  lastParamEdit: ParamEditMeta | null;
   stepOnceNonce: number;
   scrubTime: number | null;
   telemetry: TelemetrySummary;
@@ -131,11 +135,13 @@ interface ClassroomStore {
   navigateLesson: (delta: -1 | 1) => Promise<boolean>;
   selectPlugin: (pluginId: string) => Promise<void> | void;
   selectExternalSim: (externalSimId: string | null) => void;
+  setActiveExperimentId: (experimentId: string | null) => void;
   applyPreset: (presetId: string) => void;
   applyExternalState: (
     pluginId: string,
     presetId?: string,
-    overrideParams?: ParamRecord
+    overrideParams?: ParamRecord,
+    experimentId?: string | null
   ) => Promise<void> | void;
   updateParam: (key: string, value: number | boolean | string) => void;
   updateParamsBatch: (patch: Record<string, ParamValue>, label?: string) => void;
@@ -200,11 +206,20 @@ const NON_TIME_SERIES_MODEL_IDS = new Set([
   'exp-electrical-error-lab',
   'em-transformer-grid',
   'gk-em-particle-magnetic-boundary',
-  'gk-mech-instant-cut-acceleration'
+  'gk-mech-instant-cut-acceleration',
+  'junior-plane-mirror',
+  'junior-pulley-system',
+  'junior-liquid-pressure',
+  'junior-series-parallel',
+  'junior-ohms-law',
+  'gk-optics-thin-lens-mirror-combo',
+  'tb-b1-force-composition',
+  'gk-em-dynamic-circuit-bridge',
 ]);
 
 export function isNonTimeSeriesModel(modelId: string, params: ParamRecord): boolean {
   if (NON_TIME_SERIES_MODEL_IDS.has(modelId)) return true;
+  if (modelId === 'junior-buoyancy-archimedes') return params.mode !== 'free';
   if(modelId==='exp-mechanics-error-lab')return params.scenario==='synthetic-tape';
   if(modelId==='thermo-piston-gas-laws')return params.mode!=='stop-pin-cylinder';
   if(modelId==='thermo-cycles-kinetic-md')return params.mode!=='kinetic-md-box';
@@ -212,7 +227,7 @@ export function isNonTimeSeriesModel(modelId: string, params: ParamRecord): bool
   if(modelId==='comp-relativity-quantum-tunneling')return params.mode==='minkowski-relativity';
   if(modelId==='modern-rutherford-bohr')return params.mode==='bohr';
   if (modelId === 'circuit-dc-capacitor-mna' || modelId === 'builder-circuit-mna') {
-    const dynamicTopologies = new Set(['rc-transient', 'rc-bridge-charge', 'series-parallel-dynamic']);
+    const dynamicTopologies = new Set(['rc-transient', 'rc-bridge-charge']);
     return !dynamicTopologies.has(String(params.topology ?? ''));
   }
   return false;
@@ -235,7 +250,8 @@ function applyLoadedPluginState(
   set: (fn: (state: ClassroomStore) => Partial<ClassroomStore>) => void,
   plugin: AnySimulationPlugin,
   presetId?: string,
-  overrideParams?: ParamRecord
+  overrideParams?: ParamRecord,
+  experimentId?: string | null
 ): void {
   const preset = presetId
     ? plugin.presets.find((p) => p.id === presetId) ?? null
@@ -252,6 +268,7 @@ function applyLoadedPluginState(
   set((s) => ({
     selectedPluginId: plugin.meta.id,
     activeExternalSimId: null,
+    activeExperimentId: experimentId === undefined ? null : experimentId,
     rightSidebarOpen: s.activeExternalSimId !== null ? (s.rightSidebarBeforeExternal ?? true) : s.rightSidebarOpen,
     rightSidebarBeforeExternal: null,
     loadedPlugin: plugin,
@@ -279,7 +296,8 @@ function applyLoadedPluginState(
     canUndo: paramCommandStack.canUndo(plugin.meta.id),
     canRedo: paramCommandStack.canRedo(plugin.meta.id),
     resetViewNonce: s.resetViewNonce + 1,
-    resetNonce: s.resetNonce + 1
+    resetNonce: s.resetNonce + 1,
+    lastParamEdit: { modelId: plugin.meta.id, resetNonce: s.resetNonce + 1, source: 'load', changedKeys: [] }
   }));
 }
 
@@ -327,6 +345,7 @@ async function activateLessonSegment(set: ClassroomSet, document: LessonDocument
 export const useClassroomStore = create<ClassroomStore>((set, get) => ({
   selectedPluginId: initialPlugin.meta.id,
   activeExternalSimId: null,
+  activeExperimentId: null,
   rightSidebarBeforeExternal: null,
   loadedPlugin: initialPlugin,
   isLoadingPlugin: false,
@@ -364,6 +383,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
   canRedo: false,
   resetViewNonce: 0,
   resetNonce: 0,
+  lastParamEdit: null,
   stepOnceNonce: 0,
   scrubTime: null,
   telemetry: {
@@ -413,6 +433,8 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
 
   selectPlugin: pluginId => get().applyExternalState(pluginId),
 
+  setActiveExperimentId: (experimentId) => set({ activeExperimentId: experimentId }),
+
   selectExternalSim: (externalSimId) => {
     if (!externalSimId) {
       set((s) => ({
@@ -426,6 +448,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     ++pluginSelectionSeq;
     set((s) => ({
       activeExternalSimId: externalSimId,
+      activeExperimentId: null,
       rightSidebarBeforeExternal: s.activeExternalSimId === null ? s.rightSidebarOpen : s.rightSidebarBeforeExternal,
       rightSidebarOpen: false,
       leftSidebarOpen: false,
@@ -469,11 +492,12 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
       canUndo: paramCommandStack.canUndo(plugin.meta.id),
       canRedo: paramCommandStack.canRedo(plugin.meta.id),
       resetNonce: s.resetNonce + 1,
+      lastParamEdit: { modelId: plugin.meta.id, resetNonce: s.resetNonce + 1, source: 'preset', changedKeys: [] },
       resetViewNonce: s.resetViewNonce + 1
     }));
   },
 
-  applyExternalState: async (pluginId, presetId, overrideParams) => {
+  applyExternalState: async (pluginId, presetId, overrideParams, experimentId) => {
     const canonical = resolveCanonicalModelId(pluginId);
     const seq = ++pluginSelectionSeq;
     if (get().isLessonTransitioning || get().lessonPresentation) set({ lessonPresentation: null, isLessonTransitioning: false, lessonError: null, activeDeckId: null, appMode: get().fullscreenPresentation ? 'stage' : 'studio', isPlaying: false });
@@ -482,7 +506,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     const fail=(kind:'unavailable'|'missing'|'stale')=>{
       if(seq!==pluginSelectionSeq)return;
       set({isLoadingPlugin:false,leftSidebarOpen:false,selectionFailure:{kind,
-        retry:()=>{if(seq===pluginSelectionSeq)void get().applyExternalState(pluginId,presetId,overrideParams);}
+        retry:()=>{if(seq===pluginSelectionSeq)void get().applyExternalState(pluginId,presetId,overrideParams,experimentId);}
       }});
     };
     let plugin = pluginCache.get(canonical);
@@ -501,7 +525,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     if(presetId!==undefined && !overrideParams && !plugin.presets.some(p=>p.id===presetId)){
       fail('stale'); return;
     }
-    applyLoadedPluginState(set, plugin, presetId, overrideParams);
+    applyLoadedPluginState(set, plugin, presetId, overrideParams, experimentId);
   },
 
   updateParam: (key, value) => {
@@ -548,7 +572,13 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
         : {}),
       canUndo: !cur.lessonPresentation && paramCommandStack.canUndo(plugin.meta.id),
       canRedo: !cur.lessonPresentation && paramCommandStack.canRedo(plugin.meta.id),
-      resetNonce: s.resetNonce + 1
+      resetNonce: s.resetNonce + 1,
+      lastParamEdit: {
+        modelId: plugin.meta.id,
+        resetNonce: s.resetNonce + 1,
+        source: 'edit',
+        changedKeys: changed.map((field) => field.key),
+      },
     }));
   },
 
@@ -575,7 +605,13 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
       paramContextEpoch: s.paramContextEpoch + 1,
       canUndo: paramCommandStack.canUndo(cur.selectedPluginId),
       canRedo: paramCommandStack.canRedo(cur.selectedPluginId),
-      resetNonce: s.resetNonce + 1
+      resetNonce: s.resetNonce + 1,
+      lastParamEdit: {
+        modelId: s.loadedPlugin.meta.id,
+        resetNonce: s.resetNonce + 1,
+        source: 'undo',
+        changedKeys: computeChangedParamKeys(s.params, entry.beforeParams, s.loadedPlugin.paramSchema),
+      },
     }));
   },
 
@@ -602,7 +638,13 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
       paramContextEpoch: s.paramContextEpoch + 1,
       canUndo: paramCommandStack.canUndo(cur.selectedPluginId),
       canRedo: paramCommandStack.canRedo(cur.selectedPluginId),
-      resetNonce: s.resetNonce + 1
+      resetNonce: s.resetNonce + 1,
+      lastParamEdit: {
+        modelId: s.loadedPlugin.meta.id,
+        resetNonce: s.resetNonce + 1,
+        source: 'redo',
+        changedKeys: computeChangedParamKeys(s.params, entry.afterParams, s.loadedPlugin.paramSchema),
+      },
     }));
   },
 
@@ -705,7 +747,19 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     const params = resolvePluginParams(cur.loadedPlugin.paramSchema, { ...cur.params, [key]: value });
     if (params[key] === cur.params[key]) return;
     // Same reset semantics as a normal workbench slider; gesture is coalesced to one undo entry.
-    set((s) => ({ params, activePresetId: null, scrubTime: null, autoFreezeBadge: null, resetNonce: s.resetNonce + 1 }));
+    set((s) => ({
+      params,
+      activePresetId: null,
+      scrubTime: null,
+      autoFreezeBadge: null,
+      resetNonce: s.resetNonce + 1,
+      lastParamEdit: {
+        modelId: cur.loadedPlugin.meta.id,
+        resetNonce: s.resetNonce + 1,
+        source: 'live-formula',
+        changedKeys: [key],
+      },
+    }));
   },
   endLiveFormula: (modelId, key, epoch) => {
     const gesture = liveFormulaGesture;
@@ -738,7 +792,8 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
       scrubTime: null,
       autoFreezeBadge: null,
       paramContextEpoch: s.paramContextEpoch + 1,
-      resetNonce: s.resetNonce + 1
+      resetNonce: s.resetNonce + 1,
+      lastParamEdit: { modelId: s.loadedPlugin.meta.id, resetNonce: s.resetNonce + 1, source: 'reset', changedKeys: [] },
     }));
   },
   triggerStepOnce: () =>

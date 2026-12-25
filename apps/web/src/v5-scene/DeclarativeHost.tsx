@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import type { ParamRecord, ParamValue, SimulationPlugin } from '@physforge/sim-sdk';
+import type { ParamRecord, ParamValue, ScopedActionCommand, SimulationPlugin } from '@physforge/sim-sdk';
 import { loadDeclarativeScene, type DeclarativeSceneDefinition } from './DeclarativeSceneRegistry.js';
-import { DeclarativeSimCanvas, type DeclarativeTelemetrySummary } from './DeclarativeSimCanvas.js';
+import { DeclarativeSimCanvas, type DeclarativeTelemetrySummary, type PauseReason } from './DeclarativeSimCanvas.js';
 import type { V5Theme } from './SvgPrimitives.js';
 
 export interface DeclarativeHostProps {
@@ -18,7 +18,10 @@ export interface DeclarativeHostProps {
   rightSidebarOpen: boolean;
   resetViewNonce: number;
   resetNonce: number;
+  paramContextEpoch?: number;
   stepOnceNonce: number;
+  actionCommand?: ScopedActionCommand | null;
+  onRequestPause?: (reason: PauseReason) => void;
   onToggleOscilloscope: () => void;
   onUpdateParamsBatch: (patch: Record<string, ParamValue>, label?: string) => void;
   onTelemetryUpdate: (summary: DeclarativeTelemetrySummary) => void;
@@ -45,7 +48,7 @@ export const DeclarativeHost: React.FC<DeclarativeHostProps> = (props) => {
         data-testid="declarative-svg-loading"
         className="flex min-h-0 flex-1 items-center justify-center bg-slate-950 text-sm text-sky-300"
       >
-        正在加载 V5 矢量 SVG 物理场景…
+        正在加载物理场景…
       </div>
     );
   }

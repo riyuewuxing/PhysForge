@@ -127,6 +127,16 @@ const EXPLICIT_TRACK_MAP: Readonly<Record<string, ModelTrackInfo>> = {
   'gk-mech-instant-cut-acceleration': { track: 'gaokao', bookOrder: 1, bookLabel: BOOK_META[1], chapterOrder: 4.35 },
   'gk-em-three-stage-combo-field': { track: 'gaokao', bookOrder: 5, bookLabel: BOOK_META[5], chapterOrder: 1.25 },
   'gk-mech-collision-spring-energy': { track: 'gaokao', bookOrder: 4, bookLabel: BOOK_META[4], chapterOrder: 1.5 },
+  // === V6.0 新增 7 个原生教学实验底座 ===
+  'junior-lever-balance': { track: 'textbook', bookOrder: 9, bookLabel: BOOK_META[9], chapterOrder: 10.1 },
+  'junior-pulley-system': { track: 'textbook', bookOrder: 9, bookLabel: BOOK_META[9], chapterOrder: 10.2 },
+  'junior-buoyancy-archimedes': { track: 'textbook', bookOrder: 9, bookLabel: BOOK_META[9], chapterOrder: 10.3 },
+  'junior-liquid-pressure': { track: 'textbook', bookOrder: 9, bookLabel: BOOK_META[9], chapterOrder: 10.4 },
+  'junior-plane-mirror': { track: 'textbook', bookOrder: 9, bookLabel: BOOK_META[9], chapterOrder: 10.5 },
+  'junior-series-parallel': { track: 'textbook', bookOrder: 9, bookLabel: BOOK_META[9], chapterOrder: 10.6 },
+  'junior-ohms-law': { track: 'textbook', bookOrder: 9, bookLabel: BOOK_META[9], chapterOrder: 10.7 },
+  'comp-spring-dangle-stick': { track: 'university', bookOrder: 9, bookLabel: BOOK_META[9], chapterOrder: 90.5 },
+  'comp-three-body-gravity': { track: 'university', bookOrder: 9, bookLabel: BOOK_META[9], chapterOrder: 90.6 },
 };
 
 function inferBookOrder(textbookRef: string, id: string): 1 | 2 | 3 | 4 | 5 | 6 | 9 {

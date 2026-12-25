@@ -13,7 +13,7 @@ export interface ImpulseMomentumParams extends Record<string, number | boolean |
 
 export interface ImpulseMomentumState {
   t: number;
-  /** 物体质心离垫面高度 y (m)，0 为刚接触未压缩垫面 */
+  /** 物体质心相对未压缩垫面的物理坐标 y (m)，全程严格满足 dy/dt = v */
   yM: number;
   /** 竖直速度 v (m/s)，向上为正 */
   vMs: number;
@@ -25,20 +25,22 @@ export interface ImpulseMomentumState {
   impactSpeedMs: number;
   /** 反弹后瞬时速率 |v2| (m/s) */
   reboundSpeedMs: number;
+  /** 缓冲结束/离垫时物理位置 y_end (m) */
+  impactEndYM: number;
   /** 碰撞阶段合外力冲量 / 动量变化量 Δp = m(v2 - v1) (N·s) */
   netImpulseNs: number;
   /** 碰撞阶段平均冲击力 F_avg = Δp / Δt + mg (N) */
   avgImpactForceN: number;
   /** 半正弦脉冲峰值冲击力 F_peak = (π/2)*(Δp/Δt) + mg (N) */
   peakImpactForceN: number;
-  /** 垫面归一化压缩度 [0, 1] */
+  /** 仅供绘制的垫面归一化压缩度 [0, 1]（不回写物理坐标） */
   cushionCompression: number;
   /** 所处阶段：0=自由下落, 1=缓冲碰撞中, 2=碰撞结束(反弹/静止) */
   phase: 0 | 1 | 2;
 }
 
 const GRAVITY = 9.8;
-const EPS = 1e-7;
+const EPS = 1e-9;
 
 function computeKinematics(params: ImpulseMomentumParams) {
   const m = Math.max(0.01, params.massKg);
@@ -54,6 +56,15 @@ function computeKinematics(params: ImpulseMomentumParams) {
   const mg = m * GRAVITY;
   const avgImpactForceN = netImpulseNs / dtImpact + mg;
   const peakImpactForceN = (Math.PI * 0.5) * (netImpulseNs / dtImpact) + mg;
+  // Exact integral of v(t) across [t_fall, t_fall + dtImpact]:
+  // y_end = ∫_0^1 dtImpact * (-v1 + 0.5*deltaV*(1 - cos(πu))) du = dtImpact * (reboundSpeed - impactSpeed) / 2
+  const impactEndYM = dtImpact * (reboundSpeedMs - impactSpeedMs) * 0.5;
+  // Minimum y attained inside the contact phase (for visual pad compression scaling)
+  const uZeroV = Math.acos(1 - (2 * impactSpeedMs) / Math.max(1e-12, deltaV)) / Math.PI;
+  const maxDepthM = Math.max(
+    1e-6,
+    -dtImpact * (-impactSpeedMs * uZeroV + 0.5 * deltaV * (uZeroV - Math.sin(Math.PI * uZeroV) / Math.PI))
+  );
 
   return {
     m,
@@ -68,6 +79,8 @@ function computeKinematics(params: ImpulseMomentumParams) {
     mg,
     avgImpactForceN,
     peakImpactForceN,
+    impactEndYM,
+    maxDepthM,
   };
 }
 
@@ -93,29 +106,27 @@ function evaluateAtTime(t: number, params: ImpulseMomentumParams): ImpulseMoment
     // 半正弦净力脉冲 F_net(u) = (π/2)*(Δp/Δt)*sin(πu)，严格保证 ∫ F_net dt = Δp
     const fNet = (Math.PI * 0.5) * (k.netImpulseNs / k.dtImpact) * Math.sin(Math.PI * u);
     instantForceN = k.mg + fNet;
+    // 速度精确积分：dv/dt = F_net / m
     vMs = -k.impactSpeedMs + k.deltaV * 0.5 * (1 - Math.cos(Math.PI * u));
-    cushionCompression = Math.sin(Math.PI * u);
-    yM = -0.18 * Math.min(1, k.dtImpact / 0.15) * cushionCompression;
+    // 位移精确积分：dy/dt = vMs，与触地 (0, -v1) 和离垫/停稳 (y_end, +v2) 严格 C^1 连续
+    yM = k.dtImpact * (-k.impactSpeedMs * u + k.deltaV * 0.5 * (u - Math.sin(Math.PI * u) / Math.PI));
+    cushionCompression = Math.max(0, Math.min(1, -yM / k.maxDepthM));
   } else {
     phase = 2;
     const tau = t - tEndImpact;
     if (k.e <= 1e-4) {
-      yM = 0;
+      yM = k.impactEndYM;
       vMs = 0;
       instantForceN = k.mg;
-      cushionCompression = 0;
+      cushionCompression = Math.max(0, Math.min(1, -k.impactEndYM / k.maxDepthM));
     } else {
       const bounceDur = (2 * k.reboundSpeedMs) / GRAVITY;
-      if (tau < bounceDur) {
-        yM = Math.max(0, k.reboundSpeedMs * tau - 0.5 * GRAVITY * tau * tau);
-        vMs = k.reboundSpeedMs - GRAVITY * tau;
-        instantForceN = 0;
-      } else {
-        yM = 0;
-        vMs = 0;
-        instantForceN = k.mg;
-      }
-      cushionCompression = 0;
+      // Stop at pre-impact limit state upon second contact (subsequent collisions are not modeled).
+      const clampedTau = Math.min(tau, bounceDur);
+      yM = Math.max(k.impactEndYM, k.impactEndYM + k.reboundSpeedMs * clampedTau - 0.5 * GRAVITY * clampedTau * clampedTau);
+      vMs = tau >= bounceDur ? -k.reboundSpeedMs : k.reboundSpeedMs - GRAVITY * clampedTau;
+      instantForceN = 0;
+      cushionCompression = Math.max(0, Math.min(1, -Math.min(0, yM) / k.maxDepthM));
     }
   }
 
@@ -127,6 +138,7 @@ function evaluateAtTime(t: number, params: ImpulseMomentumParams): ImpulseMoment
     fallTimeS: k.fallTimeS,
     impactSpeedMs: k.impactSpeedMs,
     reboundSpeedMs: k.reboundSpeedMs,
+    impactEndYM: k.impactEndYM,
     netImpulseNs: k.netImpulseNs,
     avgImpactForceN: k.avgImpactForceN,
     peakImpactForceN: k.peakImpactForceN,
@@ -141,10 +153,26 @@ export const impulseMomentumEngine: SimulationEngine<ImpulseMomentumParams, Impu
   },
 
   step(state, params, dt): StepResult<ImpulseMomentumState> {
-    if (dt <= 0) return { nextState: state, events: [] };
+    if (!Number.isFinite(dt) || dt < 0) throw new Error(`Invalid dt: ${dt}`);
+    if (dt === 0) return { nextState: state, events: [] };
     const k = computeKinematics(params);
     const tEndImpact = k.fallTimeS + k.dtImpact;
-    const tNext = state.t + dt;
+    const isElastic = k.e > 1e-4;
+    const tHalt = isElastic ? tEndImpact + (2 * k.reboundSpeedMs) / GRAVITY : tEndImpact + 0.55;
+
+    if (state.t >= tHalt - EPS) {
+      return {
+        nextState: evaluateAtTime(tHalt, params),
+        events: [],
+        advancedTime: 0,
+        halt: true,
+      };
+    }
+
+    const rawNext = state.t + dt;
+    const hitHalt = rawNext >= tHalt - EPS;
+    const tNext = hitHalt ? tHalt : rawNext;
+    const advancedTime = tNext - state.t;
     const events: PhysicsEvent[] = [];
 
     if (state.t < k.fallTimeS - EPS && tNext >= k.fallTimeS - EPS) {
@@ -160,20 +188,27 @@ export const impulseMomentumEngine: SimulationEngine<ImpulseMomentumParams, Impu
         id: 'impact-end',
         time: tEndImpact,
         label:
-          k.e <= 1e-4
+          !isElastic
             ? `缓冲结束停稳 (F̄ = ${k.avgImpactForceN.toFixed(1)} N)`
             : `反弹离垫 (v₂ = +${k.reboundSpeedMs.toFixed(2)} m/s)`,
-        position: { x: 0, y: 0 },
+        position: { x: 0, y: k.impactEndYM },
+      });
+    }
+    if (isElastic && hitHalt) {
+      events.push({
+        id: 'recontact-halt',
+        time: tHalt,
+        label: `再次落垫（v = −${k.reboundSpeedMs.toFixed(2)} m/s，停在接触前极限态；后续二次碰撞未模拟）`,
+        position: { x: 0, y: k.impactEndYM },
       });
     }
 
-    const bounceEnd = tEndImpact + (k.e > 1e-4 ? (2 * k.reboundSpeedMs) / GRAVITY : 0.2);
-    const shouldHalt = tNext >= bounceEnd + 0.35;
     const nextState = evaluateAtTime(tNext, params);
     return {
       nextState,
       events,
-      ...(shouldHalt ? { halt: true } : {}),
+      advancedTime,
+      ...(hitHalt ? { halt: true } : {}),
     };
   },
 
@@ -211,6 +246,14 @@ export const impulseMomentumEngine: SimulationEngine<ImpulseMomentumParams, Impu
     }
     const pulseAreaErr = Math.abs(numericArea - k.netImpulseNs);
 
+    // 验证缓冲中点中心差分 dy/dt 与 vMs 严格一致
+    const epsT = Math.min(1e-5, dtImpact * 1e-3);
+    const tMid = k.fallTimeS + 0.5 * dtImpact;
+    const sMinus = evaluateAtTime(tMid - epsT, params);
+    const sMid = evaluateAtTime(tMid, params);
+    const sPlus = evaluateAtTime(tMid + epsT, params);
+    const dyDtErr = Math.abs((sPlus.yM - sMinus.yM) / (2 * epsT) - sMid.vMs);
+
     return [
       {
         name: '动量变化量与恢复系数解析一致性 Δp = m(1+e)√(2gh)',
@@ -232,6 +275,13 @@ export const impulseMomentumEngine: SimulationEngine<ImpulseMomentumParams, Impu
         tolerance: 1e-3,
         passed: pulseAreaErr < 1e-3,
         unit: 'N·s',
+      },
+      {
+        name: '接触阶段位移导数与速度自洽性 |dy/dt − v|',
+        measuredError: dyDtErr,
+        tolerance: 1e-4,
+        passed: dyDtErr < 1e-4,
+        unit: 'm/s',
       },
     ];
   },

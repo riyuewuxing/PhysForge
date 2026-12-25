@@ -136,6 +136,8 @@ export const oilFilmMolecularPlugin: SimulationPluginV2<OilFilmMolecularParams, 
 
   engine: oilFilmMolecularEngine,
 
+  classroomStatic: () => true,
+
   getDirectScalarGroups(params): readonly DirectScalarGroup[] {
     if (params.mode === 'oil-film') {
       return [
@@ -824,3 +826,4 @@ export const oilFilmMolecularPlugin: SimulationPluginV2<OilFilmMolecularParams, 
     void borderCol;
   },
 };
+export default oilFilmMolecularPlugin;

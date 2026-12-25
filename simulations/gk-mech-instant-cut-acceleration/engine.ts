@@ -353,6 +353,56 @@ export function createInitialState(p: InstantCutParams): InstantCutState {
   };
 }
 
+export function applyInstantCutAction(
+  state: InstantCutState,
+  p: InstantCutParams,
+  actionId: string
+): { nextState: InstantCutState; events: PhysicsEvent[]; handled: boolean } {
+  if (actionId !== 'cut' && actionId !== 'toggle-cut') {
+    return { nextState: state, events: [], handled: false };
+  }
+  if (state.cutActive) {
+    // Already cut: idempotent no-op, never double-fire or rewind clock
+    return { nextState: state, events: [], handled: true };
+  }
+  const analysis = analyzeInstantCut(p);
+  const e0 = computeTotalEnergy(
+    state.xA,
+    state.yA,
+    state.vxA,
+    state.vyA,
+    state.xB,
+    state.yB,
+    state.vyB,
+    p,
+    analysis,
+    true
+  );
+  const ev: PhysicsEvent = {
+    id: `cut-${state.t.toFixed(6)}`,
+    time: state.t,
+    label: p.cutTarget === 'rope' ? '剪断瞬间 (t = t_cut⁺)' : '切换瞬间 (t = t_cut⁺)',
+    position: { x: state.xA, y: state.yA },
+    metrics: { aAPlus: analysis.aAPlus, aBPlus: analysis.aBPlus },
+  };
+  return {
+    nextState: {
+      ...state,
+      cutActive: true,
+      cutTime: state.t,
+      aACurrent: analysis.aAPlus,
+      aBCurrent: analysis.aBPlus,
+      springForce: analysis.springForcePlus,
+      ropeTension: analysis.ropeTensionPlus,
+      initialEnergy: e0,
+      energyDrift: 0,
+      events: [...state.events, ev],
+    },
+    events: [ev],
+    handled: true,
+  };
+}
+
 export function stepInstantCut(
   state: InstantCutState,
   p: InstantCutParams,

@@ -1,0 +1,94 @@
+{
+  "id": "pack-em-electrostatic-field",
+  "title": "多点电荷静电场、等势面与粒子偏转",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修三",
+    "chapter": "第九章 静电场及其应用",
+    "section": "电场强度叠加与电势能",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握点电荷电场叠加与动能定理",
+      "理解等量异种与等量同种点电荷场分布差异"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-e01-dipole",
+      "title": "等量异种点电荷中场强叠加与能量守恒",
+      "modelId": "em-electrostatic-field",
+      "presetId": "dipole-opposite-charges",
+      "predictPrompt": "等量异种点电荷系统中释放试探电荷，运动 0.5 s 后总能量（动能+电势能）是否变化？",
+      "observeSteps": [
+        "运行 dipole-opposite-charges 至 0.5 s",
+        "核对能量残差 energyResidual 与初动能"
+      ],
+      "explainPrompt": "静电力为保守力如何保证 qφ + ½mv² 恒定？",
+      "conclusionSummary": "静电场是保守场，动能与电势能相互转化但总能量严格守恒。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-e01-dipole-ek",
+      "tier": "基础",
+      "stem": "等量异种点电荷场中，归一化质量 m=1 的试探粒子以 v₀=(2.2, 0.2) 射入，求初动能 ek 及 0.5 s 后能量残差。",
+      "options": [
+        "ek=2.44, res=0",
+        "ek=2.20, res=0",
+        "ek=4.88, res=0",
+        "ek=2.42, res=0"
+      ],
+      "answer": "A",
+      "analysis": "初动能 ek = ½(2.2² + 0.2²) = 0.5×4.88 = 2.44；静电力保守，energyResidual ≈ 0。",
+      "modelId": "em-electrostatic-field",
+      "presetId": "dipole-opposite-charges",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "energyResidual": 0
+        }
+      }
+    },
+    {
+      "id": "q-e01-same-sign",
+      "tier": "进阶",
+      "stem": "等量同种电荷预设中，试探粒子初速度 v₀=(2.0, −0.3) 射入，求初始动能 ek。",
+      "options": [
+        "ek=2.045",
+        "ek=2.000",
+        "ek=4.090",
+        "ek=1.955"
+      ],
+      "answer": "A",
+      "analysis": "ek = ½(2.0² + (−0.3)²) = 0.5×4.09 = 2.045。",
+      "modelId": "em-electrostatic-field",
+      "presetId": "equal-same-sign-charges",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "ek": 2.045
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-e01-field-line-traj",
+      "title": "误认为带电粒子轨迹必与电场线重合",
+      "misconception": "粒子在静电场中受力沿电场线切线，因此运动轨迹一定沿电场线。",
+      "scientificConcept": "仅电场线为直线且初速为零或沿线时轨迹重合；有横向初速度或曲线场线时轨迹偏离电场线。",
+      "counterExampleModelId": "em-electrostatic-field",
+      "counterExamplePresetId": "dipole-opposite-charges"
+    }
+  ]
+}

@@ -10,12 +10,13 @@ import { wavePupilProjectionPlugin } from './wave-pupil-projection.mjs';
 import { licensedPupilProjectionPlugin } from './licensed-pupil-projection.mjs';
 import { b4CompressionPlugin, finalizeB4Html } from './b4-compression.mjs';
 import { assertB4StandaloneHanHtmlLimit, embedB4StandaloneHan } from './b4-standalone-han.mjs';
+import { analyzeModuleGraph, budgetForModel } from './module-graph.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../..');
 
 function parseCliArgs(argv) {
-  const args = { model: 'em-bounded-magnetic-field', preset: null, presetFile: null, out: null };
+  const args = { model: 'em-bounded-magnetic-field', preset: null, presetFile: null, out: null, moduleGraphOut: null };
   for (let i = 0; i < argv.length; i++) {
     const token = argv[i];
     if (token === '--') continue;
@@ -28,6 +29,9 @@ function parseCliArgs(argv) {
     else if (token === '--preset-file' && argv[i + 1]) args.presetFile = argv[++i];
     else if (token.startsWith('--out=')) args.out = token.slice('--out='.length);
     else if (token === '--out' && argv[i + 1]) args.out = argv[++i];
+    else if (token.startsWith('--module-graph-out='))
+      args.moduleGraphOut = token.slice('--module-graph-out='.length);
+    else if (token === '--module-graph-out' && argv[i + 1]) args.moduleGraphOut = argv[++i];
   }
   return args;
 }
@@ -80,59 +84,15 @@ function v5TargetScenePlugin(sceneSpec) {
   };
 }
 
-const KNOWN_MODELS = [
-  'em-bounded-magnetic-field',
-  'builder-composite-em-field',
-  'wave-vibration-coupling',
-  'em-induction-double-rod',
-  'mech-block-conveyor',
-  'gk-mech-instant-cut-acceleration',
-  'gk-em-three-stage-combo-field',
-  'gk-mech-collision-spring-energy',
-  'gk-em-particle-magnetic-boundary',
-  'optics-ray-studio',
-  'builder-optics-ray',
-  'mech-free-sandbox',
-  'builder-mechanics-lab',
-  'circuit-dc-capacitor-mna',
-  'builder-circuit-mna',
-  'builder-custom-ode-lab',
-  'mech-kinematics-chase',
-  'mech-dynamic-equilibrium',
-  'mech-constrained-velocity',
-  'mech-projectile-coupling',
-  'mech-vertical-circular',
-  'mech-conical-turntable',
-  'mech-spring-separation',
-  'mech-collision-recoil',
-  'astro-orbital-mechanics',
-  'mech-shm-resonance',
-  'em-electrostatic-field',
-  'em-capacitor-millikan',
-  'em-ac-field-oscilloscope',
-  'em-wireframe-rotation',
-  'em-eddy-vortex-field',
-  'em-ac-generator-rms',
-  'em-transformer-grid',
-  'em-lc-rlc-oscillation',
-  'em-3d-magnetic-fields',
-  'wave-2d-ripple-fdtd',
-  'optics-wave-interference',
-  'thermo-piston-gas-laws',
-  'thermo-cycles-kinetic-md',
-  'modern-photoelectric-compton',
-  'modern-rutherford-bohr',
-  'modern-nuclear-recoil-decay',
-  'stse-tokamak-magnetic-mirror',
-  'stse-em-devices-suite',
-  'stse-em-launch-regen-brake',
-  'stse-gravity-assist-rendezvous',
-  'exp-mechanics-error-lab',
-  'exp-electrical-error-lab',
-  'comp-rigid-rolling-slip',
-  'comp-chaos-normal-coriolis',
-  'comp-relativity-quantum-tunneling'
-];
+const KNOWN_MODELS = (() => {
+  const simsRoot = path.resolve(repoRoot, 'simulations');
+  const dirIds = fs
+    .readdirSync(simsRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && fs.existsSync(path.join(simsRoot, d.name, 'plugin.ts')))
+    .map((d) => d.name);
+  const canonicalAliases = Object.keys(MODEL_ALIAS_TO_DIR);
+  return Array.from(new Set([...dirIds, ...canonicalAliases])).sort();
+})();
 
 function isSameModelGroup(a, b) {
   if (a === b) return true;
@@ -187,6 +147,7 @@ async function main() {
 
   const tempOutDir = path.resolve(__dirname, '.tmp-build', pluginDirName);
   fs.rmSync(tempOutDir, { recursive: true, force: true });
+  const capturedModuleIds = [];
 
   await build({
     root: __dirname,
@@ -200,7 +161,14 @@ async function main() {
       react(),
       tailwindcss(),
       {
-        name: 'physforge-no-three-module-leak',
+        name: 'physforge-module-graph-and-leak-gate',
+        generateBundle(_options, bundle) {
+          for (const item of Object.values(bundle)) {
+            if (item && item.type === 'chunk' && item.modules) {
+              capturedModuleIds.push(...Object.keys(item.modules));
+            }
+          }
+        },
         renderChunk(_code, chunk) {
           const leaked = Object.keys(chunk.modules).filter(id =>
             id.replace(/\\/g, '/').includes('/node_modules/three/')
@@ -307,20 +275,37 @@ async function main() {
   }
 
   const bytes = Buffer.byteLength(html, 'utf8');
-  // V3 flagship slices remain lightweight and strictly 2D; unrelated models retain their own constraints.
-  const flagship = ['em-3d-magnetic-fields', 'em-induction-double-rod', 'builder-composite-em-field',
-    'stse-em-devices-suite', 'stse-tokamak-magnetic-mirror', 'astro-orbital-mechanics'];
-  if (flagship.some(id => isSameModelGroup(model, id)) && bytes >= 2_500_000) {
-    throw new Error(`V3 flagship singlefile exceeds 2.5 MB: ${finalOutPath} (${bytes} bytes)`);
+  const budget = budgetForModel(model);
+  const graphReport = analyzeModuleGraph({
+    modelId: model,
+    moduleIds: capturedModuleIds,
+    bytes,
+    budget,
+    aliasToDir: MODEL_ALIAS_TO_DIR,
+  });
+  if (graphReport.leaks.length > 0) {
+    throw new Error(
+      `Singlefile module-graph gate failed for "${model}": ${graphReport.leaks.join(', ')} (moduleCount=${graphReport.moduleCount}, simDirs=${graphReport.simDirs.join(',')})`
+    );
   }
-  if (pluginDirName === 'mech-free-sandbox' && bytes >= 2_500_000) {
-    throw new Error(`B4 singlefile exceeds 2.5 MB: ${finalOutPath} (${bytes} bytes)`);
+  if (v5SceneSpec && bytes >= 1_800_000) {
+    throw new Error(`V6 SVG singlefile exceeds 1.8 MB: ${finalOutPath} (${bytes} bytes)`);
+  }
+  if (bytes >= 2_500_000) {
+    throw new Error(`Singlefile exceeds 2.5 MB: ${finalOutPath} (${bytes} bytes)`);
   }
   // Publish only after every isolation and size gate succeeds; a rejected build must not overwrite a previous valid export.
   fs.mkdirSync(path.dirname(finalOutPath), { recursive: true });
   fs.writeFileSync(finalOutPath, html, 'utf8');
+  if (parsedArgs.moduleGraphOut) {
+    const graphOutPath = path.isAbsolute(parsedArgs.moduleGraphOut)
+      ? parsedArgs.moduleGraphOut
+      : path.resolve(process.cwd(), parsedArgs.moduleGraphOut);
+    fs.mkdirSync(path.dirname(graphOutPath), { recursive: true });
+    fs.writeFileSync(graphOutPath, JSON.stringify({ ...graphReport, outPath: finalOutPath }, null, 2) + '\n', 'utf8');
+  }
   const sizeKb = (bytes / 1024).toFixed(1);
-  console.log(`Exported singlefile HTML for "${model}" -> ${finalOutPath} (${sizeKb} KB)`);
+  console.log(`Exported singlefile HTML for "${model}" -> ${finalOutPath} (${sizeKb} KB, modules=${graphReport.moduleCount})`);
 }
 
 main().catch((err) => {

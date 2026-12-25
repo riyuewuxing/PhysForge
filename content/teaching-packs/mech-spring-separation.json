@@ -1,0 +1,97 @@
+{
+  "id": "pack-mech-spring-separation",
+  "title": "含弹簧连接体与临界分离判据",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修一",
+    "chapter": "第二章 机械振动",
+    "section": "连接体临界分离与能量守恒",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "掌握弹力 N=0 且加速度相等的临界分离条件",
+      "利用能量守恒求水平无外力分离速率"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-m08-sep",
+      "title": "水平自然长分离与外力提前分离对照",
+      "modelId": "mech-spring-separation",
+      "presetId": "horizontal-natural-length-sep",
+      "predictPrompt": "水平光滑面上压缩 1 m 的弹簧推 m₁=1 kg 与 m₂=2 kg 两物块，它们在弹簧什么位置分离？",
+      "observeSteps": [
+        "运行 horizontal-natural-length-sep 至 0.5 s",
+        "切换 external-pull-early-sep 对比施加右向拉力 F=12 N 时分离位置 s"
+      ],
+      "explainPrompt": "为什么施加恒定右向拉力 F=12 N 后两物块在弹簧仍处于压缩态 (s=−0.2 m) 就分离？",
+      "conclusionSummary": "临界分离满足 N=0、a₁=a₂：无外力在原长 s=0 分离；右拉 F=12 N 时 −kx/m₁ = F/m₂ ⇒ x=−0.2 m。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-m08-nat-sep",
+      "tier": "母题",
+      "stem": "m₁=1 kg, m₂=2 kg, k=30 N/m 水平压缩 1 m 静止释放，求初态整体加速度、弹力 N 及分离时速度 v_sep。",
+      "options": [
+        "a=10 m/s², N=20 N, v≈3.162 m/s",
+        "a=15 m/s², N=15 N, v≈3.162 m/s",
+        "a=10 m/s², N=30 N, v=5.0 m/s",
+        "a=10 m/s², N=20 N, v=2.0 m/s"
+      ],
+      "answer": "A",
+      "analysis": "a₀ = kx/(m₁+m₂) = 30/3 = 10 m/s²；N₀ = m₂a₀ = 20 N；原长分离时 ½(m₁+m₂)v² = ½kx² ⇒ v = √10 = 3.162278 m/s。",
+      "modelId": "mech-spring-separation",
+      "presetId": "horizontal-natural-length-sep",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "separationS": 0,
+          "separationV": 3.1622776601683795,
+          "energy": 15
+        }
+      }
+    },
+    {
+      "id": "q-m08-early-sep",
+      "tier": "压轴",
+      "stem": "同上系统在 m₂ 上向右施加恒力 F=12 N，求临界分离位置 separationS 与分离速度 separationV。",
+      "options": [
+        "s=−0.20 m, v=4.00 m/s",
+        "s=0.00 m, v=3.16 m/s",
+        "s=−0.40 m, v=4.00 m/s",
+        "s=−0.20 m, v=3.16 m/s"
+      ],
+      "answer": "A",
+      "analysis": "分离时 N=0, a₁=a₂：−ks/m₁ = F/m₂ ⇒ s = −12×1/(2×30) = −0.2 m。由动能定理：F(1−0.2) + ½k(1²−0.2²) = ½(m₁+m₂)v² ⇒ 9.6 + 14.4 = 24 = 1.5v² ⇒ v = 4 m/s。",
+      "modelId": "mech-spring-separation",
+      "presetId": "external-pull-early-sep",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "separationS": -0.2,
+          "separationV": 4
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-m08-always-origin",
+      "title": "误认为所有弹簧连接体必然在原长分离",
+      "misconception": "无论有无外力，两靠拢滑块总是等到弹簧恢复原长才分离。",
+      "scientificConcept": "只要存在使 m₂ 获得更大加速度的拉/重力分量，分离就发生在弹簧压缩态 (N=0, a₁=a₂)。",
+      "counterExampleModelId": "mech-spring-separation",
+      "counterExamplePresetId": "external-pull-early-sep"
+    }
+  ]
+}

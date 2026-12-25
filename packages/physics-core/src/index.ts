@@ -14,3 +14,5 @@ export * from './random/seededPrng.js';
 export * from './circuits/nonlinearMna.js';
 export * from './verification/index.js';
 export * from './verification/auditor.js';
+export * from './mechanics/dangleStick.js';
+export * from './mechanics/juniorFoundations.js';

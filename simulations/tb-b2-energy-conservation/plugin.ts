@@ -121,7 +121,7 @@ export const energyConservationPlugin: SimulationPluginV2<EnergyConservationPara
             ? `质量 m=${params.massKg.toFixed(1)}kg / μ=${params.frictionMu.toFixed(2)}`
             : `重锤 m=${params.massKg.toFixed(1)}kg / 阻力 γ=${params.airDrag.toFixed(2)}`,
         keys: params.mode === 'roller-track' ? ['massKg', 'frictionMu'] : ['massKg', 'airDrag'],
-        position: { x: 1.65, y: 1.25 },
+        position: { x: 1.72, y: 1.76 },
         requiredLayer: 'energy-bars',
       },
     ];
@@ -244,7 +244,7 @@ export const energyConservationPlugin: SimulationPluginV2<EnergyConservationPara
       ctx.font = labFont(11, viewport, 700, true);
       ctx.textAlign = 'left';
       ctx.textBaseline = 'bottom';
-      ctx.fillText(`释放等高线 h₀ = ${params.releaseHeightM.toFixed(1)} m`, pL.x + 4, pL.y - 4);
+      ctx.fillText(`释放等高线 h₀ = ${params.releaseHeightM.toFixed(1)} m`, pL.x + 28, pL.y - 6);
     }
 
     if (params.mode === 'roller-track') {
@@ -383,16 +383,18 @@ export const energyConservationPlugin: SimulationPluginV2<EnergyConservationPara
       );
 
       const bars = [
-        { label: '动能 Ek', val: state.ek, col: accentBlue },
-        { label: '势能 Ep', val: state.ep, col: accentAmber },
-        { label: '生热 Q', val: state.heatQ, col: accentRose },
-        { label: '总能 E总', val: state.ek + state.ep + state.heatQ, col: accentGreen },
+        { label: 'Ek', val: state.ek, col: accentBlue },
+        { label: 'Ep', val: state.ep, col: accentAmber },
+        { label: 'Q', val: state.heatQ, col: accentRose },
+        { label: 'E总', val: state.ek + state.ep + state.heatQ, col: accentGreen },
       ];
-      const maxE = Math.max(10, state.initialEnergyJ * 1.15);
-      const chartL = innerL - Math.round(6 * fScale);
+      const maxE = Math.max(10, state.initialEnergyJ * 1.24);
+      const chartL = innerL - Math.round(4 * fScale);
       const chartW = Math.max(80, innerR - chartL);
-      const chartH = Math.max(60, innerB - innerT - 8);
-      const baseY = innerB - 6;
+      const topPad = Math.round(18 * fScale);
+      const botPad = Math.round(16 * fScale);
+      const chartH = Math.max(52, innerB - innerT - topPad - botPad);
+      const baseY = innerB - botPad;
 
       // 水平能量网格线与初始总能参考红虚线
       ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.3)' : 'rgba(148,163,184,0.16)';
@@ -451,3 +453,4 @@ export const energyConservationPlugin: SimulationPluginV2<EnergyConservationPara
     ctx.restore();
   },
 };
+export default energyConservationPlugin;

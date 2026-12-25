@@ -218,7 +218,7 @@ export const thermoPvCyclePlugin: SimulationPluginV2<ThermoPvCycleParams, Thermo
       const ox = panel.innerL + 8;
       const oy = panel.innerB - 14;
       const pw = Math.max(80, panel.innerR - ox - 6);
-      const ph = Math.max(80, oy - panel.innerT - 8);
+      const ph = Math.max(80, oy - panel.innerT - 20);
 
       // 仪器网格
       ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.26)' : 'rgba(148,163,184,0.14)';
@@ -297,14 +297,18 @@ export const thermoPvCyclePlugin: SimulationPluginV2<ThermoPvCycleParams, Thermo
         drawCycleArrow(ctx, a.x, a.y, b.x, b.y, isEngine ? accentGreen : accentRose);
       }
 
-      // 面积中心净功标识
+      // 面积中心净功标识（避让默认位于中心附近的缩放拖拽角点手柄）
       const cenX = pts.reduce((s, p) => s + p.x, 0) / pts.length;
       const cenY = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+      const handleWorldX = -2.25 + clamp((params.vRatio - 1.5) / 2.0, 0, 1) * 1.8;
+      const handleWorldY = -0.75 + clamp((params.pRatio - 1.5) / 2.0, 0, 1) * 1.8;
+      const handleScreen = worldToScreen(handleWorldX, handleWorldY, viewport);
+      const labelY = Math.hypot(handleScreen.x - cenX, handleScreen.y - cenY) < 28 ? Math.min(oy - 14, cenY + 24) : cenY;
       ctx.fillStyle = isEngine ? accentGreen : accentRose;
       ctx.font = labFont(10.5, viewport, 700, true);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(isEngine ? `净做功 +${state.netWorkCycleJ.toFixed(0)}J` : `净放热 ${state.netWorkCycleJ.toFixed(0)}J`, cenX, cenY);
+      ctx.fillText(isEngine ? `净做功 +${state.netWorkCycleJ.toFixed(0)}J` : `净放热 ${state.netWorkCycleJ.toFixed(0)}J`, cenX, labelY);
 
       // 顶点标牌
       ctx.font = labFont(11, viewport, 700, true);
@@ -340,17 +344,18 @@ export const thermoPvCyclePlugin: SimulationPluginV2<ThermoPvCycleParams, Thermo
       ctx.fill();
       ctx.stroke();
 
-      // 轴标尺与等温线图例
+      // 轴标尺与等温线图例（独立置于绘图区上方图例带，避免压边/重叠）
       ctx.fillStyle = muted;
       ctx.font = labFont(10, viewport, 600, true);
       ctx.textAlign = 'right';
       ctx.textBaseline = 'top';
       ctx.fillText('V (L)', ox + pw, oy + 4);
       ctx.textAlign = 'left';
-      ctx.fillText('P (×10⁵Pa)', ox + 4, oy - ph + 2);
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('P (×10⁵Pa)', ox, oy - ph - 5);
       ctx.fillStyle = accentViolet;
       ctx.textAlign = 'right';
-      ctx.fillText(`-- 当前等温线 T=${state.tempK.toFixed(0)}K`, ox + pw, oy - ph + 2);
+      ctx.fillText(`-- 等温 T=${state.tempK.toFixed(0)}K`, ox + pw, oy - ph - 5);
       ctx.restore();
     }
 
@@ -373,7 +378,7 @@ export const thermoPvCyclePlugin: SimulationPluginV2<ThermoPvCycleParams, Thermo
       const ox = panel.innerL + 8;
       const oy = panel.innerB - 14;
       const pw = Math.max(80, panel.innerR - ox - 6);
-      const ph = Math.max(80, oy - panel.innerT - 8);
+      const ph = Math.max(80, oy - panel.innerT - 20);
 
       // 仪器网格
       ctx.strokeStyle = isPaper ? 'rgba(148,163,184,0.26)' : 'rgba(148,163,184,0.14)';
@@ -491,8 +496,8 @@ export const thermoPvCyclePlugin: SimulationPluginV2<ThermoPvCycleParams, Thermo
       ctx.fillStyle = accentGreen;
       ctx.font = labFont(10, viewport, 700, true);
       ctx.textAlign = 'right';
-      ctx.textBaseline = 'top';
-      ctx.fillText(`T_max=${peakT.toFixed(0)}K`, peakPx - 4, oy - ph + 2);
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`T_max=${peakT.toFixed(0)}K`, ox + pw, oy - ph - 5);
 
       // 当前同步状态发光红点
       const curX = ox + (state.tempK / tMaxAxis) * pw;
@@ -505,15 +510,17 @@ export const thermoPvCyclePlugin: SimulationPluginV2<ThermoPvCycleParams, Thermo
       ctx.fill();
       ctx.stroke();
 
-      // 轴标尺说明
+      // 轴标尺说明（图例带左右分离，避免“过原点虚线=等容”与“T_max”重叠）
       ctx.fillStyle = muted;
       ctx.font = labFont(10, viewport, 600, true);
       ctx.textAlign = 'right';
       ctx.textBaseline = 'top';
       ctx.fillText('T (K)', ox + pw, oy + 4);
       ctx.textAlign = 'left';
-      ctx.fillText('过原点虚线=等容', ox + 4, oy - ph + 2);
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('过原点虚线=等容', ox, oy - ph - 5);
       ctx.restore();
     }
   },
 };
+export default thermoPvCyclePlugin;

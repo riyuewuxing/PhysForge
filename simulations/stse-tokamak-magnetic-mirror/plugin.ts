@@ -28,14 +28,14 @@ const paramSchema: readonly ParamFieldSpec<TokamakMirrorParams>[] = [
       { value: 'tokamak', label: '托卡马克环形螺旋磁面' }
     ]
   },
-  { key: 'b0Tesla', kind: 'number', label: '中心磁场 B₀', unit: 'T', defaultValue: 2.5, min: 0.5, max: 5.0, step: 0.2 },
+  { key: 'b0Tesla', kind: 'number', label: '中心磁场 B₀', unit: 'T', defaultValue: 2.5, min: 0.5, max: 5.0, step: 0.1 },
   { key: 'mirrorLengthM', kind: 'number', label: '磁镜特征长度 L', unit: 'm', defaultValue: 1.2, min: 0.6, max: 2.4, step: 0.1 },
   { key: 'coilHalfSpanM', kind: 'number', label: '磁喉半跨距 z_c', unit: 'm', defaultValue: 1.5, min: 0.8, max: 2.5, step: 0.1 },
-  { key: 'pitchAngleDeg', kind: 'number', label: '初速度与局部 B 夹角 θ₀', unit: '°', defaultValue: 52, min: 10, max: 85, step: 2 },
-  { key: 'speed0', kind: 'number', label: '粒子速率 v₀', unit: 'm/s', defaultValue: 2.0, min: 0.5, max: 4.0, step: 0.2 },
+  { key: 'pitchAngleDeg', kind: 'number', label: '初速度与局部 B 夹角 θ₀', unit: '°', defaultValue: 52, min: 10, max: 85, step: 1 },
+  { key: 'speed0', kind: 'number', label: '粒子速率 v₀', unit: 'm/s', defaultValue: 2.0, min: 0.5, max: 4.0, step: 0.1 },
   { key: 'qOverM', kind: 'number', label: '荷质比 q/m', unit: 'C/kg', defaultValue: 45, min: 10, max: 80, step: 5 },
   { key: 'majorRadiusM', kind: 'number', label: '托卡马克大半径 R₀', unit: 'm', defaultValue: 1.4, min: 1.0, max: 2.2, step: 0.1 },
-  { key: 'safetyFactorQ', kind: 'number', label: '极向场参数 q*', description: '调节极向分量；有限磁面真实绕行比依赖小半径', defaultValue: 2.5, min: 1.2, max: 5.0, step: 0.2 }
+  { key: 'safetyFactorQ', kind: 'number', label: '极向场参数 q*', description: '调节极向分量；有限磁面真实绕行比依赖小半径', defaultValue: 2.5, min: 1.2, max: 5.0, step: 0.1 }
 ];
 
 /** Shared right-handed physical-to-display rotation. XY is the torus plane;
@@ -204,7 +204,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m/s",
         "min": 0.5,
         "max": 4,
-        "step": 0.2,
+        "step": 0.1,
         "precision": 2
       },
       {
@@ -214,7 +214,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "°",
         "min": 10,
         "max": 85,
-        "step": 2,
+        "step": 1,
         "precision": 0
       }
     ],
@@ -236,7 +236,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "T",
         "min": 0.5,
         "max": 5,
-        "step": 0.2,
+        "step": 0.1,
         "precision": 2
       },
       {
@@ -268,7 +268,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "T",
         "min": 0.5,
         "max": 5,
-        "step": 0.2,
+        "step": 0.1,
         "precision": 2
       },
       {

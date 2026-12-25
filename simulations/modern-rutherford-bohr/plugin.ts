@@ -117,9 +117,9 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
   getDirectScalarGroups:(p,viewport,layoutContext)=>p.mode==='rutherford'
     ?[
       {id:'n02-rutherford-alpha',label:'α 粒子初动能',keys:['alphaEnergyMev'],
-        position:{x:-2.66,y:1.48},requiredLayer:'main'},
+        position:{x:-2.74,y:2.38},requiredLayer:'main'},
       {id:'n02-rutherford-target',label:'靶核电荷',keys:['targetZ'],
-        position:{x:-.64,y:-.30},requiredLayer:'main'}
+        position:{x:-0.64,y:-0.72},requiredLayer:'main'}
     ]:bohrOwnerGroups(viewport,layoutContext),
   timeSemantics:p=>p.mode==='bohr'?'static-analytic':'evolving',
   engine:{createInitialState,step:stepRutherfordBohr,computeObservables,checkInvariants},

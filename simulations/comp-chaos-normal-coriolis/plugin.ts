@@ -280,8 +280,58 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
           ctx.restore();return;
         }
       }
-      ctx.fillText(t,a.x,a.y);
-      if(reportInk){const b=ctx.measureText(t);reportInk({x:a.x+(b.actualBoundingBoxRight-b.actualBoundingBoxLeft)/2,y:a.y+(b.actualBoundingBoxDescent-b.actualBoundingBoxAscent)/2,width:b.actualBoundingBoxRight+b.actualBoundingBoxLeft,height:b.actualBoundingBoxAscent+b.actualBoundingBoxDescent});}
+      // Avoid floating host overlays (e.g. experiment task banner / presentation title) without hiding labels.
+      let drawX = a.x;
+      let drawY = a.y;
+      let drawAlign: CanvasTextAlign = align;
+      const occlusions = vp.overlayOcclusions ?? [];
+      if (occlusions.length > 0) {
+        const ink = ctx.measureText(t);
+        const tw = ink.width || size * t.length * 0.55;
+        const th = Math.max(size, (ink.actualBoundingBoxAscent ?? size * 0.5) + (ink.actualBoundingBoxDescent ?? size * 0.5));
+        const boxFor = (cx: number, cy: number, al: CanvasTextAlign) => {
+          const left = al === 'center' ? cx - tw / 2 : al === 'right' || al === 'end' ? cx - tw : cx;
+          return { left, right: left + tw, top: cy - th / 2, bottom: cy + th / 2 };
+        };
+        const hitsOf = (b: { left: number; right: number; top: number; bottom: number }) =>
+          occlusions.filter((o) => !(b.right <= o.left || b.left >= o.right || b.bottom <= o.top || b.top >= o.bottom));
+        const b0 = boxFor(drawX, drawY, drawAlign);
+        const hits = hitsOf(b0);
+        if (hits.length > 0) {
+          const maxRight = Math.max(...hits.map((o) => o.right));
+          const rightLimit = vp.width - 12;
+          const shiftedLeft = maxRight + 10;
+          if (shiftedLeft + tw <= rightLimit && hitsOf(boxFor(shiftedLeft, drawY, 'left')).length === 0) {
+            drawX = shiftedLeft;
+            drawAlign = 'left';
+          } else {
+            // Try wrapping on ' · ' to the right of the banner if space permits
+            const segs = t.split(' · ');
+            const availW = rightLimit - shiftedLeft;
+            if (segs.length >= 2 && availW >= 150) {
+              const l1 = segs.slice(0, Math.ceil(segs.length / 2)).join(' · ');
+              const l2 = segs.slice(Math.ceil(segs.length / 2)).join(' · ');
+              const wMax = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width);
+              const lead = Math.ceil(size * 1.25);
+              if (wMax <= availW && hitsOf({ left: shiftedLeft, right: shiftedLeft + wMax, top: drawY - th / 2, bottom: drawY + lead + th / 2 }).length === 0) {
+                ctx.textAlign = 'left';
+                ctx.fillText(l1, shiftedLeft, drawY);
+                ctx.fillText(l2, shiftedLeft, drawY + lead);
+                ctx.restore();
+                return;
+              }
+            }
+            const maxBottom = Math.max(...hits.map((o) => o.bottom));
+            const shiftedY = maxBottom + th * 0.5 + 8;
+            if (shiftedY + th * 0.5 <= vp.height - 8) {
+              drawY = shiftedY;
+            }
+          }
+        }
+      }
+      ctx.textAlign = drawAlign;
+      ctx.fillText(t, drawX, drawY);
+      if(reportInk){const b=ctx.measureText(t);reportInk({x:drawX+(b.actualBoundingBoxRight-b.actualBoundingBoxLeft)/2,y:drawY+(b.actualBoundingBoxDescent-b.actualBoundingBoxAscent)/2,width:b.actualBoundingBoxRight+b.actualBoundingBoxLeft,height:b.actualBoundingBoxAscent+b.actualBoundingBoxDescent});}
       ctx.restore();
     };
     const strokeScale=Math.max(1,mark*0.85);

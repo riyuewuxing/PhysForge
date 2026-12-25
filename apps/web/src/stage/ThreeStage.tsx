@@ -6,7 +6,6 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { CSS2DObject, CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import { getPixelsPerMeter, isSimulationPluginV3, type NumberParamSpec, type ParamRecord, type SimulationPluginV2, type ThreeSceneBridge, type Viewport } from '@physforge/sim-sdk';
 import { DynamicTubeTrail } from './dynamicTubeTrail.js';
-import { E10PoseClock } from './e10PoseClock.js';
 import { E10Footprint } from './e10Footprint.js';
 import { E10TubeScissor } from './e10TubeScissor.js';
 import { E10FrameDamage } from './e10FrameDamage.js';
@@ -649,8 +648,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     let rafId = 0;
     let dirty = true;
     let contextLost = false;
-    const magneticPoseClock = new E10PoseClock();
-    let lastRenderTime = 0;
+    let lastRenderTime = -Infinity;
     // Only E10's finite-solenoid scene has the audited static / moving mesh split.
     const e10Damage=isMag3d&&renderer.getContext().getContextAttributes()?.preserveDrawingBuffer
       ? new E10FrameDamage() : null;
@@ -690,7 +688,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
     renderer.domElement.addEventListener('webglcontextrestored', onContextRestored, false);
     controls.addEventListener('change', markDirty);
-    let b1AutoFit=exitCamera?.autoFit??initialB1AutoFit,b1FramingKey='',b1FramedAt=-Infinity,b1RenderCount=0;
+    let b1AutoFit=exitCamera?.autoFit??initialB1AutoFit,b1FramingKey='',b1FramedAt=-Infinity,b1RenderCount=0,pfRenderCount=0,pfGlFrameCount=0;
     let b1LastPolicy=b1PolicyRef.current;
     let deviceStoryAuto=isDeviceStage&&(exitCamera?.autoFit??initialB1AutoFit),deviceStoryKey='';
     let deviceSafe:{left:number;right:number;top:number;bottom:number}|null=null;
@@ -946,9 +944,10 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
             velocityLabel.position.copy(velocityLabelAnchor);
           }
           if (forceLength > 0) {
+            const forceLabelOffset = magneticParams.geometryType === 'finite-solenoid' ? 0.56 : 0.22;
             forceLabelAnchor
               .copy(position)
-              .add(lorentzForce.clone().normalize().multiplyScalar(forceLength + 0.22));
+              .add(lorentzForce.clone().normalize().multiplyScalar(forceLength + forceLabelOffset));
             forceLabel.position.copy(forceLabelAnchor);
           }
           if (fieldLength > 0) {
@@ -1069,7 +1068,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
               if (isMag3d && closed && points[0]!.distanceTo(points[points.length - 1]!) < 1e-8) points.pop();
               const curve = new THREE.CatmullRomCurve3(points, closed, 'centripetal');
               const divisions=Math.min(512,Math.max(32,points.length));
-              const geometry = new THREE.TubeGeometry(curve, divisions, isMag3d?(role==='meridian'?.0065:.005):.009, 5, closed);
+              const geometry = new THREE.TubeGeometry(curve, divisions, isMag3d?(role==='meridian'?.0065:.0026):.009, 5, closed);
               applyFluxEndpointFade(geometry,closed);
               const fluxCore=new THREE.Mesh(geometry,isMag3d?e10FluxCoreMaterial(true,role):coilFluxCoreMaterial(true));
               if(isMag3d)fluxCore.name='e10-field-'+role;
@@ -1079,7 +1078,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 line.every(point=>Math.abs(point.x)<1e-10&&Math.abs(point.y)<1e-10))directFieldGeometry.push(fluxCore);
 
               if (isMag3d||isTokamak3d) {
-                const haloGeometry = new THREE.TubeGeometry(curve, divisions, isMag3d?.018:.024, 5, closed);
+                const haloGeometry = new THREE.TubeGeometry(curve, divisions, isMag3d?(role==='meridian'?.016:.007):.024, 5, closed);
                 applyFluxEndpointFade(haloGeometry,closed);
                 const halo=new THREE.Mesh(haloGeometry, isMag3d?e10FluxHaloMaterial(role):coilFluxHaloMaterial());
                 if(isTokamak3d)halo.name='fusion-field-halo';
@@ -1380,11 +1379,15 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           }
         }
       }
-      // A real 60 Hz pulse can be 16.6 ms. Keep phase across rounded rAF
-      // timestamps and high-refresh displays, never manufacture idle paints.
+      // Never manufacture idle paints when context is lost or nothing changed.
+      // When PerformanceGuard is healthy, follow native VSync (blocking only
+      // sub-millisecond duplicate/out-of-order stamps) instead of hard-capping
+      // high-refresh GPUs at 60.000 Hz; keep the 30 fps fallback for slow GPUs.
       if (contextLost || !dirty) return;
-      const freshMagneticPose = isMag3d && changed && latestState !== lastSyncedState;
-      if (freshMagneticPose ? !magneticPoseClock.accept(now) : now - lastRenderTime < performanceGuard.interval) return;
+      const allowThreeFrame = performanceGuard.interval <= 1000 / 60 + 0.01
+        ? Number.isFinite(now) && now - lastRenderTime >= 1
+        : Number.isFinite(now) && now - lastRenderTime >= performanceGuard.interval;
+      if (!allowThreeFrame) return;
 
       const renderStart = performance.now();
       if((changed&&(isBoundedStage||isTokamak3d||isMag3d))||fusionThemeChanged)syncLatest();
@@ -1539,8 +1542,10 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                   const direction=new THREE.Vector3().setFromSpherical(new THREE.Spherical(distance,1.365,-.618));
                   morph.syncFromOrbitPosition(target.clone().add(direction),target,camera.fov);
                 }
-                const heroFrame={...belowLegend,left:Math.max(belowLegend.left,Math.round(rw*.21)),right:panel?Math.min(belowLegend.right,panel.left-12):belowLegend.right,
-                  top:Math.max(top,legend?.bottom??top),bottom:dock?Math.min(rh-24,dock.top-Math.round(.035*rh)):bottom};
+                const heroFrame={...belowLegend,left:Math.max(belowLegend.left,Math.round(rw*.18)),right:panel?Math.min(belowLegend.right,panel.left-24):belowLegend.right,
+                  top:b1Policy.presentation?Math.max(top,(legend?.bottom??top)+12,Math.round(rh*.14)):Math.max(top,legend?.bottom??top),
+                  bottom:dock?Math.min(rh-24,dock.top-Math.round(.055*rh)):bottom};
+                const heroFitOptions={padding:Math.round(Math.min(rw,rh)*.135),minFill:.78};
                 const trials=shortStage?[rightOfLegend,...(dock?[rightOfDock]:[]),leftOfDock,broad,belowLegend,middle,narrow,fallback]:[...(hero?[heroFrame]:[]),broad,belowLegend,middle,narrow,fallback];
                 // For the reset/initial teaching frame, reserve the actual
                 // symbolic vector tips and their labels with the coil. Do not
@@ -1553,7 +1558,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 for(const trial of trials){
                   const minimum=shortStage?120:150;
                   if(trial.right-trial.left<minimum||trial.bottom-trial.top<minimum)continue;
-                  const bounds=fitFusionSpatialFrame(morph,cameraFitPoints,rw,rh,trial,hero&&trial===heroFrame?{padding:94,minFill:.96}:undefined);
+                  const bounds=fitFusionSpatialFrame(morph,cameraFitPoints,rw,rh,trial,hero&&trial===heroFrame?heroFitOptions:undefined);
                   const view=morph.getActiveCamera();
                   if(!fusionScreenFits(bounds,trial,24)||magneticSceneObstacles.some(r=>e10ProjectedCloudOverlaps(cameraFitPoints,view,rw,rh,r,15)))continue;
                   magneticSceneSafe=trial;accepted=true;break;
@@ -1671,7 +1676,9 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         if(masked)container.dataset.e10MaskArea=String(footprint.fraction);
         else delete container.dataset.e10MaskArea;
       }
+      let pfSubmittedGl=false;
       if(damage){
+        pfSubmittedGl=true;
         // Clear and redraw the SAME complete scene and ordering inside the union.
         // Keep the original viewport, antialiasing, samples, tone mapping and every layer.
         renderer.setScissor(damage.x,rh-damage.y-damage.height,damage.width,damage.height);
@@ -1693,6 +1700,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           if(masked&&footprint)footprint.paintGrid(grid,()=>footprint.draw(renderer,compose));else compose();
         } finally { renderer.setScissorTest(false); }
       }else if(!e10Damage?.canKeepStaticPixels){
+        pfSubmittedGl=true;
         // Camera motion invalidates ALL retained pixels. The complete
         // framebuffer, depth and stencil are still cleared. Cull only
         // provably non-rasterizing triangles, never freeze or throttle.
@@ -1707,6 +1715,21 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       // Physical time, visible readings and the out-of-view locator remain
       // live. A retained static image is explicitly not a submitted GL frame.
       cssRenderer.render(scene, renderCamera);
+      pfRenderCount++;
+      if(pfSubmittedGl)pfGlFrameCount++;
+      container.dataset.pfRenderCount=String(pfRenderCount);
+      container.dataset.pfGlFrameCount=String(pfGlFrameCount);
+      const pfRawTime=latestState&&typeof latestState==='object'
+        ?(typeof (latestState as {t?:unknown}).t==='number'
+          ?(latestState as {t:number}).t
+          :(latestState as {flight?:{physicalTimeS?:number};cyclotron?:{physicalTimeS?:number}}).flight?.physicalTimeS
+            ??(latestState as {cyclotron?:{physicalTimeS?:number}}).cyclotron?.physicalTimeS)
+        :undefined;
+      if(typeof pfRawTime==='number'&&Number.isFinite(pfRawTime)){
+        container.dataset.pfSimTimeRaw=String(pfRawTime);
+      }else{
+        delete container.dataset.pfSimTimeRaw;
+      }
       if(startingColdSeed!==null)coldSeedPaint=startingColdSeed;
       if (paintedCameraRef) {
         const view = morph && morph.getMorphT() === 0 && !morph.isAnimating && renderCamera === camera && latestState != null
@@ -1886,7 +1909,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       </div>}
       {fusionState&&fusionParams.mode==='tokamak'&&<div data-testid="s01-torus-status" className={`pointer-events-none absolute ${presentationMode?'bottom-3':'bottom-[78px]'} left-3 z-10 rounded-lg border border-white/10 bg-slate-950/85 px-3 py-2 text-[11px] text-slate-200`}><div>给定外场 · 单粒子教学模型</div><div>{fusionStatus(fusionState,fusionParams)}</div></div>}
       {plugin.meta.id === 'stse-em-devices-suite' && <div data-testid="s02-spatial-readout" className={`pointer-events-none absolute ${presentationMode?'bottom-3':'bottom-[78px]'} left-3 z-10 rounded bg-slate-950/90 p-2 text-slate-200 break-words`} style={{right:'clamp(88px,4vw,154px)',fontSize:'clamp(11px,.6vw,23px)',lineHeight:1.35}}>{deviceFlight?flightReadout(deviceFlight):cyclotron?cyclotronReadout(params as EmDevicesParams,cyclotron):deviceState&&isSensorDevice((params as EmDevicesParams).device)?sensorReadout(deviceState,params as EmDevicesParams)+' · 蓝色箭头 B 出剖面 · 稳态示意': '归一化原理示意 · 蓝色箭头 B 垂直剖面 · 定量值见公式区'}{cyclotron&&cyclotron.arcIndex>=8&&<div className="mt-1 text-amber-200/80">浅色：抽样历史圆弧 · 亮色：最近实际轨迹</div>}</div>}
-      {plugin.meta.id === 'astro-orbital-mechanics' && <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded bg-slate-950/80 p-2 text-[11px] text-slate-200">轨道使用归一化长度 · 天体尺寸为示意{params.mode === 'binary-lagrange' && activeLayers.has('corotatingView') ? ' · 共转系按各采样时刻变换历史轨迹' : params.mode === 'hohmann-transfer' ? ' · 橙色标记为引擎记录的点火' : ''}</div>}
+      {plugin.meta.id === 'astro-orbital-mechanics' && <div data-testid="m10-orbit-caption" className={`pointer-events-none absolute ${presentationMode ? 'bottom-3' : 'bottom-[78px]'} left-3 z-10 rounded border border-white/10 bg-slate-950/80 px-2.5 py-1.5 text-[11px] text-slate-200`}>轨道使用归一化长度 · 天体尺寸为示意{params.mode === 'binary-lagrange' && activeLayers.has('corotatingView') ? ' · 共转系按各采样时刻变换历史轨迹' : params.mode === 'hohmann-transfer' ? ' · 橙色标记为引擎记录的点火' : ''}</div>}
       {editSpatial&&<DirectSpatialInputs enabled={editSpatial} armed={spatialPickArmed} fields={spatialFields} params={params}
         layoutKey={mirrorSpatial ? undefined : [presentationMode, theme, params.geometryType, vectorsVisible, b1ScopeCollapsed].join(':')}
         testIdPrefix={mirrorSpatial?'s01-spatial':'e10-spatial'}

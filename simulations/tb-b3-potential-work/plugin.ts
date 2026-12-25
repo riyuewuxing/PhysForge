@@ -136,7 +136,7 @@ export const potentialWorkPlugin: SimulationPluginV2<PotentialWorkParams, Potent
       unit: 'm',
       min: -1.2,
       max: 1.2,
-      step: 0.1,
+      step: 0.05,
       defaultValue: 1.0,
     },
   ],
@@ -614,3 +614,4 @@ export const potentialWorkPlugin: SimulationPluginV2<PotentialWorkParams, Potent
     }
   },
 };
+export default potentialWorkPlugin;

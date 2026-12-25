@@ -337,7 +337,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const orbitRadius=Math.hypot(dx,dy);
     const bodyCaption=closePair?{x:body.x-48*entityMark,y:body.y-25*entityMark}:storyOrbitClearance&&orbitRadius>0?
       {x:body.x+(bodyRadius+entityClearance+8)*dx/orbitRadius,y:body.y+(bodyRadius+entityClearance+8)*dy/orbitRadius}:
-      {x:body.x,y:body.y-bodyRadius-entityClearance*.6};
+      {x:body.x,y:body.y-bodyRadius-entityClearance*(params.mode==='gravity-assist'?1.15:.6)};
     labels.push(
       {id:'body',x:bodyCaption.x,y:bodyCaption.y,text:params.mode==='rendezvous'?'目标舱':'行星（符号）',color:closePair?targetColor:ink,font:entityFont},
       {id:'craft',x:closePair?craft.x+48*entityMark:craft.x,y:closePair?craft.y+25*entityMark:craft.y+probeRadius+entityClearance*.6,text:params.mode==='rendezvous'?'追踪舱':'探测器',color:traceColor,font:entityFont}

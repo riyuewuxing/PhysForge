@@ -568,3 +568,4 @@ export const circularTransmissionPlugin: SimulationPluginV2<CircularTransmission
     ctx.restore();
   },
 };
+export default circularTransmissionPlugin;

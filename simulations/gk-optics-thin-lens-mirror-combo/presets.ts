@@ -12,6 +12,7 @@ export const opticsComboPresets: readonly PresetSpec<OpticsComboParams>[] = [
       sourceDepthM: 1.2,
       focalLengthCm: 20,
       objectDistCm: 35,
+      screenDistCm: 60,
     },
   },
   {
@@ -24,30 +25,33 @@ export const opticsComboPresets: readonly PresetSpec<OpticsComboParams>[] = [
       sourceDepthM: 1.2,
       focalLengthCm: 20,
       objectDistCm: 35,
+      screenDistCm: 60,
     },
   },
   {
     id: 'lens-real-magnified',
     name: '3. 凸透镜成倒立放大实像（f < u < 2f，投影仪原理）',
-    description: 'f = 20 cm，物距 u = 30 cm 时像距 v = +60 cm（放大 2 倍倒立实像），直观展示物近像远像变大。',
+    description: 'f = 20 cm，物距 u = 30 cm 时像距 v = +60 cm（放大 2 倍倒立实像，M = −2），光屏置于 60 cm 处承接清晰像。',
     params: {
       mode: 'thin-lens-formula',
       refractiveIndexN: 1.33,
       sourceDepthM: 1.2,
       focalLengthCm: 20,
       objectDistCm: 30,
+      screenDistCm: 60,
     },
   },
   {
     id: 'lens-virtual-magnifier',
     name: '4. 凸透镜成正立放大虚像（u < f，放大镜原理）',
-    description: '物体移至焦点以内（u = 12 cm < f = 20 cm），折射光线发散，反向延长线在同侧 v = −30 cm 处会聚成 2.5 倍正立虚像。',
+    description: '物体移至焦点以内（u = 12 cm < f = 20 cm），折射光线发散，反向延长线在同侧 v = −30 cm 处会聚成 2.5 倍正立虚像（M = +2.5，光屏不可承接）。',
     params: {
       mode: 'thin-lens-formula',
       refractiveIndexN: 1.33,
       sourceDepthM: 1.2,
       focalLengthCm: 20,
       objectDistCm: 12,
+      screenDistCm: 40,
     },
   },
 ];

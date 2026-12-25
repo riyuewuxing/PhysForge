@@ -1,0 +1,98 @@
+{
+  "id": "pack-mech-collision-recoil",
+  "title": "碰撞、斜碰 90° 分离与人船反冲动量模型",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修一",
+    "chapter": "第一章 动量守恒定律",
+    "section": "动量守恒与反冲运动",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "验证一维弹性碰撞闭式速度公式",
+      "理解等质量二维斜碰 90° 分离与人船质心不动"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-m09-collision",
+      "title": "二维等质量弹性斜碰与人船质心守恒",
+      "modelId": "mech-collision-recoil",
+      "presetId": "oblique-equal-mass-elastic",
+      "predictPrompt": "等质量滑块在光滑平面发生非对心完全弹性碰撞，撞后两球速度方向夹角是多少？",
+      "observeSteps": [
+        "运行 oblique-equal-mass-elastic 观察撞后速度点积",
+        "切换 boat-person-recoil 观察质心坐标是否移动"
+      ],
+      "explainPrompt": "利用矢量三角形为何可直接证明 v₁′·v₂′ = 0？",
+      "conclusionSummary": "v₁ = v₁′ + v₂′ 且 v₁² = v₁′² + v₂′² 构成直角三角形，两球必然垂直分离。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-m09-oblique-init",
+      "tier": "基础",
+      "stem": "m₁=m₂=2 kg，球 1 以 v₁₀=4 m/s 从 x₁=−2.6 m 水平撞向 x₂=0 处静止球 2（无外力），求 t=0.5 s 时系统总动量 pₓ、总动能 Eₖ 与质心位置 x_cm。",
+      "options": [
+        "px=8 kg·m/s, Ek=16 J, xCm=−0.3 m",
+        "px=4 kg·m/s, Ek=8 J, xCm=−0.3 m",
+        "px=8 kg·m/s, Ek=32 J, xCm=−1.3 m",
+        "px=8 kg·m/s, Ek=16 J, xCm=0 m"
+      ],
+      "answer": "A",
+      "analysis": "pₓ = m₁v₁₀ = 8 kg·m/s，Eₖ = ½m₁v₁₀² = 16 J；质心匀速运动 v_cm = pₓ/(m₁+m₂) = 2 m/s，故 x_cm(0.5) = −1.3 + 2×0.5 = −0.3 m。",
+      "modelId": "mech-collision-recoil",
+      "presetId": "oblique-equal-mass-elastic",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "px": 8,
+          "ek": 16,
+          "xCm": -0.3
+        }
+      }
+    },
+    {
+      "id": "q-m09-1d-heavy",
+      "tier": "母题",
+      "stem": "m₁=4 kg 以 3 m/s 弹性正碰静止 m₂=1 kg，求系统总动量、总动能及质心残差。",
+      "options": [
+        "px=12 kg·m/s, Ek=18 J, res=0",
+        "px=12 kg·m/s, Ek=9 J, res=0",
+        "px=15 kg·m/s, Ek=18 J, res=0",
+        "px=12 kg·m/s, Ek=36 J, res=0"
+      ],
+      "answer": "A",
+      "analysis": "pₓ = 4×3 = 12 kg·m/s，Eₖ = ½×4×3² = 18 J；无外力下动量严格守恒。",
+      "modelId": "mech-collision-recoil",
+      "presetId": "elastic-1d-heavy-hits-light",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "px": 12,
+          "ek": 18,
+          "momentumResidual": 0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-m09-energy-conserved-all",
+      "title": "误认为所有碰撞机械能都守恒",
+      "misconception": "子弹打入木块只要动量守恒，动能就也守恒。",
+      "scientificConcept": "子弹打木块为完全非弹性碰撞，内力做功将大量动能转化为内能 Q = f·d。",
+      "counterExampleModelId": "mech-collision-recoil",
+      "counterExamplePresetId": "bullet-hits-block"
+    }
+  ]
+}

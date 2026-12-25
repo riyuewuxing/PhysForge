@@ -140,7 +140,7 @@ export const textbookCatalogEntries: readonly TextbookCatalogEntry[] = [
       textbookRef: '人教版 必修第二册 第七章 第1–4节',
       curriculumTags: ['物理观念', '科学思维', '科学探究'],
       difficulty: '基础新授',
-      version: '1.0.0',
+      version: '1.1.0',
     },
   },
   {

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CLASSROOM_GRAVITY as g, degToRad } from '@physforge/physics-core';
 import {
   analyzeInstantCut,
+  applyInstantCutAction,
   checkInvariants,
   computeObservables,
   createInitialState,
@@ -88,5 +89,55 @@ describe('gk-mech-instant-cut-acceleration engine', () => {
     for (const val of Object.values(obs)) {
       expect(Number.isFinite(val)).toBe(true);
     }
+  });
+
+  it('V6 S2: replays cut action at t=0.5s with continuous state, single event, and exact free-fall kinematics', () => {
+    const p: InstantCutParams = {
+      scenario: 'vertical-spring-top-rope-bottom',
+      cutTarget: 'rope',
+      massA: 2,
+      massB: 2,
+      stiffnessK: 60,
+      angleDeg: 30,
+      isCut: false,
+    };
+    let s = createInitialState(p);
+    // Step 1: 30 single-steps of 4 quanta (dt = 1/240) => 120 quanta => t = 0.5 s
+    for (let step = 0; step < 30; step++) {
+      for (let q = 0; q < 4; q++) {
+        s = stepInstantCut(s, p, 1 / 240).nextState;
+      }
+    }
+    expect(s.t).toBeCloseTo(0.5, 9);
+    expect(s.cutActive).toBe(false);
+    expect(s.yB).toBe(0);
+    expect(s.vyB).toBe(0);
+
+    // Step 3: Trigger cut action at boundary t = 0.5s
+    const cutRes = applyInstantCutAction(s, p, 'cut');
+    expect(cutRes.handled).toBe(true);
+    expect(cutRes.events).toHaveLength(1);
+    s = cutRes.nextState;
+    expect(s.t).toBeCloseTo(0.5, 9);
+    expect(s.cutTime).toBeCloseTo(0.5, 9);
+    expect(s.cutActive).toBe(true);
+    expect(s.aACurrent).toBeCloseTo(g, 9);
+    expect(s.aBCurrent).toBeCloseTo(-g, 9);
+    expect(s.yB).toBe(0);
+    expect(s.vyB).toBe(0);
+    // Idempotent second call must not emit duplicate events or rewind clock
+    const dup = applyInstantCutAction(s, p, 'cut');
+    expect(dup.events).toHaveLength(0);
+    expect(dup.nextState.events).toHaveLength(1);
+
+    // Step 4: 6 single-steps (0.1 s after cut) => B falls 0.049 m, vB = -0.98 m/s (g=9.8)
+    for (let step = 0; step < 6; step++) {
+      for (let q = 0; q < 4; q++) {
+        s = stepInstantCut(s, p, 1 / 240).nextState;
+      }
+    }
+    expect(s.t).toBeCloseTo(0.6, 9);
+    expect(s.yB).toBeCloseTo(-0.5 * g * 0.1 * 0.1, 4);
+    expect(s.vyB).toBeCloseTo(-g * 0.1, 4);
   });
 });

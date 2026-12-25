@@ -381,44 +381,48 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
       }
 
       ctx.fillStyle = '#fefce8';
-      ctx.font = labFont(11, viewport, 700, true);
+      ctx.font = labFont(10.5, viewport, 700, true);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(
-        `木板 M=${params.blockMassKg}kg · L=${params.blockLengthM.toFixed(1)}m (L_min=${state.minLengthM.toFixed(2)}m)`,
-        bTL.x + bw * 0.5,
-        bTL.y + bh * 0.54
-      );
+      const plankLabel =
+        bw >= 150
+          ? `木板 M=${params.blockMassKg}kg · L=${params.blockLengthM.toFixed(1)}m`
+          : `M=${params.blockMassKg}kg·L=${params.blockLengthM.toFixed(1)}m`;
+      ctx.fillText(plankLabel, bTL.x + bw * 0.5, bTL.y + bh * 0.54, Math.max(20, bw - 10));
 
-      // 相对滑动阶段绘制清晰成对摩擦内力矢量
+      // 相对滑动阶段绘制清晰成对摩擦内力矢量（避免压木板内部文字）
       if (state.phase === 0) {
-        drawCrispVector(ctx, mTL.x, mTL.y + mh * 0.5, mTL.x - 42, mTL.y + mh * 0.5, accentRose, `f=${params.frictionN}N`, isPaper, viewport, -15);
-        drawCrispVector(ctx, bTL.x + bw, bTL.y + bh * 0.5, bTL.x + bw + 42, bTL.y + bh * 0.5, accentBlue, `f'=${params.frictionN}N`, isPaper, viewport, -15);
+        drawCrispVector(ctx, mTL.x, mTL.y + mh * 0.5, mTL.x - 42, mTL.y + mh * 0.5, accentRose, `f=${params.frictionN}N`, isPaper, viewport, -20);
+        drawCrispVector(ctx, bTL.x + bw, bTL.y + bh * 0.5, bTL.x + bw + 42, bTL.y + bh * 0.5, accentBlue, `f'=${params.frictionN}N`, isPaper, viewport, -20);
       }
       ctx.restore();
 
       // 顶部状态胶囊提示条（跟拍态附带实时木板位移提示）
       const statusPt = worldToScreen(0, 1.44, viewport);
-      const camSuffix = cam.isFollowing ? ` · 镜头随动 x₂=${state.xBlock.toFixed(1)}m` : '';
+      const camSuffix = cam.isFollowing ? ` · x₂=${state.xBlock.toFixed(1)}m` : '';
       const statusText =
         state.phase === 1
-          ? `● 已共速嵌入：v₁ = v₂ = ${state.vCommonMps.toFixed(2)} m/s（未滑落，Q = ${state.heatQJ.toFixed(1)} J）${camSuffix}`
+          ? `● 已共速嵌入：v₁=v₂=${state.vCommonMps.toFixed(2)} m/s（Q=${state.heatQJ.toFixed(1)} J）${camSuffix}`
           : state.phase === 2
-            ? `● 已穿出滑落：v₁ = ${state.vBullet.toFixed(2)} m/s > v₂ = ${state.vBlock.toFixed(2)} m/s（总动量仍守恒）${camSuffix}`
-            : `● 相对滑动生热中：v₁ = ${state.vBullet.toFixed(2)} m/s ↓  |  v₂ = ${state.vBlock.toFixed(2)} m/s ↑  |  d_相 = ${state.relDispM.toFixed(2)} m${camSuffix}`;
+            ? `● 已穿出滑落：v₁=${state.vBullet.toFixed(2)} > v₂=${state.vBlock.toFixed(2)} m/s${camSuffix}`
+            : `● 相对滑动生热：v₁=${state.vBullet.toFixed(2)} ↓ | v₂=${state.vBlock.toFixed(2)} ↑ | d_相=${state.relDispM.toFixed(2)} m${camSuffix}`;
       const statusCol = state.phase === 2 ? accentRose : state.phase === 1 ? accentGreen : accentAmber;
-      ctx.font = labFont(12, viewport, 700, false);
-      const tw = ctx.measureText(statusText).width + 22;
+      ctx.font = labFont(11.5, viewport, 700, false);
+      const maxBannerW = Math.max(180, viewport.width - 28);
+      const tw = Math.min(maxBannerW, ctx.measureText(statusText).width + 24);
       const th = Math.round(24 * fScale);
+      const bxCenter = Math.max(tw * 0.5 + 10, Math.min(viewport.width - tw * 0.5 - 10, statusPt.x));
       ctx.fillStyle = isPaper ? 'rgba(248,250,252,0.94)' : 'rgba(15,23,42,0.86)';
       ctx.strokeStyle = statusCol;
       ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.roundRect(statusPt.x - tw * 0.5, statusPt.y - th * 0.5, tw, th, 7);
+      ctx.roundRect(bxCenter - tw * 0.5, statusPt.y - th * 0.5, tw, th, 7);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = statusCol;
-      ctx.fillText(statusText, statusPt.x, statusPt.y + 0.5);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(statusText, bxCenter, statusPt.y + 0.5, tw - 16);
       ctx.restore();
     }
 
@@ -432,7 +436,7 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
         eTL.y,
         eBR.x - eTL.x,
         eBR.y - eTL.y,
-        '系统能量转化对账（E_k总 + Q = E_k0）',
+        '能量对账 (E_k总+Q=E_k0)',
         isPaper,
         viewport
       );
@@ -440,15 +444,16 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
       ctx.save();
       const maxE = Math.max(1, state.initEkJ * 1.12);
       const bars = [
-        { label: '初动能 Ek0', val: state.initEkJ, col: muted },
-        { label: '现动能 Ek', val: state.totalEkJ, col: accentBlue },
-        { label: '摩擦生热 Q', val: state.heatQJ, col: accentOrange },
+        { label: '初动能', val: state.initEkJ, col: muted },
+        { label: '现动能', val: state.totalEkJ, col: accentBlue },
+        { label: '生热 Q', val: state.heatQJ, col: accentOrange },
       ];
       const baseY = innerB - 2;
-      const maxH = Math.max(36, baseY - innerT - 6);
-      const areaL = innerL - Math.round(14 * fScale);
+      const topValueReserve = Math.round(18 * fScale);
+      const maxH = Math.max(24, baseY - innerT - topValueReserve);
+      const areaL = Math.max(eTL.x + 10, innerL - Math.round(10 * fScale));
       const step = (innerR - areaL) / 3;
-      const bwBar = Math.max(24, step * 0.52);
+      const bwBar = Math.max(20, Math.min(44, step * 0.52));
 
       bars.forEach((b, idx) => {
         const cx = areaL + step * (idx + 0.5);
@@ -467,11 +472,11 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
         ctx.font = labFont(10.5, viewport, 700, false);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillText(b.label, cx, baseY + 4);
+        ctx.fillText(b.label, cx, baseY + 5, Math.max(20, step - 6));
         ctx.fillStyle = b.col;
         ctx.font = labFont(10.5, viewport, 700, true);
         ctx.textBaseline = 'bottom';
-        ctx.fillText(`${b.val.toFixed(1)}J`, cx, baseY - h - 2);
+        ctx.fillText(`${b.val.toFixed(1)}J`, cx, Math.max(innerT + 12, baseY - h - 2), Math.max(20, step - 4));
       });
       ctx.restore();
     }
@@ -486,7 +491,7 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
         vTL.y,
         vBR.x - vTL.x,
         vBR.y - vTL.y,
-        `v - t 图像（阴影面积 = d_相 = ${state.relDispM.toFixed(2)} m）`,
+        `v-t 图 (面积 d_相=${state.relDispM.toFixed(2)}m)`,
         isPaper,
         viewport
       );
@@ -577,3 +582,4 @@ export const bulletBlockPlugin: SimulationPluginV2<BulletBlockParams, BulletBloc
     }
   },
 };
+export default bulletBlockPlugin;

@@ -3,10 +3,10 @@ import {lessonIndex,matchLesson} from './classroomIndex.js';
 
 describe('classroom lookup without lazy module reads',()=>{
   const model='em-induction-double-rod';
-  it('keeps the whole-profile index finite and unique',()=>{
-    expect(lessonIndex).toHaveLength(194);
-    expect(new Set(lessonIndex.map(([m,k])=>m+'/'+k)).size).toBe(194);
-    expect(new Set(lessonIndex.map(([m])=>m)).size).toBe(30);
+  it('keeps the whole-profile index finite and unique (V6 R4: 93 models / 457 presets)',()=>{
+    expect(lessonIndex).toHaveLength(457);
+    expect(new Set(lessonIndex.map(([m,k])=>m+'/'+k)).size).toBe(457);
+    expect(new Set(lessonIndex.map(([m])=>m)).size).toBe(93);
   });
   it('resolves all lesson ids under their own family',()=>{
     for(const [m,k] of lessonIndex) expect(matchLesson(m,'',k).match).toBe(true);
@@ -23,10 +23,10 @@ describe('classroom lookup without lazy module reads',()=>{
 it('binds concise, distinct picker labels without truncating or renaming the stored lessons', async()=>{
   const {compactPicker,prepareLessonLabels}=await import('../store/lessonLabels.js');
   const authored=new Set(lessonIndex.map(([m,,,label])=>m+'/'+label));
-  expect(authored.size).toBe(194);
+  expect(authored.size).toBe(457);
   expect(lessonIndex.every(([,id,title,label])=>id&&title&&label&&Array.from(label).length<=5)).toBe(true);
   for(const [,id,,label] of lessonIndex)if(compactPicker.has(id))expect(compactPicker.get(id)).toEqual(label);
   await prepareLessonLabels();
-  expect(compactPicker.size).toEqual(194);
+  expect(compactPicker.size).toEqual(457);
   for(const [,id,,label] of lessonIndex) expect(compactPicker.get(id)).toEqual(label);
 });

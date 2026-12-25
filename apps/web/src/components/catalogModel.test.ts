@@ -4,7 +4,6 @@ import {
   EXTERNAL_SIMS_CATALOG,
   EDUCATION_STAGE_LABELS,
   getExternalSourceCounts,
-  isNativeOverridden,
 } from '../external/externalSimsCatalog.js';
 import type { CustomSimEntry } from '../external/customSimStore.js';
 import {
@@ -51,13 +50,12 @@ const defaultFilterBase = {
   textbookFilter: '全部教材',
   tagFilter: '全部素养' as const,
   diffFilter: '全部难度' as const,
-  showOverridden: false,
   quickFilter: 'none' as const,
   favoriteIds: new Set<string>(),
   recentIds: [] as readonly string[],
 };
 
-describe('catalogModel', () => {
+describe('catalogModel (V6.0 native-first)', () => {
   it('uses unified Chinese education stage labels and 5 parallel stage tabs', () => {
     expect(EDUCATION_STAGE_LABELS).toEqual({
       junior: '初中物理',
@@ -82,35 +80,69 @@ describe('catalogModel', () => {
     ]);
   });
 
-  it('computes 5-track stage counts accurately with showOverridden and customSims', () => {
-    const retainedNative = simulationCatalog.filter((e) => !isNativeOverridden(e.meta.id)).length;
+  it('keeps all 93 native models (84 baseline + 9 V6) visible by default and isolates 146 external references', () => {
     const base = computeStageCounts({
       nativeCatalog: simulationCatalog,
       externalCatalog: EXTERNAL_SIMS_CATALOG,
       customSims: [],
-      showOverridden: false,
     });
-    expect(base.all).toBe(retainedNative + EXTERNAL_SIMS_CATALOG.length);
-    expect(base.junior + base.textbook + base.gaokao + base.university).toBe(base.all);
+    expect(base.all).toBe(93);
+    expect(base.junior).toBe(7);
+    expect(base.junior + base.textbook + base.gaokao + base.university).toBe(93);
 
-    const withOverridden = computeStageCounts({
+    const withExternal = computeStageCounts({
       nativeCatalog: simulationCatalog,
       externalCatalog: EXTERNAL_SIMS_CATALOG,
       customSims: [],
-      showOverridden: true,
+      includeExternal: true,
     });
-    expect(withOverridden.all).toBe(simulationCatalog.length + EXTERNAL_SIMS_CATALOG.length);
-    expect(withOverridden.all - base.all).toBe(33);
+    expect(withExternal.all).toBe(93 + 146);
+
+    const defaultRows = filterCatalogRows(defaultFilterBase);
+    expect(defaultRows.every((r) => r.kind === 'native')).toBe(true);
+    expect(defaultRows.length).toBe(93);
+
+    const refRows = filterCatalogRows({ ...defaultFilterBase, sourceFilter: 'reference' });
+    expect(refRows.every((r) => r.kind === 'external')).toBe(true);
+    expect(refRows.length).toBe(146);
 
     const withCustom = computeStageCounts({
       nativeCatalog: simulationCatalog,
       externalCatalog: EXTERNAL_SIMS_CATALOG,
       customSims: sampleCustomSims,
-      showOverridden: false,
     });
-    expect(withCustom.all).toBe(base.all + 2);
+    expect(withCustom.all).toBe(95);
     expect(withCustom.textbook).toBe(base.textbook + 1);
     expect(withCustom.junior).toBe(base.junior + 1);
+  });
+
+  it('restores previously hidden native search hits (科里奥利, 油膜法, 受迫共振)', () => {
+    const checks: [string, string][] = [
+      ['科里奥利', 'comp-chaos-normal-coriolis'],
+      ['油膜法', 'tb-x3-oil-film-molecular-force'],
+      ['受迫共振', 'mech-shm-resonance'],
+    ];
+    for (const [q, expectedId] of checks) {
+      const rows = filterCatalogRows({ ...defaultFilterBase, search: q });
+      const nativeHits = rows.filter((r) => r.kind === 'native');
+      expect(nativeHits.map((r) => r.plugin.meta.id), `query=${q}`).toContain(expectedId);
+      // Native results always precede external reference entries
+      const firstExt = rows.findIndex((r) => r.kind === 'external');
+      const lastNat = rows.reduce((acc, r, i) => (r.kind === 'native' ? i : acc), -1);
+      if (firstExt !== -1 && lastNat !== -1) {
+        expect(lastNat).toBeLessThan(firstExt);
+      }
+    }
+  });
+
+  it('matches all 457 presets across 93 models by preset name in catalog search', () => {
+    const hit = filterCatalogRows({ ...defaultFilterBase, search: '旋转圆盘' });
+    const coriolis = hit.find((r) => r.kind === 'native' && r.plugin.meta.id === 'comp-chaos-normal-coriolis');
+    expect(coriolis).toBeDefined();
+    expect(coriolis && coriolis.kind === 'native' ? coriolis.preset : undefined).toBe('coriolis-rotating-disk');
+
+    const oilHit = filterCatalogRows({ ...defaultFilterBase, search: '油膜法' });
+    expect(oilHit.some((r) => r.kind === 'native' && r.plugin.meta.id === 'tb-x3-oil-film-molecular-force')).toBe(true);
   });
 
   it('filters out zero-count external sources such as geogebra', () => {
@@ -121,12 +153,12 @@ describe('catalogModel', () => {
     expect(active).toEqual(['phet', 'myphysicslab', 'ray-optics', 'falstad']);
   });
 
-  it('supports all 5 difficulty levels including 启蒙探究 and 大学拓展', () => {
-    const juniorRows = filterCatalogRows({ ...defaultFilterBase, diffFilter: '启蒙探究' });
+  it('supports all 5 difficulty levels across native and reference views', () => {
+    const juniorRows = filterCatalogRows({ ...defaultFilterBase, sourceFilter: 'reference', diffFilter: '启蒙探究' });
     expect(juniorRows.length).toBeGreaterThan(0);
     expect(juniorRows.every((r) => r.kind === 'external' && r.entry.difficulty === '启蒙探究')).toBe(true);
 
-    const uniRows = filterCatalogRows({ ...defaultFilterBase, diffFilter: '大学拓展' });
+    const uniRows = filterCatalogRows({ ...defaultFilterBase, sourceFilter: 'reference', diffFilter: '大学拓展' });
     expect(uniRows.length).toBeGreaterThan(0);
     expect(uniRows.every((r) => r.kind === 'external' && r.entry.difficulty === '大学拓展')).toBe(true);
 
@@ -136,64 +168,7 @@ describe('catalogModel', () => {
     }
   });
 
-  it('matches textbook track via synonym searches 课本, 高中, and 高中同步', () => {
-    const textbookOnlyCount = filterCatalogRows({ ...defaultFilterBase, trackFilter: 'textbook' }).length;
-    for (const q of ['课本', '高中', '高中同步']) {
-      const rows = filterCatalogRows({ ...defaultFilterBase, search: q });
-      const textbookHits = rows.filter((r) => r.stage === 'textbook').length;
-      expect(textbookHits, `query=${q}`).toBe(textbookOnlyCount);
-    }
-  });
-
-  it('groups rows correctly across all 5 browse views and custom sims', () => {
-    const allRows = filterCatalogRows({ ...defaultFilterBase, customSims: sampleCustomSims });
-    const allSections = groupCatalogRows(allRows, { trackFilter: 'all', quickFilter: 'none', search: '' });
-    expect(allSections[0]?.id).toBe('custom');
-    expect(allSections[0]?.label).toBe('自定义导入');
-    expect(allSections.slice(1).map((s) => s.label)).toEqual([
-      '初中物理',
-      '高中同步',
-      '高考专题',
-      '大学·竞赛',
-    ]);
-
-    const textbookRows = filterCatalogRows({ ...defaultFilterBase, trackFilter: 'textbook' });
-    const textbookSections = groupCatalogRows(textbookRows, {
-      trackFilter: 'textbook',
-      quickFilter: 'none',
-      search: '',
-    });
-    expect(textbookSections.length).toBeGreaterThan(0);
-    expect(textbookSections.every((s) => s.id.startsWith('book-'))).toBe(true);
-    expect(textbookSections.some((s) => s.label === '必修第一册')).toBe(true);
-
-    const gaokaoRows = filterCatalogRows({ ...defaultFilterBase, trackFilter: 'gaokao' });
-    const gaokaoSections = groupCatalogRows(gaokaoRows, {
-      trackFilter: 'gaokao',
-      quickFilter: 'none',
-      search: '',
-    });
-    expect(gaokaoSections.length).toBeGreaterThan(0);
-    expect(gaokaoSections.every((s) => s.id.startsWith('book-'))).toBe(true);
-
-    const juniorRows = filterCatalogRows({ ...defaultFilterBase, trackFilter: 'junior' });
-    const juniorSections = groupCatalogRows(juniorRows, {
-      trackFilter: 'junior',
-      quickFilter: 'none',
-      search: '',
-    });
-    expect(juniorSections.length).toBeGreaterThan(0);
-    expect(juniorSections.every((s) => s.id.startsWith('domain-'))).toBe(true);
-
-    const uniRows = filterCatalogRows({ ...defaultFilterBase, trackFilter: 'university' });
-    const uniSections = groupCatalogRows(uniRows, {
-      trackFilter: 'university',
-      quickFilter: 'none',
-      search: '',
-    });
-    expect(uniSections.length).toBeGreaterThan(0);
-    expect(uniSections.every((s) => s.id.startsWith('domain-'))).toBe(true);
-
+  it('groups native models separately from external references during search', () => {
     const searchRows = filterCatalogRows({
       ...defaultFilterBase,
       customSims: sampleCustomSims,
@@ -204,12 +179,13 @@ describe('catalogModel', () => {
       quickFilter: 'none',
       search: '光学',
     });
-    expect(searchSections).toHaveLength(1);
-    expect(searchSections[0]?.id).toBe('search');
-    expect(searchSections[0]?.rows[0]?.kind).toBe('custom');
+    expect(searchSections.map((s) => s.id)).toContain('search-custom');
+    expect(searchSections.map((s) => s.id)).toContain('search-native');
+    expect(searchSections.map((s) => s.id)).toContain('search-external');
+    expect(searchSections[searchSections.length - 1]?.label).toBe('扩展参考资源（外站）');
   });
 
-  it('orders favorites and recent quick views strictly (recent most-recent-first)', () => {
+  it('orders favorites and recent quick views strictly across native and external items', () => {
     const id1 = 'ext:ray-optics:sandbox';
     const id2 = 'em-induction-double-rod';
     const id3 = 'ext:phet:faradays-electromagnetic-lab';
@@ -238,14 +214,6 @@ describe('catalogModel', () => {
       id1,
       id2,
     ]);
-    const recentSections = groupCatalogRows(recentRows, {
-      trackFilter: 'all',
-      quickFilter: 'recent',
-      search: '',
-    });
-    expect(recentSections).toHaveLength(1);
-    expect(recentSections[0]?.label).toBe('最近打开');
-    expect(groupCatalogRows([], { trackFilter: 'all', quickFilter: 'recent', search: '' })).toEqual([]);
   });
 
   it('computes active filter counts and real-time domain counts', () => {
@@ -279,7 +247,6 @@ describe('catalogModel', () => {
       customSims: sampleCustomSims,
       trackFilter: 'all',
       sourceFilter: 'all',
-      showOverridden: false,
     });
     const domainSum =
       domainCounts.mechanics +
@@ -291,7 +258,7 @@ describe('catalogModel', () => {
       domainCounts.modern +
       domainCounts.astrophysics;
     expect(domainSum).toBe(domainCounts.all);
-    expect(domainCounts.optics).toBeGreaterThan(0);
+    expect(domainCounts.all).toBe(95);
 
     const rayOpticsDomains = computeDomainCounts({
       nativeCatalog: simulationCatalog,
@@ -299,7 +266,6 @@ describe('catalogModel', () => {
       customSims: sampleCustomSims,
       trackFilter: 'all',
       sourceFilter: 'ray-optics',
-      showOverridden: false,
     });
     expect(rayOpticsDomains.optics).toBe(rayOpticsDomains.all);
     expect(rayOpticsDomains.mechanics).toBe(0);

@@ -164,8 +164,8 @@ export function makeOpticsApparatus(p:WaveOpticsParams):OpticsApparatus{
     const probe=samples[80]!;line(x(probe.xMm),probe.lowerY,x(probe.xMm),probe.upperY,true);
     text(cx,1.83,'平凸透镜 / 平板 · 厚度夸大');
     text(cx,1.61,'R='+p.lensRadiusR.toFixed(2)+' m');
-    text(cx,.46,'h('+Math.abs(probe.xMm).toFixed(1)+' mm) = '+(probe.gapM*1e6).toFixed(2)+' μm');
-    text(cx,.25,'接触点 r=0 · '+(p.halfWaveLoss?'反射相移 π':'反射相移 0'));
+    text(cx,.52,'h('+Math.abs(probe.xMm).toFixed(1)+' mm) = '+(probe.gapM*1e6).toFixed(2)+' μm');
+    text(cx,.33,'接触点 r=0 · '+(p.halfWaveLoss?'反射相移 π':'反射相移 0'));
     return {kind:p.mode,primitives,gapSamples:samples,valid:true};
   }
   const m=computeKeyOpticsMetrics(p);

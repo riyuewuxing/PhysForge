@@ -2,6 +2,7 @@ import React, { useCallback, useMemo, useState } from 'react';
 import katex from 'katex';
 import { Eye, EyeOff, Pause, Play, RotateCcw, Scissors, StepForward, SunMoon } from 'lucide-react';
 import {
+  resolveParamControl,
   resolvePluginParams,
   type AnyParamFieldSpec,
   type ParamRecord,
@@ -67,6 +68,7 @@ export const V5SingleFileStage: React.FC<V5SingleFileStageProps> = ({ plugin, sc
   const [resetViewNonce, setResetViewNonce] = useState(0);
   const [resetNonce, setResetNonce] = useState(0);
   const [stepOnceNonce, setStepOnceNonce] = useState(0);
+  const [actionCommand, setActionCommand] = useState<{ id: string; nonce: number } | null>(null);
   const [telemetry, setTelemetry] = useState<DeclarativeTelemetrySummary>({
     t: 0,
     observables: {},
@@ -80,10 +82,11 @@ export const V5SingleFileStage: React.FC<V5SingleFileStageProps> = ({ plugin, sc
     return dyn ? dyn(params) : plugin.paramSchema;
   }, [plugin, params]);
 
-  const hasCutParam = useMemo(
-    () => plugin.paramSchema.some((f) => f.key === 'isCut' && f.kind === 'boolean'),
-    [plugin.paramSchema]
-  );
+  const declaredActions = useMemo(() => plugin.actions ?? [], [plugin.actions]);
+
+  const handleTriggerAction = useCallback((actionId: string) => {
+    setActionCommand((prev) => ({ id: actionId, nonce: (prev?.nonce ?? 0) + 1 }));
+  }, []);
 
   const handleUpdateParamsBatch = useCallback((patch: Record<string, ParamValue>) => {
     setParams((prev) => resolvePluginParams(plugin.paramSchema, { ...prev, ...patch }));
@@ -135,18 +138,23 @@ export const V5SingleFileStage: React.FC<V5SingleFileStageProps> = ({ plugin, sc
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          {hasCutParam && (
+          {declaredActions.map((act) => (
             <button
+              key={act.id}
               type="button"
-              data-testid="sf-btn-cut"
-              onClick={() => handleUpdateParamsBatch({ isCut: !params.isCut })}
+              data-testid={`sf-btn-action-${act.id}`}
+              onClick={() => handleTriggerAction(act.id)}
+              title={act.description}
               className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg px-2.5 text-xs font-semibold text-white"
-              style={{ backgroundColor: params.isCut ? '#0284c7' : '#e11d48' }}
+              style={{
+                backgroundColor:
+                  act.variant === 'danger' ? '#e11d48' : act.variant === 'primary' ? '#0284c7' : '#334155',
+              }}
             >
-              <Scissors className="h-3.5 w-3.5" />
-              <span>{params.isCut ? '恢复连接' : '一键剪断'}</span>
+              {act.id === 'cut' && <Scissors className="h-3.5 w-3.5" />}
+              <span>{act.label}</span>
             </button>
-          )}
+          ))}
           <button
             type="button"
             data-testid="btn-play-pause"
@@ -224,6 +232,8 @@ export const V5SingleFileStage: React.FC<V5SingleFileStageProps> = ({ plugin, sc
           resetViewNonce={resetViewNonce}
           resetNonce={resetNonce}
           stepOnceNonce={stepOnceNonce}
+          actionCommand={actionCommand}
+          onRequestPause={() => setIsPlaying(false)}
           onToggleOscilloscope={() => setOscilloscopeCollapsed((c) => !c)}
           onUpdateParamsBatch={handleUpdateParamsBatch}
           onTelemetryUpdate={setTelemetry}
@@ -323,23 +333,64 @@ export const V5SingleFileStage: React.FC<V5SingleFileStageProps> = ({ plugin, sc
                 );
               }
               const numVal = typeof val === 'number' ? val : field.defaultValue;
+              const control = resolveParamControl(field, params, numVal);
               return (
                 <div key={field.key}>
-                  <div className="mb-0.5 flex items-center justify-between text-[11px]">
-                    <span className="opacity-80">{field.label}</span>
-                    <span className="font-mono font-semibold text-sky-400">
-                      {numVal.toFixed(field.step < 0.1 ? 2 : field.step < 1 ? 1 : 0)} {field.unit ?? ''}
+                  <div className="mb-0.5 flex items-center justify-between gap-2 text-[11px]">
+                    <span className="min-w-0 truncate opacity-80" title={control.label}>{control.label}</span>
+                    <span data-testid={`sf-param-value-${field.key}`} className="shrink-0 font-mono font-semibold tabular-nums text-sky-400">
+                      {control.formattedValue}
                     </span>
                   </div>
                   <input
                     type="range"
-                    min={field.min}
-                    max={field.max}
-                    step={field.step}
-                    value={numVal}
+                    data-testid={`sf-param-${field.key}`}
+                    min={control.min}
+                    max={control.max}
+                    step={control.step}
+                    value={control.value}
                     onChange={(e) => handleUpdateParamsBatch({ [field.key]: Number(e.target.value) })}
                     className="h-1.5 w-full cursor-pointer accent-sky-500"
                   />
+                  {control.criticalStatus && (
+                    <div
+                      data-testid={`sf-param-critical-${field.key}`}
+                      data-critical-kind={control.criticalStatus.kind}
+                      className="mt-0.5 flex flex-wrap items-center justify-between gap-1 text-[10px] leading-tight"
+                      style={{
+                        color:
+                          control.criticalStatus.kind === 'exact'
+                            ? '#22c55e'
+                            : control.criticalStatus.kind === 'near-below'
+                              ? '#f43f5e'
+                              : '#f59e0b',
+                      }}
+                    >
+                      <span>{control.criticalStatus.badge}</span>
+                      <span className="font-mono tabular-nums">{control.criticalStatus.deltaText}</span>
+                    </div>
+                  )}
+                  {control.exactActions && control.exactActions.length > 0 && (
+                    <div className="mt-1 flex flex-wrap gap-1">
+                      {control.exactActions.map((act) => (
+                        <button
+                          key={act.id}
+                          type="button"
+                          data-testid={`sf-btn-exact-${field.key}-${act.id}`}
+                          title={act.description}
+                          onClick={() => handleUpdateParamsBatch({ [field.key]: act.value })}
+                          className="cursor-pointer rounded border px-1.5 py-0.5 text-[10px] font-medium"
+                          style={{
+                            borderColor: 'rgba(56,189,248,0.45)',
+                            backgroundColor: 'rgba(14,165,233,0.12)',
+                            color: paper ? '#0369a1' : '#38bdf8',
+                          }}
+                        >
+                          {act.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               );
             })}

@@ -1,0 +1,97 @@
+{
+  "id": "pack-stse-tokamak-magnetic-mirror",
+  "title": "托卡马克环形磁场与磁镜约束损失锥",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第一章 安培力与洛伦兹力",
+    "section": "磁约束聚变与磁瓶原理（拓展）",
+    "curriculumTags": [
+      "物理观念",
+      "科学态度与责任"
+    ],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "掌握磁镜绝热不变量 μ = mv⊥²/(2B) 与损失锥 sinθ_c = √(B₀/B_max)",
+      "理解磁约束反射与逃逸条件"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-s01-mirror",
+      "title": "磁瓶往复反射与逃逸锥临界角",
+      "modelId": "stse-tokamak-magnetic-mirror",
+      "presetId": "mirror-trapped-bounce",
+      "predictPrompt": "中心抛射角 θ₀=52°（大于逃逸锥角 38.66°）的粒子进入磁镜后，会被反射约束还是漏出？",
+      "observeSteps": [
+        "运行 mirror-trapped-bounce 与 mirror-loss-cone-escape 0.5 s",
+        "观察 v∥ 减小与 v⊥ 增大（磁矩 μ 近守恒）"
+      ],
+      "explainPrompt": "为什么磁镜无法约束极小倾角 θ₀ < θ_c 的高能粒子？",
+      "conclusionSummary": "当 θ₀ > θ_c = arcsin√(B₀/B_max) 时粒子在抵达磁喉前 v∥ 减为零被反射；反之逃逸。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-s01-trapped",
+      "tier": "母题",
+      "stem": "磁瓶中心速率 v₀=2 m/s、抛射角 θ₀=52°，求初始平行与垂直分量 vParallel、vPerp 及损失锥角 lossConeDeg。",
+      "options": [
+        "v∥≈1.231 m/s, v⊥≈1.576 m/s, θc≈38.66°",
+        "v∥≈1.576 m/s, v⊥≈1.231 m/s, θc≈38.66°",
+        "v∥=1.0 m/s, v⊥=1.73 m/s, θc=30°",
+        "v∥≈1.231 m/s, v⊥≈1.576 m/s, θc=52°"
+      ],
+      "answer": "A",
+      "analysis": "v∥ = 2 cos52° = 1.231323 m/s，v⊥ = 2 sin52° = 1.576022 m/s；本装置磁镜比 R_m = 1 + (1.5/1.2)² = 2.5625 ⇒ θ_c = arcsin(1/√2.5625) = 38.6598°。",
+      "modelId": "stse-tokamak-magnetic-mirror",
+      "presetId": "mirror-trapped-bounce",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "vParallel": 1.2313229506513166,
+          "vPerp": 1.576021507213444,
+          "lossConeDeg": 38.659808254090095
+        }
+      }
+    },
+    {
+      "id": "q-s01-escape-ke",
+      "tier": "进阶",
+      "stem": "逃逸锥内粒子 θ₀=22°、v₀=2 m/s 运行 0.5 s 后，动能相对漂移 keDriftRel 与初始 v∥ 是多少？",
+      "options": [
+        "keDriftRel≈0, v∥≈1.854 m/s",
+        "keDriftRel=0.5, v∥≈1.854 m/s",
+        "keDriftRel≈0, v∥≈0.749 m/s",
+        "keDriftRel=0.2, v∥=2.0 m/s"
+      ],
+      "answer": "A",
+      "analysis": "纯静磁场洛伦兹力不做功，keDriftRel ≈ 0；初始 v∥ = 2 cos22° = 1.854368 m/s。",
+      "modelId": "stse-tokamak-magnetic-mirror",
+      "presetId": "mirror-loss-cone-escape",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "keDriftRel": 0,
+          "escaped": 0
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-s01-all-trapped",
+      "title": "误认为只要磁镜两端磁场足够强就能 100% 约束所有粒子",
+      "misconception": "不管粒子速度方向如何，磁瓶总能把它关在里面永不泄漏。",
+      "scientificConcept": "沿轴方向角度过小（θ < θ_c）的粒子落在损失锥内，必然从两端漏出。",
+      "counterExampleModelId": "stse-tokamak-magnetic-mirror",
+      "counterExamplePresetId": "mirror-loss-cone-escape"
+    }
+  ]
+}

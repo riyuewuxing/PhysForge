@@ -140,6 +140,8 @@ export interface Viewport {
   presentationReadoutArea?: { left: number; right: number; top: number };
   /** Canvas-local CSS pixel rectangles occupied by visible host controls. Presentation only. */
   backgroundSymbolOcclusions?: readonly { left: number; right: number; top: number; bottom: number }[];
+  /** Canvas-local CSS pixel rectangles occupied by visible floating overlays (e.g. experiment task banner, presentation title/formula). Presentation only. */
+  overlayOcclusions?: readonly { left: number; right: number; top: number; bottom: number }[];
   /** Canvas-local CSS pixel boxes of host annotations, for opt-in label placement only. */
   hostLabelObstacles?: readonly { x: number; y: number; width: number; height: number }[];
   /** Optional host font for B4's Canvas engine status; independent of physical subject labels. */
@@ -387,6 +389,85 @@ export interface ThreeSceneBridge<TParams extends ParamRecord = ParamRecord, TSt
 }
 
 /**
+ * 运行中物理动作声明（在不重置物理时钟与前段历史的前提下施加瞬时物理事件）
+ */
+export interface RuntimeActionSpec {
+  id: string;
+  label: string;
+  variant?: 'default' | 'danger' | 'primary';
+  description?: string;
+}
+
+/**
+ * 参数更新来源，用于区分用户编辑（可由支持保持测量记录的模型复用状态）与预设/复位/切课
+ */
+export type ParamEditSource =
+  | 'edit'
+  | 'undo'
+  | 'redo'
+  | 'live-formula'
+  | 'preset'
+  | 'load'
+  | 'reset'
+  | 'story';
+
+export interface ParamEditMeta {
+  readonly modelId: string;
+  readonly resetNonce: number;
+  readonly source: ParamEditSource;
+  readonly changedKeys: readonly string[];
+}
+
+export type ParamEditDispatchResult<TState> =
+  | { readonly mode: 'reuse'; readonly nextState: TState }
+  | { readonly mode: 'reset' };
+
+export interface ScopedActionCommand {
+  readonly id: string;
+  readonly nonce: number;
+  readonly modelId?: string;
+  readonly epoch?: number;
+}
+
+export function isEditableParamSource(source: ParamEditSource): boolean {
+  return source === 'edit' || source === 'undo' || source === 'redo' || source === 'live-formula';
+}
+
+export function computeChangedParamKeys(
+  prev: Readonly<ParamRecord>,
+  next: Readonly<ParamRecord>,
+  schema: readonly AnyParamFieldSpec[]
+): string[] {
+  const changed: string[] = [];
+  for (const field of schema) {
+    if (prev[field.key] !== next[field.key]) {
+      changed.push(field.key);
+    }
+  }
+  return changed;
+}
+
+export function dispatchParamEdit<TParams extends ParamRecord, TState>(
+  plugin: SimulationPlugin<TParams, TState>,
+  currentState: TState | null,
+  prevParams: TParams | null,
+  nextParams: TParams,
+  changedKeys: readonly string[],
+  source: ParamEditSource
+): ParamEditDispatchResult<TState> {
+  if (
+    currentState === null ||
+    prevParams === null ||
+    changedKeys.length === 0 ||
+    !isEditableParamSource(source) ||
+    typeof plugin.applyParamEdit !== 'function'
+  ) {
+    return { mode: 'reset' };
+  }
+  return plugin.applyParamEdit(currentState, prevParams, nextParams, changedKeys);
+}
+
+/**
  * PhysForge 统一仿真插件契约（V1.0 基线）
  */
 export interface SimulationPlugin<TParams extends ParamRecord, TState> {
@@ -394,6 +475,21 @@ export interface SimulationPlugin<TParams extends ParamRecord, TState> {
   paramSchema: readonly (string extends keyof TParams ? AnyParamFieldSpec : ParamFieldSpec<TParams>)[];
   presets: readonly PresetSpec<TParams>[];
   engine: SimulationEngine<TParams, TState>;
+  /** 可选：运行中可施加的物理动作（如剪断轻绳、闭合开关等） */
+  actions?: readonly RuntimeActionSpec[];
+  /** 可选：在当前物理时刻施加动作并返回连续新状态与事件（禁止重置 state.t） */
+  applyAction?: (
+    state: TState,
+    params: TParams,
+    actionId: string
+  ) => { nextState: TState; events: PhysicsEvent[]; handled: boolean };
+  /** 可选：参数编辑时决定复用现有测量状态或显式重建（仅在用户编辑/撤销/重做/活公式时触发） */
+  applyParamEdit?: (
+    state: TState,
+    prevParams: TParams,
+    nextParams: TParams,
+    changedKeys: readonly string[]
+  ) => ParamEditDispatchResult<TState>;
   /** A steady apparatus can be edited but a playhead would be misleading.
    * This presentation lock does NOT certify a zero-step engine or relax the
    * separate headless timeSemantics contract. Re-read on every parameter set. */
@@ -610,3 +706,6 @@ export * from './v3Types.js';
 export * from './storyRunner.js';
 export * from './physicalTimeline.js';
 export * from './intervalMeasure.js';
+export * from './paramFormat.js';
+export * from './paramControl.js';
+export * from './sliceHelpers.js';

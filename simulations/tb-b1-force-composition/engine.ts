@@ -22,8 +22,10 @@ export interface ForceCompositionState {
   fy: number;
   /** 合力大小 F (N) */
   resultantN: number;
-  /** 合力与 F₁ 夹角 (°) */
+  /** 合力与 F₁ 夹角 (°)；当 resultantDirectionDefined=false 时保留有限占位值 0，消费方必须显示“无定义” */
   resultantAngleDeg: number;
+  /** 合力方向是否数学有定义（F > 1e-9 N 为 true，零合力为 false） */
+  resultantDirectionDefined: boolean;
   /** 重力 G (N) */
   gravityN: number;
   /** 沿斜面向下分力 G₁ = G sinθ (N) */
@@ -39,7 +41,8 @@ function computeStaticState(t: number, params: ForceCompositionParams): ForceCom
   const fx = params.f1N + params.f2N * Math.cos(thetaRad);
   const fy = params.f2N * Math.sin(thetaRad);
   const resultantN = Math.hypot(fx, fy);
-  const resultantAngleDeg = resultantN > 1e-9 ? (Math.atan2(fy, fx) * 180) / Math.PI : 0;
+  const resultantDirectionDefined = resultantN > 1e-9;
+  const resultantAngleDeg = resultantDirectionDefined ? (Math.atan2(fy, fx) * 180) / Math.PI : 0;
 
   const gravityN = Math.max(0.5, params.massKg) * G;
   const incRad = (params.inclineDeg * Math.PI) / 180;
@@ -52,6 +55,7 @@ function computeStaticState(t: number, params: ForceCompositionParams): ForceCom
     fy,
     resultantN,
     resultantAngleDeg,
+    resultantDirectionDefined,
     gravityN,
     gParallelN,
     gPerpN,
@@ -78,6 +82,7 @@ export const forceCompositionEngine: SimulationEngine<ForceCompositionParams, Fo
       angleDeg: params.angleDeg,
       resultantN: state.resultantN,
       resultantAngleDeg: state.resultantAngleDeg,
+      resultantDirectionDefined: state.resultantDirectionDefined ? 1 : 0,
       gravityN: state.gravityN,
       gParallelN: state.gParallelN,
       gPerpN: state.gPerpN,

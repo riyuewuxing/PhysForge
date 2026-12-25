@@ -58,9 +58,9 @@ describe('V5 external simulations catalog & native override integrity', () => {
     }
   });
 
-  it('enforces exact 33 overridden + 51 retained = 84 native models with zero orphan IDs', () => {
+  it('enforces 33 overridden + 60 retained = 93 native models (84 baseline + 9 V6) with zero orphan IDs', () => {
     const nativeIds = new Set(simulationCatalog.map((entry) => entry.meta.id));
-    expect(nativeIds.size).toBe(84);
+    expect(nativeIds.size).toBe(93);
     expect(NATIVE_OVERRIDE_RECORDS.length).toBe(33);
 
     const bySource = { phet: 0, falstad: 0, myphysicslab: 0, 'ray-optics': 0, geogebra: 0 };
@@ -93,7 +93,7 @@ describe('V5 external simulations catalog & native override integrity', () => {
     const overriddenCount = simulationCatalog.filter((e) => isNativeOverridden(e.meta.id)).length;
     const retainedCount = simulationCatalog.filter((e) => !isNativeOverridden(e.meta.id)).length;
     expect(overriddenCount).toBe(33);
-    expect(retainedCount).toBe(51);
+    expect(retainedCount).toBe(60);
     expect(overriddenCount + retainedCount).toBe(simulationCatalog.length);
 
     // Explicitly verify tb-x1-polarization-fiber is retained (polarization & Malus's law)

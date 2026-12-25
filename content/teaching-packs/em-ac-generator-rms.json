@@ -1,0 +1,97 @@
+{
+  "id": "pack-em-ac-generator-rms",
+  "title": "交流电产生与非正弦波有效值削峰填谷推导",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第三章 交变电流",
+    "section": "交变电流的描述（峰值与有效值）",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握 Eₘ = NBSω 与正弦有效值 E = Eₘ/√2",
+      "掌握半波整流与占空比方波有效值的热效应定义"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-e07-rms",
+      "title": "正弦、半波与交直流叠加有效值对比",
+      "modelId": "em-ac-generator-rms",
+      "presetId": "sine-ac-neutral-plane",
+      "predictPrompt": "N=10, B=0.5 T, S=0.2 m², f=2 Hz 的线圈产生正弦交流电，峰值与有效值各为多少？半波整流后有效值如何变？",
+      "observeSteps": [
+        "运行正弦预设一个周期 0.5 s",
+        "切换 half-wave-rectifier-rms 与 duty-square-wave-rms 对比焦耳热"
+      ],
+      "explainPrompt": "为什么半波整流电压有效值是 Eₘ/2 而非 Eₘ/√2？",
+      "conclusionSummary": "按热效应定义 U_rms² = (1/T)∫u²dt：正弦 Eₘ/√2、半波 Eₘ/2、交直流叠加 √(U_dc² + U_ac,rms²)。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-e07-sine",
+      "tier": "母题",
+      "stem": "N=10, B=0.5 T, S=0.2 m², f=2 Hz 线圈接 R=10 Ω 电阻，求电动势峰值 uPeakV、有效值 uRmsV 与 1 周期（0.5 s）焦耳热。",
+      "options": [
+        "Um=4π≈12.57 V, U=2√2π≈8.89 V, Q≈3.95 J",
+        "Um=12.57 V, U=6.28 V, Q=1.97 J",
+        "Um=2.00 V, U=1.41 V, Q=0.10 J",
+        "Um=12.57 V, U=12.57 V, Q=7.90 J"
+      ],
+      "answer": "A",
+      "analysis": "ω = 2πf = 4π rad/s；Uₘ = NBSω = 10×0.5×0.2×4π = 4π = 12.56637 V；U = Uₘ/√2 = 8.88577 V；Q = (U²/R)T = 3.94784 J。",
+      "modelId": "em-ac-generator-rms",
+      "presetId": "sine-ac-neutral-plane",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "uPeakV": 12.566370614359172,
+          "uRmsV": 8.885765876316732,
+          "jouleHeatJ": 3.947841760435743
+        }
+      }
+    },
+    {
+      "id": "q-e07-half-wave",
+      "tier": "进阶",
+      "stem": "上述正弦电源经理想二极管半波整流后接 R=10 Ω，求输出有效值 uRmsV 与 1 周期焦耳热。",
+      "options": [
+        "U=2π≈6.28 V, Q≈1.97 J",
+        "U≈8.89 V, Q≈3.95 J",
+        "U=4.44 V, Q≈0.99 J",
+        "U=12.57 V, Q≈7.90 J"
+      ],
+      "answer": "A",
+      "analysis": "半周期导通热效应减半：U² = ½(Uₘ/√2)² ⇒ U = Uₘ/2 = 2π = 6.28319 V，Q = 1.97392 J。",
+      "modelId": "em-ac-generator-rms",
+      "presetId": "half-wave-rectifier-rms",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "uRmsV": 6.283185307179586,
+          "jouleHeatJ": 1.9739208802178716
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-e07-half-wave-div-sqrt2",
+      "title": "误认为所有周期波形的有效值都是峰值除以 √2",
+      "misconception": "不管正弦、方波还是半波整流，只要知道峰值就除以 √2 得到有效值。",
+      "scientificConcept": "除以 √2 仅适用于完整正弦波；半波为 Uₘ/2，占空比 D 方波为 Uₘ√D。",
+      "counterExampleModelId": "em-ac-generator-rms",
+      "counterExamplePresetId": "half-wave-rectifier-rms"
+    }
+  ]
+}

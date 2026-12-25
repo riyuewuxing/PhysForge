@@ -15,7 +15,7 @@ const paramSchema: readonly ParamFieldSpec<CollisionRecoilParams>[] = [
       { value: 'boat-recoil', label: '人船反冲（质心守恒）' }
     ]
   },
-  { key: 'mass1', kind: 'number', label: '物体1 / 人质量 m₁', unit: 'kg', min: 0.2, max: 6, step: 0.2, defaultValue: 2 },
+  { key: 'mass1', kind: 'number', label: '物体1 / 人质量 m₁', unit: 'kg', min: 0.2, max: 6, step: 0.1, defaultValue: 2 },
   { key: 'mass2', kind: 'number', label: '物体2 / 船质量 m₂', unit: 'kg', min: 0.5, max: 8, step: 0.5, defaultValue: 2 },
   { key: 'v10', kind: 'number', label: '初速度 / 峰值相对速度 v₁₀', unit: 'm/s', min: 0, max: 10, step: 0.5, defaultValue: 4 },
   { key: 'v20', kind: 'number', label: '2号球初速度 v₂₀', unit: 'm/s', min: -5, max: 5, step: 0.5, defaultValue: 0 },

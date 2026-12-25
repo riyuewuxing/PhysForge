@@ -1,5 +1,6 @@
 import type { ParamRecord, SimulationMeta, SimulationPlugin } from '@physforge/sim-sdk';
 import { TEXTBOOK_MODEL_LOADERS, textbookCatalogEntries } from './textbookCatalog.js';
+import { V6_EXPERIMENT_MODEL_LOADERS, v6ExperimentCatalogEntries } from './v6ExperimentsCatalog.js';
 
 export type AnySimulationPlugin = SimulationPlugin<ParamRecord, unknown>;
 
@@ -458,7 +459,8 @@ export const simulationCatalog: readonly SimulationCatalogEntry[] = [
       version: '2.0.0'
     }
   },
-  ...textbookCatalogEntries
+  ...textbookCatalogEntries,
+  ...v6ExperimentCatalogEntries
 ];
 
 const MODEL_LOADERS: Readonly<Record<string, () => Promise<AnySimulationPlugin>>> = {
@@ -548,7 +550,8 @@ const MODEL_LOADERS: Readonly<Record<string, () => Promise<AnySimulationPlugin>>
     erasePluginType((await import('./comp-chaos-normal-coriolis/plugin.js')).compChaosNormalCoriolisPlugin),
   'comp-relativity-quantum-tunneling': async () =>
     erasePluginType((await import('./comp-relativity-quantum-tunneling/plugin.js')).compRelativityQuantumTunnelingPlugin),
-  ...TEXTBOOK_MODEL_LOADERS
+  ...TEXTBOOK_MODEL_LOADERS,
+  ...V6_EXPERIMENT_MODEL_LOADERS
 };
 
 export async function loadSimulationById(id: string): Promise<AnySimulationPlugin | undefined> {

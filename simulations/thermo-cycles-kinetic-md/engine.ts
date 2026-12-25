@@ -4,7 +4,8 @@ import {
   type DiskParticle2D
 } from '@physforge/physics-core';
 import type { InvariantReport, StepResult } from '@physforge/sim-sdk';
-import { R_GAS } from '../thermo-piston-gas-laws/engine.js';
+// SI 2019 exact molar gas constant (inlined to keep single-file slice isolated from thermo-piston-gas-laws).
+const R_GAS = 8.31446261815324;
 
 export type ThermoCycleMdMode = 'cycle-carnot' | 'cycle-rect-pv' | 'kinetic-md-box';
 

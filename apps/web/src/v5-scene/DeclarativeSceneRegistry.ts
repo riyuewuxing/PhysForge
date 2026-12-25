@@ -10,6 +10,7 @@ export interface DeclarativeSceneProps<TParams extends ParamRecord = ParamRecord
   readonly activeLayers: ReadonlySet<string>;
   readonly autoFbdEnabled: boolean;
   readonly poeMasked: boolean;
+  readonly presentationMode?: boolean;
   readonly viewBox: { minX: number; minY: number; width: number; height: number; pixelsPerUnit: number };
   readonly clientToWorld: (clientX: number, clientY: number) => Point2D;
   readonly onUpdateParams: (patch: Record<string, ParamValue>) => void;

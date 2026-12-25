@@ -1,0 +1,99 @@
+{
+  "id": "pack-em-transformer-grid",
+  "title": "理想变压器动态分析与高压输电网线损",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第三章 交变电流",
+    "section": "变压器与电能的输送",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "掌握多副线圈变压器电压比与功率守恒",
+      "理解高压输电升压 k 倍线损降为 1/k²"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-e08-grid",
+      "title": "10 倍与 20 倍升压输电线损对照",
+      "modelId": "em-transformer-grid",
+      "presetId": "high-voltage-10x-vs-20x",
+      "predictPrompt": "发电功率 100 kW、原电压 250 V、输电线电阻 20 Ω，升压比从 10 倍提高到 20 倍后，线损从 32 kW 降到多少？",
+      "observeSteps": [
+        "先看 grid-10x-reference 线损与效率",
+        "再切 high-voltage-10x-vs-20x 验证 1/4 缩放关系"
+      ],
+      "explainPrompt": "为什么线损公式必须用 ΔP = I线²R线 = (P/U线)²R线 而不能直接套用发电电压？",
+      "conclusionSummary": "升压 k 倍使输电电流降为 1/k，线损 ΔP 降为 1/k²（32 kW → 8 kW，效率 68% → 92%）。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-e08-grid-20x",
+      "tier": "母题",
+      "stem": "U₀=250 V、P=100 kW、升压比 k₁=20、线阻 R=20 Ω，求输电电压 U线、线损 pLineLossW 与输电效率 efficiencyPct。",
+      "options": [
+        "U线=5000 V, ΔP=8 kW, η=92%",
+        "U线=5000 V, ΔP=16 kW, η=84%",
+        "U线=2500 V, ΔP=32 kW, η=68%",
+        "U线=5000 V, ΔP=4 kW, η=96%"
+      ],
+      "answer": "A",
+      "analysis": "U线 = 20×250 = 5000 V；I线 = P/U线 = 20 A；ΔP = I线²R = 400×20 = 8000 W；η = (100−8)/100 = 92%。",
+      "modelId": "em-transformer-grid",
+      "presetId": "high-voltage-10x-vs-20x",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "lineVoltageV": 5000,
+          "pLineLossW": 8000,
+          "efficiencyPct": 92
+        }
+      }
+    },
+    {
+      "id": "q-e08-multi-tap",
+      "tier": "基础",
+      "stem": "理想变压器匝数比 n₁:n₂:n₃ = 4:2:1，原线圈接 220 V（无串联电阻），副线圈负载 R₂=55 Ω, R₃=27.5 Ω，求原线圈电流 i1 与总输出功率 pOutW。",
+      "options": [
+        "i1=1.5 A, P=330 W",
+        "i1=4.0 A, P=880 W",
+        "i1=1.0 A, P=220 W",
+        "i1=2.0 A, P=440 W"
+      ],
+      "answer": "A",
+      "analysis": "U₂ = 110 V ⇒ I₂ = 2 A, P₂ = 220 W；U₃ = 55 V ⇒ I₃ = 2 A, P₃ = 110 W；总功率 P = 330 W，I₁ = P/U₁ = 1.5 A。",
+      "modelId": "em-transformer-grid",
+      "presetId": "multi-tap-dual-secondary",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "u2": 110,
+          "u3": 55,
+          "i1": 1.5,
+          "pOutW": 330
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-e08-multi-current-ratio",
+      "title": "误认为多副线圈变压器仍满足 I₁/I₂ = n₂/n₁",
+      "misconception": "两个副线圈同时工作时，每组电流都单独满足 n₁I₁ = n₂I₂。",
+      "scientificConcept": "仅单一副线圈时有 I₁/I₂ = n₂/n₁；多副线圈必须由功率守恒 n₁I₁ = n₂I₂ + n₃I₃ 求解。",
+      "counterExampleModelId": "em-transformer-grid",
+      "counterExamplePresetId": "multi-tap-dual-secondary"
+    }
+  ]
+}

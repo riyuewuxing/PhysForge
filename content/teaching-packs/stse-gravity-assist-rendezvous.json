@@ -1,0 +1,96 @@
+{
+  "id": "pack-stse-gravity-assist-rendezvous",
+  "title": "深空引力弹弓参考系变换与圆轨相位交会",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修二",
+    "chapter": "第七章 万有引力与宇宙航行",
+    "section": "航天工程中的引力助推与交会对接",
+    "curriculumTags": [
+      "物理观念",
+      "科学态度与责任"
+    ],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "理解行星系内探测器速率守恒、日心系内因矢量叠加而增/减速",
+      "掌握前追后反直觉降轨加速相位悖论"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-s04-slingshot",
+      "title": "引力弹弓行星系守恒与日心加速",
+      "modelId": "stse-gravity-assist-rendezvous",
+      "presetId": "slingshot-trailing-speedup",
+      "predictPrompt": "探测器从行星后侧掠飞时，在行星参考系下进出相对速率是否相等？为什么日心动能却增大了？",
+      "observeSteps": [
+        "运行 slingshot-trailing-speedup 0.5 s",
+        "观察 relativeSpecificEnergy 与 planetFrameSpeedRelErr"
+      ],
+      "explainPrompt": "用速度矢量三角形 v_日 = v_相对 + v_行星 解释弹性“追尾”助推原理。",
+      "conclusionSummary": "行星系内相对速率与相对比机械能守恒，掠飞偏转改变相对速度方向使日心速度增大。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-s04-slingshot-energy",
+      "tier": "母题",
+      "stem": "后侧引力助推预设中 μ=0.16，初始行星位置 (5,0)、探测器 (1.8, −0.38)、初始相对速率 0.55，求 0.5 s 后相对机械能误差与相对速率误差。",
+      "options": [
+        "relativeSpeed≈0.558, err≈0",
+        "relativeSpeed=0, err=0.5",
+        "relativeSpeed=1.0, err=0.1",
+        "relativeSpeed=0.55, err=0.2"
+      ],
+      "answer": "A",
+      "analysis": "相对行星比距离 r₀ = √(3.2² + 0.38²) = 3.222484，相对比能量 ε_rel = ½×0.55² − 0.16/r₀ = 0.101599，行星系守恒误差趋近 0。",
+      "modelId": "stse-gravity-assist-rendezvous",
+      "presetId": "slingshot-trailing-speedup",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0.5,
+        "expectedMetrics": {
+          "relativeSpecificEnergy": 0.10159885382982103,
+          "planetFrameSpeedRelErr": 0
+        }
+      }
+    },
+    {
+      "id": "q-s04-rendezvous-init",
+      "tier": "进阶",
+      "stem": "圆轨交会预设中，追踪器在 (1,0) 处瞬时切向提速 Δv/v = 6%（v_环 = 1），求初始日心速度 helioSpeed 与初始落后相位 phaseLagRad。",
+      "options": [
+        "v=1.06, lag=0.08 rad",
+        "v=0.94, lag=0.08 rad",
+        "v=1.06, lag=0.00 rad",
+        "v=1.00, lag=0.06 rad"
+      ],
+      "answer": "A",
+      "analysis": "初始圆轨速度 1.0 叠加切向增量 0.06 得 1.06，目标初始超前 0.08 rad。",
+      "modelId": "stse-gravity-assist-rendezvous",
+      "presetId": "rendezvous-prograde-paradox",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "helioSpeed": 1.06,
+          "phaseLagRad": 0.08
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-s04-violate-energy",
+      "title": "误认为引力弹弓凭空违背了能量守恒",
+      "misconception": "航天器没开推进器速度却变快，说明引力做功凭空创造了能量。",
+      "scientificConcept": "行星系内相对速率严格守恒；日心动能增量来自行星极微小的轨道动能交换。",
+      "counterExampleModelId": "stse-gravity-assist-rendezvous",
+      "counterExamplePresetId": "slingshot-trailing-speedup"
+    }
+  ]
+}

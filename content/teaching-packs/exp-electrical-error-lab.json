@@ -1,0 +1,96 @@
+{
+  "id": "pack-exp-electrical-error-lab",
+  "title": "电学核心实验系统误差与精密读数台",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 必修三",
+    "chapter": "第十二章 电能 能量守恒定律",
+    "section": "实验：测电池电动势和内阻及仪器读数",
+    "curriculumTags": [
+      "科学探究",
+      "科学思维"
+    ],
+    "difficulty": "高三一轮",
+    "learningObjectives": [
+      "用等效戴维南电源分析电压表分流导致的 E_测 < E、r_测 < r",
+      "分析半偏法测电流表内阻 R_g 偏小误差"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-x02-emf",
+      "title": "相对电源外接测 E, r 与半偏法测 Rg 误差推导",
+      "modelId": "exp-electrical-error-lab",
+      "presetId": "emf-voltmeter-across-source",
+      "predictPrompt": "E=3 V, r=1.5 Ω 的电源直接并接内阻 R_V=150 Ω 电压表测量时，拟合电动势与内阻为何同时偏小？",
+      "observeSteps": [
+        "查看 emf-voltmeter-across-source 的 eFittedV 与 rFittedOhm",
+        "切换 half-bias-rg-bias 核对 R_g 测量值偏小"
+      ],
+      "explainPrompt": "将电源与电压表并作等效新电源后，E_测 与 r_测 满足什么公式？",
+      "conclusionSummary": "E_测 = E·R_V/(R_V+r) < E，r_测 = r·R_V/(R_V+r) < r；半偏法 R_g 测值同样偏小。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-x02-emf",
+      "tier": "母题",
+      "stem": "电源真值 E=3 V, r=1.5 Ω，电压表 R_V=150 Ω 直接并接电源两端测量（相对电源外接），求等效拟合值 eFittedV 与 rFittedOhm。",
+      "options": [
+        "E测≈2.970 V, r测≈1.485 Ω",
+        "E测=3.000 V, r测=1.900 Ω",
+        "E测=3.030 V, r测=1.515 Ω",
+        "E测=2.970 V, r测=1.500 Ω"
+      ],
+      "answer": "A",
+      "analysis": "戴维南等效：E_测 = E·R_V/(R_V+r) = 3×150/151.5 = 2.970297 V；r_测 = r·R_V/(R_V+r) = 1.5×150/151.5 = 1.485149 Ω。",
+      "modelId": "exp-electrical-error-lab",
+      "presetId": "emf-voltmeter-across-source",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "eFittedV": 2.9702970297029703,
+          "rFittedOhm": 1.4851485148514851
+        }
+      }
+    },
+    {
+      "id": "q-x02-half-bias",
+      "tier": "进阶",
+      "stem": "半偏法测电流表内阻（R_g真=120 Ω，供电 E=3 V，满偏电流 I_g=1 mA），合上并联电阻箱 S₂ 时忽略总电流微增，求测得内阻 rgMeasuredOhm。",
+      "options": [
+        "115.2 Ω",
+        "120.0 Ω",
+        "124.8 Ω",
+        "110.0 Ω"
+      ],
+      "answer": "A",
+      "analysis": "限流电阻 R₁ = E/I_g − R_g = 3000 − 120 = 2880 Ω；并入 R₂ 后总电流微增，半偏平衡满足 R₂ = R_g·R₁/(R₁+R_g) = 120×2880/3000 = 115.2 Ω。",
+      "modelId": "exp-electrical-error-lab",
+      "presetId": "half-bias-rg-bias",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "rSeriesR1Ohm": 2880,
+          "rgMeasuredOhm": 115.2
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-x02-half-bias-exact",
+      "title": "误认为半偏法读出的电阻箱值就是电表真实内阻",
+      "misconception": "指针刚好指到满偏一半时，并入电阻箱的阻值必然严格等于 R_g。",
+      "scientificConcept": "并联电阻箱使干路总电阻减小、总电流超过 I_g，因此流经电阻箱的电流大于 I_g/2，故 R_测 < R_g。",
+      "counterExampleModelId": "exp-electrical-error-lab",
+      "counterExamplePresetId": "half-bias-rg-bias"
+    }
+  ]
+}

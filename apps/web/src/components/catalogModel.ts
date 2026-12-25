@@ -21,7 +21,7 @@ import {
 import type { CustomSimEntry } from '../external/customSimStore.js';
 
 export type CatalogStageFilter = 'all' | EducationStage;
-export type CatalogSourceFilter = 'all' | 'native' | ExternalSourceId;
+export type CatalogSourceFilter = 'all' | 'native' | 'reference' | ExternalSourceId;
 export type CatalogQuickFilter = 'none' | 'favorites' | 'recent';
 export type CatalogDifficultyFilter = '全部难度' | DifficultyLevel | '启蒙探究' | '大学拓展';
 
@@ -115,7 +115,9 @@ export interface StageCountsParams {
   nativeCatalog: readonly SimulationCatalogEntry[];
   externalCatalog: readonly ExternalSimEntry[];
   customSims: readonly CustomSimEntry[];
-  showOverridden: boolean;
+  /** @deprecated V6 keeps all native models visible by default. Retained for caller compatibility. */
+  showOverridden?: boolean;
+  includeExternal?: boolean;
 }
 
 export interface DomainCountsParams {
@@ -124,7 +126,8 @@ export interface DomainCountsParams {
   customSims: readonly CustomSimEntry[];
   trackFilter: CatalogStageFilter;
   sourceFilter: CatalogSourceFilter;
-  showOverridden: boolean;
+  /** @deprecated V6 keeps all native models visible by default. Retained for caller compatibility. */
+  showOverridden?: boolean;
 }
 
 export interface FilterCatalogRowsParams {
@@ -138,7 +141,8 @@ export interface FilterCatalogRowsParams {
   textbookFilter: string;
   tagFilter: '全部素养' | CurriculumTag;
   diffFilter: CatalogDifficultyFilter;
-  showOverridden: boolean;
+  /** @deprecated V6 keeps all native models visible by default. Retained for caller compatibility. */
+  showOverridden?: boolean;
   quickFilter: CatalogQuickFilter;
   favoriteIds: ReadonlySet<string>;
   recentIds: readonly string[];
@@ -168,11 +172,16 @@ function getRowItemId(row: CatalogRow): string {
   return row.kind === 'native' ? row.plugin.meta.id : row.entry.id;
 }
 
+export function resolveNativeStage(meta: { readonly id: string; readonly textbookRef: string; readonly difficulty: string }): EducationStage {
+  if (meta.id.startsWith('junior-')) return 'junior';
+  return getModelTrackInfo(meta).track;
+}
+
 export function computeStageCounts({
   nativeCatalog,
   externalCatalog,
   customSims,
-  showOverridden,
+  includeExternal = false,
 }: StageCountsParams): Record<CatalogStageFilter, number> {
   const counts: Record<CatalogStageFilter, number> = {
     all: 0,
@@ -182,14 +191,15 @@ export function computeStageCounts({
     university: 0,
   };
   for (const entry of nativeCatalog) {
-    if (!showOverridden && isNativeOverridden(entry.meta.id)) continue;
-    const stage = getModelTrackInfo(entry.meta).track;
+    const stage = resolveNativeStage(entry.meta);
     counts.all += 1;
     counts[stage] += 1;
   }
-  for (const ext of externalCatalog) {
-    counts.all += 1;
-    counts[ext.stage] += 1;
+  if (includeExternal) {
+    for (const ext of externalCatalog) {
+      counts.all += 1;
+      counts[ext.stage] += 1;
+    }
   }
   for (const custom of customSims) {
     counts.all += 1;
@@ -204,7 +214,6 @@ export function computeDomainCounts({
   customSims,
   trackFilter,
   sourceFilter,
-  showOverridden,
 }: DomainCountsParams): Record<'all' | PhysicsDomain, number> {
   const counts: Record<'all' | PhysicsDomain, number> = {
     all: 0,
@@ -220,8 +229,7 @@ export function computeDomainCounts({
 
   if (sourceFilter === 'all' || sourceFilter === 'native') {
     for (const entry of nativeCatalog) {
-      if (!showOverridden && isNativeOverridden(entry.meta.id)) continue;
-      const stage = getModelTrackInfo(entry.meta).track;
+      const stage = resolveNativeStage(entry.meta);
       if (trackFilter !== 'all' && stage !== trackFilter) continue;
       const domain = getNativePhysicsDomain(entry.meta.id);
       counts.all += 1;
@@ -229,9 +237,9 @@ export function computeDomainCounts({
     }
   }
 
-  if (sourceFilter !== 'native') {
+  if (sourceFilter === 'reference' || (sourceFilter !== 'all' && sourceFilter !== 'native')) {
     for (const ext of externalCatalog) {
-      if (sourceFilter !== 'all' && ext.source !== sourceFilter) continue;
+      if (sourceFilter !== 'reference' && ext.source !== sourceFilter) continue;
       if (trackFilter !== 'all' && ext.stage !== trackFilter) continue;
       counts.all += 1;
       counts[ext.domain] += 1;
@@ -266,24 +274,31 @@ export function filterCatalogRows({
   textbookFilter,
   tagFilter,
   diffFilter,
-  showOverridden,
   quickFilter,
   favoriteIds,
   recentIds,
 }: FilterCatalogRowsParams): CatalogRow[] {
   const standardRows: CatalogRow[] = [];
   const customRows: CustomRow[] = [];
-  const tokens = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const trimmedSearch = search.trim();
+  const tokens = trimmedSearch.toLowerCase().split(/\s+/).filter(Boolean);
+  const hasSearch = tokens.length > 0;
+  const includeNative = sourceFilter === 'all' || sourceFilter === 'native';
+  // V6 native-first: external references live in their own filter view (sourceFilter === 'reference' | <sourceId>)
+  // and appear in a separate clearly labeled section during search or favorites/recent lookups.
+  const includeExternal =
+    sourceFilter === 'reference' ||
+    (sourceFilter !== 'all' && sourceFilter !== 'native') ||
+    (sourceFilter === 'all' && (hasSearch || quickFilter !== 'none'));
 
-  // 1. Native PhysForge models (default: hide superseded legacy entries)
-  if (sourceFilter === 'all' || sourceFilter === 'native') {
+  // 1. Native PhysForge models (all 84 canonical models reachable by default)
+  if (includeNative) {
     for (const plugin of nativeCatalog) {
       const m = plugin.meta;
       const overridden = isNativeOverridden(m.id);
-      if (overridden && !showOverridden) continue;
 
       const trackInfo = getModelTrackInfo(m);
-      const stage: EducationStage = trackInfo.track;
+      const stage: EducationStage = resolveNativeStage(m);
       const domain = getNativePhysicsDomain(m.id);
 
       if (trackFilter !== 'all' && stage !== trackFilter) continue;
@@ -325,10 +340,10 @@ export function filterCatalogRows({
     }
   }
 
-  // 2. External mature open-source HTML5 simulations
-  if (sourceFilter !== 'native') {
+  // 2. External reference resources (isolated from default native catalog)
+  if (includeExternal) {
     for (const entry of externalCatalog) {
-      if (sourceFilter !== 'all' && entry.source !== sourceFilter) continue;
+      if (sourceFilter !== 'all' && sourceFilter !== 'reference' && entry.source !== sourceFilter) continue;
       if (trackFilter !== 'all' && entry.stage !== trackFilter) continue;
       if (domainFilter !== 'all' && entry.domain !== domainFilter) continue;
       if (textbookFilter !== '全部教材' && !entry.textbookRef.includes(textbookFilter)) continue;
@@ -351,6 +366,7 @@ export function filterCatalogRows({
           textbookAliases(entry.stage),
           PHYSICS_DOMAIN_LABELS[entry.domain],
           entry.language === 'zh-CN' ? '中文' : 'english',
+          '参考 外部',
           ...entry.keywords,
         ]
           .join(' ')
@@ -372,10 +388,10 @@ export function filterCatalogRows({
 
   standardRows.sort(
     (a, b) =>
+      (a.kind === 'native' && b.kind === 'external' ? -1 : a.kind === 'external' && b.kind === 'native' ? 1 : 0) ||
       STAGE_RANK[a.stage] - STAGE_RANK[b.stage] ||
       a.bookOrder - b.bookOrder ||
-      a.chapterOrder - b.chapterOrder ||
-      (a.kind === 'native' && b.kind === 'external' ? -1 : a.kind === 'external' && b.kind === 'native' ? 1 : 0)
+      a.chapterOrder - b.chapterOrder
   );
 
   // 3. Teacher custom imported local HTML / HTTPS sims
@@ -441,7 +457,21 @@ export function groupCatalogRows(
   }
 
   if (search.trim().length > 0) {
-    return [{ id: 'search', label: '搜索结果', count: rows.length, rows }];
+    const customHits = rows.filter((r) => r.kind === 'custom');
+    const nativeHits = rows.filter((r) => r.kind === 'native');
+    const externalHits = rows.filter((r) => r.kind === 'external');
+    if (externalHits.length === 0 || (nativeHits.length === 0 && customHits.length === 0)) {
+      return [{ id: 'search', label: externalHits.length > 0 ? '扩展参考资源（外站）' : '搜索结果', count: rows.length, rows }];
+    }
+    const grouped: CatalogSection[] = [];
+    if (customHits.length > 0) {
+      grouped.push({ id: 'search-custom', label: '自定义导入', count: customHits.length, rows: customHits });
+    }
+    if (nativeHits.length > 0) {
+      grouped.push({ id: 'search-native', label: '原生模型与实验', count: nativeHits.length, rows: nativeHits });
+    }
+    grouped.push({ id: 'search-external', label: '扩展参考资源（外站）', count: externalHits.length, rows: externalHits });
+    return grouped;
   }
 
   const sections: CatalogSection[] = [];

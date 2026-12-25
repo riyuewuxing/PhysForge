@@ -59,7 +59,7 @@ export const polarizationFiberPlugin: SimulationPluginV2<PolarizationFiberParams
       label: '光纤纤芯折射率 n₁',
       min: 1.45,
       max: 1.75,
-      step: 0.02,
+      step: 0.01,
       defaultValue: 1.52,
     },
     {
@@ -100,6 +100,8 @@ export const polarizationFiberPlugin: SimulationPluginV2<PolarizationFiberParams
   defaultView: createSafeDefaultView({ minX: -2.85, maxX: 2.8, minY: -1.62, maxY: 1.68 }),
 
   engine: polarizationFiberEngine,
+
+  classroomStatic: (params) => params.mode === 'optical-fiber',
 
   getDirectScalarGroups(params): readonly DirectScalarGroup[] {
     if (params.mode === 'polarization') {
@@ -696,3 +698,4 @@ export const polarizationFiberPlugin: SimulationPluginV2<PolarizationFiberParams
     }
   },
 };
+export default polarizationFiberPlugin;

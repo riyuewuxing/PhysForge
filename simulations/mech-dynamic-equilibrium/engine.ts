@@ -194,7 +194,11 @@ export function computeObservables(state: EquilibriumState): Record<string, numb
   };
 }
 export function checkInvariants(state: EquilibriumState): InvariantReport[] {
-  return [{ name: '矢量闭合静力平衡残差 ||ΣF||', measuredError: state.netResidualN,
+  const residualName =
+    state.status === 'balanced'
+      ? '矢量闭合静力平衡残差 ||ΣF||'
+      : `矢量闭合静力平衡残差 ||ΣF||（${state.status}：已撤去不可用解，残量为重力 mg，非平衡解）`;
+  return [{ name: residualName, measuredError: state.netResidualN,
     tolerance: RESIDUAL_TOLERANCE, passed: state.status === 'balanced' && state.netResidualN < RESIDUAL_TOLERANCE },
     ...(state.rod?.momentResidualNm!==undefined?[{name:'关于杆支点的力矩残差 |ΣM| (N·m)',measuredError:state.rod.momentResidualNm,tolerance:RESIDUAL_TOLERANCE,passed:state.rod.momentResidualNm<RESIDUAL_TOLERANCE}]:[])];
 }

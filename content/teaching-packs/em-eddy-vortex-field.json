@@ -1,0 +1,95 @@
+{
+  "id": "pack-em-eddy-vortex-field",
+  "title": "感生涡旋电场与电磁阻尼对比",
+  "version": "1.0.0",
+  "curriculum": {
+    "textbook": "人教版 选择性必修二",
+    "chapter": "第二章 电磁感应",
+    "section": "涡流、电磁阻尼与感生电场",
+    "curriculumTags": [
+      "物理观念",
+      "科学思维"
+    ],
+    "difficulty": "压轴专题",
+    "learningObjectives": [
+      "掌握圆柱变化磁场内外感生电场 E = ½r(dB/dt) 与 E = R²(dB/dt)/(2r)",
+      "比较整块导体与开槽摆的涡流阻尼衰减"
+    ]
+  },
+  "poeWorksheets": [
+    {
+      "id": "poe-e06-vortex",
+      "title": "感生涡旋场内外分布规律与阻尼比较",
+      "modelId": "em-eddy-vortex-field",
+      "presetId": "betatron-vortex-acceleration",
+      "predictPrompt": "半径 R=1.2 m 的柱状均匀磁场以 dB/dt = 1.5 T/s 增强，距轴 r=0.9 m 处感生电场强大小是多少？",
+      "observeSteps": [
+        "查看 betatron-vortex-acceleration 初态 eVortexMag",
+        "对比 outer-region-1overr-decay 柱外 1/r 衰减规律"
+      ],
+      "explainPrompt": "为什么开槽摆盘的电磁阻尼比整块实心铜盘弱得多？",
+      "conclusionSummary": "柱内 E ∝ r、柱外 E ∝ 1/r；开槽截断涡流闭合回路大幅减小焦耳热损耗。"
+    }
+  ],
+  "variantQuestions": [
+    {
+      "id": "q-e06-inner",
+      "tier": "母题",
+      "stem": "柱状磁场 R=1.2 m，变化率 dB/dt=1.5 T/s。求柱内 r=0.9 m 处的感生涡旋电场强度 E 及比动能增量残差。",
+      "options": [
+        "E=0.675 V/m, res=0",
+        "E=1.350 V/m, res=0",
+        "E=0.900 V/m, res=0",
+        "E=0.450 V/m, res=0"
+      ],
+      "answer": "A",
+      "analysis": "∮E·dl = πr²(dB/dt) ⇒ E = ½r(dB/dt) = 0.5×0.9×1.5 = 0.675 V/m。",
+      "modelId": "em-eddy-vortex-field",
+      "presetId": "betatron-vortex-acceleration",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "eVortexMag": 0.675,
+          "specificEnergyResidual": 0
+        }
+      }
+    },
+    {
+      "id": "q-e06-outer",
+      "tier": "压轴",
+      "stem": "柱状磁场 R=0.8 m，变化率 dB/dt=2.0 T/s。求柱外 r=1.25 m 处的感生电场强度 E。",
+      "options": [
+        "E=0.512 V/m",
+        "E=1.250 V/m",
+        "E=0.800 V/m",
+        "E=0.640 V/m"
+      ],
+      "answer": "A",
+      "analysis": "柱外包围磁通仅在 πR² 内：2πrE = πR²(dB/dt) ⇒ E = R²(dB/dt)/(2r) = 0.64×2/(2×1.25) = 0.512 V/m。",
+      "modelId": "em-eddy-vortex-field",
+      "presetId": "outer-region-1overr-decay",
+      "verification": {
+        "verified": true,
+        "verifier": "physics-core",
+        "tolerance": 0.0001,
+        "simDurationSec": 0,
+        "expectedMetrics": {
+          "eVortexMag": 0.5120000000000001
+        }
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mis-e06-outside-zero",
+      "title": "误认为变化磁场区域外不存在感生电场",
+      "misconception": "只有在 B≠0 的圆柱内部才有感生电场，外部 B=0 就没有电场。",
+      "scientificConcept": "只要闭合积分路径包围变化的磁通量 Φ，外部（r > R）依然存在按 1/r 衰减的涡旋电场。",
+      "counterExampleModelId": "em-eddy-vortex-field",
+      "counterExamplePresetId": "outer-region-1overr-decay"
+    }
+  ]
+}

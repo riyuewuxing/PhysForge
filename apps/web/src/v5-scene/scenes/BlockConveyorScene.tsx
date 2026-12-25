@@ -71,7 +71,7 @@ export const blockConveyorScene: DeclarativeSceneDefinition<BlockConveyorParams,
     if (isFiniteCarrier(params)) return null;
     return slopeWorld(params, state.xBlock, 0.3);
   },
-  renderScene: ({ state, params, theme, activeLayers, viewBox, clientToWorld, onUpdateParams }) => {
+  renderScene: ({ state, params, theme, activeLayers, presentationMode, viewBox, clientToWorld, onUpdateParams }) => {
     const palette = getV5ThemePalette(theme);
     const paper = theme === 'projector';
     const idPrefix = 'v5-mech-block-conveyor';
@@ -167,7 +167,7 @@ export const blockConveyorScene: DeclarativeSceneDefinition<BlockConveyorParams,
         labels.push({
           id: 'f1',
           x: fTip.x + fDir * 0.52 * cosA,
-          y: fTip.y + fDir * 0.52 * sinA + 0.24,
+          y: fTip.y + fDir * 0.52 * sinA + 0.44,
           text: `f₁=${state.frictionOnBlockN.toFixed(2)} N (${state.coMovingLocked ? '静' : '滑'})`,
           color: palette.force,
           bold: true,
@@ -561,7 +561,7 @@ export const blockConveyorScene: DeclarativeSceneDefinition<BlockConveyorParams,
 
         {/* Compact heat/energy status badge in top-left of view */}
         {(() => {
-          const p = toSvgPoint({ x: viewBox.minX + viewBox.width * 0.03, y: -(viewBox.minY + viewBox.height * 0.10) });
+          const p = toSvgPoint({ x: viewBox.minX + viewBox.width * 0.03, y: -(viewBox.minY + viewBox.height * (presentationMode ? 0.19 : 0.10)) });
           return (
             <g transform={`translate(${p.x}, ${p.y})`} style={{ pointerEvents: 'none', userSelect: 'none' }}>
               <rect
